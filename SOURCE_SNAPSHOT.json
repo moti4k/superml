@@ -1,0 +1,221 @@
+{
+  "project": "superml",
+  "original_repository": "https://github.com/Leeroo-AI/superml",
+  "previously_recorded_upstream_commit": "a8d980efda7a62347099d81894cf9e2e8c21200f",
+  "upstream_live_verification": "GitHub API returned404 on2026-12-06; local source snapshot exported without upstream Git history",
+  "exported_utc": "2026-12-06T14:11:08.559375+00:00",
+  "source_files": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "sha256": "e2919b959f9e31da5aade02ce09e9a58215a4ea47cc150a51385169ba557a7cd",
+      "bytes": 370
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "e0cb5875c97ead5ad4f62c501cd3261905cc46a5341d0f27426aca69767f0f92",
+      "bytes": 426
+    },
+    {
+      "path": ".codex/INSTALL.md",
+      "sha256": "35195805f615b4f39d48c9b06b9328a885fd92482896461feebb6040d1e9cef0",
+      "bytes": 1414
+    },
+    {
+      "path": ".cursor-plugin/plugin.json",
+      "sha256": "0d322c79828916953812651803fa9f2be52605f9249887c262285edaaee9aed5",
+      "bytes": 617
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "1fff6bb4e7102ec7c6d2d1d51a0e911dc7ed8bd3428aa12bd947e1c24f8060fa",
+      "bytes": 159
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "f867ad406d47c3eb71fd7b3261fb24cb48e485dc370eaa0f41e65729fcdd35d5",
+      "bytes": 250
+    },
+    {
+      "path": ".mcp.json",
+      "sha256": "91e0a0e6ec372bd075cdb13afd3f8caf3157128e3f8b6bc2c6be4f239ad7641a",
+      "bytes": 153
+    },
+    {
+      "path": ".opencode/INSTALL.md",
+      "sha256": "b323e4de34900b544b5744a114d3fe3cdc2a4bfb510bf877dcfcaa287fa7e3cd",
+      "bytes": 1743
+    },
+    {
+      "path": ".opencode/plugins/superml.js",
+      "sha256": "fb2bc54afcc7b460aba91e3dbab0f4dd7fa643aea6da3428bc034104f495ead6",
+      "bytes": 2426
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "66bc88aaf26ef8f46b597102cd70d6f218031eb98642955454d8db0dc601127a",
+      "bytes": 1530
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "900813944c6020a7a82afad8accca43b802fc60e77e584fa3df1e207b014c3d1",
+      "bytes": 3189
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "README.md",
+      "sha256": "24182c2e3d0fbc71ac97fd149aeeb7f19e244acfdaa77d1a404a18291329014f",
+      "bytes": 7586
+    },
+    {
+      "path": "TESTED_TASKS.md",
+      "sha256": "04c6e827960a8fe808d3d75976f404e7493a47bebd386cfdc64ef189f8055091",
+      "bytes": 4394
+    },
+    {
+      "path": "agents/ml-expert.md",
+      "sha256": "70ef7360c0f49157a8dfd4aa5efe257602294baf4f7a99bd5c826814e3a44b04",
+      "bytes": 17491
+    },
+    {
+      "path": "assets/logo.svg",
+      "sha256": "e685c853ae8c8c53961a828a4318ea431d42f25360f045158e3b6624e8717cbd",
+      "bytes": 1905
+    },
+    {
+      "path": "assets/results-chart.svg",
+      "sha256": "c1b75e245ef730e0da8cf17aae9dc553b0902d7e1f6d1ec223abe4ba60efcc92",
+      "bytes": 34449
+    },
+    {
+      "path": "gemini-extension.json",
+      "sha256": "f04699aeb3386e8c47201f2045cc04f81dd652e3244b2dbce0649a4fc33fcf41",
+      "bytes": 315
+    },
+    {
+      "path": "hooks/hooks.json",
+      "sha256": "933ba82555e857c41029e540f10414c7ddb51b6b8922d4eef0be9ea58111cbfc",
+      "bytes": 229
+    },
+    {
+      "path": "hooks/run-hook.cmd",
+      "sha256": "d3d9c6199678dab2858e60509dde5e7414f13c2a2b5e48a38b1d368b6e1d6abb",
+      "bytes": 1460
+    },
+    {
+      "path": "hooks/session-start",
+      "sha256": "0bb3c82f0f07f21ef052d56c72c7cf8b37cd9dc5772bd12baa21c5137573cdca",
+      "bytes": 2517
+    },
+    {
+      "path": "scripts/AGENTS_TEMPLATE.md",
+      "sha256": "fc572beb9bb896835fb4d627484afa4e9b5fa10fb69708ca7a2b743281dede35",
+      "bytes": 588
+    },
+    {
+      "path": "scripts/generate_agents.py",
+      "sha256": "07e21d7a5ef703b32d4130669f77a9fc4366e92cea7fedd40dd681e04531b8b0",
+      "bytes": 4702
+    },
+    {
+      "path": "scripts/generate_chart.py",
+      "sha256": "25246fa97a6cef3c06d7ab5a3f3533e130a9a7fc6f00aae10019c57bc67a3093",
+      "bytes": 14133
+    },
+    {
+      "path": "scripts/generate_cursor_plugin.py",
+      "sha256": "9efdd42a05162fd1648ea229262b6836a46f79f075bea8c5c9693665a843da62",
+      "bytes": 5033
+    },
+    {
+      "path": "scripts/judge_prompt.md",
+      "sha256": "af2124cd7a887e2875fb3af0aee69e1098f904069308ebbf748cf0b225c2c34e",
+      "bytes": 4168
+    },
+    {
+      "path": "scripts/publish.sh",
+      "sha256": "001bb72b49ef718a4040b444fea91bb7a7f41b770f7b5c3a7ca4508a7e668d85",
+      "bytes": 1699
+    },
+    {
+      "path": "scripts/test_interactive.py",
+      "sha256": "e61c6076664490b64a378ac17c4ffe2c3fe3bb6f44801181252907d7f1f08be3",
+      "bytes": 86427
+    },
+    {
+      "path": "scripts/test_plugin.py",
+      "sha256": "b2f6f8fe1a615785cd2ecab6fc070f998fd4245e16193a031f8bfa26a390bc5e",
+      "bytes": 10263
+    },
+    {
+      "path": "self-refine/README.md",
+      "sha256": "79d23650760bfcf1b106104ecbc38897eef24128c54fcba01e5339c2fc1fda76",
+      "bytes": 6919
+    },
+    {
+      "path": "self-refine/generate_suite.py",
+      "sha256": "25e731d54cd6ec736682a362102e2099b607312338fa50847f805f6515d6ddb0",
+      "bytes": 8032
+    },
+    {
+      "path": "self-refine/judge_prompt.md",
+      "sha256": "af2124cd7a887e2875fb3af0aee69e1098f904069308ebbf748cf0b225c2c34e",
+      "bytes": 4168
+    },
+    {
+      "path": "self-refine/logs/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "self-refine/run.py",
+      "sha256": "335a43ee2a1d4fb2e7141c9932e743a81c00b0e873ef5b0af18c1573d5d45d8e",
+      "bytes": 51568
+    },
+    {
+      "path": "self-refine/suites/default.yaml",
+      "sha256": "09193f905a396fa192baebcf3fd432d408d04bf53a7c017002e7829eab4e3835",
+      "bytes": 24678
+    },
+    {
+      "path": "skills/ml-debug/SKILL.md",
+      "sha256": "b6bf218fccb13fb74cb2c73f68373e1124edb7e6127486cfda90bb490b90b90b",
+      "bytes": 38152
+    },
+    {
+      "path": "skills/ml-experiment/SKILL.md",
+      "sha256": "d66bbaf2a3f3df8780848eddc0163296b1d99d03b5f62a4dbb2a84977594f50f",
+      "bytes": 5227
+    },
+    {
+      "path": "skills/ml-iterate/SKILL.md",
+      "sha256": "e1957907e5f36200cb932590f93e464c196895439486faf3feb569cbd3605902",
+      "bytes": 19257
+    },
+    {
+      "path": "skills/ml-plan/SKILL.md",
+      "sha256": "cde0001b5d5acd75b212a8fdd2eaf8bfe679a24b3758719e4043df79c849d14d",
+      "bytes": 44783
+    },
+    {
+      "path": "skills/ml-research/SKILL.md",
+      "sha256": "7adf7e042b953a3d7a52815fea863074ff88950f727de2959a5a7094bd0a9b6f",
+      "bytes": 29422
+    },
+    {
+      "path": "skills/ml-verify/SKILL.md",
+      "sha256": "a3c0fc385ee2226f9d55d67ae0f275f7e3e3d693682e14257669a321789af7f7",
+      "bytes": 15358
+    },
+    {
+      "path": "skills/using-superml/SKILL.md",
+      "sha256": "8eaf7e0022dba38449d097bc74d7d16df5d04070b116f3660d4e621f887df8f6",
+      "bytes": 23608
+    }
+  ],
+  "excluded_generated_files": [],
+  "notice": "Original LICENSE and attribution retained. Local campaign data, model weights, credentials and environments are not part of this source snapshot."
+}
