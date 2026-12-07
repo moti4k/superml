@@ -25,7 +25,7 @@ We are committed to making participation in this project a harassment-free exper
 
 Project maintainers are responsible for clarifying standards of acceptable behavior and will take appropriate and fair corrective action in response to any unacceptable behavior.
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project team at support@leeroo.com. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project team via a private [repository security advisory](https://github.com/moti4k/superml/security/advisories/new) or by contacting the maintainer directly. All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
 
 ## Attribution
 

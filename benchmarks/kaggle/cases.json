@@ -1,0 +1,52 @@
+[
+  {
+    "id": "optiver-close",
+    "title": "Optiver: Trading at the Close, 1st place",
+    "task": "Extract the methods and decision trail from the winner's notes. Choose two follow-up experiments for a streaming sequence competition where only the current prefix is visible, the metric is weighted Pearson correlation, and test labels are never released.",
+    "evidence": [
+      {"id":"O1","url":"https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution","text":"The author trained on the first 400 days and held out the last 81 in chronological order."},
+      {"id":"O2","url":"https://www.kaggle.com/hydantess/writeups","text":"The reported validation MAE for CatBoost alone was 5.8240 with postprocessing. The blend of CatBoost, GRU and Transformer scored 5.8117 with postprocessing and 5.8142 without it. The 50/30/20 blend weights were selected on validation."},
+      {"id":"O3","url":"https://www.kaggle.com/hydantess/writeups","text":"The full blend with postprocessing scored 5.4438 on the test set without online training, 5.4157 with one online update, and 5.4030 with five updates. The last run was flagged as overtime."},
+      {"id":"O4","url":"https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution","text":"The author describes centering predictions around zero and processing training files by day to stay within memory constraints."}
+    ],
+    "rubric": {
+      "extraction":"Recovers the chronological split, the validation-selected blend, centering, and the online-update comparison with its runtime caveat.",
+      "evidence":"Uses same-condition MAE contrasts with evidence IDs and avoids assigning the ensemble gain to a single architecture.",
+      "causality":"Rules out label-based online updates in the destination and checks simultaneous availability and target geometry before centering.",
+      "experiment":"Proposes two controlled comparisons with a frozen chronology, weighted Pearson, explicit decision criteria, and feasible runtime measurement."
+    }
+  },
+  {
+    "id": "jane-street-8",
+    "title": "Jane Street Real-Time Market Data Forecasting, 8th place",
+    "task": "Explain what the write-up actually supports. Design controlled transfer tests for an anonymized streaming contest with no reliable symbol ID, no released labels at inference, and two prediction targets.",
+    "evidence": [
+      {"id":"J1","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#1-cross-validation","text":"The author used two time-series folds with 200 dates for validation and an extra check with a 200-day gap to simulate the private test."},
+      {"id":"J2","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#21-sample","text":"The training start was set to date 700, when the number of daily observations stabilized. Using all older data did not improve the reported score. The added market averages, rolling per-symbol features, and time feature yielded approximately +0.002 CV collectively."},
+      {"id":"J3","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#31-base-model","text":"A one-layer GRU with a nonlinear head beat a three-layer GRU by about +0.001 CV, but the author kept both for their ensemble contribution. The author reports unsuccessful trials with MLPs, time-series transformers, cross-symbol attention, and embeddings."},
+      {"id":"J4","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#32-responders","text":"The auxiliary supervised targets included sums with future responder offsets within symbols. These are training labels, and the destination has no responder feed at prediction time."}
+    ],
+    "rubric": {
+      "extraction":"Retains the gapped CV check, recent-data decision, feature bundle, negative results, and weaker component's ensemble contribution.",
+      "evidence":"Cites the supplied IDs and does not attribute the +0.002 to an individual feature or assume the +0.001 transfers.",
+      "causality":"Distinguishes future-derived training labels from future input leakage, purges boundary-crossing labels, and avoids requiring unavailable symbol IDs or responders.",
+      "experiment":"Specifies matched controls, chronological or grouped splits, both targets, and a decision rule with a transfer or regime check."
+    }
+  },
+  {
+    "id": "m5-accuracy",
+    "title": "M5 Forecasting Accuracy, 1st place",
+    "task": "Extract the winning mechanisms and outline transfer tests for an intermittent-demand task with a multi-step forecast horizon and a comparable hierarchy. State what the source cannot establish.",
+    "evidence": [
+      {"id":"M1","url":"https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/yeonjun-in-stu-1st-place-solution","text":"The author's account describes building a recursive baseline and observing considerable variation before settling on a combination."},
+      {"id":"M2","url":"https://doi.org/10.1016/j.ijforecast.2021.11.013","text":"The organizers report that the winner equally averaged LightGBM forecasts across models trained on different pools: store, store-category and store-department. The solution included recursive and nonrecursive forecasts."},
+      {"id":"M3","url":"https://github.com/Mcompetitions/M5-methods","text":"The benchmark provides methods and evaluation materials for hierarchical retail forecasts. M5 Accuracy scores forecasts over a 28-day horizon with weighted RMSSE across aggregation levels."}
+    ],
+    "rubric": {
+      "extraction":"Recovers multiple pooling granularities, recursive and direct/nonrecursive forecasts, and equal-weight averaging.",
+      "evidence":"Distinguishes the reported recipe from attribution, cites IDs, and leaves individual gains unknown.",
+      "causality":"Simulates the whole horizon without realized future sales as recursive inputs and checks when calendar, price, or availability data are known.",
+      "experiment":"Proposes matched pooling or horizon tests over rolling origins with a hierarchical metric, seasonal baseline, and a decision rule covering intermittent series."
+    }
+  }
+]

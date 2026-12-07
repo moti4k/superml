@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6.2-sol",
+  "cli": "codex-cli 0.174.0-alpha.17",
+  "seed": 42,
+  "cases": {
+    "optiver-close": {
+      "A": "superml",
+      "B": "baseline"
+    },
+    "jane-street-8": {
+      "A": "superml",
+      "B": "baseline"
+    },
+    "m5-accuracy": {
+      "A": "baseline",
+      "B": "superml"
+    }
+  }
+}

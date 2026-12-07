@@ -8,35 +8,36 @@ GENERATED_FILES=(
   "agents/AGENTS.md"
   "README.md"
   ".cursor-plugin/plugin.json"
-  ".mcp.json"
 )
 
 file_sig() {
   local path="$1"
   if [[ -f "$path" ]]; then
-    sha256sum "$path" | awk '{print $1}'
+    git hash-object --no-filters "$path" | awk '{print $1}'
   else
     echo "__MISSING__"
   fi
 }
 
 run_generate() {
-  uv run scripts/generate_agents.py
-  uv run scripts/generate_cursor_plugin.py
+  python3 scripts/generate_agents.py
+  python3 scripts/generate_cursor_plugin.py
 }
 
 run_check() {
-  declare -A before
+  local before=()
+  local index
   local changed=()
 
   for path in "${GENERATED_FILES[@]}"; do
-    before["$path"]="$(file_sig "$path")"
+    before+=("$(file_sig "$path")")
   done
 
   run_generate
 
-  for path in "${GENERATED_FILES[@]}"; do
-    if [[ "${before[$path]}" != "$(file_sig "$path")" ]]; then
+  for index in "${!GENERATED_FILES[@]}"; do
+    path="${GENERATED_FILES[$index]}"
+    if [[ "${before[$index]}" != "$(file_sig "$path")" ]]; then
       changed+=("$path")
     fi
   done
@@ -53,7 +54,7 @@ run_check() {
   fi
 
   # Extra explicit check for cursor-only artifacts
-  uv run scripts/generate_cursor_plugin.py --check
+  python3 scripts/generate_cursor_plugin.py --check
 
   echo "All generated artifacts are up to date."
 }
@@ -76,7 +77,6 @@ This script regenerates:
   - agents/AGENTS.md
   - README.md (skills table section)
   - .cursor-plugin/plugin.json
-  - .mcp.json
 EOF
     ;;
   *)

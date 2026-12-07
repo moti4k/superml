@@ -2,13 +2,12 @@
   "name": "superml",
   "description": "ML engineering plugin for Claude Code",
   "owner": {
-    "name": "Leeroo Dev Team",
-    "email": "support@leeroo.com"
+    "name": "moti4k"
   },
   "plugins": [
     {
       "name": "superml",
-      "description": "ML engineering plugin: Give your AI coding agent ML engineering superpowers.",
+      "description": "Source-grounded ML engineering workflows and competition analysis.",
       "version": "1.0.1",
       "source": "./"
     }

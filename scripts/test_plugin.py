@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Production test harness for leeroopedia plugin.
+Smoke test harness for SuperML.
 Launches Claude Code with the plugin and runs each test scenario.
 Captures full logs for analysis.
 """
@@ -20,44 +20,38 @@ LOG_DIR.mkdir(exist_ok=True)
 TESTS = [
     {
         "id": "test1_basic_setup",
-        "prompt": "List all MCP tools available from the leeroopedia server. For each tool, show its name and a one-line description. Format as a markdown table.",
+        "prompt": "List the SuperML skills and when to use each one. Include competition-solution review.",
         "max_turns": 3,
-        "expect_tools": ["search_knowledge", "build_plan", "review_plan", "verify_code_math", "diagnose_failure", "propose_hypothesis", "query_hyperparameter_priors", "get_page"],
     },
     {
         "id": "test2_rag_planning",
         "prompt": "Give me an implementation plan for a self-improving RAG system. Stack: FastAPI backend, ChromaDB for vectors, BM25 via rank_bm25 for keyword search, BGE-base-en for embeddings. It should: (1) hybrid retrieval with score fusion, (2) diagnose retrieval failures via recall metrics, (3) re-chunk documents adaptively when recall drops. Target: 100k technical docs, sub-2s latency. Don't ask me questions — just give me the plan.",
         "max_turns": 10,
         "timeout": 480,
-        "expect_tools": ["build_plan", "review_plan"],
         "expect_skills": ["ml-plan"],
     },
     {
         "id": "test3_debug_oom",
         "prompt": "My QLoRA fine-tuning of Qwen2.5-7B is crashing with OOM on A100 40GB. Batch size 4, seq length 4096. Error: RuntimeError: CUDA out of memory. Tried to allocate 2.00 GiB",
         "max_turns": 10,
-        "expect_tools": ["diagnose_failure"],
         "expect_skills": ["ml-debug"],
     },
     {
         "id": "test4_verify_lora",
         "prompt": "Is this LoRA config correct for fine-tuning Llama-3 8B? lora_r=64, lora_alpha=16, lr=5e-5, target_modules=['q_proj','v_proj']",
         "max_turns": 10,
-        "expect_tools": ["verify_code_math", "query_hyperparameter_priors"],
         "expect_skills": ["ml-verify"],
     },
     {
         "id": "test5_iterate",
         "prompt": "I've been building a RAG system. BM25-only gets recall@5=30%, vector-only gets 35%. I tried naive fusion (average scores) and got 36%. How can I improve further?",
         "max_turns": 10,
-        "expect_tools": ["propose_hypothesis"],
         "expect_skills": ["ml-iterate"],
     },
     {
         "id": "test6_research",
         "prompt": "How does the OpenAI Agents SDK handle handoffs between specialist agents? What are the best practices for typed handoffs?",
         "max_turns": 10,
-        "expect_tools": ["search_knowledge"],
         "expect_skills": ["ml-research"],
     },
     {
@@ -65,28 +59,24 @@ TESTS = [
         "prompt": "Use the ml-expert agent to compare DeepSpeed ZeRO-3 vs FSDP for SFT of a 7B model on 4x A100 80GB with 4096 seq length. Which should I use? Include memory estimates and a concrete config.",
         "max_turns": 12,
         "timeout": 600,
-        "expect_tools": ["search_knowledge"],
     },
     {
         "id": "test8_complex_debug",
         "prompt": "I'm running DPO training on Llama-3-8B-Instruct using TRL. After 200 steps, the chosen reward and rejected reward both diverge to -inf. Loss goes to 0. Config: beta=0.1, lr=5e-7, bf16, lora_r=16. What's happening and how do I fix it?",
         "max_turns": 10,
         "timeout": 300,
-        "expect_tools": ["diagnose_failure", "query_hyperparameter_priors"],
     },
     {
         "id": "test9_multi_framework",
         "prompt": "I need to serve a Mixtral 8x7B model with 4-bit quantization for production. Compare vLLM vs SGLang vs TensorRT-LLM for this specific use case. I have 2xA100 80GB. Include config examples.",
         "max_turns": 10,
         "timeout": 480,
-        "expect_tools": ["search_knowledge"],
     },
     {
         "id": "test10_verify_complex",
         "prompt": "Check this DeepSpeed ZeRO-3 config for distributed training of a 13B model on 8xH100:\n```json\n{\"train_micro_batch_size_per_gpu\": 4, \"gradient_accumulation_steps\": 8, \"zero_optimization\": {\"stage\": 3, \"offload_param\": {\"device\": \"cpu\"}, \"offload_optimizer\": {\"device\": \"cpu\"}, \"overlap_comm\": true, \"contiguous_gradients\": true, \"sub_group_size\": 1e9, \"reduce_bucket_size\": 5e8, \"stage3_prefetch_bucket_size\": 5e8, \"stage3_param_persistence_threshold\": 1e6}, \"bf16\": {\"enabled\": true}}\n```\nIs this optimal? What would you change?",
         "max_turns": 10,
         "timeout": 300,
-        "expect_tools": ["verify_code_math", "query_hyperparameter_priors"],
     },
 ]
 
@@ -118,7 +108,7 @@ def run_test(test: dict) -> dict:
         "--output-format", "json",
         # Allow MCP tools and core tools, but block AskUserQuestion
         # (not supported in non-interactive -p mode)
-        "--allowedTools", "mcp__leeroopedia__*,mcp__plugin_leeroopedia_leeroopedia__*,Read,Write,Edit,Bash,Glob,Grep,Agent,Skill",
+        "--allowedTools", "Read,Glob,Grep,Agent,Skill,WebSearch,WebFetch",
     ]
 
     start = time.time()
@@ -183,7 +173,7 @@ def run_test(test: dict) -> dict:
 
             report["tool_calls"] = tool_calls
             report["skill_calls"] = skill_calls
-            report["mcp_tools_used"] = [t for t in tool_calls if t.startswith("mcp__leeroopedia__")]
+            report["web_tools_used"] = [t for t in tool_calls if t in {"WebSearch", "WebFetch"}]
             report["has_citations"] = "[" in final_text and "/" in final_text
             report["response_preview"] = final_text[:500]
 
@@ -194,7 +184,7 @@ def run_test(test: dict) -> dict:
         print(f"  Time: {elapsed:.1f}s")
         print(f"  Output length: {len(result.stdout)} chars")
         if output_data:
-            print(f"  MCP tools used: {report.get('mcp_tools_used', [])}")
+            print(f"  Web tools used: {report.get('web_tools_used', [])}")
             print(f"  Skills invoked: {report.get('skill_calls', [])}")
             print(f"  Has citations: {report.get('has_citations', False)}")
             print(f"  Response preview: {report.get('response_preview', '')[:200]}...")

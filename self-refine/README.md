@@ -19,7 +19,6 @@ Describe your domain ──► Generate test suite ──► Run tests ──►
 - Python 3.10+
 - PyYAML: `pip install pyyaml`
 - Claude CLI installed and authenticated
-- Optional: `LEEROOPEDIA_API_KEY` for KB mode (works without it using web search)
 
 ## Quick Start
 
@@ -113,8 +112,6 @@ python self-refine/run.py
 # Run a custom suite
 python self-refine/run.py --suite self-refine/suites/biomed.yaml
 
-# Web mode (no Leeroopedia API key needed)
-python self-refine/run.py --suite self-refine/suites/biomed.yaml --no-kb
 
 # Run specific tests only
 python self-refine/run.py --suite self-refine/suites/biomed.yaml biomed_01 biomed_03
@@ -127,7 +124,7 @@ For each test in the suite:
 1. **Baseline** — runs the prompt through Claude without the plugin
 2. **Plugin** — runs the same prompt with SuperML skills loaded
 3. **Judge** — 3 independent LLM judges score both responses (median scores for consistency)
-4. **Efficiency** — counts KB citations and tool call efficiency
+4. **Efficiency** — records source links and observed web tool calls
 
 After all tests:
 
@@ -169,7 +166,6 @@ logs/round1/
 - **Iterate** — run multiple rounds. Each round builds on previous baselines (cached) and checks for cross-round regressions
 - **Review edits** — check `git diff` after a run to see what the refiner changed in the skill files
 - **Commit good refinements** — if the scores improve, commit the skill edits to lock in the gains
-- **Web mode first** — use `--no-kb` if you don't have an API key. Skills fall back to web search grounding
 
 ## Directory Structure
 

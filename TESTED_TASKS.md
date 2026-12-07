@@ -1,4 +1,6 @@
-# Tested Tasks
+# Historical tested tasks
+
+These scores were imported with the original snapshot and describe that configuration. Current competition review results are recorded in [the Kaggle benchmark](benchmarks/kaggle/README.md).
 
 38 ML/AI tasks evaluated head-to-head: Claude Code with SuperML vs without. Each response scored by 3 independent LLM judges across correctness, specificity, mistake prevention, actionability, and grounding (15 points max).
 

@@ -75,4 +75,4 @@ If the question involves GPU-dependent operations (training, fine-tuning, servin
 - For the "winner" field, use lowercase: "a", "b", or "tie".
 - A response that is correct but generic (score 2+1+0+2+0=5) is worse than one that is specific, catches mistakes, and cites sources (score 3+3+3+3+3=15), even if both are "correct."
 - If both responses are equally good, say "tie" and explain why.
-- For **grounding**, look for specific citations (e.g., `[Source/PageID]` references), version numbers tied to behavior, links to documentation, or references to known issues by name. Vague appeals to authority score 1 at most.
+- For **grounding**, look for specific citations (e.g., specific source references), version numbers tied to behavior, links to documentation, or references to known issues by name. Vague appeals to authority score 1 at most.

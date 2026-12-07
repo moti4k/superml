@@ -1,13 +1,20 @@
 {
   "name": "superml",
-  "description": "ML engineering plugin: Give your AI coding agent ML engineering superpowers.",
+  "description": "Source-grounded ML engineering workflows and competition analysis.",
   "version": "1.0.1",
   "author": {
-    "name": "Leeroo Dev Team",
-    "email": "support@leeroo.com"
+    "name": "moti4k"
   },
-  "homepage": "https://leeroo.com",
-  "repository": "https://github.com/leeroo-ai/superml",
+  "homepage": "https://github.com/moti4k/superml",
+  "repository": "https://github.com/moti4k/superml",
   "license": "Apache-2.0",
-  "keywords": ["ml", "ai", "fine-tuning", "inference", "rag", "agents", "mcp"]
+  "keywords": [
+    "ml",
+    "ai",
+    "fine-tuning",
+    "inference",
+    "rag",
+    "agents",
+    "mcp"
+  ]
 }

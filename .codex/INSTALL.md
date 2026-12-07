@@ -1,46 +1,13 @@
-# SuperML Plugin — Codex Installation
+# Use SuperML in Codex
 
-## Prerequisites
-
-### API Key (optional, recommended)
-
-The plugin works without an API key — skills use web search to ground answers. With a key, your agent gets access to the Leeroopedia knowledge base (27k+ pages, faster and more precise lookups). The plugin will tell you if it's running without a key.
-
-To get a key: [app.leeroopedia.com](https://app.leeroopedia.com/dashboard) — $20 free credit on signup, no credit card.
+Clone the project. Copy the skill directories into a project's `.agents/skills/` to use them in that project, or into `~/.agents/skills/` to use them across projects. Keep each skill directory intact, including its `SKILL.md`.
 
 ```bash
-export LEEROOPEDIA_API_KEY=kpsk_your_key_here
+git clone https://github.com/moti4k/superml.git
+mkdir -p .agents/skills
+cp -R superml/skills/. .agents/skills/
 ```
 
-Add to your shell profile (`~/.bashrc`, `~/.zshrc`) so it persists.
+Open Codex in the project and ask it to use `$ml-competition` to review a competition write-up, or `$ml-verify` to check a model implementation.
 
-## Installation
-
-1. Clone the plugin:
-   ```bash
-   git clone https://github.com/leeroo-ai/superml.git
-   ```
-
-2. Symlink skills into Codex's skill directory:
-   ```bash
-   mkdir -p ~/.agents/skills
-   ln -sf "$(pwd)/superml/skills" ~/.agents/skills/superml
-   ```
-
-3. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python package runner), then configure the MCP server. Add to `~/.codex/config.toml`:
-   ```toml
-   [mcp_servers.leeroopedia]
-   command = "uvx"
-   args = ["leeroopedia-mcp"]
-
-   [mcp_servers.leeroopedia.env]
-   LEEROOPEDIA_API_KEY = "kpsk_your_key_here"
-   ```
-
-4. Restart Codex.
-
-## Verification
-
-Ask Codex: "Search Leeroopedia for vLLM tensor parallelism configuration"
-
-It should call the `search_knowledge` tool and return a grounded answer with `[PageID]` citations.
+See [Codex skill discovery](https://developers.openai.com/codex/skills) for the supported locations.

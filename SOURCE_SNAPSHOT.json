@@ -217,5 +217,40 @@
     }
   ],
   "excluded_generated_files": [],
-  "notice": "Original LICENSE and attribution retained. Local campaign data, model weights, credentials and environments are not part of this source snapshot."
+  "notice": "Original LICENSE and attribution retained. Local campaign data, model weights, credentials and environments are not part of this source snapshot.",
+  "attribution": "Original SuperML source and plugin by the Leeroo Dev Team. The initial import preserves the upstream snapshot. Subsequent changes are maintained by moti4k.",
+  "modifications": {
+    "date": "2026-12-08",
+    "maintainer": "moti4k",
+    "summary": "Updated branding, installation and primary-source ML workflows; added the competition review benchmark.",
+    "modified_imported_files": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      ".codex/INSTALL.md",
+      ".cursor-plugin/plugin.json",
+      ".opencode/INSTALL.md",
+      "CODE_OF_CONDUCT.md",
+      "CONTRIBUTING.md",
+      "README.md",
+      "SOURCE_SNAPSHOT.json",
+      "TESTED_TASKS.md",
+      "agents/ml-expert.md",
+      "gemini-extension.json",
+      "hooks/session-start",
+      "scripts/generate_cursor_plugin.py",
+      "scripts/judge_prompt.md",
+      "scripts/publish.sh",
+      "scripts/test_interactive.py",
+      "scripts/test_plugin.py",
+      "self-refine/README.md",
+      "self-refine/judge_prompt.md",
+      "self-refine/run.py",
+      "skills/ml-debug/SKILL.md",
+      "skills/ml-iterate/SKILL.md",
+      "skills/ml-plan/SKILL.md",
+      "skills/ml-research/SKILL.md",
+      "skills/ml-verify/SKILL.md",
+      "skills/using-superml/SKILL.md"
+    ]
+  }
 }

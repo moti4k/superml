@@ -7,13 +7,11 @@
 
 Outputs:
 - .cursor-plugin/plugin.json
-- .mcp.json
 
 Design goals:
 - Keep Claude + Cursor metadata in sync.
 - Reuse .claude-plugin/plugin.json as primary metadata source.
 - Discover skills from skills/*/SKILL.md.
-- Use uvx for MCP server by default, with env var for API key.
 """
 
 from __future__ import annotations
@@ -29,7 +27,6 @@ ROOT = Path(__file__).resolve().parent.parent
 CLAUDE_PLUGIN_MANIFEST = ROOT / ".claude-plugin" / "plugin.json"
 CURSOR_PLUGIN_DIR = ROOT / ".cursor-plugin"
 CURSOR_PLUGIN_MANIFEST = CURSOR_PLUGIN_DIR / "plugin.json"
-CURSOR_MCP_CONFIG = ROOT / ".mcp.json"
 
 PLUGIN_NAME_RE = re.compile(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
 
@@ -84,7 +81,7 @@ def build_cursor_plugin_manifest() -> dict:
     if not skills:
         raise ValueError("No skills discovered under skills/*/SKILL.md")
 
-    manifest: dict = {"name": name, "skills": "skills", "mcpServers": ".mcp.json"}
+    manifest: dict = {"name": name, "skills": "skills"}
 
     # Copy optional metadata fields when present.
     for key in [
@@ -100,20 +97,6 @@ def build_cursor_plugin_manifest() -> dict:
             manifest[key] = src[key]
 
     return manifest
-
-
-def build_mcp_config() -> dict:
-    return {
-        "mcpServers": {
-            "leeroopedia": {
-                "command": "uvx",
-                "args": ["leeroopedia-mcp"],
-                "env": {
-                    "LEEROOPEDIA_API_KEY": "${LEEROOPEDIA_API_KEY}"
-                }
-            }
-        }
-    }
 
 
 def render_json(data: dict) -> str:
@@ -135,7 +118,7 @@ def write_or_check(path: Path, content: str, check: bool) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate Cursor plugin manifest + MCP config")
+    parser = argparse.ArgumentParser(description="Generate Cursor plugin manifest")
     parser.add_argument(
         "--check",
         action="store_true",
@@ -144,17 +127,13 @@ def main() -> None:
     args = parser.parse_args()
 
     plugin_manifest = render_json(build_cursor_plugin_manifest())
-    mcp_config = render_json(build_mcp_config())
 
     ok_plugin = write_or_check(CURSOR_PLUGIN_MANIFEST, plugin_manifest, check=args.check)
-    ok_mcp = write_or_check(CURSOR_MCP_CONFIG, mcp_config, check=args.check)
 
     if args.check:
         outdated = []
         if not ok_plugin:
             outdated.append(str(CURSOR_PLUGIN_MANIFEST.relative_to(ROOT)))
-        if not ok_mcp:
-            outdated.append(str(CURSOR_MCP_CONFIG.relative_to(ROOT)))
 
         if outdated:
             print("Generated Cursor artifacts are out of date:", file=sys.stderr)
@@ -167,7 +146,6 @@ def main() -> None:
         return
 
     print(f"Wrote {CURSOR_PLUGIN_MANIFEST.relative_to(ROOT)}")
-    print(f"Wrote {CURSOR_MCP_CONFIG.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

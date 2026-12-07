@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-A/B quality evaluation for leeroopedia plugin.
+A/B quality evaluation for SuperML.
 Runs each test with and without the plugin, judges both via LLM,
 then auto-refines skills based on failure patterns.
 """
@@ -17,10 +17,6 @@ from pathlib import Path
 PLUGIN_DIR = Path(__file__).resolve().parent.parent
 LOG_DIR = PLUGIN_DIR / "test-logs"
 LOG_DIR.mkdir(exist_ok=True)
-
-# Global flag: when True, strip LEEROOPEDIA_API_KEY from plugin runs
-# so skills fall back to web mode
-NO_KB = False
 
 BASELINE_MAX_TURNS = 15
 PLUGIN_MAX_TURNS = 20
@@ -700,9 +696,6 @@ def run_claude(prompt: str, test_id: str, mode: str, max_turns: int,
         f":{env.get('PATH', '')}"
     )
 
-    # In no-kb mode, strip the API key so skills fall back to web mode
-    if NO_KB and use_plugin:
-        env.pop("LEEROOPEDIA_API_KEY", None)
 
     cmd = [
         "claude",
@@ -719,8 +712,7 @@ def run_claude(prompt: str, test_id: str, mode: str, max_turns: int,
         cmd.extend(["--plugin-dir", str(PLUGIN_DIR)])
         cmd.extend([
             "--allowedTools",
-            "mcp__leeroopedia__*,mcp__plugin_leeroopedia_leeroopedia__*,"
-            "Read,Glob,Grep,Agent,Skill",
+            "Read,Glob,Grep,Agent,Skill,WebSearch,WebFetch",
         ])
 
     out_file = round_dir / f"{test_id}.{mode}.json"
@@ -1100,61 +1092,23 @@ def check_agent_invoked(plugin_report: dict,
 
 def parse_efficiency(plugin_report: dict, test_id: str,
                      round_dir: Path) -> dict:
-    """Analyze KB call efficiency from plugin run."""
+    """Record source links and observed web tool calls."""
     result_text = plugin_report.get("result", "")
-
-    # Find all citations in final response
-    response_citations = set(re.findall(r'\[[\w]+/[\w_]+\]', result_text))
-    total_citations = len(response_citations)
-
-    # Try to parse actual MCP tool calls from session messages
-    num_turns = plugin_report.get("num_turns", 0)
-    kb_calls = 0
-
-    # Claude --output-format json may include messages with tool calls
-    messages = plugin_report.get("messages", [])
-    if messages:
-        for msg in messages:
-            if msg.get("role") == "assistant":
-                for tc in msg.get("tool_calls", []):
-                    if "leeroopedia" in tc.get("name", "").lower():
-                        kb_calls += 1
-
-    # Also scan result text for tool-call patterns
-    if kb_calls == 0:
-        # Count leeroopedia tool call references in the output
-        kb_call_patterns = re.findall(
-            r'(?:mcp__(?:plugin_)?leeroopedia__\w+|'
-            r'leeroopedia__\w+)',
-            result_text, re.IGNORECASE)
-        kb_calls = len(set(kb_call_patterns))
-
-    # Fall back to estimate if no actual calls found
-    actual_kb_calls = kb_calls if kb_calls > 0 else max(num_turns // 2, 1)
-
+    urls = sorted(set(re.findall(r"https?://[^\s)<>]+", result_text)))
+    search_calls = 0
+    for message in plugin_report.get("messages", []):
+        if message.get("role") != "assistant":
+            continue
+        search_calls += sum(
+            call.get("name") in {"WebSearch", "WebFetch"}
+            for call in message.get("tool_calls", [])
+        )
     efficiency = {
         "test_id": test_id,
-        "citations_in_response": total_citations,
-        "unique_citations": sorted(response_citations)[:20],
-        "actual_kb_calls": actual_kb_calls,
-        "kb_calls_method": "parsed" if kb_calls > 0 else "estimated",
-        "efficiency_ratio": round(
-            total_citations / max(actual_kb_calls, 1), 2),
+        "distinct_source_links": len(urls),
+        "web_calls_observed": search_calls,
+        "efficiency_ratio": round(len(urls) / search_calls, 2) if search_calls else None,
     }
-
-    if total_citations == 0:
-        efficiency["assessment"] = (
-            "No citations in response — KB may not have contributed.")
-    elif efficiency["efficiency_ratio"] >= 1.0:
-        efficiency["assessment"] = (
-            "Good — multiple citations per KB call.")
-    elif efficiency["efficiency_ratio"] >= 0.5:
-        efficiency["assessment"] = (
-            "Moderate — most calls contributed.")
-    else:
-        efficiency["assessment"] = (
-            "Low — many calls may have been redundant.")
-
     out_file = round_dir / f"{test_id}.efficiency.json"
     out_file.write_text(json.dumps(efficiency, indent=2), encoding="utf-8")
     return efficiency
@@ -1325,7 +1279,7 @@ def run_refiner(judge_results: list, pass_num: int,
             skill_path = PLUGIN_DIR / "skills" / skill_name / "SKILL.md"
             if not skill_path.exists():
                 skill_path = (
-                    PLUGIN_DIR / "skills" / "using-leeroopedia" / "SKILL.md")
+                    PLUGIN_DIR / "skills" / "using-superml" / "SKILL.md")
             if not skill_path.exists():
                 continue
 
@@ -1380,7 +1334,7 @@ def run_refiner(judge_results: list, pass_num: int,
                 + (f"This is an AGENT file (agents/{file_label}.md) — it "
                    f"defines the system prompt and behavior for a subagent "
                    f"that handles complex ML tasks. Edits should improve "
-                   f"the agent's instructions, KB usage patterns, and "
+                   f"the agent's instructions, source verification, and "
                    f"response quality directives.\n\n"
                    if is_agent_file else "")
                 + f"## {'Agent' if is_agent_file else 'Skill'} file: "
@@ -1783,7 +1737,7 @@ def save_round_summary(judge_results: list, refine1: dict, refine2: dict,
     """Save the complete round summary."""
     summary = {
         "round": round_num,
-        "mode": "web" if NO_KB else "kb",
+        "mode": "primary-sources",
         "tests": len(judge_results),
         "judge_results": judge_results,
         "refine_pass1": refine1,
@@ -1820,9 +1774,8 @@ def run_full_pipeline(test_ids: list[str] | None = None):
     round_dir = LOG_DIR / f"round{round_num}"
     round_dir.mkdir(exist_ok=True)
 
-    mode_label = "WEB MODE (no KB)" if NO_KB else "KB MODE"
     print(f"\n{'='*70}")
-    print(f"ROUND {round_num} — A/B Quality Evaluation — {mode_label}")
+    print(f"ROUND {round_num} — A/B Quality Evaluation")
     print(f"{'='*70}")
 
     all_judge_results = []
@@ -1940,9 +1893,9 @@ def run_full_pipeline(test_ids: list[str] | None = None):
             print(f"  [4/4] Efficiency analysis...")
             eff = parse_efficiency(plugin, test_id, round_dir)
             print(f"        {eff.get('citations_in_response', 0)} citations, "
-                  f"eff={eff.get('efficiency_ratio', 0):.2f}, "
+                  f"eff={(eff.get('efficiency_ratio') or 0):.2f}, "
                   f"{eff.get('assessment', '')}")
-            judge["efficiency"] = eff.get("efficiency_ratio", 0)
+            judge["efficiency"] = (eff.get("efficiency_ratio") or 0)
         else:
             print(f"  [4/4] Efficiency skipped — no plugin result")
 
@@ -2036,15 +1989,7 @@ def run_full_pipeline(test_ids: list[str] | None = None):
 
 
 def main():
-    global NO_KB
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = [a for a in sys.argv[1:] if a.startswith("--")]
-
-    if "--no-kb" in flags:
-        NO_KB = True
-        print(">>> NO-KB MODE: LEEROOPEDIA_API_KEY will be stripped from "
-              "plugin runs. Skills will use web fallback.")
-
     if args:
         test_ids = args
         valid = [t["id"] for t in TESTS]
