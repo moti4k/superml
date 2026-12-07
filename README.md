@@ -29,6 +29,8 @@ SuperML gives coding agents workflows for researching, planning, verifying, debu
 
 Ask SuperML to review a solution or ablation. The competition workflow extracts validation, data preparation, models, failed alternatives, and deployment assumptions. It turns transferable mechanisms into matched experiments with explicit decision criteria.
 
+The [competition casebook](benchmarks/kaggle/PATTERNS.md) maps author decisions to transfer checks. The [self-improvement cycle](benchmarks/kaggle/README.md#refine-the-competition-skill) tests candidate skill revisions on development cases and a separate confirmation set.
+
 The [Kaggle review benchmark](benchmarks/kaggle/README.md) runs the same model with and without SuperML instructions on author-reported solutions. It measures the quality of analysis. The [historical task results](TESTED_TASKS.md) describe the imported release.
 
 SuperML is maintained at [moti4k/superml](https://github.com/moti4k/superml) under [Apache-2.0](LICENSE). The [source snapshot record](SOURCE_SNAPSHOT.json) documents its origin.

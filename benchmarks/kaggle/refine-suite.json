@@ -1,0 +1,4 @@
+{
+  "development": ["birdclef", "otto-retrieval", "isic-auc"],
+  "confirmation": ["commonlit", "rsna-ct", "home-credit-stability"]
+}

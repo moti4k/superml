@@ -12,11 +12,15 @@ ROOT = HERE.parents[1]
 SKILLS = ("using-superml", "ml-competition", "ml-research", "ml-verify", "ml-experiment")
 
 
-def review_prompt(case, use_skill):
+def review_prompt(case, use_skill, competition_skill=None):
     instructions = ""
     if use_skill:
-        files = [ROOT / "skills" / name / "SKILL.md" for name in SKILLS]
-        instructions = "\n\n".join(file.read_text(encoding="utf-8") for file in files)
+        skills = [
+            competition_skill if name == "ml-competition" and competition_skill is not None
+            else (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            for name in SKILLS
+        ]
+        instructions = "\n\n".join(skills)
         instructions = f"Apply these SuperML workflows.\n\n{instructions}\n\n"
     evidence = "\n".join(
         f"[{row['id']}] {row['text']} Source: {row['url']}" for row in case["evidence"]
@@ -29,15 +33,20 @@ def review_prompt(case, use_skill):
     )
 
 
-def run_review(prompt, model, timeout):
+def run_review(prompt, model, timeout, schema=None):
     with tempfile.TemporaryDirectory(prefix="superml-kaggle-") as workdir:
         answer = Path(workdir) / "review.md"
         command = [
             "codex", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules",
             "--skip-git-repo-check", "--sandbox", "read-only", "--model", model,
             "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-            "-c", 'model_reasoning_effort="low"', "--output-last-message", str(answer), "-",
+            "-c", 'model_reasoning_effort="low"', "--output-last-message", str(answer),
         ]
+        if schema is not None:
+            schema_path = Path(workdir) / "schema.json"
+            schema_path.write_text(json.dumps(schema), encoding="utf-8")
+            command.extend(["--output-schema", str(schema_path)])
+        command.append("-")
         started = time.monotonic()
         try:
             result = subprocess.run(

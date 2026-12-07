@@ -1,0 +1,19 @@
+{
+  "status": "confirmation_rejected",
+  "round": 1,
+  "candidate_sha256": "31db84f48d52bcaacec744d3c466fa9613dab55d620d003c0e0dc9ca5d807a04",
+  "development": {
+    "passed": true,
+    "paired_gain": 1,
+    "reasons": []
+  },
+  "confirmation": {
+    "passed": false,
+    "paired_gain": -2,
+    "reasons": [
+      "Total paired gain -2 is below 1",
+      "home-credit-stability: paired score fell by 1",
+      "rsna-ct: paired score fell by 1"
+    ]
+  }
+}

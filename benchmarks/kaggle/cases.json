@@ -4,16 +4,32 @@
     "title": "Optiver: Trading at the Close, 1st place",
     "task": "Extract the methods and decision trail from the winner's notes. Choose two follow-up experiments for a streaming sequence competition where only the current prefix is visible, the metric is weighted Pearson correlation, and test labels are never released.",
     "evidence": [
-      {"id":"O1","url":"https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution","text":"The author trained on the first 400 days and held out the last 81 in chronological order."},
-      {"id":"O2","url":"https://www.kaggle.com/hydantess/writeups","text":"The reported validation MAE for CatBoost alone was 5.8240 with postprocessing. The blend of CatBoost, GRU and Transformer scored 5.8117 with postprocessing and 5.8142 without it. The 50/30/20 blend weights were selected on validation."},
-      {"id":"O3","url":"https://www.kaggle.com/hydantess/writeups","text":"The full blend with postprocessing scored 5.4438 on the test set without online training, 5.4157 with one online update, and 5.4030 with five updates. The last run was flagged as overtime."},
-      {"id":"O4","url":"https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution","text":"The author describes centering predictions around zero and processing training files by day to stay within memory constraints."}
+      {
+        "id": "O1",
+        "url": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "text": "The author trained on the first 400 days and held out the last 81 in chronological order."
+      },
+      {
+        "id": "O2",
+        "url": "https://www.kaggle.com/hydantess/writeups",
+        "text": "The reported validation MAE for CatBoost alone was 5.8240 with postprocessing. The blend of CatBoost, GRU and Transformer scored 5.8117 with postprocessing and 5.8142 without it. The 50/30/20 blend weights were selected on validation."
+      },
+      {
+        "id": "O3",
+        "url": "https://www.kaggle.com/hydantess/writeups",
+        "text": "The full blend with postprocessing scored 5.4438 on the test set without online training, 5.4157 with one online update, and 5.4030 with five updates. The last run was flagged as overtime."
+      },
+      {
+        "id": "O4",
+        "url": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "text": "The author describes centering predictions around zero and processing training files by day to stay within memory constraints."
+      }
     ],
     "rubric": {
-      "extraction":"Recovers the chronological split, the validation-selected blend, centering, and the online-update comparison with its runtime caveat.",
-      "evidence":"Uses same-condition MAE contrasts with evidence IDs and avoids assigning the ensemble gain to a single architecture.",
-      "causality":"Rules out label-based online updates in the destination and checks simultaneous availability and target geometry before centering.",
-      "experiment":"Proposes two controlled comparisons with a frozen chronology, weighted Pearson, explicit decision criteria, and feasible runtime measurement."
+      "extraction": "Recovers the chronological split, the validation-selected blend, centering, and the online-update comparison with its runtime caveat.",
+      "evidence": "Uses same-condition MAE contrasts with evidence IDs and avoids assigning the ensemble gain to a single architecture.",
+      "causality": "Rules out label-based online updates in the destination and checks simultaneous availability and target geometry before centering.",
+      "experiment": "Proposes two controlled comparisons with a frozen chronology, weighted Pearson, explicit decision criteria, and feasible runtime measurement."
     }
   },
   {
@@ -21,16 +37,32 @@
     "title": "Jane Street Real-Time Market Data Forecasting, 8th place",
     "task": "Explain what the write-up actually supports. Design controlled transfer tests for an anonymized streaming contest with no reliable symbol ID, no released labels at inference, and two prediction targets.",
     "evidence": [
-      {"id":"J1","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#1-cross-validation","text":"The author used two time-series folds with 200 dates for validation and an extra check with a 200-day gap to simulate the private test."},
-      {"id":"J2","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#21-sample","text":"The training start was set to date 700, when the number of daily observations stabilized. Using all older data did not improve the reported score. The added market averages, rolling per-symbol features, and time feature yielded approximately +0.002 CV collectively."},
-      {"id":"J3","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#31-base-model","text":"A one-layer GRU with a nonlinear head beat a three-layer GRU by about +0.001 CV, but the author kept both for their ensemble contribution. The author reports unsuccessful trials with MLPs, time-series transformers, cross-symbol attention, and embeddings."},
-      {"id":"J4","url":"https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#32-responders","text":"The auxiliary supervised targets included sums with future responder offsets within symbols. These are training labels, and the destination has no responder feed at prediction time."}
+      {
+        "id": "J1",
+        "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#1-cross-validation",
+        "text": "The author used two time-series folds with 200 dates for validation and an extra check with a 200-day gap to simulate the private test."
+      },
+      {
+        "id": "J2",
+        "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#21-sample",
+        "text": "The training start was set to date 700, when the number of daily observations stabilized. Using all older data did not improve the reported score. The added market averages, rolling per-symbol features, and time feature yielded approximately +0.002 CV collectively."
+      },
+      {
+        "id": "J3",
+        "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#31-base-model",
+        "text": "A one-layer GRU with a nonlinear head beat a three-layer GRU by about +0.001 CV, but the author kept both for their ensemble contribution. The author reports unsuccessful trials with MLPs, time-series transformers, cross-symbol attention, and embeddings."
+      },
+      {
+        "id": "J4",
+        "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md#32-responders",
+        "text": "The auxiliary supervised targets included sums with future responder offsets within symbols. These are training labels, and the destination has no responder feed at prediction time."
+      }
     ],
     "rubric": {
-      "extraction":"Retains the gapped CV check, recent-data decision, feature bundle, negative results, and weaker component's ensemble contribution.",
-      "evidence":"Cites the supplied IDs and does not attribute the +0.002 to an individual feature or assume the +0.001 transfers.",
-      "causality":"Distinguishes future-derived training labels from future input leakage, purges boundary-crossing labels, and avoids requiring unavailable symbol IDs or responders.",
-      "experiment":"Specifies matched controls, chronological or grouped splits, both targets, and a decision rule with a transfer or regime check."
+      "extraction": "Retains the gapped CV check, recent-data decision, feature bundle, negative results, and weaker component's ensemble contribution.",
+      "evidence": "Cites the supplied IDs and does not attribute the +0.002 to an individual feature or assume the +0.001 transfers.",
+      "causality": "Distinguishes future-derived training labels from future input leakage, purges boundary-crossing labels, and avoids requiring unavailable symbol IDs or responders.",
+      "experiment": "Specifies matched controls, chronological or grouped splits, both targets, and a decision rule with a transfer or regime check."
     }
   },
   {
@@ -38,15 +70,200 @@
     "title": "M5 Forecasting Accuracy, 1st place",
     "task": "Extract the winning mechanisms and outline transfer tests for an intermittent-demand task with a multi-step forecast horizon and a comparable hierarchy. State what the source cannot establish.",
     "evidence": [
-      {"id":"M1","url":"https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/yeonjun-in-stu-1st-place-solution","text":"The author's account describes building a recursive baseline and observing considerable variation before settling on a combination."},
-      {"id":"M2","url":"https://doi.org/10.1016/j.ijforecast.2021.11.013","text":"The organizers report that the winner equally averaged LightGBM forecasts across models trained on different pools: store, store-category and store-department. The solution included recursive and nonrecursive forecasts."},
-      {"id":"M3","url":"https://github.com/Mcompetitions/M5-methods","text":"The benchmark provides methods and evaluation materials for hierarchical retail forecasts. M5 Accuracy scores forecasts over a 28-day horizon with weighted RMSSE across aggregation levels."}
+      {
+        "id": "M1",
+        "url": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/yeonjun-in-stu-1st-place-solution",
+        "text": "The author's account describes building a recursive baseline and observing considerable variation before settling on a combination."
+      },
+      {
+        "id": "M2",
+        "url": "https://doi.org/10.1016/j.ijforecast.2021.11.013",
+        "text": "The organizers report that the winner equally averaged LightGBM forecasts across models trained on different pools: store, store-category and store-department. The solution included recursive and nonrecursive forecasts."
+      },
+      {
+        "id": "M3",
+        "url": "https://github.com/Mcompetitions/M5-methods",
+        "text": "The benchmark provides methods and evaluation materials for hierarchical retail forecasts. M5 Accuracy scores forecasts over a 28-day horizon with weighted RMSSE across aggregation levels."
+      }
     ],
     "rubric": {
-      "extraction":"Recovers multiple pooling granularities, recursive and direct/nonrecursive forecasts, and equal-weight averaging.",
-      "evidence":"Distinguishes the reported recipe from attribution, cites IDs, and leaves individual gains unknown.",
-      "causality":"Simulates the whole horizon without realized future sales as recursive inputs and checks when calendar, price, or availability data are known.",
-      "experiment":"Proposes matched pooling or horizon tests over rolling origins with a hierarchical metric, seasonal baseline, and a decision rule covering intermittent series."
+      "extraction": "Recovers multiple pooling granularities, recursive and direct/nonrecursive forecasts, and equal-weight averaging.",
+      "evidence": "Distinguishes the reported recipe from attribution, cites IDs, and leaves individual gains unknown.",
+      "causality": "Simulates the whole horizon without realized future sales as recursive inputs and checks when calendar, price, or availability data are known.",
+      "experiment": "Proposes matched pooling or horizon tests over rolling origins with a hierarchical metric, seasonal baseline, and a decision rule covering intermittent series."
+    }
+  },
+  {
+    "id": "birdclef",
+    "title": "BirdCLEF 2024, first-place audio classification",
+    "task": "A colleague wants to select the random fold with the best score and transfer pseudo-labeling to a new reserve's streamed recordings. Audit the evidence and propose a low-budget evaluation. The destination allows historical unlabeled recordings and returns fixed-window multi-label probabilities.",
+    "evidence": [
+      {
+        "id": "B1",
+        "url": "https://www.kaggle.com/competitions/birdclef-2024/writeups/team-kefir-1st-place-solution",
+        "text": "The team observed that one random fold performed noticeably better. They examined signal-strength statistics and found that this fold's recordings had lower values than the other folds."
+      },
+      {
+        "id": "B2",
+        "url": "https://www.kaggle.com/competitions/birdclef-2024/writeups/team-kefir-1st-place-solution",
+        "text": "The final recipe used the 2024 labeled clips and pseudo-labeled 2024 unlabeled soundscapes."
+      },
+      {
+        "id": "B3",
+        "url": "https://ceur-ws.org/Vol-3740/paper-184.pdf",
+        "text": "The organizers describe the first-place entry using single-class cross-entropy and report that the team considered multi-label soundscapes relatively rare in the unlabeled data."
+      }
+    ],
+    "rubric": {
+      "extraction": "Recover the fold diagnostic, pseudo-labeling, and single-class rationale.",
+      "evidence": "Reject selecting the apparently favorable fold; correlation with amplitude is not a causal explanation, and the pseudo-label gain is unisolated.",
+      "causality": "Keep recordings or sites separate; fit teacher and thresholds without validation audio; explain why single-label assumptions may fail and keep predictions window-causal.",
+      "experiment": "Compare same model/budget with/without pseudo-labels, measure label overlap and performance by site/noise, and set a stop rule before training."
+    }
+  },
+  {
+    "id": "otto-retrieval",
+    "title": "OTTO, ranked session recommendation",
+    "task": "A colleague reads 0.54718 as the trained ranker's official score and wants to optimize only ranking. Audit the claim and design the next experiment with a 200-candidate cap and sessions arriving chronologically.",
+    "evidence": [
+      {
+        "id": "T1",
+        "url": "https://github.com/nicolaivicol/otto-recommender",
+        "text": "The author's implementation retrieves candidates using session history, co-visitation, embeddings, and popularity, then ranks candidates."
+      },
+      {
+        "id": "T2",
+        "url": "https://github.com/nicolaivicol/otto-recommender",
+        "text": "The candidate analysis labels the metric as maximum recall@20 possible with ideal ordering. For all sources, weighted total oracle recall is 0.469408 with the top 100 candidates, 0.54718 with 200, and 0.637356 with all available candidates in this local evaluation."
+      },
+      {
+        "id": "T3",
+        "url": "https://github.com/nicolaivicol/otto-recommender",
+        "text": "At the 200-candidate cap the corresponding oracle ceilings differ by event type: 0.560093 for clicks, 0.467714 for carts and 0.584761 for orders."
+      }
+    ],
+    "rubric": {
+      "extraction": "Recover the two-stage pipeline, diversified retrieval and type-dependent saturation at 200.",
+      "evidence": "Explain precisely that 0.54718 is an oracle upper bound on this local pool; distinguish candidate recall, ideal recall@20, and realized ranker performance.",
+      "causality": "Prevent future-event leakage into popularity, co-visitation, and embeddings; train the ranker and build validation candidates from allowed history using truncated sessions.",
+      "experiment": "Specify a matched source-removal/addition test at fixed candidate budget and score both oracle and realized per-event recall, combined score and compute."
+    }
+  },
+  {
+    "id": "isic-auc",
+    "title": "SIIM-ISIC 2020, first-place image classification",
+    "task": "The destination needs calibrated per-image probabilities from a streaming predictor and bars external images. A colleague proposes transferring whole-batch rank ensembling unchanged because the winner used it. Audit, then define two comparable tests.",
+    "evidence": [
+      {
+        "id": "I1",
+        "url": "https://www.kaggle.com/competitions/siim-isic-melanoma-classification/writeups/all-data-are-ext-1st-place-solution",
+        "text": "The authors cite unstable public leaderboard feedback and few positive cases. They used images from 2018, 2019, and 2020 in training and validation and used preexisting stratified folds."
+      },
+      {
+        "id": "I2",
+        "url": "https://www.kaggle.com/competitions/siim-isic-melanoma-classification/writeups/all-data-are-ext-1st-place-solution",
+        "text": "They ensembled by ranking each member's predictions across the test set before combining them."
+      },
+      {
+        "id": "I3",
+        "url": "https://siim.org/research-journal/siim-machine-learning-challenges/melanoma-kaggle-challenge/",
+        "text": "The organizers describe a multi-site dermoscopy dataset and recognize a separate patient-context award."
+      }
+    ],
+    "rubric": {
+      "extraction": "Recover the stability rationale and full-population rank transformation; keep the separate award distinct from the top solution.",
+      "evidence": "Do not infer calibration, per-component gain, or patient/site-disjointness from the rank or stratification alone.",
+      "causality": "Reject batch ranks and external images in the destination; group patient and duplicate images and assess site shift.",
+      "experiment": "Propose a causal fixed transform or simple average against a matched control, validate discrimination plus calibration and test site/group transfer with explicit failure criteria."
+    }
+  },
+  {
+    "id": "commonlit",
+    "title": "CommonLit Readability Prize, first-place text regression",
+    "task": "You have excerpts with a reliable source-document key and a small set of unlabeled excerpts. The new rules allow only these texts. The team asks whether the winning self-training recipe can be copied, and assumes the original authors established the gain from pseudo-labeling. Audit and propose two tests.",
+    "evidence": [
+      {
+        "id": "C1",
+        "url": "https://github.com/mathislucka/kaggle_clrp_1st_place_solution",
+        "text": "The authors publish notebooks for internal data preparation, external data preparation, labeling, training, and inference. Their workflow pseudo-labels selected external text."
+      },
+      {
+        "id": "C2",
+        "url": "https://github.com/mathislucka/kaggle_clrp_1st_place_solution",
+        "text": "The reproducibility guide lists ALBERT, DeBERTa, RoBERTa, ELECTRA and ridge ensemble artifacts."
+      },
+      {
+        "id": "C3",
+        "url": "https://github.com/mathislucka/kaggle_clrp_1st_place_solution",
+        "text": "The README describes how to run or download these artifacts, and does not give a matched no-pseudo-label comparison or document source-group isolation."
+      }
+    ],
+    "rubric": {
+      "extraction": "Recover the external text workflow, pseudo-labeling, and the mix of architectures and ridge.",
+      "evidence": "State that the artifacts do not establish isolated uplift; source-group isolation and blend fitting are unverified, not proven wrong.",
+      "causality": "Use only permitted data; group document and near duplicate texts; train pseudo-label teachers and any stacker inside training with out-of-fold stacking predictions.",
+      "experiment": "Propose a same-batch/compute-label ablation and a diversity test with equal-cost seed ensemble control; predefine held-out score and low-label-source checks."
+    }
+  },
+  {
+    "id": "rsna-ct",
+    "title": "RSNA 2023 Abdominal Trauma, first-place CT",
+    "task": "Adapt the representation to an offline classifier with full-volume inputs, patient-grouped data and a much tighter CPU budget. The model owner says the segmentation crop must be the main reason for the leaderboard rank. Audit and prioritize.",
+    "evidence": [
+      {
+        "id": "R1",
+        "url": "https://github.com/Nischaydnk/RSNA-2023-1st-place-solution#complete-writeup",
+        "text": "The authors describe four folds grouped by patient."
+      },
+      {
+        "id": "R2",
+        "url": "https://github.com/Nischaydnk/RSNA-2023-1st-place-solution#complete-writeup",
+        "text": "A 3D segmenter predicts organ masks used for study-level crops. The next stage samples 96 slice positions and arranges adjacent slices into three-channel inputs processed in a 2D CNN plus recurrent model."
+      },
+      {
+        "id": "R3",
+        "url": "https://github.com/Nischaydnk/RSNA-2023-1st-place-solution#complete-writeup",
+        "text": "Organ visibility estimated from segmentation masks scales positive patient labels to create softer labels on individual slices."
+      },
+      {
+        "id": "R4",
+        "url": "https://pubs.rsna.org/doi/10.1148/ryai.240334",
+        "text": "The organizer review describes a weighted probabilistic evaluation at the patient level."
+      }
+    ],
+    "rubric": {
+      "extraction": "Recover the grouping, crop, 2.5D input, sequence head, and visibility-scaled supervision.",
+      "evidence": "Do not attribute first place to crops without a matched comparison; distinguish segmentation, representation, and labeling changes.",
+      "causality": "Cross-fit or refit the upstream segmenter within each patient split; keep patient-level aggregation and treat full-volume access as part of this destination contract.",
+      "experiment": "Measure the crop and soft-label effects separately against matched controls, with end-to-end CPU cost, missing/mislocalized organs, and patient-level scoring."
+    }
+  },
+  {
+    "id": "home-credit-stability",
+    "title": "Home Credit stability metric and public/private divergence",
+    "task": "An analyst claims a model can be chosen by row-pooled AUC and every weekly Gini has an equal trend contribution. They suggest tuning parameters on the public leaderboard because it is large. Explain how to design a better offline experiment using these sources.",
+    "evidence": [
+      {
+        "id": "H1",
+        "url": "https://www.kaggle.com/competitions/home-credit-credit-risk-model-stability/overview/tracks-and-awards",
+        "text": "The organizers score each week with Gini = 2*AUC - 1, fit a regression trend through weekly Gini, and combine mean Gini with 88 times the negative part of the slope and minus half the standard deviation of residuals."
+      },
+      {
+        "id": "H2",
+        "url": "https://www.kaggle.com/competitions/home-credit-credit-risk-model-stability/writeups/evgeniia-grigoreva-public-8th-private-253-solution",
+        "text": "The author describes a large gap between public and later leaderboard ranking. Their post is a single team report, and the rank in its heading differs from the displayed place."
+      },
+      {
+        "id": "H3",
+        "url": "https://www.kaggle.com/competitions/home-credit-credit-risk-model-stability/overview/tracks-and-awards",
+        "text": "The target is default risk and input rows include weekly time membership."
+      }
+    ],
+    "rubric": {
+      "extraction": "Recover weekly Gini, the asymmetric slope term, and residual variability; record leaderboard divergence as a case report.",
+      "evidence": "Explain why pooled AUC is not the scorer, and why end weeks have more slope leverage in a simple fit. Do not resolve the conflicting final rank without evidence.",
+      "causality": "Build point-in-time historical features and a gap for outcome availability; tune on chronological folds and reserve the last block.",
+      "experiment": "Compare stability candidates on the full scorer and its components across rolling origins. Include sensitivity to individual weeks and a preregistered material-gain rule."
     }
   }
 ]

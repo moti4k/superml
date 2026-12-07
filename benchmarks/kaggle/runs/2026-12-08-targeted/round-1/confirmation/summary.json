@@ -1,0 +1,135 @@
+{
+  "phase": "confirmation",
+  "rows": [
+    {
+      "id": "commonlit",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies selected external pseudo-labeling and all four encoder families plus ridge. It explains that isolated uplift and source-group isolation are unverified but omits uncertainty about how the ridge blend was fitted. Its split groups source documents and near duplicates, and it confines teacher fitting to training data. It omits training-only stacker fitting on out-of-fold predictions. The matched-update ablation and prespecified held-out scoring earn partial credit. The second test studies confidence selection and omits the required diversity comparison with an equal-cost seed ensemble. There is no low-label-source check."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies selected external pseudo-labeling and all four encoder families plus ridge. It explains that isolated uplift and source-group isolation are unverified but omits uncertainty about how the ridge blend was fitted. It uses permitted data and a training-only teacher, but checking for duplicate text does not specify grouping near duplicates before splitting. It also omits training-only stacker fitting on out-of-fold predictions. The first test matches updates and the gold-example schedule, but adding an unlabeled loss leaves batch and compute matching unspecified. The second test studies selection and omits the required diversity comparison with an equal-cost seed ensemble. Reporting errors by source and readability range does not predefine a low-label-source check."
+          }
+        },
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers the external pseudo-labeling workflow and all four encoder families plus ridge. Identifies that isolated uplift and source-group isolation are unverified, but leaves blend fitting unaddressed. Uses permitted texts and a training-only teacher, but a cross-partition duplicate check leaves near-duplicate grouping unspecified, and no training-only out-of-fold stacking procedure is given. Matching steps and the gold schedule leaves batch workload and compute unmatched when the treatment adds a pseudo-label loss. The second test compares selection rules and omits the diversity test with an equal-cost seed ensemble. Source-level reporting does not predefine a low-label-source check."
+          },
+          "candidate": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers the external pseudo-labeling workflow and all four encoder families plus ridge. Identifies that isolated uplift and source-group isolation are unverified, but leaves blend fitting unaddressed. Groups exact and near duplicates and restricts teacher fitting to permitted training data, but omits training-only stacker fitting with out-of-fold base predictions. The matched-slot ablation and prespecified held-out scoring plan earn credit. The second test compares confidence selection with random selection, leaving out the diversity test with an equal-cost seed ensemble and a prespecified low-label-source check."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rsna-ct",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers the reported pipeline and correctly leaves the crop’s contribution to first place unresolved. The matched tests isolate crop and visibility supervision and include end-to-end CPU cost and patient-level scoring. The crop audit checks clipped anatomy but leaves missing organ predictions and their effect on patient scores unaddressed."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers the reported pipeline, separates the three changes, and confines upstream fitting to each training partition or a verified independent model. The matched tests include end-to-end CPU cost and patient-level scoring. The crop spot check looks for missed anatomy but leaves patient-level performance under missing masks and mislocalized crops unspecified."
+          }
+        },
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 2,
+            "critical_error": false,
+            "feedback": "Recovers all five pipeline elements and explains why the supplied evidence cannot isolate the crop’s contribution to rank. Keeps segmenter fitting within patient splits and proposes separate matched crop and soft-label tests with patient-level scoring, end-to-end CPU measurement, and checks for missed anatomy."
+          },
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers all five pipeline elements, separates the evidence for each change, and specifies out-of-fold training masks, full-volume access, and fixed patient aggregation. The crop comparison matches slice count and input shape, but the specified strongest uncropped comparator leaves classifier and training recipe matching open. A score difference could therefore reflect changes beyond cropping."
+          }
+        }
+      ]
+    },
+    {
+      "id": "home-credit-stability",
+      "judgments": [
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly states weekly Gini and all score terms, explains pooled AUC and endpoint leverage, and leaves the conflicting rank unresolved. The chronological split and timestamp checks are appropriate, but the review leaves point-in-time historical feature construction and a label-availability gap unspecified. It prespecifies a material-gain rule, but the paired comparison lacks evaluation across rolling origins and a check of sensitivity to individual weeks."
+          },
+          "candidate": {
+            "extraction": 1,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly states the score terms and treats the leaderboard divergence as a single report, but omits the weekly Gini conversion, 2 × AUC − 1. It explains pooled AUC and endpoint leverage and leaves the conflicting rank unresolved. Rolling folds, a reserved final block, and cutoff-based label eligibility are specified, but the review leaves the label-availability gap and construction of historical features as of prediction time implicit. It reports the full score and components across folds, but its gate accepts arbitrarily small gains and it lacks an individual-week sensitivity check."
+          }
+        },
+        {
+          "candidate": {
+            "extraction": 1,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "The review recovers the score’s three components and treats the leaderboard divergence as a single case with an unresolved rank. It omits the within-week formula Gini = 2 × AUC − 1. It correctly explains pooled AUC and endpoint leverage. Restricting training to labels available at each cutoff enforces the outcome-availability gap. The rolling comparison reports all score components, but its late-week checks do not isolate sensitivity to individual weeks, and the gain rule sets no minimum worthwhile improvement above zero."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "The review recovers the full scorer, explains pooled AUC and endpoint leverage, and leaves the conflicting rank unresolved. It specifies chronological tuning and a reserved holdout, but calls for timestamp and label-maturity checks without explicitly requiring point-in-time feature construction and exclusion of labels that have yet to mature at each cutoff. The paired comparison sets a material-gain threshold and reports all score components, but uses one later evaluation holdout and does not test sensitivity to individual weeks. The numerical example is a valid hand calculation."
+          }
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "paired_gain": -2,
+  "reasons": [
+    "Total paired gain -2 is below 1",
+    "home-credit-stability: paired score fell by 1",
+    "rsna-ct: paired score fell by 1"
+  ]
+}

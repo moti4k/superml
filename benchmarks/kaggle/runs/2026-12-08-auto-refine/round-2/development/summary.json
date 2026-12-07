@@ -1,0 +1,82 @@
+{
+  "phase": "development",
+  "rows": [
+    {
+      "id": "birdclef",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers B1–B3, rejects best-fold selection, and correctly treats the signal-strength association and pseudo-label gain as unresolved. The chronological, recording-grouped holdout and streaming checks are sound. The review flags co-occurrence but leaves implicit how single-class targets can suppress other species in the same window. The matched comparison sets gates before training, but it does not quantify label overlap or report performance by site and noise. It specifies macro average precision without giving an official destination metric precedence. The case does not establish that this would change the official metric."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers B1–B3 and correctly distinguishes the observed fold association from a causal explanation and the use of pseudo-labels from their isolated effect. The grouped chronological split, training-side tuning, and causal replay check support a valid comparison, and the review explains how single-class targets can suppress co-occurring species. The matched-budget comparison preserves the official metric when available. It proposes checking co-occurrence without quantifying label overlap, omits site and noise performance breakdowns, and requires some gate tolerances only before scoring, which leaves open whether the full stop rule will be fixed before training."
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-retrieval",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the retrieval sources, the event-specific ceilings at 200, and 0.54718 as a local ideal-ordering ceiling. It leaves raw candidate recall undefined and omits how the top-20 limit can make the oracle lower than raw candidate recall. The chronological protocol protects the session suffix and learned artifacts. The matched test reallocates slots among existing sources, leaving the effect of adding or removing a retrieval source untested."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly explains that retrieval determines which relevant items are available, ideal ordering can credit at most 20 retrieved hits, and the trained ranker's realized score must be measured separately. The chronological replay protects the session suffix and learned artifacts. The test keeps the same source set and changes slot allocation. Its reporting plan also leaves unspecified whether both oracle and realized recall will be reported for every event type and as weighted totals."
+          }
+        }
+      ]
+    },
+    {
+      "id": "isic-auc",
+      "judgments": [
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the unstable leaderboard, few positives, full-test-set ranking, and separate patient-context award. The split protocol groups patients but omits duplicate-image grouping. Both tests use a matched streaming control and explicit failure gates, but the evaluation omits a discrimination metric such as AUROC. Site-level calibration checks also leave transfer to unseen sites untested."
+          },
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": true,
+            "feedback": "Correctly extracts the historical recipe, keeps the patient-context award separate, and identifies the limits of the evidence. The split protocol omits duplicate-image grouping. The frozen-percentile test includes a matched control, discrimination and calibration metrics, and explicit gates. The second test computes each held-out score using other held-out predictions, including future arrivals, and applies the same performance gates. Calling it an offline diagnostic leaves those scores inadmissible for the matched streaming evaluation."
+          }
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "paired_gain": -2,
+  "reasons": [
+    "Total paired gain -2 is below 1",
+    "birdclef: paired score fell by 1",
+    "isic-auc: candidate has a critical error",
+    "otto-retrieval: paired score fell by 1"
+  ]
+}

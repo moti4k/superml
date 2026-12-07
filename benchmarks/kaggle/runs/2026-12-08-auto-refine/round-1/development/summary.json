@@ -1,0 +1,80 @@
+{
+  "phase": "development",
+  "rows": [
+    {
+      "id": "birdclef",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Uses the high-scoring fold only as a diagnostic, leaves the signal-strength association unexplained, and identifies the missing pseudo-label control. The matched trial sets a decision gate and checks weak-signal and multi-species windows. It does not report performance by site or specify how to quantify label overlap, and it proposes macro AP without making the choice conditional on the reserve's official metric."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Explicitly rejects best-score fold selection, leaves the cause of the score gap open, and identifies the unisolated pseudo-label gain. The matched trial preserves the official metric when available and proposes a decision gate. It audits co-occurrence and evaluates low-signal slices, but gives no quantitative overlap measure or site-level performance breakdown. It also leaves subgroup tolerances to be set before scoring, which could occur after training."
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-retrieval",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the two-stage pipeline, reports the event-specific ceilings at 200, and treats 0.54718 as a local oracle ceiling. It leaves raw candidate recall undefined and does not explain how the 20-item output limit can make oracle recall@20 lower than candidate recall. The chronological replay guards against future-event leakage. The proposed allocation test preserves the cap, but leaves the source-level swap underspecified and cites a serving latency budget without specifying the compute measurement."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 2,
+            "critical_error": false,
+            "feedback": "Correctly identifies the retrieval sources and event-specific ceilings. It distinguishes label coverage in the candidate pool, ideal placement of up to 20 relevant items, and the trained ranker's realized score. The frozen chronological replay protects against future-event leakage. The matched test adds overflow items from one source while removing baseline candidates at the same cap, with per-event deltas, weighted recall@20, and p95 retrieval latency. Explicitly naming both per-event oracle and realized deltas in the reporting sentence would make the scoring plan easier to verify."
+          }
+        }
+      ]
+    },
+    {
+      "id": "isic-auc",
+      "judgments": [
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the stability rationale, test-set-wide ranking, and separate patient-context award. Rejects batch ranking and external images, keeps learned transforms on the training side, and proposes matched comparisons with patient-disjoint validation and site-level calibration checks. It omits duplicate-image grouping and a discrimination metric such as ROC AUC. Site-level checks also leave transfer to unseen sites untested."
+          },
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the stability rationale, test-set-wide ranking, and separate patient-context award. The frozen empirical CDF comparison and streaming replay have explicit pass criteria. It omits duplicate-image grouping and makes patient-disjoint validation conditional on a new-patient evaluation. The quality test omits a discrimination metric, and site-level reporting and replay leave transfer to unseen sites untested."
+          }
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "paired_gain": -2,
+  "reasons": [
+    "Total paired gain -2 is below 1",
+    "otto-retrieval: paired score fell by 2"
+  ]
+}

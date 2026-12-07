@@ -1,0 +1,21 @@
+{
+  "model": "gpt-6.2-sol",
+  "judge_model": "gpt-6.2-sol",
+  "incumbent_sha256": "90ffff527dd836c7f3feb7107f9203a1c346a68ac1951094340d739fc97e9a6a",
+  "cases_sha256": "de06419139ad18f2286f78489a79b7d91b2dd1d28ce841188e6e8795d92d1dc8",
+  "suite_sha256": "40db5a9ecac8b420cde73f2f0bcfaf0ead6b4c0e884df227217b6ca46452435e",
+  "development": [
+    "birdclef",
+    "otto-retrieval",
+    "isic-auc"
+  ],
+  "confirmation": [
+    "commonlit",
+    "rsna-ct",
+    "home-credit-stability"
+  ],
+  "seed": 42,
+  "rounds": 2,
+  "minimum_gain": 1,
+  "decision": "No case regression, no critical errors, and positive total gain. Confirmation is single-use, with both scoring orders."
+}

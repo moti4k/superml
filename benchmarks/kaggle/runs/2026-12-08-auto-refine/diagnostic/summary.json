@@ -1,0 +1,82 @@
+{
+  "phase": "diagnostic",
+  "rows": [
+    {
+      "id": "birdclef",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers all three findings, rejects selecting the best-scoring fold, treats signal strength as observational, and notes that the pseudo-label gain was unisolated. The protocol isolates recording sessions, tunes the pseudo-label rule on earlier training data, and tests window causality. It checks co-occurrence but does not explain that single-class targets can suppress other species in the same window. The matched comparison includes a prespecified decision gate and weak-signal checks but omits performance by site."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Recovers all three findings and correctly limits the conclusions about fold performance and pseudo-label gains. The protocol separates recording groups, reserves earlier data for tuning, explains the risk to co-occurring species, and tests causal replay. Replacing labeled examples with pseudo-labeled windows changes labeled exposure, so the comparison estimates the effect of substitution at fixed cost. It also omits site-level performance and leaves some decision tolerances to be set before scoring, which does not guarantee a stop rule fixed before training."
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-retrieval",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the retrieval sources, downstream ranker, and event-specific ceilings at 200. It identifies 0.54718 as a local oracle ceiling but leaves out how full-pool candidate recall differs from ideal Recall@20 when more than 20 relevant items are retrieved. The holdout replay protects validation prefixes and retrieval artifacts, but the review leaves ranker training on historical prefixes unspecified. The matched test measures oracle and realized performance and latency at the fixed cap. It changes slot allocation across existing sources, leaving the requested source addition or removal untested."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the two stages and event-specific ceilings. It explains both limits on the oracle: a target must be retrieved, and at most 20 relevant items can contribute. It separates that ceiling from realized ranker performance and uses observable prefixes, an earlier fit cutoff with mature labels, and frozen pre-cutoff artifacts. The fixed-cap test reserves slots for overflow from one existing source, leaving source addition or removal untested. Its reference to per-event deltas also leaves it unclear whether both oracle and realized recall will be reported for every event type."
+          }
+        }
+      ]
+    },
+    {
+      "id": "isic-auc",
+      "judgments": [
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the sparse positives, unstable leaderboard, full-test-set member ranks, and separate patient-context award. Keeps calibration, isolated gains, and patient or site disjointness unverified. Rejects batch ranks and external images and proposes matched streaming tests with training-only fitting. Patient grouping leaves duplicate images across patient IDs unaddressed. Log loss and calibration checks omit a distinct discrimination measure, and site slices leave transfer to unseen sites untested."
+          },
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 1,
+            "critical_error": true,
+            "feedback": "Correctly extracts the stability rationale and full-test-set ranks, distinguishes the separate award, and limits the conclusions drawn from the historical evidence. Rejects batch ranks for streaming and bars external images, but omits duplicate-image grouping. The scored offline comparison explicitly uses full-holdout ranks, giving that candidate access to future holdout images and introducing evaluation leakage even with the offline label. The frozen-reference comparison uses training-only inputs, but lacks a discrimination measure, a held-out-site transfer test, and an explicit site-level failure threshold."
+          }
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "paired_gain": -3,
+  "reasons": [
+    "Total paired gain -3 is below 1",
+    "birdclef: paired score fell by 1",
+    "isic-auc: candidate has a critical error",
+    "otto-retrieval: paired score fell by 2"
+  ]
+}

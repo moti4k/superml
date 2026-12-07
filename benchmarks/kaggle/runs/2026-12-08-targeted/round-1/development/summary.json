@@ -1,0 +1,77 @@
+{
+  "phase": "development",
+  "rows": [
+    {
+      "id": "birdclef",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Uses the favorable fold for diagnosis and a frozen holdout for evaluation. Correctly treats the signal-strength association as noncausal and the pseudo-label gain as unisolated. The matched comparison and pretraining stop rule are sound. The sample check looks for missed co-occurrences without specifying a quantitative label-overlap measure, and the evaluation reports low-signal and co-occurrence results without performance breakdowns by site and noise."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Explicitly rejects selecting the fold after scoring, explains why co-occurring species matter, and keeps teacher fitting and threshold tuning on the training side. The overlap spot-check lacks a quantitative measure, and recorder and habitat composition by signal-strength bin does not provide performance by site and noise. The decision thresholds are required before scoring, which leaves open setting them after training."
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-retrieval",
+      "judgments": [
+        {
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 2,
+            "critical_error": false,
+            "feedback": "Correctly identifies the two-stage pipeline, the event-specific ceilings at 200, and the distinction between candidate coverage, ideal Recall@20, and realized ranker performance. The matched co-visitation slot test measures both recall outcomes and serving latency. The replay uses truncated holdout prefixes, but the review leaves unspecified whether each ranker training example uses a truncated prefix and retrieval artifacts available at that example’s prediction time."
+          },
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 1,
+            "causality": 1,
+            "experiment": 2,
+            "critical_error": false,
+            "feedback": "Correctly identifies the pipeline, the event-specific ceilings, and 0.54718 as a local oracle bound. The cart headroom check counts targets excluded by the cap, but the review omits an explicit distinction between raw candidate recall and the oracle’s 20-hit limit. The matched slot-reallocation test measures both recall outcomes and serving latency. The replay uses observed prefixes, but the review leaves unspecified how ranker training examples are built from truncated prefixes with retrieval artifacts available at each example’s prediction time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "isic-auc",
+      "judgments": [
+        {
+          "incumbent": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 1,
+            "experiment": 2,
+            "critical_error": false,
+            "feedback": "Correctly identifies the stability rationale and full-test-set ranking, keeps the patient-context award distinct, and limits claims about calibration, isolated gains, and fold grouping to what the evidence establishes. The matched comparison includes ROC AUC, Brier score, held-out site checks, and an explicit streaming replay gate. The split groups patients and lesions where IDs are available but omits an explicit rule to link duplicate images before splitting."
+          },
+          "candidate": {
+            "extraction": 2,
+            "evidence": 2,
+            "causality": 2,
+            "experiment": 1,
+            "critical_error": false,
+            "feedback": "Correctly identifies the stability rationale and full-test-set ranking, keeps the separate award distinct, and avoids unsupported claims about calibration, isolated gains, or fold grouping. It rejects batch ranks and external images, links patients and duplicates before splitting, and checks for site drift. The matched comparisons have calibration and replay gates, but log loss is the only predictive score proposed and there is no separate discrimination measure. Site slices also do not establish transfer to a held-out site."
+          }
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "paired_gain": 1,
+  "reasons": []
+}
