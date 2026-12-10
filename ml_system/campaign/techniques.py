@@ -72,19 +72,22 @@ CALLS = {
     "VotingRegressor": ("ensemble", "voting-ensemble"),
     "StackingClassifier": ("ensemble", "stacking"),
     "StackingRegressor": ("ensemble", "stacking"),
+    "rankdata": ("postprocessing", "rank-transform"),
+    "rank": ("postprocessing", "rank-transform"),
     "CalibratedClassifierCV": ("postprocessing", "probability-calibration"),
     "IsotonicRegression": ("postprocessing", "isotonic-regression"),
 }
 UNCERTAIN_RECEIVER = {
     "merge", "join", "merge_asof", "rolling", "shift", "ewm", "diff",
-    "pivot_table", "resample", "groupby", "fillna",
+    "pivot_table", "resample", "groupby", "fillna", "rank",
 }
 DETAIL_KEYS = {
-    "axis", "by", "direction", "gap", "group_keys", "how", "left_on", "min_periods",
-    "n_splits", "on", "right_on", "shuffle", "validate", "window",
+    "ascending", "axis", "by", "direction", "gap", "group_keys", "how", "left_on", "method",
+    "min_periods", "n_splits", "on", "pct", "right_on", "shuffle", "validate", "window",
 }
 GITHUB_REPO = re.compile(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
 COMMIT = re.compile(r"[0-9a-f]{40}")
+PARENT_REF = re.compile(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?:/[1-9][0-9]*)?")
 
 
 def call_name(node):
@@ -219,11 +222,19 @@ def provenance(record):
     return f"https://github.com/{repository}/blob/{commit}/{quote(location)}"
 
 
-def create_index(manifest, cache, database):
+def source_receipts(inputs):
+    for manifest, cache in inputs:
+        root = Path(cache).resolve()
+        for record in json.loads(Path(manifest).read_text()):
+            local = (root / record["local"]).resolve()
+            if not local.is_relative_to(root):
+                raise ValueError("Source path escapes the cache")
+            yield record, local
+
+
+def create_index(manifest, cache, database, *, additional=()):
     """Import source receipts and observations transactionally into a new database."""
-    manifest = json.loads(Path(manifest).read_text())
     database = Path(database)
-    cache = Path(cache).resolve()
     seen = set()
     with database.open("xb"):
         pass
@@ -243,14 +254,18 @@ def create_index(manifest, cache, database):
                     call_name text not null, cell integer, line integer not null, end_line integer,
                     evidence text not null, settings text not null
                 );
+                create table notebook_metadata (
+                    source_id integer primary key references source(id), version integer, votes integer
+                );
+                create table declared_input (
+                    source_id integer references source(id), input_ref text not null,
+                    primary key (source_id, input_ref)
+                );
                 create index technique_lookup on observation (technique, stage);
                 create index contest_lookup on source (provider, contest, rank);
             """)
-            for record in manifest:
+            for record, local in source_receipts([(manifest, cache), *additional]):
                 url = provenance(record)
-                local = (cache / record["local"]).resolve()
-                if not local.is_relative_to(cache):
-                    raise ValueError("Source path escapes the cache")
                 key = (record["provider"], record["contest"], url, record["commit"])
                 if key in seen:
                     raise ValueError(f"Duplicate source receipt: {key}")
@@ -266,6 +281,20 @@ def create_index(manifest, cache, database):
                     record["provider"], record["contest"], record["repository"], record["commit"],
                     record["path"], url, digest, record.get("rank"), record.get("rank_source"),
                 )).lastrowid
+                if record.get("source_type") == "kaggle-notebook":
+                    version, votes = record.get("notebook_version"), record.get("votes")
+                    if isinstance(version, str) and version.isascii() and version.isdecimal():
+                        version = int(version)
+                    if version is not None and (type(version) is not int or version < 1):
+                        raise ValueError(f"Invalid notebook version: {url}")
+                    if votes is not None and (type(votes) is not int or votes < 0):
+                        raise ValueError(f"Invalid notebook vote count: {url}")
+                    db.execute("insert into notebook_metadata values (?,?,?)", (source_id, version, votes))
+                    parents = set(record.get("parents", []))
+                    if not all(isinstance(item, str) and PARENT_REF.fullmatch(item) for item in parents):
+                        raise ValueError(f"Invalid notebook input identifier: {url}")
+                    db.executemany("insert into declared_input values (?,?)",
+                                   ((source_id, ref) for ref in sorted(parents)))
                 db.executemany("insert into observation values (?, ?, ?, ?, ?, ?, ?, ?, ?)", (
                     (source_id, row["stage"], row["technique"], row["call"], row["cell"], row["line"],
                      row["end_line"], row["evidence"], json.dumps(row["settings"], allow_nan=False))
@@ -282,14 +311,19 @@ def create_index(manifest, cache, database):
             counter["distinct_techniques"] = db.execute(
                 "select count(distinct technique) from observation"
             ).fetchone()[0]
+            counter["declared_notebook_inputs"] = db.execute("select count(*) from declared_input").fetchone()[0]
     except Exception:
         database.unlink()
         raise
     return {"counts": dict(counter), "errors": errors}
 
 
-def search(db, *, stage=None, technique=None, provider=None, contest=None, exclude=(), limit=40):
+def search(db, *, stage=None, technique=None, provider=None, contest=None, exclude=(),
+           rank_from=None, rank_to=None, limit=40):
     db.row_factory = sqlite3.Row
+    bounds = [rank for rank in (rank_from, rank_to) if rank is not None]
+    if any(type(rank) is not int or rank < 1 for rank in bounds) or bounds != sorted(bounds):
+        raise ValueError("Placement bounds must be positive and ordered")
     conditions, values = [], []
     for column, value in (("o.stage", stage), ("o.technique", technique),
                           ("s.provider", provider), ("s.contest", contest)):
@@ -299,20 +333,27 @@ def search(db, *, stage=None, technique=None, provider=None, contest=None, exclu
     for key in exclude:
         conditions.append("s.provider || '/' || s.contest != ?")
         values.append(key)
+    if rank_from is not None:
+        conditions.append("s.rank >= ?")
+        values.append(rank_from)
+    if rank_to is not None:
+        conditions.append("s.rank <= ?")
+        values.append(rank_to)
     where = f"where {' and '.join(conditions)}" if conditions else ""
     rows = db.execute(f"""
         with ranked as (
             select s.provider, s.contest, s.rank, s.rank_source, s.url, s.source_sha256,
                    o.technique, o.stage, o.call_name, o.cell, o.line, o.end_line, o.evidence, o.settings,
                    row_number() over (
-                       partition by s.provider,s.contest,s.rank,o.technique
+                       partition by s.provider, s.contest, s.rank,
+                                    case when s.rank is null then s.repository else '' end, o.technique
                        order by o.evidence,s.url,o.cell,o.line
                    ) as receipt_order
             from source s join observation o on s.id = o.source_id
             {where}
         )
         select * from ranked where receipt_order=1
-        order by provider,contest,rank is null,rank,stage,technique limit ?
+        order by provider,contest,rank is null,rank,stage,technique,url limit ?
     """, [*values, limit])
     results = []
     for row in rows:
@@ -336,21 +377,41 @@ def main():
     build.add_argument("manifest", type=Path)
     build.add_argument("cache", type=Path)
     build.add_argument("database", type=Path)
+    build.add_argument("--additional", nargs=2, type=Path, action="append", default=[],
+                       metavar=("MANIFEST", "CACHE"))
     query = sub.add_parser("search")
     query.add_argument("database", type=Path)
     for field in ("stage", "technique", "provider", "contest"):
         query.add_argument(f"--{field}")
     query.add_argument("--exclude", action="append", default=[])
+    query.add_argument("--rank-from", type=int)
+    query.add_argument("--rank-to", type=int)
     query.add_argument("--limit", type=int, default=40)
+    lineage = sub.add_parser("inputs")
+    lineage.add_argument("database", type=Path)
+    lineage.add_argument("repository")
     args = parser.parse_args()
     if args.command == "build":
-        result = create_index(args.manifest, args.cache, args.database)
+        result = create_index(args.manifest, args.cache, args.database, additional=args.additional)
+    elif args.command == "inputs":
+        if not args.database.is_file() or not GITHUB_REPO.fullmatch(args.repository):
+            parser.error("Provide an existing index and a notebook owner/slug")
+        with sqlite3.connect(args.database) as db:
+            db.row_factory = sqlite3.Row
+            result = [dict(row) for row in db.execute("""
+                select s.contest,s.url,s.source_sha256,m.version,m.votes,d.input_ref
+                from source s join notebook_metadata m on m.source_id=s.id
+                left join declared_input d on d.source_id=s.id
+                where lower(s.repository)=lower(?)
+                order by s.contest,m.version,d.input_ref
+            """, (args.repository,))]
     else:
         if args.limit < 1 or not args.database.is_file():
             parser.error("Provide an existing index and a positive limit")
         with sqlite3.connect(args.database) as db:
             result = search(db, stage=args.stage, technique=args.technique, provider=args.provider,
-                            contest=args.contest, exclude=args.exclude, limit=args.limit)
+                            contest=args.contest, exclude=args.exclude, limit=args.limit,
+                            rank_from=args.rank_from, rank_to=args.rank_to)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

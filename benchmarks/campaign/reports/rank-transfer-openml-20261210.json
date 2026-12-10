@@ -1,0 +1,429 @@
+{
+  "technique": "rank-transform",
+  "recipe_scope": {
+    "control": "equal probability average",
+    "candidate": "equal average of calibration-fitted percentiles"
+  },
+  "registration_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+  "environment": {
+    "lightgbm": "4.6.0",
+    "scikit-learn": "1.7.2",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "liac-arff": "2.5.0"
+  },
+  "policy": {
+    "candidate_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+    "development_families": [
+      "kaggle-fraud-synthetic"
+    ],
+    "confirmation_families": [
+      "email-content",
+      "speech-acoustics",
+      "synthetic-feature-selection"
+    ],
+    "minimum_positive_families": 2,
+    "confirmations": [
+      {
+        "task": "spambase",
+        "family": "email-content",
+        "seed": 71
+      },
+      {
+        "task": "spambase",
+        "family": "email-content",
+        "seed": 283
+      },
+      {
+        "task": "phoneme",
+        "family": "speech-acoustics",
+        "seed": 71
+      },
+      {
+        "task": "phoneme",
+        "family": "speech-acoustics",
+        "seed": 283
+      },
+      {
+        "task": "madelon",
+        "family": "synthetic-feature-selection",
+        "seed": 71
+      },
+      {
+        "task": "madelon",
+        "family": "synthetic-feature-selection",
+        "seed": 283
+      }
+    ]
+  },
+  "trials": [
+    {
+      "task": "spambase",
+      "family": "email-content",
+      "seed": 71,
+      "policy_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+      "split": "group",
+      "labels": [
+        "0",
+        "1"
+      ],
+      "held_units": 1042,
+      "partitions": {
+        "fit": {
+          "rows": 2316,
+          "indices_sha256": "7c2c9c53113147a6cdd422fb80ac1655fc02fe65e46dede43d021a1fe622260d"
+        },
+        "calibration": {
+          "rows": 1171,
+          "indices_sha256": "e44210aee2d2ce41d85254b95d00fa26f373d0630105161304a0b6aca65e9e39"
+        },
+        "held": {
+          "rows": 1114,
+          "indices_sha256": "d9e42b21ca68c8e7690da27ac55b4c7b957d9b88558c05634b604e2ab5a727a7"
+        }
+      },
+      "candidate": {
+        "task": "spambase",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "32280d85387af17dca163d94d3f2c2396061faa4c8c55ad9ebb0dd63128833e0",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "9e56683c5d30ccfc93adad3932e6468d4abc2e8629c6feb56ab0438f79048996",
+        "artifact_sha256": "1244c97b77085e15c5a3b1af548e9ab23e8fda90a40f30963363671a12376679",
+        "score": 0.984274023453978,
+        "average_precision": 0.9767221962826856
+      },
+      "control": {
+        "task": "spambase",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "32280d85387af17dca163d94d3f2c2396061faa4c8c55ad9ebb0dd63128833e0",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "c5b8a1bf98cb93afdd76ff587607d76555d96be526debeb3c4d92ed8d280870a",
+        "artifact_sha256": "a292b42b4948630d4f30bbc78feaf90609e44bd5768cf79d4c10ba1e6d63abae",
+        "score": 0.9846199274445289,
+        "average_precision": 0.9776901837519938
+      },
+      "calibration": {
+        "kind": "empirical-percentile"
+      },
+      "paired_gain_interval": [
+        -0.003127620403184708,
+        0.0021454146936804195
+      ]
+    },
+    {
+      "task": "spambase",
+      "family": "email-content",
+      "seed": 283,
+      "policy_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+      "split": "group",
+      "labels": [
+        "0",
+        "1"
+      ],
+      "held_units": 1042,
+      "partitions": {
+        "fit": {
+          "rows": 2355,
+          "indices_sha256": "b2bb4cfb621defc51dddaf154f21def8cb6516042227ddccbd05bab382ec2cd2"
+        },
+        "calibration": {
+          "rows": 1150,
+          "indices_sha256": "d8a26c8ad9ee0dc18db18edf1824a3ae8d4db42adf1a13fc003364f0e5f24f23"
+        },
+        "held": {
+          "rows": 1096,
+          "indices_sha256": "0ccb5d7c4c101a12465b742fca72d62e62db16d843a4f85071ca5947cfeb5bb7"
+        }
+      },
+      "candidate": {
+        "task": "spambase",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "324714dee6f269ba8f8aa4f3a4a73dd41664a243ef59a6ba2e2243a1defb3478",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "0370dc3d86b83086962e2900a27a681fac6b81b191fcf777722c0313dc1b9405",
+        "artifact_sha256": "2b4ad972d481f1544dc5ca6c6984e587869fefbcd9a1f454266446b01a1da116",
+        "score": 0.9875849935642733,
+        "average_precision": 0.9806972154042466
+      },
+      "control": {
+        "task": "spambase",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "324714dee6f269ba8f8aa4f3a4a73dd41664a243ef59a6ba2e2243a1defb3478",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "10dbe628c2647e51dfe3aec3bca3680074df07f121024f8da473212fc2423e6b",
+        "artifact_sha256": "29a436b5fd70322edc4047adf8ed3b0f60b357106bb196154facffd77dfe9cdf",
+        "score": 0.9893915440147742,
+        "average_precision": 0.9839045624084264
+      },
+      "calibration": {
+        "kind": "empirical-percentile"
+      },
+      "paired_gain_interval": [
+        -0.003579494404375949,
+        -0.00029338740142170755
+      ]
+    },
+    {
+      "task": "phoneme",
+      "family": "speech-acoustics",
+      "seed": 71,
+      "policy_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+      "split": "group",
+      "labels": [
+        "1",
+        "2"
+      ],
+      "held_units": 1348,
+      "partitions": {
+        "fit": {
+          "rows": 2704,
+          "indices_sha256": "e62fda817a9f4079217e6a612e133788d42ee7a0c7e49eba84f3cfaea6af4a83"
+        },
+        "calibration": {
+          "rows": 1350,
+          "indices_sha256": "1fe2c59fd34c942f600e917968ff1d1fe74ef57f362ca6888394a294c6cb8848"
+        },
+        "held": {
+          "rows": 1350,
+          "indices_sha256": "994d16649f3aa662db052d42cd68388100c100c2c2fc7c2e4772030ed02c831a"
+        }
+      },
+      "candidate": {
+        "task": "phoneme",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "8cc2392f7476b3e1e513b682b3278b69b4345dafa26c8ba4abb5eea9c53e8ac4",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "c3d70cd1eea7badd49c393c6bc253b58db66f48eae93a5432c0da6e6869ae2e4",
+        "artifact_sha256": "cc45b5b39565aa8432d5207e2c02f8d59538a5991539610f77d95c1011e065b9",
+        "score": 0.9004875697669464,
+        "average_precision": 0.7766050206982167
+      },
+      "control": {
+        "task": "phoneme",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "8cc2392f7476b3e1e513b682b3278b69b4345dafa26c8ba4abb5eea9c53e8ac4",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "7cd7ac381472da3c03a1c88a3840da54357dd663b68028087498ccb25172e5c4",
+        "artifact_sha256": "c9c0a7cd27fac0d1a48d3378be9a0e4b9735204fafa04840b02a8543600831ab",
+        "score": 0.9206574070129095,
+        "average_precision": 0.818220490403183
+      },
+      "calibration": {
+        "kind": "empirical-percentile"
+      },
+      "paired_gain_interval": [
+        -0.026348418881796197,
+        -0.014667928884209754
+      ]
+    },
+    {
+      "task": "phoneme",
+      "family": "speech-acoustics",
+      "seed": 283,
+      "policy_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+      "split": "group",
+      "labels": [
+        "1",
+        "2"
+      ],
+      "held_units": 1348,
+      "partitions": {
+        "fit": {
+          "rows": 2704,
+          "indices_sha256": "f23c18a3bd271239ee1284ebf843f32d5909cab6e06e49cceab40dcea10805aa"
+        },
+        "calibration": {
+          "rows": 1350,
+          "indices_sha256": "02ec6183e143494afc19bd7fbe522c96bb476981ae7bc0e8901a98d7f9431e8f"
+        },
+        "held": {
+          "rows": 1350,
+          "indices_sha256": "1398da4040995516ad2e25f3281282f54204a0a3315521c5f4d4c05edb2f8e0e"
+        }
+      },
+      "candidate": {
+        "task": "phoneme",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "b46be7347122d7f11a0ea95f91501faffa955a8dcf8e2e8736b811f8966f1022",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "efb38266b996139ce2469321e7ec85372b00a3b6f47d585d80b33832b27c5f66",
+        "artifact_sha256": "7842b6bd5073021df044197252f898f8892802a51ace96c25f91d132c4a96864",
+        "score": 0.9057799145299146,
+        "average_precision": 0.7824346662328455
+      },
+      "control": {
+        "task": "phoneme",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "b46be7347122d7f11a0ea95f91501faffa955a8dcf8e2e8736b811f8966f1022",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "11a2a109726255b80c0825ae3887d3d751b6a6fd514dac4af800b875edd6ac0a",
+        "artifact_sha256": "8348116fdd3f24be6e61de212cf0a13156e2ee491cd8fb7f9521ec13c7982d51",
+        "score": 0.9240144230769232,
+        "average_precision": 0.8218098043912904
+      },
+      "calibration": {
+        "kind": "empirical-percentile"
+      },
+      "paired_gain_interval": [
+        -0.024699246763735024,
+        -0.012378579466887805
+      ]
+    },
+    {
+      "task": "madelon",
+      "family": "synthetic-feature-selection",
+      "seed": 71,
+      "policy_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+      "split": "iid",
+      "labels": [
+        "1",
+        "2"
+      ],
+      "held_units": 650,
+      "partitions": {
+        "fit": {
+          "rows": 1300,
+          "indices_sha256": "dc5be44ddcd4c32bba04b24b4552fc765b45b47275d5b30b512114dff24dd065"
+        },
+        "calibration": {
+          "rows": 650,
+          "indices_sha256": "db2d562df3955271cb1f4ca07c172b5d62a1601e5aad3ce00cda557d46165439"
+        },
+        "held": {
+          "rows": 650,
+          "indices_sha256": "e0fdb3ea70114a6f15f6a604eb4d57c20d8b008bf7c36ae5e7736b1c403950b8"
+        }
+      },
+      "candidate": {
+        "task": "madelon",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "b939ebb4c4081db398db0bfbd054bca3452769aa0eb6383806ca790e3375d831",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "8187b7d6a1edca3547f83433226922081b96d9f9e04540aec3c19b6c0f943483",
+        "artifact_sha256": "309ad73a796d182e2e9ef59f20c45dd6168fbd2c55b55fece2e93a00ed667718",
+        "score": 0.7454627218934912,
+        "average_precision": 0.724733380932121
+      },
+      "control": {
+        "task": "madelon",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "b939ebb4c4081db398db0bfbd054bca3452769aa0eb6383806ca790e3375d831",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "d412f182191e5a0d5c344ac58372283beb47cb800b646c9af7f30404f740f35f",
+        "artifact_sha256": "efcdb162edc58481eba05cb99cbec231ceff336f98879018cfd113523a0ef318",
+        "score": 0.7482414201183432,
+        "average_precision": 0.7206090503311009
+      },
+      "calibration": {
+        "kind": "empirical-percentile"
+      },
+      "paired_gain_interval": [
+        -0.008588120967553407,
+        0.004875056607238307
+      ]
+    },
+    {
+      "task": "madelon",
+      "family": "synthetic-feature-selection",
+      "seed": 283,
+      "policy_sha256": "07b0f630aa88143e06eb88a912b327183e3fa41f21279e431e62d93c5a14f81b",
+      "split": "iid",
+      "labels": [
+        "1",
+        "2"
+      ],
+      "held_units": 650,
+      "partitions": {
+        "fit": {
+          "rows": 1300,
+          "indices_sha256": "4b3dc3c4d0db8f8e47bc53ab3af991dd8909c43aa9eb543d14aac161f4ad7524"
+        },
+        "calibration": {
+          "rows": 650,
+          "indices_sha256": "ee4906e08967ccf4745ac3b0f864f64b6bbb3fd39a7c2314da0809f332cd70de"
+        },
+        "held": {
+          "rows": 650,
+          "indices_sha256": "c07b2cacf329216ed8b3dd0e767e31fd168059790cd7f5d12074d7d5969d8dc0"
+        }
+      },
+      "candidate": {
+        "task": "madelon",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "b189cacb24a21208c627a392945c81db27ec02c3785ef6a7207edbbebb859b6c",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "962742787279fc006fb5448f583322ca61f8893022e5e2d02d108346c073614c",
+        "artifact_sha256": "9bb874de48d67d8825ab0580689207933d3e65b3a3d46274df7157861bc96f30",
+        "score": 0.7277207100591716,
+        "average_precision": 0.7298494063979444
+      },
+      "control": {
+        "task": "madelon",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "evidence": "independent_source_holdout",
+        "test_population_sha256": "b189cacb24a21208c627a392945c81db27ec02c3785ef6a7207edbbebb859b6c",
+        "evaluator_sha256": "14f4c8efa71c3bd6996aa5eeb275f3f940b2c1754605bc0098258063ec0668a6",
+        "prediction_sha256": "c8df463861aba2fa6038d57080f5d1daa4bbcba2c0132eae4e3e8ea65ed4bb3d",
+        "artifact_sha256": "8cc3018185622da3adcc05dbec857f0d9453271062bb187f06f79b79d04a3e52",
+        "score": 0.7270437869822486,
+        "average_precision": 0.7296272281936595
+      },
+      "calibration": {
+        "kind": "empirical-percentile"
+      },
+      "paired_gain_interval": [
+        -0.00540964238367915,
+        0.00593117822328949
+      ]
+    }
+  ],
+  "promotion": {
+    "promote": false,
+    "checks": {
+      "complete": true,
+      "independent_wins": false,
+      "no_credible_regression": false
+    },
+    "winning_families": [],
+    "regressing_families": [
+      "email-content",
+      "speech-acoustics"
+    ],
+    "missing": []
+  }
+}

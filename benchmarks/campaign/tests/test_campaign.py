@@ -1,9 +1,12 @@
 """Regression checks for campaign boundaries and provenance."""
 
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
@@ -12,10 +15,12 @@ import pandas as pd
 from ml_system.campaign.arc import grid, solve
 from ml_system.campaign.assessment import promote, rank_evidence
 from ml_system.campaign.blind import audit_events, validate_brief
+from ml_system.campaign.blend_transfer import choose_weight, percentile
 from ml_system.campaign.catalog import freeze
+from ml_system.campaign.harvest import Throttled, collect
 from ml_system.campaign.orbit import clear_sun, predict_position
 from ml_system.campaign.target_encoding import add_target_stats
-from ml_system.campaign.techniques import extract
+from ml_system.campaign.techniques import create_index, extract, search
 
 
 class CatalogueTests(unittest.TestCase):
@@ -54,6 +59,85 @@ class SourceTests(unittest.TestCase):
             _, records, _ = extract(path)
         self.assertEqual(records[0]["cell"], 1)
         self.assertEqual(records[0]["line"], 2)
+
+    def test_partial_harvest_resumes_and_preserves_input_reference(self):
+        class FakeSource:
+            requests = 0
+
+            def __init__(self, fail_on=()):
+                self.fail_on = set(fail_on)
+                self.listed = []
+
+            def list(self, slug, size):
+                self.requests += 1
+                self.listed.append(slug)
+                if slug in self.fail_on:
+                    raise Throttled("Provider returned HTTP 429")
+                return [SimpleNamespace(ref=f"{slug}/pipeline")]
+
+            def get(self, ref):
+                self.requests += 1
+                slug = ref.split("/")[0]
+                return SimpleNamespace(
+                    metadata=SimpleNamespace(
+                        ref=ref, is_private=False, language="python", competition_data_sources=[slug],
+                        kernel_data_sources=["owner/input/4"], current_version_number=3, total_votes=4, id=1,
+                    ),
+                    blob=SimpleNamespace(kernel_type="script", source="from scipy.stats import rankdata\nrankdata(p)"),
+                )
+
+        registration = {"competition_count": 2, "contests": [{"slug": slug} for slug in ("first", "second")]}
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            stopped = collect(registration, directory, FakeSource(("second",)), 2, 1)
+            self.assertEqual(stopped["statuses"], {"covered": 1, "retryable": 1})
+            retry = FakeSource()
+            resumed = collect(registration, directory, retry, 2, 1)
+            self.assertEqual(retry.listed, ["second"])
+            self.assertEqual(resumed["sources"], 2)
+            dbfile = directory / "index.sqlite"
+            summary = create_index(directory / "sources.json", directory / "code-cache", dbfile)
+            self.assertEqual(summary["counts"]["declared_notebook_inputs"], 2)
+            with sqlite3.connect(dbfile) as db:
+                self.assertEqual(db.execute("select distinct version from notebook_metadata").fetchall(), [(3,)])
+                self.assertEqual(db.execute("select distinct input_ref from declared_input").fetchall(),
+                                 [("owner/input/4",)])
+
+    def test_same_contest_preserves_unranked_authors_separately(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory = Path(root)
+            manifests = []
+            for idx, owner in enumerate(("author-one", "author-two")):
+                raw = f"from scipy.stats import rankdata\nrankdata(p{idx})".encode()
+                checksum = sha256(raw).hexdigest()
+                (directory / f"{owner}.py").write_bytes(raw)
+                receipt = {"provider": "kaggle", "contest": "same-contest", "rank": None,
+                           "repository": f"{owner}/pipeline", "commit": checksum, "sha256": checksum,
+                           "path": "pipeline.py", "local": f"{owner}.py", "source_type": "kaggle-notebook"}
+                manifest = directory / f"{owner}.json"
+                manifest.write_text(json.dumps([receipt]))
+                manifests.append((manifest, directory))
+            dbfile = directory / "index.sqlite"
+            create_index(*manifests[0], dbfile, additional=manifests[1:])
+            with sqlite3.connect(dbfile) as db:
+                self.assertEqual(len(search(db, technique="rank-transform", contest="same-contest")), 2)
+                self.assertEqual(search(db, technique="rank-transform", rank_from=1, rank_to=10), [])
+
+
+class TransferTests(unittest.TestCase):
+    def test_percentile_uses_fit_distribution_and_midpoints_for_ties(self):
+        reference = np.array([3.0, 3.0, 5.0, 7.0])
+        evaluation = np.array([0.0, 3.0, 5.0, 6.0, 8.0])
+        expected = np.array([0.0, .25, .625, .75, 1.0])
+        np.testing.assert_array_equal(percentile(reference, evaluation), expected)
+        np.testing.assert_array_equal(percentile(reference, evaluation[:2]), expected[:2])
+
+    def test_blend_weight_keeps_fixed_default_on_calibration_tie(self):
+        prediction = np.array([.2, .4, .6, .8])
+        target = np.array([0, 0, 1, 1])
+        weights = [.75, .5, .25]
+        self.assertEqual(choose_weight((prediction, prediction), target, weights, .005)[0], .75)
+        self.assertEqual(choose_weight((1 - prediction, prediction), target, weights, .005)[0], .25)
 
 
 class BlindTests(unittest.TestCase):

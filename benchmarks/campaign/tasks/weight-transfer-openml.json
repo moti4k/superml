@@ -1,0 +1,50 @@
+{
+  "technique": "calibration-blend-weights",
+  "metric": "roc_auc",
+  "seeds": [71, 283],
+  "minimum_positive_families": 2,
+  "bootstrap_trials": 300,
+  "development_families": ["kaggle-fraud-synthetic", "email-content", "speech-acoustics", "synthetic-feature-selection"],
+  "weight_grid": [0.75, 0.5, 0.25],
+  "minimum_calibration_gain": 0.005,
+  "sources": [
+    {
+      "id": 31,
+      "name": "credit-g",
+      "version": 1,
+      "url": "https://www.openml.org/data/v1/download/31",
+      "source": "https://www.openml.org/d/31",
+      "target": "class",
+      "sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+      "bytes": 162291,
+      "family": "credit-outcomes"
+    },
+    {
+      "id": 50,
+      "name": "tic-tac-toe",
+      "version": 1,
+      "url": "https://www.openml.org/data/v1/download/50",
+      "source": "https://www.openml.org/d/50",
+      "target": "Class",
+      "sha256": "09cb4ceb7d410dc7663a5ae8a4d9da6d82270468bdfa5d73a4161204cbb90133",
+      "bytes": 29762,
+      "family": "board-state"
+    },
+    {
+      "id": 1462,
+      "name": "banknote-authentication",
+      "version": 1,
+      "url": "https://www.openml.org/data/v1/download/1586223",
+      "source": "https://www.openml.org/d/1462",
+      "target": "Class",
+      "sha256": "ba23e986caffafbdce29c651278bb0455cdae5c2274e86afe4716c47a4fb278d",
+      "bytes": 46233,
+      "family": "image-derived-features"
+    }
+  ],
+  "variants": {
+    "control": "fixed 75% LightGBM and 25% logistic regression",
+    "candidate": "same probabilities, weight from 25%, 50%, 75% LightGBM by held-calibration AUC"
+  },
+  "models": ["native LightGBM (31 leaves, 300 rounds)", "regularized one-hot logistic regression"]
+}

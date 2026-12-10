@@ -1,0 +1,344 @@
+[
+  {
+    "provider": "drivendata",
+    "contest": "aiai-challenge",
+    "repository": "drivendataorg/aiai-challenge",
+    "commit": "15d7b871fb55156446c6ce4bf83c4183222aad41",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/aiai-challenge/tree/15d7b871fb55156446c6ce4bf83c4183222aad41",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "americas-next-top-statistical-model",
+    "repository": "drivendataorg/americas-next-top-statistical-model",
+    "commit": "f734f9506cbf0635c308e508735367c586338db1",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/americas-next-top-statistical-model/tree/f734f9506cbf0635c308e508735367c586338db1",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "clog-loss-alzheimers-research",
+    "repository": "drivendataorg/clog-loss-alzheimers-research",
+    "commit": "58a69fc2168fbbe8076856720312985e7715d904",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/clog-loss-alzheimers-research/tree/58a69fc2168fbbe8076856720312985e7715d904",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "cloud-cover",
+    "repository": "drivendataorg/cloud-cover",
+    "commit": "f08d3cc3632cbc21336c2c02255583f0a5027a90",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/cloud-cover/tree/f08d3cc3632cbc21336c2c02255583f0a5027a90",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "countable-care",
+    "repository": "drivendataorg/countable-care",
+    "commit": "516deb8c406b5f0efc3d5545b0c6cc6089368e02",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/countable-care/tree/516deb8c406b5f0efc3d5545b0c6cc6089368e02",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "dat-parkinsons",
+    "repository": "drivendataorg/dat-parkinsons",
+    "commit": "a9d22ff1a17b188db97a78ae3ae254960232941e",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/dat-parkinsons/tree/a9d22ff1a17b188db97a78ae3ae254960232941e",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "deep-chimpact-winners",
+    "repository": "drivendataorg/deep-chimpact-winners",
+    "commit": "7c3bf206aca9e53921102b14224f495a146d9347",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/deep-chimpact-winners/tree/7c3bf206aca9e53921102b14224f495a146d9347",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "from-fog-nets-to-neural-nets",
+    "repository": "drivendata/from-fog-nets-to-neural-nets",
+    "commit": "8d9faaf38098b81c4f3db2d6c6a37e5d36b2b233",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendata/from-fog-nets-to-neural-nets/tree/8d9faaf38098b81c4f3db2d6c6a37e5d36b2b233",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "goodnight-moon",
+    "repository": "drivendataorg/goodnight-moon",
+    "commit": "243507b17f72b497f09c84771e6cfd4ae0f69508",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/goodnight-moon/tree/243507b17f72b497f09c84771e6cfd4ae0f69508",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "hakuna-madata",
+    "repository": "drivendataorg/hakuna-madata",
+    "commit": "89954784d7cb9738b87e1fa268b36c84d37cc07a",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/hakuna-madata/tree/89954784d7cb9738b87e1fa268b36c84d37cc07a",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "hateful-memes",
+    "repository": "drivendataorg/hateful-memes",
+    "commit": "0cc41becf86a83e8b0e9df34886e1bb506f9762b",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/hateful-memes/tree/0cc41becf86a83e8b0e9df34886e1bb506f9762b",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "image-similarity-challenge",
+    "repository": "drivendataorg/image-similarity-challenge",
+    "commit": "f135be1913623201add657c59642ec829d159272",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/image-similarity-challenge/tree/f135be1913623201add657c59642ec829d159272",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "keeping-it-fresh",
+    "repository": "drivendataorg/keeping-it-fresh",
+    "commit": "f40a23d4b35c26972080790d584702a7b7e70f35",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/keeping-it-fresh/tree/f40a23d4b35c26972080790d584702a7b7e70f35",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "mars-spectrometry",
+    "repository": "drivendataorg/mars-spectrometry",
+    "commit": "979a571614d83f48ed8fdad3f704c50ef0e4779e",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/mars-spectrometry/tree/979a571614d83f48ed8fdad3f704c50ef0e4779e",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "mars-spectrometry-gcms",
+    "repository": "drivendataorg/mars-spectrometry-gcms",
+    "commit": "ed681b7aac89315d2330affa2ce110180d091e04",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/mars-spectrometry-gcms/tree/ed681b7aac89315d2330affa2ce110180d091e04",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "naive-bees-classifier",
+    "repository": "drivendataorg/naive-bees-classifier",
+    "commit": "16d1ffd344d11753c2d547cd7e86f31b66782a4c",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/naive-bees-classifier/tree/16d1ffd344d11753c2d547cd7e86f31b66782a4c",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "nasa-airport-pushback",
+    "repository": "drivendataorg/nasa-airport-pushback",
+    "commit": "09f2f5d2940dd6b63b93115a0e9fb9e8a964c700",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/nasa-airport-pushback/tree/09f2f5d2940dd6b63b93115a0e9fb9e8a964c700",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "open-ai-caribbean",
+    "repository": "drivendataorg/open-ai-caribbean",
+    "commit": "5ef540d3bb694224188e10a8a34b31dc444d6c71",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/open-ai-caribbean/tree/5ef540d3bb694224188e10a8a34b31dc444d6c71",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "overhead-geopose-challenge",
+    "repository": "drivendataorg/overhead-geopose-challenge",
+    "commit": "3ec4abc256fc32c9e9d022aa5cc1478000a6aaae",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/overhead-geopose-challenge/tree/3ec4abc256fc32c9e9d022aa5cc1478000a6aaae",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "pale-blue-dot",
+    "repository": "drivendataorg/pale-blue-dot",
+    "commit": "8d8be2aafe7877bdcaeecfb15d475ba31c9bf940",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/pale-blue-dot/tree/8d8be2aafe7877bdcaeecfb15d475ba31c9bf940",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "pose-bowl-spacecraft-challenge",
+    "repository": "drivendataorg/pose-bowl-spacecraft-challenge",
+    "commit": "77794e420b9a0dd1170050f18753370de82e92ae",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/pose-bowl-spacecraft-challenge/tree/77794e420b9a0dd1170050f18753370de82e92ae",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "pover-t-tests",
+    "repository": "drivendataorg/pover-t-tests",
+    "commit": "c54921fdfcf145492f38a37715d880a700a01155",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/pover-t-tests/tree/c54921fdfcf145492f38a37715d880a700a01155",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "power-laws-anomalies",
+    "repository": "drivendataorg/power-laws-anomalies",
+    "commit": "50bd9308b1dff0ab636a07a5b9c94669e6a3da14",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/power-laws-anomalies/tree/50bd9308b1dff0ab636a07a5b9c94669e6a3da14",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "power-laws-optimization",
+    "repository": "drivendataorg/power-laws-optimization",
+    "commit": "4c4d5366e223bb6d869a5320a2048514648e465b",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/power-laws-optimization/tree/4c4d5366e223bb6d869a5320a2048514648e465b",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "prepare-adrd",
+    "repository": "drivendataorg/prepare-adrd",
+    "commit": "bce5ec50c231c92096bebd2c67c7ee6724dc31bc",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/prepare-adrd/tree/bce5ec50c231c92096bebd2c67c7ee6724dc31bc",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "pri-matrix-factorization",
+    "repository": "drivendataorg/pri-matrix-factorization",
+    "commit": "568b88e56a00de65ff83c8c2afc9fc70773ec201",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/pri-matrix-factorization/tree/568b88e56a00de65ff83c8c2afc9fc70773ec201",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "random-walk-of-the-penguins",
+    "repository": "drivendataorg/random-walk-of-the-penguins",
+    "commit": "caa702e51a93a7162bbc1f8906290cc3b2e580b9",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/random-walk-of-the-penguins/tree/caa702e51a93a7162bbc1f8906290cc3b2e580b9",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "rinse-over-run",
+    "repository": "drivendataorg/rinse-over-run",
+    "commit": "853c18c20700279482ddcfaadcad818c814f34c8",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/rinse-over-run/tree/853c18c20700279482ddcfaadcad818c814f34c8",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "senior-data-science",
+    "repository": "drivendata/senior-data-science",
+    "commit": "a7da7ea33c33f311d6cee681e16fe29b324f7a9f",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendata/senior-data-science/tree/a7da7ea33c33f311d6cee681e16fe29b324f7a9f",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "snomed-ct-entity-linking",
+    "repository": "drivendataorg/snomed-ct-entity-linking",
+    "commit": "12416be7c7b93fc5642207ff07211dc985715219",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/snomed-ct-entity-linking/tree/12416be7c7b93fc5642207ff07211dc985715219",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "tick-tick-bloom",
+    "repository": "drivendataorg/tick-tick-bloom",
+    "commit": "c59c9ab9e3d376bfd24a2b85e821776100d46230",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/tick-tick-bloom/tree/c59c9ab9e3d376bfd24a2b85e821776100d46230",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "tissuenet-cervical-biopsies",
+    "repository": "drivendataorg/tissuenet-cervical-biopsies",
+    "commit": "265040a020e90b2d34833486d3ccdce0048e7b00",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/tissuenet-cervical-biopsies/tree/265040a020e90b2d34833486d3ccdce0048e7b00",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "trace-the-ace",
+    "repository": "drivendataorg/trace-the-ace",
+    "commit": "140b34e02122fb6789299637af80556b75777c2d",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/trace-the-ace/tree/140b34e02122fb6789299637af80556b75777c2d",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "video-similarity-challenge",
+    "repository": "drivendataorg/video-similarity-challenge",
+    "commit": "64d9c222829970d6d07f0ada07bb41ac4b239660",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/video-similarity-challenge/tree/64d9c222829970d6d07f0ada07bb41ac4b239660",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "visiomel-melanoma",
+    "repository": "drivendataorg/visiomel-melanoma",
+    "commit": "c0095a88b361c47c248300d0b1fda66f20f2d61a",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/visiomel-melanoma/tree/c0095a88b361c47c248300d0b1fda66f20f2d61a",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "wheres-whale-do",
+    "repository": "drivendataorg/wheres-whale-do",
+    "commit": "07cbf18129f5dbe951d823c25d72651ed7eba4a7",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/wheres-whale-do/tree/07cbf18129f5dbe951d823c25d72651ed7eba4a7",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "wind-dependent-variables",
+    "repository": "drivendataorg/wind-dependent-variables",
+    "commit": "f111dcbd0023678caa80db877e6feec1630eb4ce",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/wind-dependent-variables/tree/f111dcbd0023678caa80db877e6feec1630eb4ce",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "youth-mental-health",
+    "repository": "drivendataorg/youth-mental-health",
+    "commit": "2f3236a0b0079336bd8fac68af12d297cce206f3",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/youth-mental-health/tree/2f3236a0b0079336bd8fac68af12d297cce206f3",
+    "archive_source": "https://github.com/drivendataorg/competition-winners/tree/3a5dc2ed256111c632d8534f6d0b272b2699de5d"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "sources": 533,
+    "code_observations": 1701,
+    "contests": 167,
+    "ranked_entries": 144,
+    "distinct_techniques": 47,
+    "declared_notebook_inputs": 12
+  },
+  "providers": {
+    "drivendata": {
+      "sources": 351,
+      "contests": 49
+    },
+    "kaggle": {
+      "sources": 182,
+      "contests": 118
+    }
+  },
+  "observation_stages": {
+    "architecture": 119,
+    "ensemble": 6,
+    "features": 796,
+    "model": 276,
+    "postprocessing": 88,
+    "preprocessing": 207,
+    "training": 63,
+    "validation": 146
+  },
+  "attributed_rank_counts": {
+    "1": 46,
+    "2": 41,
+    "3": 40,
+    "4": 9,
+    "5": 3,
+    "6": 1,
+    "7": 1,
+    "8": 2,
+    "10": 1
+  },
+  "parse_issue_types": {
+    "parse_error": 26,
+    "ValueError": 2
+  },
+  "kaggle_harvest": {
+    "statuses": {
+      "covered": 108,
+      "no_eligible_source": 4,
+      "no_notebooks": 11
+    },
+    "planned_contests": 3271,
+    "sources": 108,
+    "requests": 246,
+    "final_status": "batch_finished",
+    "provider_status": null,
+    "registration_sha256": "0d4f9deacbceb717b2c4ae0819c4e43a3553a7c6dad4b4e6b62e3d6c23ddaf40",
+    "initial_stop": "HTTP 429",
+    "resumed_interval_seconds": 3,
+    "one_snapshot_per_contest": true
+  },
+  "drivendata_fetch": {
+    "files": 206,
+    "failures": []
+  },
+  "codabench_catalogue": {
+    "source": "https://www.codabench.org/api/competitions/public/",
+    "retrieved_at": "2026-12-10T10:09:46.099824+00:00",
+    "by_category": {
+      "benchmark": 22,
+      "competition": 1632
+    },
+    "count": 1654,
+    "records_sha256": "131670db2c991b61d5ba1367bd9d23b79ebcd956005b28d5c1899f58fa46bf7a"
+  }
+}

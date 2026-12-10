@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import sqlite3
 
+from .assessment import promote
 from .techniques import search
 from ml_system.archive import search as archive_search
 
@@ -43,13 +44,19 @@ CARDS = (
     ("probability-calibration", "postprocessing", ("calibration-required",),
      "Fit calibration on out-of-fold predictions and compare calibration error and ranking.",
      "Calibration has declared business value and a distinct held sample."),
+    ("rank-transform", "postprocessing", ("auc-ranking-metric", "paired-component-predictions"),
+     "Compare equal score blending with equal percentile blending on the exact same component predictions.",
+     "Calibrate percentile maps inside fit, then use a held population scored by ROC AUC."),
+    ("calibration-blend-weights", "ensemble", ("auc-ranking-metric", "paired-component-predictions"),
+     "Compare a fixed blend with a small weight grid selected on a separate calibration fold.",
+     "Ensure both component predictions and all calibration labels are disjoint from the held rows."),
     ("stacking", "ensemble", ("paired-component-predictions",),
      "Compare equal weights against a constrained OOF fit with matching fold membership.",
      "Components add stable signal on the same held units and satisfy serving cost."),
 )
 
 
-def recommend(traits, provider, contest, code_index=None, archive_index=None):
+def recommend(traits, provider, contest, code_index=None, archive_index=None, transfer_reports=()):
     """Return mechanism cards and historical evidence, excluding the destination task."""
     profiles = set(traits)
     case = f"{provider}/{contest}"
@@ -63,10 +70,18 @@ def recommend(traits, provider, contest, code_index=None, archive_index=None):
             holds = search(code, technique=mechanism, exclude=(case,), limit=4) if code else []
             leads = archive_search(archive, None, None, None, mechanism,
                                    (contest,) if provider == "kaggle" else (), 4) if archive else []
+            outcomes = [{
+                "scope": report["recipe_scope"], "registration_sha256": report["registration_sha256"],
+                "decision": promote(report["policy"], report["trials"]),
+            } for report in transfer_reports if report["technique"] == mechanism]
+            prior_failure = bool(outcomes) and all(
+                item["decision"]["checks"]["complete"] and not item["decision"]["promote"] for item in outcomes
+            )
             result.append({"technique": mechanism, "stage": stage, "required_traits": required,
                            "prerequisite": prerequisite, "matched_test": test,
                            "observed_code": holds, "archive_leads": leads,
-                           "status": "prospective_hypothesis"})
+                           "measured_recipe_outcomes": outcomes,
+                           "status": "prior_recipes_failed_transfer" if prior_failure else "prospective_hypothesis"})
     finally:
         if code:
             code.close()
@@ -80,13 +95,15 @@ def main():
     parser.add_argument("profile", type=Path)
     parser.add_argument("--code-index", type=Path)
     parser.add_argument("--archive-index", type=Path)
+    parser.add_argument("--transfer-report", type=Path, action="append", default=[])
     args = parser.parse_args()
     for path in (args.code_index, args.archive_index):
         if path is not None and not path.is_file():
             parser.error(f"Index is missing: {path}")
     profile = json.loads(args.profile.read_text())
     output = recommend(profile["traits"], profile["provider"], profile["contest"],
-                       args.code_index, args.archive_index)
+                       args.code_index, args.archive_index,
+                       [json.loads(path.read_text()) for path in args.transfer_report])
     print(json.dumps(output, indent=2, ensure_ascii=False))
 
 

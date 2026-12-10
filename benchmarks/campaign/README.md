@@ -13,11 +13,31 @@ python -m ml_system.campaign.collect_sources benchmarks/campaign/source-reposito
   code-cache source-receipts.json
 python -m ml_system.campaign.techniques build source-receipts.json code-cache techniques.sqlite3
 python -m ml_system.campaign.techniques search techniques.sqlite3 --stage validation
+python -m ml_system.campaign.techniques search techniques.sqlite3 --stage validation --rank-from 2 --rank-to 10
 ```
 
 The pinned [historical repositories](source-repositories.json), [recent repositories](source-repositories-recent.json) and [public notebooks](notebook-sources-20261210.json) contain author code from several placements and platforms. The collector checks GitHub blob digests, and notebook snapshots record the digest of the downloaded source. Source execution is outside the collector's scope. Temporary cache files stay outside Git. Repository and notebook licenses remain with their sources.
 
 The parser recognizes Python calls, captures relevant parameters, and anchors them to a file line or notebook cell. Generic receiver calls such as `df.merge` remain heuristic. A source may be incomplete, and conditional branches may be unused. Compare actual implementations and keep stage-specific claims at the appropriate evidence level. For a transfer experiment, use a small observable assumption, a matching control and a preregistered rejection condition. [Code coverage](code-coverage-20261210.json)
+
+### Expand coverage across platforms
+
+The Kaggle notebook collector rotates through year and competition category. Each collection pass uses a persistent ledger, stops on HTTP 429 or access errors, and can continue with the same registration after the provider's limit clears. Notebook votes affect discovery order. Rank filters apply only to receipts with attributed placements. The notebook input query reports dependencies declared in metadata, including a version suffix when supplied. Voting order and dependency metadata provide no evidence that a code snapshot produced a final score.
+
+```bash
+python -m ml_system.campaign.harvest plan catalog.sqlite3 harvest-plan.json \
+  --as-of 2026-12-10T12:00:00+03:00
+python -m ml_system.campaign.harvest run harvest-plan.json harvest --limit 60 --interval 3
+python -m ml_system.campaign.discovery codabench codabench-catalogue.json
+python -m ml_system.campaign.collect_sources benchmarks/campaign/source-repositories-drivendata-20261210.json \
+  drivendata-cache drivendata-receipts.json --max-files-per-entry 2
+python -m ml_system.campaign.techniques build source-receipts.json code-cache expanded.sqlite3 \
+  --additional harvest/sources.json harvest/code-cache \
+  --additional drivendata-receipts.json drivendata-cache
+python -m ml_system.campaign.techniques inputs expanded.sqlite3 owner/notebook
+```
+
+Kaggle harvesting uses the locally authenticated official Python SDK. The experiment ran with `kaggle==2.2.5`. The [DrivenData registration](source-repositories-drivendata-20261210.json) pins archive submodules to their recorded commits. Rows from the [Codabench public API](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/) carry public metadata and participant counts. They enter discovery without an inferred final rank, task score or claim that code was reviewed.
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
@@ -25,6 +45,17 @@ Use the transfer command to query prior evidence based on the input contract. It
 python -m ml_system.campaign.transfer benchmarks/campaign/tasks/s6e11-traits.json \
   --code-index techniques.sqlite3 --archive-index /path/to/index.sqlite3
 ```
+
+For binary ROC AUC with paired component predictions, the task profile can declare `auc-ranking-metric` and `paired-component-predictions`. Pass saved `--transfer-report` files to surface independent confirmation outcomes alongside code examples. The report's promotion decision is recomputed from per-trial receipts. A failed transfer applies to the recorded recipe scope.
+
+```bash
+python -m ml_system.campaign.blend_transfer benchmarks/campaign/tasks/rank-transfer-openml.json \
+  /path/to/openml-arff rank-transfer.json
+python -m ml_system.campaign.blend_transfer benchmarks/campaign/tasks/weight-transfer-openml.json \
+  /path/to/openml-arff weight-transfer.json
+```
+
+Save each ARFF from its registered URL as `<id>.arff` in the input directory. Both runners verify dataset bytes and hold out exact feature duplicates as groups where present. Models share the same fit rows and predictions across the two arms. The calibration partition alone supplies percentile maps or the weight choice. The report records both seeds, paired intervals and prediction digests.
 
 ## Plan first, analyze competitors after the freeze
 

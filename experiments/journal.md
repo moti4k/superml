@@ -159,3 +159,35 @@ The technical correction removed reserved names and cabin IDs from model-routing
 **C07 completed**: preserved the mixed closure freeze and created the newer submission-deadline-only cohort, which replaced four tasks. The corrected cohort reuses six initial plans and adds four new isolated plans. All ten plan-to-task hashes are published.
 
 **C08 completed**: shape and color operators fit two more observed development queries than direct geometry but solved zero open evaluation queries. Record failed transfer. The next solver hypothesis requires object interactions or richer synthesis and an evaluation split insulated from choices informed by this run.
+
+## 2026-12-10 — C09: stratified code corpus expansion
+
+**Status**: PLANNED
+
+**Hypothesis**: Broad coverage by year and contest category provides technique leads that the current featured-winner-heavy corpus misses. Distinct authors and source lineage should remain visible where the competition placement of the actual code is unknown.
+
+**Protocol**: Freeze a round-robin plan from the official catalogue. Search public Python work in the official scoped API, then save at most one code snapshot per contest in the first harvest. Preserve source, hash, version, votes and parent references. Use bounded pacing and stop on provider or access errors. Respect a resumed ledger and never promote votes or a public code score to a final placement. Evaluate code observation counts separately from planned or metadata-only rows.
+
+## 2026-12-10 — C10: prospective rank blending transfer
+
+**Status**: PLANNED
+
+**Hypothesis**: Averaging two model percentiles can reduce differences in output scale under an ordering metric. Test that mechanism against an equal blend of the same model probabilities. Learn the percentile transform from a labeled-source calibration partition without using its labels or the held score distribution.
+
+**Protocol**: Freeze Spambase, Phoneme and Madelon from OpenML as separate confirmation families; test seeds 71 and 283 with matched fit, calibration and evaluation rows. Use the same LightGBM and logistic predictions for both controls and the challenger. Group exact feature duplicates before splitting. Measure ROC AUC with paired resampling by held independent units, and report average precision. The policy requires a positive paired interval on both seeds in at least two families and no credible regression. No model parameters or blend weights change after this registration.
+
+**Sources**: Public Kaggle blend implementations use rank operations. The experiment adapts them to per-row inference via a fit-only empirical distribution and tests the resulting policy independently rather than inferring a gain from public notebook scores.
+
+## 2026-12-10 — C10 outcome and C11: adapt component weights
+
+**C10 completed**: No family confirmed a positive effect. The percentile blend reduced AUC on both Phoneme splits, with both paired intervals below zero. One Spambase seed also showed a regression. Both Madelon intervals crossed zero. A second execution reproduced every held prediction hash.
+
+**C11 hypothesis**: Preserve component score scales and adjust their relative contribution only when calibration AUC gives a clear reason. Match the fixed 75% LightGBM and 25% logistic blend that was selected on previous Fraud development. Choose the tree weight from 0.25, 0.5 and 0.75 only on a separate calibration partition. Keep 0.75 unless the best alternative improves AUC there by at least 0.005. Ties favor 0.75, then 0.5.
+
+**C11 protocol**: Register three previously unused OpenML families, using the same paired bootstrap gate as C10 and seeds 71 and 283. Run both models with identical configurations and fit partitions for the two arms. Confirm on held rows, allowing exact ties when calibration preserves the control. No refit or changes after viewing held AUC.
+
+**C11 completed**: The alternative changed the default weight once, improving Credit-g by 0.01440 AUC with a paired interval spanning zero. Five trials tied exactly. The promotion gate found zero confirmed families and zero credible regressions.
+
+## 2026-12-10 — C09 measured coverage
+
+The first Kaggle collection stopped at HTTP 429 after retaining 55 code snapshots. The resumed batch increased the total to 108 eligible snapshots from 123 inspected contests, with three seconds between requests. The pinned DrivenData archive added 206 fetched files and Codabench added 1,654 public metadata rows. The merged static index covers 533 parsed sources, 167 contests, 144 attributed placements and 1,701 observations. Two source receipts could not be structurally parsed; 26 individual code units were skipped. Retain the full machine-readable coverage receipt and role-specific count boundaries.

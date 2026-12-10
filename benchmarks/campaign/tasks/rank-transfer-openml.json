@@ -1,0 +1,52 @@
+{
+  "metric": "roc_auc",
+  "seeds": [
+    71,
+    283
+  ],
+  "minimum_positive_families": 2,
+  "bootstrap_trials": 300,
+  "sources": [
+    {
+      "id": 44,
+      "name": "spambase",
+      "version": 1,
+      "url": "https://openml.org/data/v1/download/44/spambase.arff",
+      "source": "https://www.openml.org/d/44",
+      "target": "class",
+      "sha256": "f0f6ccd8e8c6b1feeb09c0565ac691d7906cca5373959981512b9934ab4112a6",
+      "bytes": 706994,
+      "family": "email-content"
+    },
+    {
+      "id": 1489,
+      "name": "phoneme",
+      "version": 1,
+      "url": "https://openml.org/data/v1/download/1592281/phoneme.arff",
+      "source": "https://www.openml.org/d/1489",
+      "target": "Class",
+      "sha256": "8dcd1c5236cea66cdc4e75cb84fbb4da7a4b1e8b1fe5ad5cd3fd825a1ae4c48b",
+      "bytes": 267467,
+      "family": "speech-acoustics"
+    },
+    {
+      "id": 1485,
+      "name": "madelon",
+      "version": 1,
+      "url": "https://openml.org/data/v1/download/1590986/madelon.arff",
+      "source": "https://www.openml.org/d/1485",
+      "target": "Class",
+      "sha256": "ac33b79e8849b0e2e0417c62c50a421237b3dd522c2b344f8da3c0f72a80ad7c",
+      "bytes": 5217140,
+      "family": "synthetic-feature-selection"
+    }
+  ],
+  "variants": {
+    "control": "equal probability average",
+    "candidate": "equal average of calibration-fitted percentiles"
+  },
+  "models": [
+    "native LightGBM (31 leaves, 300 rounds)",
+    "regularized one-hot logistic regression"
+  ]
+}
