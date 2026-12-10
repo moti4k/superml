@@ -408,3 +408,9 @@ Added an opt-in logit stack with class and row alignment checks, fit-excluded fo
 Scanned 3,582 pinned source records and built partial graphs for 476 records in 414 contests. Of these, 233 files in 214 contests show a dependency between distinct methods. Independently mapped 3,506 edge endpoints to exact AST calls and verified the source digests. Both databases replayed byte-for-byte. The bundled search withholds held-contest code by scope, URL and digest.
 
 Reviewed the ranked American Express, IceCube and PlantTraits pipelines against original team reports and pinned code. The resulting index has 79 reviewed solution graphs in 22 evaluation scopes. Linked notebooks and repositories retain the identity of the citing team separately from the source attribution. Kaggle capped additional notebook requests with HTTP 429. GitHub capture remained available. [Measurements and locators](../benchmarks/campaign/reports/code-flow-c52.json)
+
+## C53 Increase graph coverage and link materialized outputs between scripts
+
+Captured source code from 332 additional contest and repository pairs. On the resulting 5,992 pinned source records, following explicit PyTorch fields and functional calls increased partial graph coverage from 606 to 721 records. The index gained 26 candidate file I/O handoffs. The SQL builds reproduced byte-for-byte, and 6,900 source locations matched exact parsed calls. A local author-text rule experiment had sparse coverage and incorrect attribution in its initial pass.
+
+Reviewed six original ranked solutions across five competitions. Two Google Universal Image Embedding pipelines shared a smaller backbone learning rate and differed in final fine-tuning. The new review queue links 104 remaining entries to cited code graphs with dependencies between distinct methods. [Coverage, run receipts and source anchors](../benchmarks/campaign/reports/code-flow-c53.json)

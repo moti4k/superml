@@ -1,0 +1,413 @@
+[
+  {
+    "case": "freesound-audio-tagging",
+    "slug": "freesound-audio-tagging",
+    "rank": 8,
+    "role": "ranked_reference",
+    "team": "SainathAdapa",
+    "rank_evidence": "https://www.kaggle.com/competitions/freesound-audio-tagging/leaderboard",
+    "nodes": [
+      {
+        "id": "trim",
+        "stage": "preprocessing",
+        "method": "audio-edge-silence-trimming",
+        "label": "Trim leading and trailing silence before computing audio features",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sainathadapa/kaggle-freesound-audio-tagging/blob/c84dffbb1064c80f38e3c66c7bc893eedad6a519/01-save-trimmed-wavs.py#L20-L33"
+      },
+      {
+        "id": "mel",
+        "stage": "features",
+        "method": "logmel-spectrogram",
+        "label": "Convert the trimmed waveform to log-mel features",
+        "requires": [
+          "trim"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sainathadapa/kaggle-freesound-audio-tagging/blob/c84dffbb1064c80f38e3c66c7bc893eedad6a519/02-compute-mel-specs.py#L25-L34"
+      },
+      {
+        "id": "summary",
+        "stage": "features",
+        "method": "audio-summary-statistics",
+        "label": "Summarize spectral and time-domain measurements per recording",
+        "requires": [
+          "trim"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/freesound-audio-tagging/discussion/64262"
+      },
+      {
+        "id": "pca",
+        "stage": "features",
+        "method": "principal-component-projection",
+        "label": "Standardize the summary vector and fit PCA on the supplied training partition",
+        "requires": [
+          "summary"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sainathadapa/kaggle-freesound-audio-tagging/blob/c84dffbb1064c80f38e3c66c7bc893eedad6a519/04-pca.py#L15-L25"
+      },
+      {
+        "id": "folds",
+        "stage": "validation",
+        "method": "stratified-cv",
+        "label": "Split recordings by label into ten stratified folds",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sainathadapa/kaggle-freesound-audio-tagging/blob/c84dffbb1064c80f38e3c66c7bc893eedad6a519/05-ten-folds.py#L8-L13"
+      },
+      {
+        "id": "mel-stage",
+        "stage": "model",
+        "method": "mobilenet-audio-backbone",
+        "label": "Train a MobileNetV2-based classifier on log-mel inputs in each fold",
+        "requires": [
+          "mel",
+          "folds"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/freesound-audio-tagging/discussion/64262"
+      },
+      {
+        "id": "fuse",
+        "stage": "training",
+        "method": "mel-checkpoint-feature-fusion",
+        "label": "Reload the fold-specific log-mel checkpoint and continue with both inputs",
+        "requires": [
+          "mel-stage",
+          "pca"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sainathadapa/kaggle-freesound-audio-tagging/blob/c84dffbb1064c80f38e3c66c7bc893eedad6a519/07-train-model-mel-and-pca.py#L65-L122"
+      },
+      {
+        "id": "average",
+        "stage": "ensemble",
+        "method": "geometric-probability-pooling",
+        "label": "Pool predictions in log space across checkpoints and sampled views",
+        "requires": [
+          "fuse"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sainathadapa/kaggle-freesound-audio-tagging/blob/c84dffbb1064c80f38e3c66c7bc893eedad6a519/08-generate-predictions.py#L102-L135"
+      }
+    ]
+  },
+  {
+    "case": "google-universal-image-embedding",
+    "slug": "google-universal-image-embedding",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "[cuilab.ai]",
+    "rank_evidence": "https://www.kaggle.com/competitions/google-universal-image-embedding/leaderboard",
+    "nodes": [
+      {
+        "id": "domains",
+        "stage": "data",
+        "method": "multidomain-training-pool",
+        "label": "Build a shared training set from several image classification domains",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359316"
+      },
+      {
+        "id": "backbone",
+        "stage": "features",
+        "method": "pretrained-image-embedding",
+        "label": "Initialize the visual encoder with released pretrained ViT weights",
+        "requires": [
+          "domains"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/louieshao/1st-place-solution-in-google-universal-image-embedding/blob/c856c824575c7deb28ce0b23e31725da943b168e/training_allexpro10k_s1.py#L312-L330"
+      },
+      {
+        "id": "projection",
+        "stage": "model",
+        "method": "additive-cosine-margin-head",
+        "label": "Project the visual representation and subtract a fixed margin from the target-class cosine logit",
+        "requires": [
+          "backbone"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/louieshao/1st-place-solution-in-google-universal-image-embedding/blob/c856c824575c7deb28ce0b23e31725da943b168e/training_allexpro10k_s1.py#L258-L309"
+      },
+      {
+        "id": "finetune",
+        "stage": "training",
+        "method": "head-first-finetuning",
+        "label": "Warm up the projection head before adapting the pretrained backbone at a smaller rate",
+        "requires": [
+          "projection"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359316"
+      },
+      {
+        "id": "target-stage",
+        "stage": "training",
+        "method": "domain-specific-final-finetuning",
+        "label": "Finish with fine-tuning on the chosen product image domain",
+        "requires": [
+          "finetune"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359316"
+      }
+    ]
+  },
+  {
+    "case": "google-universal-image-embedding",
+    "slug": "google-universal-image-embedding",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "Xiao",
+    "rank_evidence": "https://www.kaggle.com/competitions/google-universal-image-embedding/leaderboard",
+    "nodes": [
+      {
+        "id": "domains",
+        "stage": "data",
+        "method": "multidomain-training-pool",
+        "label": "Train on a collection of image domains with separate source identities",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359525"
+      },
+      {
+        "id": "backbone",
+        "stage": "features",
+        "method": "pretrained-image-embedding",
+        "label": "Load a pretrained vision backbone for the chosen image model",
+        "requires": [
+          "domains"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xl-h/guie-2nd-place-solution/blob/9274914b91bd7007b645d22f5fb5e51102cb16a8/GUIE/build_model.py#L51-L68"
+      },
+      {
+        "id": "head",
+        "stage": "model",
+        "method": "angular-margin-embedding-head",
+        "label": "Feed the compact feature neck into an angular-margin classifier",
+        "requires": [
+          "backbone"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xl-h/guie-2nd-place-solution/blob/9274914b91bd7007b645d22f5fb5e51102cb16a8/GUIE/build_model.py#L127-L146"
+      },
+      {
+        "id": "rates",
+        "stage": "training",
+        "method": "backbone-head-rate-ratio",
+        "label": "Use a smaller backbone learning rate than the new head learning rate",
+        "requires": [
+          "head"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xl-h/guie-2nd-place-solution/blob/9274914b91bd7007b645d22f5fb5e51102cb16a8/GUIE/config_clip_224.py#L53-L59"
+      },
+      {
+        "id": "export",
+        "stage": "inference",
+        "method": "compact-embedding-export",
+        "label": "Use the learned neck to export an embedding for retrieval",
+        "requires": [
+          "rates"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xl-h/guie-2nd-place-solution/blob/9274914b91bd7007b645d22f5fb5e51102cb16a8/GUIE/build_model.py#L127-L146"
+      }
+    ]
+  },
+  {
+    "case": "llm-detect-ai-generated-text",
+    "slug": "llm-detect-ai-generated-text",
+    "rank": 6,
+    "role": "ranked_reference",
+    "team": "Davide Cozzolino",
+    "rank_evidence": "https://www.kaggle.com/competitions/llm-detect-ai-generated-text/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "language-model-entropy-statistics",
+        "label": "Extract statistics of token predictive entropy from a frozen language model",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/davin11/entropy-based-text-detector/blob/c2f3d555283376ff3574ca3ac28fcbc8dec389f1/train.py#L53-L79"
+      },
+      {
+        "id": "scale",
+        "stage": "preprocessing",
+        "method": "standardization",
+        "label": "Estimate feature scaling on the human-only training set and save the scaling statistics",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/davin11/entropy-based-text-detector/blob/c2f3d555283376ff3574ca3ac28fcbc8dec389f1/train.py#L107-L113"
+      },
+      {
+        "id": "fit",
+        "stage": "model",
+        "method": "one-class-svm",
+        "label": "Fit a one-class RBF support-vector model to the standardized known class",
+        "requires": [
+          "scale"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/davin11/entropy-based-text-detector/blob/c2f3d555283376ff3574ca3ac28fcbc8dec389f1/train.py#L115-L118"
+      },
+      {
+        "id": "score",
+        "stage": "postprocessing",
+        "method": "one-class-anomaly-score",
+        "label": "Reload the feature scaling and estimator and orient its decision score toward the anomaly class",
+        "requires": [
+          "fit",
+          "scale"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/davin11/entropy-based-text-detector/blob/c2f3d555283376ff3574ca3ac28fcbc8dec389f1/predict.py#L38-L48"
+      }
+    ]
+  },
+  {
+    "case": "tensorflow-speech-recognition-challenge",
+    "slug": "tensorflow-speech-recognition-challenge",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Little Boat",
+    "rank_evidence": "https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/leaderboard",
+    "nodes": [
+      {
+        "id": "base",
+        "stage": "model",
+        "method": "multi-representation-audio-classifiers",
+        "label": "Train audio classifiers with raw, mel and MFCC representations",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/discussion/47722"
+      },
+      {
+        "id": "teacher",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Weight base classifier predictions and materialize their predicted labels",
+        "requires": [
+          "base"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xiaozhouwang/tensorflow_speech_recognition_solution/blob/408c6ced2d498f6b22cfb62764c361d405611d0f/base_average.py#L19-L43"
+      },
+      {
+        "id": "pseudolabels",
+        "stage": "training",
+        "method": "pseudo-label-training",
+        "label": "Read the predicted labels and join them to unlabeled recordings",
+        "requires": [
+          "teacher"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xiaozhouwang/tensorflow_speech_recognition_solution/blob/408c6ced2d498f6b22cfb62764c361d405611d0f/pretrain_data.py#L34-L43"
+      },
+      {
+        "id": "mix",
+        "stage": "training",
+        "method": "mixed-labeled-pseudo-label-batches",
+        "label": "Retrain with true labels and a changing subset of pseudo-labeled recordings",
+        "requires": [
+          "pseudolabels"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/discussion/47722"
+      },
+      {
+        "id": "finetune",
+        "stage": "training",
+        "method": "pseudo-label-pretrain-then-finetune",
+        "label": "Pretrain on pseudo-labeled recordings and then fine-tune on labeled training data",
+        "requires": [
+          "pseudolabels"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/discussion/47722"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-representation-ensemble",
+        "label": "Combine predictions from the resulting audio model variants",
+        "requires": [
+          "mix",
+          "finetune"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/discussion/47722"
+      }
+    ]
+  },
+  {
+    "case": "word2vec-nlp-tutorial",
+    "slug": "word2vec-nlp-tutorial",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "vgng",
+    "rank_evidence": "https://www.kaggle.com/competitions/word2vec-nlp-tutorial/leaderboard",
+    "nodes": [
+      {
+        "id": "word-ratio",
+        "stage": "features",
+        "method": "naive-bayes-logcount-ratios",
+        "label": "Convert text count features to class-conditional log-count ratios",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/vinhkhuc/kaggle-sentiment-popcorn/blob/b10a9bfd36f5b2343efa423f323912c868196bef/kaggle_run/nbsvm/nbsvm.py#L43-L66"
+      },
+      {
+        "id": "nbsvm",
+        "stage": "model",
+        "method": "nbsvm",
+        "label": "Fit a linear classifier using the reweighted lexical features",
+        "requires": [
+          "word-ratio"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/word2vec-nlp-tutorial/discussion/14966"
+      },
+      {
+        "id": "doc",
+        "stage": "model",
+        "method": "paragraph-vector-classifier",
+        "label": "Classify dense document representations learned from text",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/word2vec-nlp-tutorial/discussion/14966"
+      },
+      {
+        "id": "rnn",
+        "stage": "model",
+        "method": "gated-recurrent-text-classifier",
+        "label": "Train a word-embedding model with a gated recurrent layer",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/vinhkhuc/kaggle-sentiment-popcorn/blob/b10a9bfd36f5b2343efa423f323912c868196bef/scripts/passage_nn.py#L31-L46"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Combine score arrays from the sparse, paragraph-vector and recurrent models",
+        "requires": [
+          "nbsvm",
+          "doc",
+          "rnn"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/vinhkhuc/kaggle-sentiment-popcorn/blob/b10a9bfd36f5b2343efa423f323912c868196bef/scripts/ensemble.py#L9-L39"
+      }
+    ]
+  }
+]

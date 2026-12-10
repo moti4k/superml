@@ -56,7 +56,7 @@ Kaggle harvesting uses the locally authenticated official Python SDK. The experi
 
 The call observation index contains 1,806 source files from 1,408 competitions and 6,455 code observations. Observations were found in 1,101 files from 946 competitions. The index includes 155 records with an attributed placement. The separate method audit contains 31 ranked solution graphs from eight competitions. Twenty-two graphs link to specific code. The first catalogue pass completed 3,271 of 3,271 registered Kaggle competitions. The pass requested at most one eligible public notebook per contest. [Coverage receipt](coverage-c37-20261210.json) · [Optiver source graphs](OPTIVER-SOLUTION-GRAPHS.md)
 
-The pipeline extractor inspected 3,582 source snapshots. It found 476 partial graphs across 414 contests. The reviewed index contains 79 ranked pipelines across 22 evaluation scopes. [Dependency evidence and audited examples](CODE-FLOW-GRAPHS.md)
+The pipeline extractor inspected 5,992 pinned source records. It found 721 partial graphs across 484 contests. The reviewed index contains 85 ranked pipelines across 27 evaluation scopes. [Dependency evidence and audited examples](CODE-FLOW-GRAPHS.md)
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 

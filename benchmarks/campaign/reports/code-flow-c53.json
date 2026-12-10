@@ -1,0 +1,538 @@
+{
+  "format": 1,
+  "github_wave": {
+    "qualified_pairs_remaining_from_c52": 353,
+    "attempted_pairs": 351,
+    "states": {
+      "captured": 332,
+      "no_supported_source": 15,
+      "metadata_unavailable": 4
+    },
+    "new_source_receipts": 2411,
+    "captured_contests": 136,
+    "policy": "Continue the C52 round-robin repository queue after its first 280 entries, with the same nomination and file bounds",
+    "receipt_sha256": "bad5026b4ac9da69a48cc7e8064300d49187533532c9a4a3c88e1e1fdf0f5ab9"
+  },
+  "code_flow": {
+    "sha256": "e5733da0010441b52a8f87cbf6b42e5ab00c168943e23e4c3fe930659300ff73",
+    "expanded_corpus_prior_tracer": {
+      "sources": 5992,
+      "sources_with_edges": 606,
+      "sources_with_cross_method_edges": 324,
+      "contests": 1410,
+      "contests_with_edges": 447,
+      "contests_with_cross_method_edges": 244,
+      "edges_by_relation": {
+        "declared_step_order": 762,
+        "passes_explicit_value": 665,
+        "uses_fitted_estimator": 801
+      },
+      "cross_cell_edges": 450,
+      "explicit_sources": 225,
+      "declared_sources": 170,
+      "distinct_method_pair_dependencies": 86,
+      "cited_sources": 4123,
+      "cited_sources_with_edges": 221,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 9,
+          "contests": 8,
+          "rank_slots": 8
+        },
+        {
+          "provider": "kaggle",
+          "sources": 597,
+          "contests": 439,
+          "rank_slots": 6
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 354,
+        "ValueError": 2,
+        "restricted": 15,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 4
+      }
+    },
+    "expanded_corpus_forward_tracer": {
+      "sources": 5992,
+      "sources_with_edges": 721,
+      "sources_with_cross_method_edges": 448,
+      "contests": 1410,
+      "contests_with_edges": 484,
+      "contests_with_cross_method_edges": 286,
+      "edges_by_relation": {
+        "declared_step_order": 1113,
+        "passes_explicit_value": 1529,
+        "uses_fitted_estimator": 808
+      },
+      "cross_cell_edges": 456,
+      "explicit_sources": 385,
+      "declared_sources": 203,
+      "distinct_method_pair_dependencies": 147,
+      "cited_sources": 4123,
+      "cited_sources_with_edges": 305,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 13,
+          "contests": 11,
+          "rank_slots": 10
+        },
+        {
+          "provider": "kaggle",
+          "sources": 708,
+          "contests": 473,
+          "rank_slots": 6
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 354,
+        "ValueError": 2,
+        "restricted": 15,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 4
+      },
+      "distinct_graph_source_digests": 709
+    },
+    "independent_source_location_checks": {
+      "hashes_verified": 721,
+      "call_locations_verified": 6900
+    },
+    "source_location_sample": [
+      {
+        "contest": "feedback-prize-effectiveness",
+        "url": "https://github.com/rbiswasfc/kaggle-feedback-effectiveness-3rd-place-solution/blob/47e0464dc7c78cb29f7aa3ba7b0e3c36bb8d6dfa/code/predict_ensemble.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:dropout",
+        "downstream": "architecture:lstm",
+        "upstream_site": {
+          "api": "torch.nn.Dropout.forward",
+          "cell": null,
+          "column": 24,
+          "end_column": 51,
+          "end_line": 7540,
+          "line": 7540
+        },
+        "downstream_site": {
+          "api": "torch.nn.LSTM.forward",
+          "cell": null,
+          "column": 28,
+          "end_column": 56,
+          "end_line": 7543,
+          "line": 7543
+        }
+      },
+      {
+        "contest": "google-research-identify-contrails-reduce-global-warming",
+        "url": "https://github.com/tattaka/google-research-identify-contrails-reduce-global-warming/blob/5bd0e1e180bf390b92c0693d32b290c4f84a3f76/src/exp043/decoder_utils.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:spatial-convolution",
+        "downstream": "architecture:relu",
+        "upstream_site": {
+          "api": "torch.nn.Conv2d.forward",
+          "cell": null,
+          "column": 13,
+          "end_column": 25,
+          "end_line": 269,
+          "line": 269
+        },
+        "downstream_site": {
+          "api": "torch.nn.ReLU.forward",
+          "cell": null,
+          "column": 13,
+          "end_column": 26,
+          "end_line": 271,
+          "line": 271
+        }
+      },
+      {
+        "contest": "tensorflow-speech-recognition-challenge",
+        "url": "https://github.com/tugstugi/pytorch-speech-commands/blob/36f3cd9e0d2b2d50cf4b023c9af1544fdfeeb886/models/densenet.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:relu",
+        "downstream": "architecture:spatial-convolution",
+        "upstream_site": {
+          "api": "torch.nn.ReLU.forward",
+          "cell": null,
+          "column": 14,
+          "end_column": 28,
+          "end_line": 76,
+          "line": 76
+        },
+        "downstream_site": {
+          "api": "torch.nn.Conv2d.forward",
+          "cell": null,
+          "column": 14,
+          "end_column": 29,
+          "end_line": 77,
+          "line": 77
+        }
+      },
+      {
+        "contest": "movie-recomendation-fall-2020",
+        "url": "https://www.kaggle.com/code/nmt2004/movie-fall-2020",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:layer-normalization",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "torch.nn.LayerNorm.forward",
+          "cell": 21,
+          "column": 12,
+          "end_column": 22,
+          "end_line": 44,
+          "line": 44
+        },
+        "downstream_site": {
+          "api": "torch.nn.Linear.forward",
+          "cell": 21,
+          "column": 12,
+          "end_column": 23,
+          "end_line": 46,
+          "line": 46
+        }
+      },
+      {
+        "contest": "cmi-detect-behavior-with-sensor-data",
+        "url": "https://github.com/yamato-arai/kaggle-cmi-detect-behavior-2nd-place-solution/blob/cb53f8d0cc82f33b86403ba35c5a580930475528/model.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:relu",
+        "downstream": "architecture:dropout",
+        "upstream_site": {
+          "api": "torch.nn.functional.relu",
+          "cell": null,
+          "column": 12,
+          "end_column": 66,
+          "end_line": 435,
+          "line": 435
+        },
+        "downstream_site": {
+          "api": "torch.nn.Dropout.forward",
+          "cell": null,
+          "column": 12,
+          "end_column": 25,
+          "end_line": 436,
+          "line": 436
+        }
+      },
+      {
+        "contest": "rsna-intracranial-aneurysm-detection",
+        "url": "https://github.com/pengchengshi1220/rsna2025_intracranial-aneurysm-detection/blob/1ead0ba4dc00bcd84591269995dde6a8446ca3ad/bravecowcow-2nd-place-inference-final-submission.ipynb",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:spatial-convolution",
+        "downstream": "architecture:batch-normalization",
+        "upstream_site": {
+          "api": "torch.nn.Conv2d.forward",
+          "cell": 3,
+          "column": 30,
+          "end_column": 43,
+          "end_line": 106,
+          "line": 106
+        },
+        "downstream_site": {
+          "api": "torch.nn.BatchNorm2d.forward",
+          "cell": 3,
+          "column": 21,
+          "end_column": 44,
+          "end_line": 106,
+          "line": 106
+        }
+      },
+      {
+        "contest": "lish-moa",
+        "url": "https://github.com/jxzly/3rd-kaggle-moa-2020-solution/blob/7956ac36cef73c1f6392323c799e1ec309ab43f7/shiji_solution3.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:leaky-relu",
+        "downstream": "architecture:batch-normalization",
+        "upstream_site": {
+          "api": "torch.nn.functional.leaky_relu",
+          "cell": null,
+          "column": 13,
+          "end_column": 42,
+          "end_line": 215,
+          "line": 215
+        },
+        "downstream_site": {
+          "api": "torch.nn.BatchNorm1d.forward",
+          "cell": null,
+          "column": 13,
+          "end_column": 34,
+          "end_line": 216,
+          "line": 216
+        }
+      },
+      {
+        "contest": "predict-ai-model-runtime",
+        "url": "https://www.kaggle.com/code/chenboluo/simple-prediction-for-five-datasets",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:dropout",
+        "downstream": "architecture:layer-normalization",
+        "upstream_site": {
+          "api": "torch.nn.Dropout.forward",
+          "cell": 21,
+          "column": 24,
+          "end_column": 51,
+          "end_line": 136,
+          "line": 136
+        },
+        "downstream_site": {
+          "api": "torch.nn.LayerNorm.forward",
+          "cell": 21,
+          "column": 24,
+          "end_column": 68,
+          "end_line": 137,
+          "line": 137
+        }
+      },
+      {
+        "contest": "cafa-5-protein-function-prediction",
+        "url": "https://github.com/btbpanda/cafa5-protein-function-prediction-2nd-place/blob/52dce6c471337f2820550f779a6a1bb201353b2a/nn_solution/train_models.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:layer-normalization",
+        "upstream_site": {
+          "api": "torch.nn.Linear.forward",
+          "cell": null,
+          "column": 25,
+          "end_column": 36,
+          "end_line": 539,
+          "line": 539
+        },
+        "downstream_site": {
+          "api": "torch.nn.LayerNorm.forward",
+          "cell": null,
+          "column": 16,
+          "end_column": 37,
+          "end_line": 539,
+          "line": 539
+        }
+      },
+      {
+        "contest": "feedback-prize-2021",
+        "url": "https://github.com/antmachineintelligence/feedback_1st/blob/a8d201a7d91e967f3df508434f7969ca9f59d0d6/stage2_lgb_train.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:embedding-lookup",
+        "downstream": "architecture:dropout",
+        "upstream_site": {
+          "api": "torch.nn.Embedding.forward",
+          "cell": null,
+          "column": 57,
+          "end_column": 75,
+          "end_line": 112,
+          "line": 112
+        },
+        "downstream_site": {
+          "api": "torch.nn.Dropout.forward",
+          "cell": null,
+          "column": 28,
+          "end_column": 59,
+          "end_line": 113,
+          "line": 113
+        }
+      },
+      {
+        "contest": "ml2021spring-hw2",
+        "url": "https://www.kaggle.com/code/tamakoyl/2021hw02phoneme",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:relu",
+        "downstream": "architecture:dropout",
+        "upstream_site": {
+          "api": "torch.nn.ReLU.forward",
+          "cell": 8,
+          "column": 12,
+          "end_column": 26,
+          "end_line": 24,
+          "line": 24
+        },
+        "downstream_site": {
+          "api": "torch.nn.Dropout.forward",
+          "cell": 8,
+          "column": 12,
+          "end_column": 27,
+          "end_line": 25,
+          "line": 25
+        }
+      },
+      {
+        "contest": "rsna-str-pulmonary-embolism-detection",
+        "url": "https://github.com/orkatz7/rsna-pulmonary-embolism-detection/blob/e3849d5bf0c9c3afa47738f674f0ff694688aeaf/submission.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:lstm",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "torch.nn.LSTM.forward",
+          "cell": null,
+          "column": 21,
+          "end_column": 42,
+          "end_line": 433,
+          "line": 433
+        },
+        "downstream_site": {
+          "api": "torch.nn.Linear.forward",
+          "cell": null,
+          "column": 17,
+          "end_column": 39,
+          "end_line": 442,
+          "line": 442
+        }
+      },
+      {
+        "contest": "denoising-shabby-pages",
+        "url": "https://www.kaggle.com/code/shengyou222/denoising-shabby-pages-in-ocr-pix2pix-pytorch",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:spatial-convolution",
+        "downstream": "architecture:batch-normalization",
+        "upstream_site": {
+          "api": "torch.nn.Conv2d.forward",
+          "cell": 20,
+          "column": 39,
+          "end_column": 52,
+          "end_line": 23,
+          "line": 23
+        },
+        "downstream_site": {
+          "api": "torch.nn.BatchNorm2d.forward",
+          "cell": 20,
+          "column": 25,
+          "end_column": 53,
+          "end_line": 23,
+          "line": 23
+        }
+      },
+      {
+        "contest": "llm-detect-ai-generated-text",
+        "url": "https://github.com/tailen/kaggle-detect-ai-generated-text-7th-solution/blob/642e8f762c6c3e32c22fdc0180452a6a55ec43bc/experiments/sentence_emb_nn.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:sigmoid",
+        "upstream_site": {
+          "api": "torch.nn.Linear.forward",
+          "cell": null,
+          "column": 17,
+          "end_column": 28,
+          "end_line": 70,
+          "line": 70
+        },
+        "downstream_site": {
+          "api": "torch.sigmoid",
+          "cell": null,
+          "column": 15,
+          "end_column": 36,
+          "end_line": 71,
+          "line": 71
+        }
+      },
+      {
+        "contest": "magnet-geomagnetic-field",
+        "url": "https://github.com/drivendataorg/magnet-geomagnetic-field/blob/06f99b80bd9cdd6ecea917b96d6dbb3bababbdcd/4th_Place/train.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:max-pooling",
+        "downstream": "architecture:dropout",
+        "upstream_site": {
+          "api": "torch.nn.MaxPool1d.forward",
+          "cell": null,
+          "column": 12,
+          "end_column": 28,
+          "end_line": 57,
+          "line": 57
+        },
+        "downstream_site": {
+          "api": "torch.nn.Dropout.forward",
+          "cell": null,
+          "column": 12,
+          "end_column": 27,
+          "end_line": 58,
+          "line": 58
+        }
+      },
+      {
+        "contest": "leap-atmospheric-physics-ai-climsim",
+        "url": "https://github.com/yusefan/leap-climsim-kaggle-5th/blob/19ed0e0a798f69217d6a1de1cb05188d3bf2234b/inference/low-res-aqua-mixed/inference_notebook.ipynb",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:lstm",
+        "downstream": "architecture:gru",
+        "upstream_site": {
+          "api": "torch.nn.LSTM.forward",
+          "cell": 16,
+          "column": 22,
+          "end_column": 62,
+          "end_line": 63,
+          "line": 63
+        },
+        "downstream_site": {
+          "api": "torch.nn.GRU.forward",
+          "cell": 16,
+          "column": 22,
+          "end_column": 42,
+          "end_line": 65,
+          "line": 65
+        }
+      }
+    ],
+    "sample_scope": "Static AST endpoints. Code is not executed and the sample does not estimate ranking effects."
+  },
+  "file_handoffs": {
+    "sha256": "bb02d5dc7f5e1e584113824da16c0559f4f4019b2db71d7a2c0352d84b077028",
+    "counts": {
+      "source_files": 4566,
+      "io_by_direction": {
+        "read": 941,
+        "write": 139
+      },
+      "handoffs": 26,
+      "repositories_with_handoffs": 8,
+      "contests_with_handoffs": 7,
+      "issues": {
+        "unparsed_code_units": 276,
+        "ValueError": 2,
+        "cwd_changes_discarded": 49,
+        "too_large": 1,
+        "UnicodeDecodeError": 1
+      }
+    },
+    "matching_scope": "Same provider, contest, repository revision, relative path and format. Single recognized writer. Requires a shared working directory to be a runtime handoff.",
+    "independent_source_location_checks": {
+      "unique_io_sites_verified": 45,
+      "source_hashes_verified": 20
+    }
+  },
+  "author_text_pilot": {
+    "primary_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "prototype_sha256": "9fae6eb10df08c7be10d4f4c8344b421153e13026b375e2cd6db2137b2c90308",
+    "primary_posts_scanned": 2478,
+    "draft_topics": 17,
+    "candidate_edges": 31,
+    "failure_examples": [
+      "Model names present only in a third-party notebook URL",
+      "Alternative operations listed inside parentheses",
+      "A plan described as unfinished"
+    ],
+    "outcome": "Local prototype only. Continue using author originals to confirm the reviewed pipelines."
+  },
+  "reviewed_pipeline_counts": {
+    "reviewed_ranked_solutions": 85,
+    "reviewed_ranked_contests": 27,
+    "pipeline_transitions": 340
+  },
+  "merged_graph_backlog": {
+    "batch": 1,
+    "batch_size": 50,
+    "rank_slots": 3862,
+    "contests": 641,
+    "reviewed_graphs": 85,
+    "queued": 3777,
+    "queued_with_cited_source_graphs": 143,
+    "queued_with_cross_method_graphs": 104,
+    "batches": 76,
+    "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "snapshot_sha256": "6798afb29b41f81dc8db6f57d6a213905f9f4abf21067e0be0dd4f8a8834a872"
+  },
+  "byte_exact_replay": {
+    "code_flow": true,
+    "file_handoffs": true,
+    "joined_index": true
+  }
+}

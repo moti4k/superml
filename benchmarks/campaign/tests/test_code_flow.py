@@ -87,6 +87,45 @@ class CodeFlowTests(unittest.TestCase):
             ("declared_step_order", "architecture:relu", "architecture:dropout"),
         })
 
+    def test_explicit_tensor_flow_through_module_fields_and_functional_calls(self):
+        actual = extract("""
+            import torch.nn as nn
+            import torch.nn.functional as F
+
+            class Net(nn.Module):
+                def __init__(self):
+                    self.conv = nn.Conv2d(3, 8, 3)
+                    self.norm = nn.BatchNorm2d(8)
+                    self.head = nn.Linear(8, 2)
+
+                def forward(self, sample):
+                    x = F.relu(self.norm(self.conv(sample)))
+                    y = x.reshape(-1, 8)
+                    return self.head(y)
+        """)
+        self.assertIn(("passes_explicit_value", "architecture:spatial-convolution", "architecture:batch-normalization"),
+                      actual)
+        self.assertIn(("passes_explicit_value", "architecture:batch-normalization", "architecture:relu"), actual)
+        self.assertIn(("passes_explicit_value", "architecture:relu", "architecture:affine-layer"), actual)
+
+    def test_tensor_flow_skips_fields_with_alternate_bindings(self):
+        actual = extract("""
+            from torch import nn
+
+            class Net(nn.Module):
+                def __init__(self):
+                    self.first = nn.Conv2d(3, 8, 3)
+                    self.head = nn.Linear(8, 2)
+
+                def swap_head(self):
+                    self.head = unknown_head
+
+                def forward(self, sample):
+                    x = self.first(sample)
+                    return self.head(x)
+        """)
+        self.assertEqual(actual, set())
+
     def test_splits_and_pandas_flow(self):
         actual = extract("""
             import pandas as pd

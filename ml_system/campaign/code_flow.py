@@ -21,7 +21,23 @@ TORCH_LAYERS = {
     "Linear": "affine-layer", "ReLU": "relu", "GELU": "gelu",
     "LayerNorm": "layer-normalization", "Conv2d": "spatial-convolution",
     "AdaptiveAvgPool2d": "adaptive-average-pooling", "Flatten": "flatten-tensor",
+    "Conv1d": "temporal-convolution", "Conv3d": "volumetric-convolution",
+    "LSTM": "lstm", "GRU": "gru", "MaxPool1d": "max-pooling", "MaxPool2d": "max-pooling",
+    "AvgPool1d": "average-pooling", "AvgPool2d": "average-pooling",
+    "Embedding": "embedding-lookup", "Sigmoid": "sigmoid", "Softmax": "softmax",
+    "LeakyReLU": "leaky-relu", "SiLU": "silu",
+
 }
+TORCH_FUNCTIONS = {
+    "torch.relu": "relu", "torch.nn.functional.relu": "relu",
+    "torch.nn.functional.gelu": "gelu", "torch.nn.functional.silu": "silu",
+    "torch.nn.functional.leaky_relu": "leaky-relu", "torch.sigmoid": "sigmoid",
+    "torch.softmax": "softmax", "torch.nn.functional.softmax": "softmax",
+    "torch.flatten": "flatten-tensor", "torch.nn.functional.adaptive_avg_pool2d": "adaptive-average-pooling",
+    "torch.nn.functional.max_pool2d": "max-pooling", "torch.nn.functional.avg_pool2d": "average-pooling",
+}
+TORCH_TENSOR_COPY = {"view", "reshape", "contiguous", "permute", "transpose", "unsqueeze", "squeeze"}
+TORCH_JOIN = {"torch.cat", "torch.concat", "torch.stack"}
 VALIDATORS = {"sklearn.model_selection.StratifiedKFold", "sklearn.model_selection.GroupKFold",
               "sklearn.model_selection.StratifiedGroupKFold", "sklearn.model_selection.TimeSeriesSplit",
               "sklearn.model_selection.KFold"}
@@ -92,7 +108,7 @@ class Window:
 
 
 @dataclass(frozen=True)
-class Holdout:
+class OutputTuple:
     parts: tuple[frozenset[Site], ...]
 
 
@@ -273,6 +289,22 @@ class Trace:
             self.edge("passes_explicit_value", origin, site)
         return site
 
+    def torch_call(self, node, env, api):
+        if api in TORCH_FUNCTIONS:
+            origins = self.sites(argument(node, 0, "input"), env)
+            return self.data_operation(node, api, origins, "architecture:" + TORCH_FUNCTIONS[api])
+        if api in TORCH_JOIN:
+            return self.sites(argument(node, 0, "tensors"), env, sequence=True)
+        layer = self.value(node.func, env)
+        if isinstance(layer, Instance) and layer.constructor.api.startswith("torch.nn."):
+            api = layer.constructor.api + ".forward"
+            value = self.data_operation(node, api, self.sites(argument(node, 0, "input"), env),
+                                        layer.constructor.method)
+            if layer.constructor.method in {"architecture:lstm", "architecture:gru"}:
+                return OutputTuple((value, value))
+            return value
+        return None
+
     def call(self, node, env):
         api = self.api(node.func, env)
         if api == "torch.nn.Sequential":
@@ -286,7 +318,7 @@ class Trace:
                 for origin in self.sites(item, env):
                     self.edge("passes_explicit_value", origin, site)
                 parts.extend([frozenset({site})] * 2)
-            return Holdout(tuple(parts))
+            return OutputTuple(tuple(parts))
         if api in {"sklearn.pipeline.Pipeline", "sklearn.pipeline.make_pipeline"}:
             return self.pipe(node, env, api)
         if api in LOW_LEVEL_TRAIN:
@@ -327,9 +359,14 @@ class Trace:
             return None
         if method and method[0] in TRANSFORMS | ESTIMATORS:
             return Instance(self.site(":".join(method), api, node))
+        if isinstance(node.func, (ast.Name, ast.Attribute)) and (value := self.torch_call(node, env, api)) is not None:
+            return value
         if not isinstance(node.func, ast.Attribute):
             return None
         receiver = self.value(node.func.value, env)
+        if (isinstance(receiver, frozenset) and node.func.attr in TORCH_TENSOR_COPY and receiver
+                and all(site.api.startswith("torch.") for site in receiver)):
+            return receiver
         if isinstance(receiver, Tabular):
             return self.frame_call(node, receiver, env)
         if isinstance(receiver, Window):
@@ -366,7 +403,16 @@ class Trace:
         if isinstance(node, ast.Name):
             return env.get(node.id)
         if isinstance(node, ast.Attribute):
+            if isinstance(node.value, ast.Name):
+                member = env.get(f"{node.value.id}.{node.attr}")
+                if member is not None:
+                    return member
             return self.api(node, env) or None
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult)):
+            origins = self.sites(node.left, env) | self.sites(node.right, env)
+            if origins and all(site.api.startswith("torch.") for site in origins):
+                return origins
+            return None
         if isinstance(node, ast.Subscript):
             container = node.value
             if isinstance(container, ast.Attribute) and container.attr in {"iloc", "loc"}:
@@ -380,7 +426,7 @@ class Trace:
                     if isinstance(value, Tabular):
                         return Tabular(value.sites | origins)
                     return (value if isinstance(value, frozenset) else frozenset()) | origins
-            if isinstance(value, Holdout) and isinstance(node.slice, ast.Constant):
+            if isinstance(value, OutputTuple) and isinstance(node.slice, ast.Constant):
                 offset = node.slice.value
                 if type(offset) is int and -len(value.parts) <= offset < len(value.parts):
                     return value.parts[offset]
@@ -418,7 +464,7 @@ class Trace:
                 for target in targets:
                     if isinstance(target, ast.Name):
                         env[target.id] = value
-                    elif (isinstance(target, (ast.Tuple, ast.List)) and isinstance(value, Holdout)
+                    elif (isinstance(target, (ast.Tuple, ast.List)) and isinstance(value, OutputTuple)
                           and len(target.elts) == len(value.parts)
                           and all(isinstance(item, ast.Name) for item in target.elts)):
                         for item, part in zip(target.elts, value.parts, strict=True):
@@ -450,23 +496,79 @@ class Trace:
                 if value is bound:
                     env.pop(alias)
 
+    def torch_module(self, node, env):
+        if node.decorator_list or len(node.bases) != 1 or self.api(node.bases[0], env) != "torch.nn.Module":
+            return
+        functions = {item.name: item for item in node.body if isinstance(item, ast.FunctionDef)}
+        if not {"__init__", "forward"} <= functions.keys():
+            return
+        initializer, forward = functions["__init__"], functions["forward"]
+        if initializer.decorator_list or forward.decorator_list or {"__setattr__", "__getattr__"} & functions.keys():
+            return
+        if not initializer.args.args or not forward.args.args:
+            return
+        constructor_env = self.function_env(initializer, env)
+        fields = {}
+        def attribute(attr, name):
+            return isinstance(attr, ast.Attribute) and isinstance(attr.value, ast.Name) and attr.value.id == name
+        constructor_self = initializer.args.args[0].arg
+        for item in initializer.body:
+            if isinstance(item, (ast.Break, ast.Continue, ast.Raise, ast.Return)):
+                break
+            if (isinstance(item, ast.Assign) and len(item.targets) == 1
+                    and attribute(item.targets[0], constructor_self)):
+                value = self.value(item.value, constructor_env)
+                if isinstance(value, Instance) and value.constructor.api.startswith("torch.nn."):
+                    fields[item.targets[0].attr] = value
+                    continue
+            for change in ast.walk(item):
+                if attribute(change, constructor_self) and isinstance(change.ctx, (ast.Store, ast.Del)):
+                    fields.pop(change.attr, None)
+            self.block([item], constructor_env)
+        for method in functions.values():
+            if method is initializer:
+                continue
+            arguments = method.args.args
+            if not arguments:
+                continue
+            receiver = arguments[0].arg
+            for item in ast.walk(method):
+                if attribute(item, receiver) and isinstance(item.ctx, (ast.Store, ast.Del)):
+                    fields.pop(item.attr, None)
+        if any(isinstance(item, ast.Call) and
+               ((isinstance(item.func, ast.Name) and item.func.id in {"setattr", "delattr"})
+                or (isinstance(item.func, ast.Attribute) and item.func.attr in {"add_module", "set_submodule"}))
+               for item in ast.walk(node)):
+            return
+        forward_name = forward.args.args[0].arg
+        if any(isinstance(item, ast.Name) and item.id == forward_name and isinstance(item.ctx, (ast.Store, ast.Del))
+               for item in ast.walk(forward)):
+            return
+        inner = self.function_env(forward, env)
+        inner.update({f"{forward_name}.{key}": binding for key, binding in fields.items()})
+        self.block(forward.body, inner)
+
+    @staticmethod
+    def function_env(node, env):
+        bindings = Bindings()
+        for item in node.body:
+            bindings.visit(item)
+        parameters = {arg.arg for arg in ast.walk(node.args) if isinstance(arg, ast.arg)}
+        return {name: value for name, value in env.items()
+                if isinstance(value, str) and name not in bindings.names | parameters}
+
     def nested(self, node, env):
         changes = Bindings()
         changes.visit(node)
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            bindings = Bindings()
-            for item in node.body:
-                bindings.visit(item)
-            parameters = {arg.arg for arg in ast.walk(node.args) if isinstance(arg, ast.arg)}
-            inner = {name: value for name, value in env.items()
-                     if isinstance(value, str) and name not in bindings.names | parameters}
-            self.block(node.body, inner)
+            self.block(node.body, self.function_env(node, env))
         else:
             # Analyze blocks in isolation. Runtime ordering, branch merges, closure state and
             # dependencies across iterations remain outside this pass.
             inner = {name: value for name, value in env.items()
                      if isinstance(value, str) and name not in changes.names}
             if isinstance(node, ast.ClassDef):
+                self.torch_module(node, inner)
                 self.block(node.body, inner)
             else:
                 loop_body = inner.copy()
@@ -494,8 +596,7 @@ class Trace:
                     env.pop(name)
 
 
-def extract(path, raw):
-    trace = Trace()
+def trace_source(path, raw, trace):
     env = {}
     errors = 0
     notebook_cells = None
@@ -525,9 +626,14 @@ def extract(path, raw):
         except (SyntaxError, RecursionError):
             errors += 1
             env.clear()
-    rows = sorted((relation, up.method, down.method, up.locator(), down.locator())
-                  for relation, up, down in trace.edges)
-    return rows, errors
+    return errors
+
+
+def extract(path, raw):
+    trace = Trace()
+    errors = trace_source(path, raw, trace)
+    return sorted((relation, up.method, down.method, up.locator(), down.locator())
+                  for relation, up, down in trace.edges), errors
 
 
 def summarize(db):

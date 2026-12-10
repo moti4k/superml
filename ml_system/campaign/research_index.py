@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from ml_system.archive import OFFICIAL, REAL_WRITEUP, PIN, SOURCE
 
 from .code_flow import summarize as summarize_flows
+from .file_flow import summarize as summarize_handoffs
 from .harvest import RESTRICTED
 from .ideas import CATALOG, PAPER_STOP_WORDS, load_catalog, tags, terms
 
@@ -227,6 +228,27 @@ def add_flows(db, index):
         return summarize_flows(source)
 
 
+def add_handoffs(db, index):
+    with closing(connect(index)) as source:
+        load_source_scope(db, source)
+        source.row_factory = sqlite3.Row
+        rows = source.execute("""
+            select p.provider,p.contest,p.repository,p.revision,h.artifact,h.encoding,h.write_site,h.read_site,
+                   p.path as writer,p.url as writer_url,p.source_sha256 as writer_sha256,p.cited_in as writer_cited_in,
+                   c.path as reader,c.url as reader_url,c.source_sha256 as reader_sha256,c.cited_in as reader_cited_in
+            from handoff h join source p on h.producer=p.id join source c on h.consumer=c.id
+            order by p.provider,p.contest,p.repository,p.revision,p.path,c.path,h.artifact,h.write_site,h.read_site
+        """)
+        for idx, row in enumerate(rows):
+            item = dict(row)
+            if RESTRICTED.search(item["contest"] + " " + item["repository"]):
+                continue
+            for key in ("write_site", "read_site", "writer_cited_in", "reader_cited_in"):
+                item[key] = json.loads(item[key])
+            add_evidence(db, f"handoff:{idx}", "static_file_handoff", item["writer_url"], item, item["contest"])
+        return summarize_handoffs(source)
+
+
 def add_archive(db, archive, since, until):
     valid = known_methods(db)
     with closing(connect(archive)) as source:
@@ -281,8 +303,8 @@ def add_boards(db, paths):
                                        "source_sha256": source_hash, "captured_at": available_at})))
 
 
-def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None, archive=None, boards=(),
-          registration=None, since=2016, until=2026):
+def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None, handoffs=None, archive=None,
+          boards=(), registration=None, since=2016, until=2026):
     if output.exists():
         raise FileExistsError(output)
     base = catalog.parent
@@ -300,6 +322,7 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None
             add_cards(db, base, cards)
             static = add_observations(db, observations) if observations else {}
             dependencies = add_flows(db, flows) if flows else {}
+            file_dependencies = add_handoffs(db, handoffs) if handoffs else {}
             if registration:
                 for contest in read(registration)["contests"]:
                     if not RESTRICTED.search(contest["slug"] + " " + contest["title"]):
@@ -311,6 +334,7 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None
                 "version": VERSION, "catalog_sha256": card_sha, "guides_sha256": sha(guides),
                 "observations_sha256": sha(observations) if observations else None,
                 "flows_sha256": sha(flows) if flows else None, "code_flow_coverage": dependencies,
+                "handoffs_sha256": sha(handoffs) if handoffs else None, "file_flow_coverage": file_dependencies,
                 "registration_sha256": sha(registration) if registration else None,
                 "archive": {"url": SOURCE, "revision": PIN, "database_sha256": sha(archive),
                             "years": [since, until]} if archive else None,
@@ -336,6 +360,7 @@ def coverage(db):
         "evidence_by_kind": dict(db.execute("select kind,count(*) from evidence group by kind")),
         "pipeline_transitions": scalar("select count(*) from transition where relation='feeds'"),
         "static_code_transitions": scalar("select count(*) from evidence where kind='static_code_dependency'"),
+        "static_file_handoffs": scalar("select count(*) from evidence where kind='static_file_handoff'"),
         "hypothesis_links": scalar("select count(*) from transition where relation='supports_hypothesis'"),
         "reviewed_ranked_solutions": scalar(
             "select count(*) from (select distinct contest,rank from evidence where kind like 'ranked_%')"),
@@ -661,6 +686,32 @@ def code_graphs(db, contest, *, ranked_only=False):
     return [{**graph, "nodes": list(graph["nodes"].values())} for graph in graphs.values()]
 
 
+def repository_graphs(db, contest):
+    """Return repository-revision graphs of exact relative file handoff candidates."""
+    groups = {}
+    for (payload,) in db.execute(
+        "select body from evidence where kind='static_file_handoff' and contest=? order by id", (contest,)
+    ):
+        item = json.loads(payload)
+        key = tuple(item[field] for field in ("provider", "contest", "repository", "revision"))
+        graph = groups.setdefault(key, {
+            "classification": "static_relative_file_handoff",
+            **dict(zip(("provider", "contest", "repository", "revision"), key, strict=True)),
+            "nodes": {}, "edges": [],
+        })
+        for role in ("writer", "reader"):
+            path = item[role]
+            graph["nodes"][path] = {
+                "id": path, "url": item[f"{role}_url"], "sha256": item[f"{role}_sha256"],
+                "cited_in": item[f"{role}_cited_in"],
+            }
+        graph["edges"].append({
+            "from": item["writer"], "to": item["reader"], "artifact": item["artifact"], "encoding": item["encoding"],
+            "write_site": item["write_site"], "read_site": item["read_site"],
+        })
+    return [{**graph, "nodes": list(graph["nodes"].values())} for graph in groups.values()]
+
+
 def profile_index(profile):
     """Resolve the index used by a profile with a research brief."""
     if not profile.get("description"):
@@ -691,7 +742,7 @@ def main():
     parser.add_argument("--db", type=Path, default=DEFAULT)
     commands = parser.add_subparsers(dest="action", required=True)
     importer = commands.add_parser("build")
-    for option in ("observations", "flows", "archive", "registration"):
+    for option in ("observations", "flows", "handoffs", "archive", "registration"):
         importer.add_argument(f"--{option}", type=Path)
     importer.add_argument("--board", type=Path, action="append", default=[])
     commands.add_parser("coverage")
@@ -714,6 +765,8 @@ def main():
     source_graph = commands.add_parser("code-graphs")
     source_graph.add_argument("contest")
     source_graph.add_argument("--ranked-only", action="store_true")
+    repository_graph = commands.add_parser("repository-graphs")
+    repository_graph.add_argument("contest")
     backlog = commands.add_parser("queue")
     backlog.add_argument("--limit", type=int, default=20)
     bulk = commands.add_parser("graph-backlog")
@@ -724,8 +777,8 @@ def main():
     missing.add_argument("contest")
     args = parser.parse_args()
     if args.action == "build":
-        build(args.db, observations=args.observations, flows=args.flows, archive=args.archive, boards=args.board,
-              registration=args.registration)
+        build(args.db, observations=args.observations, flows=args.flows, handoffs=args.handoffs,
+              archive=args.archive, boards=args.board, registration=args.registration)
     with closing(connect(args.db)) as db:
         if args.action in {"build", "coverage"}:
             value = coverage(db)
@@ -748,6 +801,8 @@ def main():
             value = details(db, args.id)
         elif args.action == "code-graphs":
             value = code_graphs(db, args.contest, ranked_only=args.ranked_only)
+        elif args.action == "repository-graphs":
+            value = repository_graphs(db, args.contest)
         elif args.action == "pipeline":
             value = pipeline(db, args.contest, args.rank)
         else:

@@ -8,18 +8,19 @@ SuperML now extracts partial graphs from pinned Python and notebook source. Each
 | `declared_step_order` | A fully resolved scikit-learn Pipeline or PyTorch Sequential declares adjacent steps |
 | `uses_fitted_estimator` | A recognizable estimator binding carries a fit into a later transform or prediction |
 
-The extractor checks imports and assignment bindings. It handles scikit-learn holdouts and fold indices, selected pandas operations, explicit LightGBM and XGBoost input wrappers, and simple NumPy prediction averages. Notebook cells are read in stored order. Unknown control-flow joins and notebook magics stop value tracking. Dynamic calls, cross-file execution, custom layers and the identity of the actual submitted model still need source review. The analysis parses code without running it. See [scikit-learn Pipeline](https://scikit-learn.org/1.7/modules/generated/sklearn.pipeline.Pipeline.html), [GroupKFold](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GroupKFold.html) and [PyTorch Sequential](https://docs.pytorch.org/docs/stable/generated/torch.nn.Sequential.html).
+The extractor checks imports and assignment bindings. For direct PyTorch modules, it follows recognized layer fields from initialization into forward calls, including supported functional transforms and tensor merges. It handles scikit-learn holdouts and fold indices, selected pandas operations, explicit LightGBM and XGBoost input wrappers, and simple NumPy prediction averages. Notebook cells are read in stored order. Unknown control-flow joins and notebook magics stop value tracking. Dynamic calls, custom layers, control-flow joins and the exact submitted configuration still need source review. The analysis parses code without running it. See [scikit-learn Pipeline](https://scikit-learn.org/1.7/modules/generated/sklearn.pipeline.Pipeline.html), [GroupKFold](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GroupKFold.html) and [PyTorch modules](https://docs.pytorch.org/docs/2.12/generated/torch.nn.Module.html).
 
 ## Query the index
 
 ```bash
 python -m ml_system.campaign.research_index code-graphs icecube-neutrinos-in-deep-ice
+python -m ml_system.campaign.research_index repository-graphs freesound-audio-tagging
 python -m ml_system.campaign.research_index pipeline icecube-neutrinos-in-deep-ice 2
 python -m ml_system.campaign.research_index search 'grouped folds and out-of-fold history' \
   --exclude amex-default-prediction
 ```
 
-The first command returns one partial graph per pinned file, with occurrence nodes and typed edges. The second returns the reviewed competition pipeline. A cited source stores the writeup URL, team ID, rank and post hash in `cited_in`. The rank belongs to the citing team. The `--ranked-only` switch requires a separate placement attribution for the source. Search suppresses held-contest material and copies of its source that share the same digest or URL.
+The first command returns one partial graph per pinned file, with occurrence nodes and typed edges. The repository query links a relative output path to a matching input path within one pinned revision. It requires a compatible format and a single recognized writer. Check the actual working directory and run order before relying on a handoff. The ranked query returns the reviewed competition pipeline. A cited source stores the writeup URL, team ID, rank and post hash in `cited_in`. The rank belongs to the citing team. The `--ranked-only` switch requires a separate placement attribution for the source. Search suppresses held-contest material and copies of its source that share the same digest or URL.
 
 ## Ranked pipelines added
 
@@ -28,6 +29,15 @@ The first command returns one partial graph per pinned file, with occurrence nod
 - **PlantTraits, first place.** Image and tabular features feed direct trait regression and auxiliary species classification. The team decodes class probabilities into trait predictions and blends the heads. Any reuse of target-derived classes requires forming the class vocabulary inside each fit fold. [Team report](https://www.kaggle.com/competitions/planttraits2024/discussion/510393) · [Model implementation](https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/src/fgvc/models/plant_traits_model.py#L218-L257)
 
 All three placements were matched to the team and original writeup through the verified Meta Kaggle join. [Reviewed graph records](c52-ranked-pipelines.json) · [Coverage and source audit](reports/code-flow-c52.json)
+
+## Additional ranked examples
+
+- **Freesound, eighth place.** The log-mel classifier initializes a second model that also consumes PCA features. The PCA script writes arrays used by both training and prediction. The classifier pools probabilities in log space across checkpoints and views. [Team report](https://www.kaggle.com/competitions/freesound-audio-tagging/discussion/64262)
+- **Google Universal Image Embedding, first and second place.** Both teams started from pretrained visual encoders and reported adjusting the backbone more slowly than the head. First place used head warm-up and a final product-domain stage. Its final ViT-H configuration dropped the ensemble explored earlier. Second place configured an explicit backbone learning-rate multiplier. Their final places describe the complete systems. [First place](https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359316) · [Second place](https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359525)
+- **AI-generated text detection, sixth place.** A frozen language model produced entropy statistics. The train script saved feature scaling and an estimator fitted to human-written examples. Prediction reused both. [Team report](https://www.kaggle.com/competitions/llm-detect-ai-generated-text/discussion/471831)
+- **TensorFlow Speech Recognition and Word2Vec NLP, third place in each.** The speech solution exported teacher labels for controlled pseudo-label training and a clean-label fine-tuning branch. The sentiment solution combined a supervised sparse model, document vectors and a recurrent model. Any reuse of unlabeled evaluation inputs depends on the destination rules. [Speech report](https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/discussion/47722) · [Sentiment report](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/discussion/14966)
+
+The research index includes [all six ranked records](c53-ranked-pipelines.json) and a [measured comparison](reports/code-flow-c53.json). With the same 5,992 source records, expanding tensor tracing raised coverage from 606 to 721 partial graphs. The code pass recognized 26 cross-file handoff candidates. An experimental rule pass over original writeups found 31 candidate dependencies in 17 posts. It remains a local research result because coverage was sparse and the initial rules misattributed some citations.
 
 ## Rebuild or expand coverage
 
@@ -44,6 +54,7 @@ python -m ml_system.campaign.collect_sources selected-repositories.json source-c
 python -m ml_system.campaign.kaggle_sources selected-notebooks.json notebook-cache notebook-receipts.json
 python -m ml_system.campaign.code_flow github-receipts.json source-cache source-flow.sqlite3 \
   --additional notebook-receipts.json notebook-cache
+python -m ml_system.campaign.file_flow github-receipts.json source-cache file-flow.sqlite3
 ```
 
-GitHub capture records full commits and verifies blob hashes. Kaggle capture requires competition attribution in notebook metadata and records the source digest. The notebook collector stops on HTTP 429. Use `--flows source-flow.sqlite3` together with the other [index build inputs](RESEARCH-INDEX.md#build-or-extend-the-snapshot). The bundled database carries the derived records. Raw writeups, notebook data and downloaded code are kept outside the repository.
+GitHub capture records full commits and verifies blob hashes. Kaggle capture requires competition attribution in notebook metadata and records the source digest. The notebook collector stops on HTTP 429. Use `--flows source-flow.sqlite3` and `--handoffs file-flow.sqlite3` together with the other [index build inputs](RESEARCH-INDEX.md#build-or-extend-the-snapshot). The bundled database carries the derived records. Raw writeups, notebook data and downloaded code are kept outside the repository.
