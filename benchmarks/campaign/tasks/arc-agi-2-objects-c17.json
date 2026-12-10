@@ -1,0 +1,19 @@
+{
+  "experiment": "C17",
+  "case": "arc-prize-2026-arc-agi-2",
+  "blind_plan": "benchmarks/campaign/receipts/case-101.json",
+  "source": "https://github.com/arcprize/ARC-AGI-2",
+  "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "scoring_contract": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/overview/code-requirements",
+  "hypothesis": "Explicit object segmentation and object-relative transforms add exact query hits beyond array-only shape and palette search. Diverse second attempts may help when two consistent operation families imply different query grids.",
+  "arms": ["shape-and-color", "objects", "objects-diverse"],
+  "development_tasks": 160,
+  "confirmation_tasks": 160,
+  "split": "sha256 order of C17/<task ID> on the public training directory, omitting the 120 training tasks previously used by the geometry search with random seed 42. First 160 development, next 160 confirmation. The organizer's 120 public evaluation tasks have prior aggregate exposure and form a separate panel.",
+  "arm_cap_seconds_per_task": 5,
+  "candidate_pool_limit": 40,
+  "bootstrap_trials": 4000,
+  "minimum_development_hit_gain": 2,
+  "selection": "Select by correct development outputs; prefer shape-and-color, objects, objects-diverse, in that order on ties. Retain the control unless an alternative gains at least two development hits and no cap violations.",
+  "confirmation": "Use the frozen winner and matched control. Report legal two-attempt output-level accuracy, task-paired 95% interval, candidate oracle coverage, and time for each public panel. Promotion scope is the ARC-AGI-2 open release; private ranking needs private scoring."
+}
