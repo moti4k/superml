@@ -97,6 +97,22 @@ Three policies played 432 total matches in the pinned official interpreter, acro
 
 The selected marginal-volume policy increased confirmation win-equivalents from **87.50% to 89.58%**, with a seed-paired 95% interval of **−4.17 to +8.33 points**. All changes in win rate came against the fixed melon opponent, where 24 draws became 14 wins and 10 losses. The policy beat the denser adaptive control 24 times in both arms. The result measures play in the official simulator against the listed local opponents. [Frozen protocol](tasks/kaggriculture-c15.json), [replay and breakdown](reports/kaggriculture-c15-20261210.json), [official engine](https://github.com/Kaggle/kaggle-environments/tree/5a4a7282b5d49fca7eb72efac00aa3781ec780ec/kaggle_environments/envs/kaggriculture)
 
+### C20 — Worker coordination and planting capacity
+
+Five policies played **660 matches** in the pinned interpreter. Development ranked policies on six seeds and three opponents. Three hiring arms tied on development wins, and the preregistered bank-margin tiebreak selected two workers and a 15-plant cap. Confirmation used 12 distinct seeds, both seats and four different scripted opponents. Each policy played 96 confirmation matches.
+
+| Policy | Wins / draws / losses | Win-equivalents | Mean bank margin |
+|---|---:|---:|---:|
+| Previous rolling-volume control | 26 / 20 / 50 | 37.50% | +76 |
+| New routing, no hires | 24 / 0 / 72 | 25.00% | −3,138 |
+| Same routing, one hire | 48 / 0 / 48 | 50.00% | +1,369 |
+| Same routing, two hires, nine plants | 70 / 0 / 26 | 72.92% | +6,826 |
+| Selected two-hire policy with 15 plants | 72 / 0 / 24 | 75.00% | +9,409 |
+
+The selected arm passed the registered local gate. Its increase of **37.50 percentage points** versus the control was identical across all 12 seed-level aggregates, so the seed-only bootstrap interval is degenerate. The fixed opponent suite limits generalization. New routing alone lost 12.50 points. The second worker added 22.92 points relative to one worker at the same plant limit. Raising the cap added 2.08 points with a seed-paired interval of 0.00 to 6.25 points. Both two-worker variants lost all 24 games to the strongest flexible opponent. Raising the cap against that opponent worsened mean bank margin from −1,903 to −3,631.
+
+A second run reproduced all 660 action hashes, daily quotes, outcomes, terminal balances and operation counts. The independent audit checked every outcome against its terminal banks. There were zero policy calls over the local one-second budget. The registered per-arm `crew.*.plants` values define the capacities (9 or 15). The inherited `dense_max_plants` field belongs to C15's separate `instant-dense` mode, which C20 does not instantiate. The tournament measures performance in the simulator against the listed scripts. [Registration](tasks/kaggriculture-crew-c20.json) · [Results and replay hashes](reports/kaggriculture-c20-20261210.json) · [Development traces](reports/kaggriculture-c20-development-20261210.jsonl.gz) · [Confirmation traces](reports/kaggriculture-c20-confirmation-20261210.jsonl.gz)
+
 ## Blind mechanism audit
 
 Two high-reasoning plans were committed before inspecting ranked Eedi and NFL Contact Detection solutions. The comparison covers ranks 1–5 on both, plus Eedi rank 8. The result identifies stage-specific gaps and defines controlled follow-ups. An official SuperML competition score is unavailable for both tasks. [Analysis](FAST-AUDIT.md), [diagrams](FAST-AUDIT-GRAPHS.md), [verified standings and similarities](reports/fast-audit-20261210.json)

@@ -146,7 +146,8 @@
       "official_top_five": null,
       "scope_note": "Platform reports submissions disabled. Official interpreter replay used a fixed local opponent pool instead of the competition rating population.",
       "artifacts": [
-        "reports/kaggriculture-c15-20261210.json"
+        "reports/kaggriculture-c15-20261210.json",
+        "reports/kaggriculture-c20-20261210.json"
       ],
       "official_source": "https://www.kaggle.com/competitions/kaggriculture/overview"
     }

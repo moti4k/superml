@@ -180,7 +180,11 @@ Kaggriculture fits no models. The [registered interpreter](tasks/kaggriculture-c
 ```bash
 python -m ml_system.campaign.farm_search /path/to/engine-cache \
   benchmarks/campaign/tasks/kaggriculture-c15.json runs/kaggriculture
+python -m ml_system.campaign.farm_crew /path/to/engine-cache \
+  benchmarks/campaign/tasks/kaggriculture-crew-c20.json runs/kaggriculture-crew
 ```
+
+C20 saves the development selection before opening the confirmation panel. Compare its deterministic trace digests with the [C20 receipt](reports/kaggriculture-c20-20261210.json). Elapsed callback timings vary with the run.
 
 For BEIR, obtain the four Hugging Face repositories at the revisions in the [C16 receipt](reports/beir-hard-negatives-c16-20261210.json). Copy its `sources` object to `sources.json` in the input directory. Store the files by their basename in a subdirectory for each repository name, such as `scifact/queries-00000-of-00001.parquet` or `scifact-qrels/test.tsv`. The loader checks the published digests before running. Install PyArrow in the benchmark environment.
 

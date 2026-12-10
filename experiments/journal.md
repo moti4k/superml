@@ -266,7 +266,9 @@ The Electricity contract passed the full workflow with held labels and the sourc
 
 **Hypothesis**: Coordinating multiple daily workers over distinct crop jobs increases harvested volume and terminal bank balances. This tests a missing resource-allocation mechanism in the frozen blind plan and the prior no-hire policy. The matched no-hire routing arm separates the new scheduling rule from the effect of worker capacity.
 
-**Protocol**: Reuse the pinned Kaggl interpreter and prior rolling-volume controller. Keep crop scoring and cash reserve fixed across candidate crew variants. Compare zero, one and two hired workers at the same nine-plant cap. Compare fifteen against nine plants with two workers. Freeze development seeds, confirmation seeds, mirrored seats and separate scripted opponent suites before opening scores. Choose by development win equivalents and bank margin, then report paired confirmation intervals and per-opponent scores. The measured result applies to this local league.
+**Protocol**: Reuse the pinned Kaggriculture interpreter and prior rolling-volume controller. Keep crop scoring and cash reserve fixed across candidate crew variants. Compare zero, one and two hired workers at the same nine-plant cap. Compare fifteen against nine plants with two workers. Freeze development seeds, confirmation seeds, mirrored seats and separate scripted opponent suites before opening scores. Choose by development win equivalents and bank margin, then report paired confirmation intervals and per-opponent scores. The measured result applies to this local league.
+
+**C20 completed**. The preselected two-worker 15-plant recipe won 72 of 96 held matches. The prior control won 26 and drew 20. Both two-worker variants lost to the flexible three-worker script across all 24 matched seeds and seats. At that opponent, the 15-plant arm had a worse bank margin than the 9-plant arm. The no-hire routing ablation also lost to the prior control. All 660 functional traces reproduced; a separate check recomputed outcomes from terminal banks. [C20 report](../benchmarks/campaign/reports/kaggriculture-c20-20261210.json)
 
 ### Idea catalog audit and C21
 
