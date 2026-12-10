@@ -1,0 +1,30 @@
+{
+  "experiment": "C45",
+  "task": "nomad2018-predict-transparent-conductors",
+  "split": "low",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "archive": {
+    "url": "https://codeload.github.com/csutton7/nomad_2018_kaggle_dataset/tar.gz/8ab1dd297a3692a3ec24fa9528c18bd0883ce85f",
+    "sha256": "69fe87dd64fbcaaad98d3d650f9f3e69fc95a008d96c44e4871bccf3b4b935e3",
+    "revision": "8ab1dd297a3692a3ec24fa9528c18bd0883ce85f"
+  },
+  "prepared_md5": {
+    "private": {"test.csv": "fc17cf7adf422874ce65f2b1b1265d98"},
+    "public": {"sample_submission.csv": "f6ca859f7a81041cad0594cf31f171d9", "test.csv": "be4e478c19d962eae8ffde95163fe8b1", "train.csv": "27ef5faad359d2dd4ac872fab5c9010d"}
+  },
+  "seeds": [41, 42, 43],
+  "folds": 3,
+  "max_fits_per_seed": 16,
+  "recipes": {
+    "tabular": {"tabular": 1.0},
+    "radial": {"tabular": 0.5, "radial": 0.5},
+    "graph": {"tabular": 0.5, "graph": 0.5},
+    "combined": {"tabular": 0.5, "radial": 0.25, "graph": 0.25}
+  },
+  "kernel_ridge_penalty": 0.01,
+  "bootstrap_trials": 1000,
+  "metric": "mean-column-wise-rmsle",
+  "method": "All candidates use additive RBF kernels with fold-standardized descriptors, median distance bandwidth and the same ridge strength. Predict each target on its log1p scale. The geometry variants add fixed periodic radial or cation-oxygen contact descriptors. Composition groups rounded to two decimal places stay intact during development. Freeze shared and target-wise recipe choices from pooled OOF errors. Refit the tabular control and selected variants only, on 2160 MLE-bench training rows. Both evaluation populations use the same refits.",
+  "gate": "Call an improvement over the tabular control consistent within the task if both population-level composition-bootstrap interval upper bounds for target-wise minus tabular are below zero in all declared seeds. Repeated seeds can choose the same model and are not independent confirmations.",
+  "scope": "A registered MLE-bench Lite task measured on the upstream 240-row split, plus the 600-row original test published by the authors. The withheld Kaggle final leaderboard subset is 500 rows. Its identities are unavailable in the release. MLE-bench medal thresholds and the authors' reported test errors are separate reference results. The study is a paper-guided ablation."
+}

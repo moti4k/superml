@@ -23,13 +23,24 @@ Search scores reflect relevance to the brief. An `experimental_candidate` has th
 
 The sealed CSV and retrieval workflows save references and the index SHA-256 in `search/research.json` when the contract supplies `research.description`. For blind evaluation, use an anonymous profile and identify the target in `research.contest` so its indexed entries can be excluded. Callable recipes still need an explicit implementation binding and the existing evaluation workflow. Improving retrieval relevance and improving held scores are separate outcomes.
 
+For a crystal regression task, query by available geometry and atom species. The first card exposes an executable research recipe, its held results and the exact implementation. The second proposes a comparison of richer descriptors. Each ranked graph shows which representation feeds the regressor and whether the authors used feature selection, blending or seed averaging. Use `gaps` to see which positions still need source review. [NOMAD measurements and diagrams](MLE-BENCH.md#nomad-2018-periodic-descriptors)
+
+```bash
+python -m ml_system.campaign.research_index search \
+  'crystal lattice bandgap and formation energy descriptors' \
+  --available periodic-geometry --available atomic-species \
+  --available small-to-medium-regression --available group-split
+python -m ml_system.campaign.research_index method idea:periodic-radial-contact-kernels
+python -m ml_system.campaign.research_index pipeline nomad2018-predict-transparent-conductors 1
+```
+
 ## Evidence and coverage
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 176 method guides and 56 experimental hypotheses | An implementable comparison or a research starting point |
-| Ranked solution graphs | 46 solutions in 10 contests, with 177 pipeline dependencies | Documented pipeline steps, including 95 code anchors and 108 author-reported observations |
-| Scientific research | 31 paper analyses | Comparators, reported results and limits of each claim |
+| Applicability and implementation | 187 method guides and 58 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 49 solutions in 11 contests, with 185 pipeline dependencies | Documented pipeline steps, including 95 code anchors and 119 author-reported observations |
+| Scientific research | 32 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Ranked slots | 1,580 API placements plus 80 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
 | Frozen catalogue | 3,271 contests, 162 with a captured board in scope | Queryable coverage and known gaps |

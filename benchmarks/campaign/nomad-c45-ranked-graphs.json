@@ -1,0 +1,147 @@
+[
+  {
+    "case": "nomad2018-predict-transparent-conductors",
+    "slug": "nomad2018-predict-transparent-conductors",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Kaggle team 1202543",
+    "rank_evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=3",
+    "nodes": [
+      {
+        "id": "bonds",
+        "stage": "preprocessing",
+        "method": "periodic-bond-multigraph",
+        "label": "Build bonds from periodic geometry and species-specific coordination cutoffs",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=7"
+      },
+      {
+        "id": "ngrams",
+        "stage": "features",
+        "method": "crystal-bond-ngrams",
+        "label": "Count typed coordination environments and bond path patterns at several depths",
+        "requires": [
+          "bonds"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+      },
+      {
+        "id": "krr",
+        "stage": "model",
+        "method": "rbf-kernel-ridge",
+        "label": "Train Gaussian-kernel ridge for each property and feature-length representation",
+        "requires": [
+          "ngrams"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "descriptor-scale-blend",
+        "label": "Combine 3-gram and 4-gram regressors using development cross-validation",
+        "requires": [
+          "krr"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+      }
+    ]
+  },
+  {
+    "case": "nomad2018-predict-transparent-conductors",
+    "slug": "nomad2018-predict-transparent-conductors",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Kaggle team 1210282",
+    "rank_evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=3",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "bond-order-structure-summary",
+        "label": "Combine composition, geometry and species-specific bond-order environment statistics",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=8"
+      },
+      {
+        "id": "selection",
+        "stage": "training",
+        "method": "fold-local-tree-feature-selection",
+        "label": "Reduce 6,950 engineered variables using iterative boosting for each target",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=9"
+      },
+      {
+        "id": "boosting",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit separate LightGBM regressors on the selected feature subsets",
+        "requires": [
+          "selection"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=9"
+      }
+    ]
+  },
+  {
+    "case": "nomad2018-predict-transparent-conductors",
+    "slug": "nomad2018-predict-transparent-conductors",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "Kaggle team 1238243",
+    "rank_evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=3",
+    "nodes": [
+      {
+        "id": "soap",
+        "stage": "features",
+        "method": "soap-local-smooth-density",
+        "label": "Compute rotation-invariant Gaussian neighborhood descriptors with QUIPPY",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=9"
+      },
+      {
+        "id": "mean",
+        "stage": "preprocessing",
+        "method": "masked-mean-pooling",
+        "label": "Average atomic vectors within each cell and standardize pooled descriptors",
+        "requires": [
+          "soap"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=9"
+      },
+      {
+        "id": "nn",
+        "stage": "model",
+        "method": "dense-neural-regression",
+        "label": "Train three-layer dense per-property networks with batch normalization and dropout",
+        "requires": [
+          "mean"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=9"
+      },
+      {
+        "id": "seeds",
+        "stage": "ensemble",
+        "method": "neural-seed-averaging",
+        "label": "Average predictions from independently initialized networks",
+        "requires": [
+          "nn"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content#page=9"
+      }
+    ]
+  }
+]

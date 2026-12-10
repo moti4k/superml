@@ -1,0 +1,642 @@
+{
+  "experiment": "C45",
+  "task": "nomad2018-predict-transparent-conductors",
+  "split": "low",
+  "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "grader_sha256": "11c1e5df47d29f5eb4ebe205990c71dd59819510ad25972bd9a506a0392ac50b",
+  "board_sha256": "e076672052acbaf323557cce20ab40cdde6310b66cf680c90982a29d8cb28ab5",
+  "preparation": {
+    "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7",
+    "source_sha256": "69fe87dd64fbcaaad98d3d650f9f3e69fc95a008d96c44e4871bccf3b4b935e3",
+    "preparer_sha256": "bd2edaa54bf2ee19c6671b2cf0b0354572684ee2a826cf654cfc3938e34ebd52",
+    "geometry_code_sha256": "ef7438036e0d3cb94863b249fc97977e3f20e4dd7d9d369914ef73ec904fbd82",
+    "official_files": {
+      "private": {
+        "test.csv": "0a6655ae9ac46cf0f54524b6a19e3e0b8cc5cb5e1f5eb40d6ff3e9386ff0ad01"
+      },
+      "public": {
+        "sample_submission.csv": "ac544665f7e066febfc1f49a4ba10f26d2b25221694c4710c42ac4941ac40acd",
+        "test.csv": "806140a0eb1a9a0670bb6111a9476d921cc24ed49d7f9a4652051f973e41e877",
+        "train.csv": "6a85d60056f8737c6575c8a7c0575fee6501916cf1dbd6199b0113849352546c"
+      }
+    },
+    "prepared_tables": {
+      "train": "642e9cbafe684de457c4223ab7d8b6bca67d2a954725ae6ff4251263be5cb817",
+      "mlebench": "bd6489ce4047f7b1013776a8cacd2cde79bd39495da0cde5693b840210ff97dd",
+      "released_test": "17ba82f2c40284e827ada11672f90a85da4d51b041884110927fc60d965fce56"
+    },
+    "author_test_sha256": "9662ace5143d2d5b96904acaf0b5de1b87930178ce5fd762960ac7b695a32e84"
+  },
+  "held_rows": {
+    "mlebench": 240,
+    "released_test": 600
+  },
+  "holdout_composition_groups": {
+    "mlebench": 174,
+    "released_test": 284
+  },
+  "kaggle_final_rank": null,
+  "kaggle_final_rank_scope": "500-row leaderboard subset identities unavailable",
+  "results": {
+    "41": {
+      "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7",
+      "implementation_sha256": "f1283d0dadb53964b10fa9e34dff84588e3aef72d5fffb6467909aa06c1ddc1c",
+      "geometry_code_sha256": "ef7438036e0d3cb94863b249fc97977e3f20e4dd7d9d369914ef73ec904fbd82",
+      "preparation_sha256": "d27574f23fe1cc8c8625a717e6e59f0fa8fbf5ba642079638aef128725996572",
+      "seed": 41,
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0"
+      },
+      "oof_property_rmsle": {
+        "tabular": [
+          0.03518836199342193,
+          0.08797114675187684
+        ],
+        "radial": [
+          0.023195659615802874,
+          0.08403251377162525
+        ],
+        "graph": [
+          0.023201267527782874,
+          0.08426666130142715
+        ],
+        "combined": [
+          0.02178059235931114,
+          0.08361055905215599
+        ]
+      },
+      "choices": {
+        "tabular": [
+          "tabular",
+          "tabular"
+        ],
+        "shared": [
+          "combined",
+          "combined"
+        ],
+        "targetwise": [
+          "combined",
+          "combined"
+        ]
+      },
+      "exports": {
+        "mlebench-tabular.csv": "02e620e5a2e2584d438d16997719cbb01266b1e7fbc30209b6736dd9b2cb2eda",
+        "mlebench-shared.csv": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+        "mlebench-targetwise.csv": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+        "released_test-tabular.csv": "c72f27d7fc1630c93461a53afd5595e653ea76912d17ee282937402a030c3e4b",
+        "released_test-shared.csv": "60644aca1ebc56150d1a7a0f0e6fe88f8f77b0926bec6e13869d45d4ddd81214",
+        "released_test-targetwise.csv": "60644aca1ebc56150d1a7a0f0e6fe88f8f77b0926bec6e13869d45d4ddd81214"
+      },
+      "models": {
+        "attempts/00000013.joblib": "3b818692f3807a9d9aa7a703d7daddcb992b67cc546d9caaa80cd5671000a37e",
+        "attempts/00000014.joblib": "5428f1bcae628bcecab20fdddd9ef7f6794857c708bb95a43249cd0a104f86ee"
+      },
+      "budget": {
+        "max_fits": 16,
+        "attempts": 14,
+        "development": {
+          "ok": 12,
+          "failed": 0,
+          "started": 0,
+          "seconds": 1.7773025420028716
+        },
+        "refit": {
+          "ok": 2,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.6428227078868076
+        }
+      },
+      "attempts_sha256": "b1463f0e16ff21cdf45e8ae335149e0aebd1bd2a57bb9fc8c0183292b3b16b5f",
+      "training_rows": 2160,
+      "development_groups": 498,
+      "folds": [
+        {
+          "fit_ids": "4635821cdf685845a261259f3b578d64afef598facf0c520ab5c53e39fe5ac1c",
+          "held_ids": "d599d714aa110b224a5f4e8e220d1e02e9abbfc66a65271978f1696114f286a2"
+        },
+        {
+          "fit_ids": "66ad663443c3bd70e4b6f6a531c186577dc8c8c337ef14450d8102aad6b701d7",
+          "held_ids": "e65f4acf27ba2965b4eec84874bf122961c17f0e585d73dc25705accfe6cc4c9"
+        },
+        {
+          "fit_ids": "671fca4c0621ea9eca37685ac12035b9f7ac389e6f750a65f9e519167b7efecf",
+          "held_ids": "8ceed4e9a4911358f683cec04230d81091bffe74f833ca5aa455f8accd1bcffd"
+        }
+      ],
+      "evaluations": {
+        "mlebench": {
+          "tabular": {
+            "rmsle": 0.06154,
+            "by_property": [
+              0.03297893559266178,
+              0.09009822858765432
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true
+          },
+          "shared": {
+            "rmsle": 0.05747,
+            "by_property": [
+              0.029713983253302434,
+              0.08522214906765033
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true,
+            "paired_95_interval_vs_tabular": [
+              -0.013877370207271741,
+              0.006479729552881741
+            ]
+          },
+          "targetwise": {
+            "rmsle": 0.05747,
+            "by_property": [
+              0.029713983253302434,
+              0.08522214906765033
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true,
+            "paired_95_interval_vs_tabular": [
+              -0.013877370207271741,
+              0.006479729552881741
+            ]
+          }
+        },
+        "released_test": {
+          "tabular": {
+            "rmsle": 0.0676,
+            "by_property": [
+              0.03552174063658836,
+              0.09967526869742989
+            ]
+          },
+          "shared": {
+            "rmsle": 0.052,
+            "by_property": [
+              0.019197027073239097,
+              0.08480092719492156
+            ],
+            "paired_95_interval_vs_tabular": [
+              -0.02146705416252362,
+              -0.009109258011555607
+            ]
+          },
+          "targetwise": {
+            "rmsle": 0.052,
+            "by_property": [
+              0.019197027073239097,
+              0.08480092719492156
+            ],
+            "paired_95_interval_vs_tabular": [
+              -0.02146705416252362,
+              -0.009109258011555607
+            ]
+          }
+        }
+      }
+    },
+    "42": {
+      "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7",
+      "implementation_sha256": "f1283d0dadb53964b10fa9e34dff84588e3aef72d5fffb6467909aa06c1ddc1c",
+      "geometry_code_sha256": "ef7438036e0d3cb94863b249fc97977e3f20e4dd7d9d369914ef73ec904fbd82",
+      "preparation_sha256": "d27574f23fe1cc8c8625a717e6e59f0fa8fbf5ba642079638aef128725996572",
+      "seed": 42,
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0"
+      },
+      "oof_property_rmsle": {
+        "tabular": [
+          0.03523747297057629,
+          0.08814212503452684
+        ],
+        "radial": [
+          0.024524482104637108,
+          0.08685064334930337
+        ],
+        "graph": [
+          0.023820949041554355,
+          0.08549182606963089
+        ],
+        "combined": [
+          0.022211485036352605,
+          0.08562843092349284
+        ]
+      },
+      "choices": {
+        "tabular": [
+          "tabular",
+          "tabular"
+        ],
+        "shared": [
+          "combined",
+          "combined"
+        ],
+        "targetwise": [
+          "combined",
+          "graph"
+        ]
+      },
+      "exports": {
+        "mlebench-tabular.csv": "02e620e5a2e2584d438d16997719cbb01266b1e7fbc30209b6736dd9b2cb2eda",
+        "mlebench-shared.csv": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+        "mlebench-targetwise.csv": "5674f87a268ac1f879ed574922647e2d0dc1a7348253dac98b556c948eb13822",
+        "released_test-tabular.csv": "c72f27d7fc1630c93461a53afd5595e653ea76912d17ee282937402a030c3e4b",
+        "released_test-shared.csv": "60644aca1ebc56150d1a7a0f0e6fe88f8f77b0926bec6e13869d45d4ddd81214",
+        "released_test-targetwise.csv": "a4ff783d8c1fc2c07e9ef59e3d5cc3fae0f8458027a8cce79a34be19aff3ba6f"
+      },
+      "models": {
+        "attempts/00000013.joblib": "3b818692f3807a9d9aa7a703d7daddcb992b67cc546d9caaa80cd5671000a37e",
+        "attempts/00000014.joblib": "ce056351754617cdd50e789e38e4eb64d81598e146eda303dc7678c5679b4892",
+        "attempts/00000015.joblib": "5428f1bcae628bcecab20fdddd9ef7f6794857c708bb95a43249cd0a104f86ee"
+      },
+      "budget": {
+        "max_fits": 16,
+        "attempts": 15,
+        "development": {
+          "ok": 12,
+          "failed": 0,
+          "started": 0,
+          "seconds": 1.7553842508932576
+        },
+        "refit": {
+          "ok": 3,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.8741491680266336
+        }
+      },
+      "attempts_sha256": "965ceb38a5b189c0a4a16a2e21e4abc56e1d915d6be5318b070924d0f0ea6b6d",
+      "training_rows": 2160,
+      "development_groups": 498,
+      "folds": [
+        {
+          "fit_ids": "1c357c6f0834b40c0ae3451468d0cd949d2f38f44f6abb89335fbb37f3a6d936",
+          "held_ids": "0444a093076ca95771b14fef21e312158bc8571c9dc939cf6ac65d131f7d9fe1"
+        },
+        {
+          "fit_ids": "a3980db648f0f037e445e5405e2ddc04e7773a86924497c051a8a3049ef73686",
+          "held_ids": "4ababcf6411df0d92f27391e995d8a83bd39a1e5d9ee95870b8ba62a636c43dd"
+        },
+        {
+          "fit_ids": "2d0bcc378e71c91734576de2d7f76c8ea9d45defd229ff246fd20381c622581d",
+          "held_ids": "23e73fd9429ea3bf06b4e998b21d05db14099a9e3213f88aa19dfd8e46942ece"
+        }
+      ],
+      "evaluations": {
+        "mlebench": {
+          "tabular": {
+            "rmsle": 0.06154,
+            "by_property": [
+              0.03297893559266178,
+              0.09009822858765432
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true
+          },
+          "shared": {
+            "rmsle": 0.05747,
+            "by_property": [
+              0.029713983253302434,
+              0.08522214906765033
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true,
+            "paired_95_interval_vs_tabular": [
+              -0.013463472415765568,
+              0.0063726137847494166
+            ]
+          },
+          "targetwise": {
+            "rmsle": 0.05886,
+            "by_property": [
+              0.029713983253302434,
+              0.08801154751159924
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true,
+            "paired_95_interval_vs_tabular": [
+              -0.012601392391044323,
+              0.008418539689551344
+            ]
+          }
+        },
+        "released_test": {
+          "tabular": {
+            "rmsle": 0.0676,
+            "by_property": [
+              0.03552174063658836,
+              0.09967526869742989
+            ]
+          },
+          "shared": {
+            "rmsle": 0.052,
+            "by_property": [
+              0.019197027073239097,
+              0.08480092719492156
+            ],
+            "paired_95_interval_vs_tabular": [
+              -0.022320756851023766,
+              -0.009288475217211732
+            ]
+          },
+          "targetwise": {
+            "rmsle": 0.05364,
+            "by_property": [
+              0.019197027073239097,
+              0.08808363852333971
+            ],
+            "paired_95_interval_vs_tabular": [
+              -0.01975550971526645,
+              -0.007954770936547815
+            ]
+          }
+        }
+      }
+    },
+    "43": {
+      "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7",
+      "implementation_sha256": "f1283d0dadb53964b10fa9e34dff84588e3aef72d5fffb6467909aa06c1ddc1c",
+      "geometry_code_sha256": "ef7438036e0d3cb94863b249fc97977e3f20e4dd7d9d369914ef73ec904fbd82",
+      "preparation_sha256": "d27574f23fe1cc8c8625a717e6e59f0fa8fbf5ba642079638aef128725996572",
+      "seed": 43,
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0"
+      },
+      "oof_property_rmsle": {
+        "tabular": [
+          0.03627550626857839,
+          0.08867045737703924
+        ],
+        "radial": [
+          0.02412730395198766,
+          0.08527772632927529
+        ],
+        "graph": [
+          0.024460154179908187,
+          0.08390406490364266
+        ],
+        "combined": [
+          0.022423766685509137,
+          0.08338632016162813
+        ]
+      },
+      "choices": {
+        "tabular": [
+          "tabular",
+          "tabular"
+        ],
+        "shared": [
+          "combined",
+          "combined"
+        ],
+        "targetwise": [
+          "combined",
+          "combined"
+        ]
+      },
+      "exports": {
+        "mlebench-tabular.csv": "02e620e5a2e2584d438d16997719cbb01266b1e7fbc30209b6736dd9b2cb2eda",
+        "mlebench-shared.csv": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+        "mlebench-targetwise.csv": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+        "released_test-tabular.csv": "c72f27d7fc1630c93461a53afd5595e653ea76912d17ee282937402a030c3e4b",
+        "released_test-shared.csv": "60644aca1ebc56150d1a7a0f0e6fe88f8f77b0926bec6e13869d45d4ddd81214",
+        "released_test-targetwise.csv": "60644aca1ebc56150d1a7a0f0e6fe88f8f77b0926bec6e13869d45d4ddd81214"
+      },
+      "models": {
+        "attempts/00000013.joblib": "3b818692f3807a9d9aa7a703d7daddcb992b67cc546d9caaa80cd5671000a37e",
+        "attempts/00000014.joblib": "5428f1bcae628bcecab20fdddd9ef7f6794857c708bb95a43249cd0a104f86ee"
+      },
+      "budget": {
+        "max_fits": 16,
+        "attempts": 14,
+        "development": {
+          "ok": 12,
+          "failed": 0,
+          "started": 0,
+          "seconds": 1.7567574981367216
+        },
+        "refit": {
+          "ok": 2,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.6256564590148628
+        }
+      },
+      "attempts_sha256": "bd8fd43628b28128109f2653280dfb78da14dc6fa75cb3cd3cb295147480d8ea",
+      "training_rows": 2160,
+      "development_groups": 498,
+      "folds": [
+        {
+          "fit_ids": "524bec7216e35e0fa88602b6c4c0fa2e904fbbe5283bebc0ab57ca6159b35de2",
+          "held_ids": "49fc1dcf90a8ad9537d4edcc54fdd2a6828a0bb74d498526389a126b135e3332"
+        },
+        {
+          "fit_ids": "bdb13a31583053cfc41bee94bd7d9cd39026cb85873f2c43ad90135df95e5ae4",
+          "held_ids": "21db1f5a3059ceb243d0438840752a1412600dc47a876dba38bc0f1a4ba86287"
+        },
+        {
+          "fit_ids": "e97fe3fe5ed23e24e50de7ed30167ae0c657a727c21e13272533ca9a55644e1b",
+          "held_ids": "71f54c7b34070b88d60735a40a4d870fe8c0da2599b395aa2ffd400cb8572b64"
+        }
+      ],
+      "evaluations": {
+        "mlebench": {
+          "tabular": {
+            "rmsle": 0.06154,
+            "by_property": [
+              0.03297893559266178,
+              0.09009822858765432
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true
+          },
+          "shared": {
+            "rmsle": 0.05747,
+            "by_property": [
+              0.029713983253302434,
+              0.08522214906765033
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true,
+            "paired_95_interval_vs_tabular": [
+              -0.013847669506570416,
+              0.0061700171462013365
+            ]
+          },
+          "targetwise": {
+            "rmsle": 0.05747,
+            "by_property": [
+              0.029713983253302434,
+              0.08522214906765033
+            ],
+            "mlebench_thresholds": {
+              "gold_medal": false,
+              "silver_medal": true,
+              "bronze_medal": false,
+              "above_median": true,
+              "gold_threshold": 0.05589,
+              "silver_threshold": 0.06229,
+              "bronze_threshold": 0.06582,
+              "median_threshold": 0.06988
+            },
+            "any_medal": true,
+            "paired_95_interval_vs_tabular": [
+              -0.013847669506570416,
+              0.0061700171462013365
+            ]
+          }
+        },
+        "released_test": {
+          "tabular": {
+            "rmsle": 0.0676,
+            "by_property": [
+              0.03552174063658836,
+              0.09967526869742989
+            ]
+          },
+          "shared": {
+            "rmsle": 0.052,
+            "by_property": [
+              0.019197027073239097,
+              0.08480092719492156
+            ],
+            "paired_95_interval_vs_tabular": [
+              -0.02187264220289036,
+              -0.009010873290763407
+            ]
+          },
+          "targetwise": {
+            "rmsle": 0.052,
+            "by_property": [
+              0.019197027073239097,
+              0.08480092719492156
+            ],
+            "paired_95_interval_vs_tabular": [
+              -0.02187264220289036,
+              -0.009010873290763407
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fit_isolation": {
+    "mode": "macos",
+    "denied_paths_probed": 11,
+    "network_denied": true,
+    "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7"
+  },
+  "consistent_geometry_selection_gain": false,
+  "scope": "A registered MLE-bench Lite task measured on the upstream 240-row split, plus the 600-row original test published by the authors. The withheld Kaggle final leaderboard subset is 500 rows. Its identities are unavailable in the release. MLE-bench medal thresholds and the authors' reported test errors are separate reference results. The study is a paper-guided ablation.",
+  "independent_replay": {
+    "matches_csv_sha256": 18,
+    "compared_csvs": 18,
+    "matching_model_sha256": 7,
+    "compared_models": 7,
+    "same": [
+      "prepared file hashes",
+      "fold assignment hashes",
+      "OOF per-property loss",
+      "frozen recipe choices",
+      "held scores and paired intervals"
+    ],
+    "first_run_fit_isolation": {
+      "mode": "macos",
+      "denied_paths_probed": 7,
+      "network_denied": true,
+      "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7"
+    },
+    "repeat_fit_isolation": {
+      "mode": "macos",
+      "denied_paths_probed": 11,
+      "network_denied": true,
+      "protocol_sha256": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7"
+    },
+    "first_run_report_sha256": "ec4c2cd2172967702fc941d65a51a24a4e32c18d3164ab5df1026295e037c9fc"
+  }
+}

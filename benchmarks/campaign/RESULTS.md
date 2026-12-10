@@ -91,6 +91,10 @@ The fitted domain-feature recipe improved over the neutral policy by **2.99 perc
 
 Published reference results for this task include **81.9%** from MESH, **82.2%** from AIDE with Thompson sampling, and **80.91%** from MLE-STAR in its DS-Agent comparison. MESH reports the same development task and held-row count. Checksum verification covers our run. The reference reports contribute task-level figures under different trial counts and compute budgets. This comparison covers one development case. Kaggle returned 403 when fetching the archived Spooky Author Identification training file for a scored main-suite case. [MESH Table 2](https://arxiv.org/html/2612.00733v1), [AIDE comparison](https://arxiv.org/html/2608.10424), [MLE-STAR Table 9](https://arxiv.org/html/2506.15692v3)
 
+### NOMAD 2018 scored Lite task
+
+Composition-group development selected a shared periodic geometry recipe. It reduced RMSLE from **0.06154 to 0.05747** on the official Lite holdout and from **0.06760 to 0.05200** on the published 600-row test, using the same fitted models. The paired interval crossed zero on the 240-row Lite split. The official MLE-bench threshold grades both the control and the combined model as silver. The measured case is additional to the frozen recent-ten cohort. [Protocol, results and ranked pipelines](MLE-BENCH.md#nomad-2018-periodic-descriptors)
+
 ## Kaggriculture local tournament
 
 Three policies played 432 total matches in the pinned official interpreter, across development and confirmation seeds, both seats, and four local opponents on confirmation. The same 719 callback turns, daily quotes, action-trace hashes and terminal balances reproduced in a second execution. Causal price smoothing made no difference to decisions and had higher next-harvest price error than the current quote on all three crops.

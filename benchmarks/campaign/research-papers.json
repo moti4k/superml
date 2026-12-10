@@ -451,6 +451,22 @@
       "comparison": "Analyze a regularized nonnegative stack of nested linear least-squares projections. Compare population risk to the data-selected single projection and run controlled fixed-design simulations.",
       "reported_finding": "The result attributes the theoretical risk reduction to adaptive shrinkage under its nested-subspace and noise assumptions. In the numerical examples the advantage over an AIC-selected single projection is larger at low signal strength.",
       "limitations": "This theorem applies to a particular regularized estimator and squared-error risk. It does not imply gains for logistic aggregation of heterogeneous classifiers or robustness under distribution shift."
+    },
+    {
+      "id": "nomad2018-representation-regressor",
+      "title": "Crowd-sourcing materials-science challenges with the NOMAD 2018 Kaggle competition",
+      "authors": "Sutton, Ghiringhelli, Yamamoto, Lysogorskiy, Blumenthal, Hammerschmidt, Golebiowski, Liu, Ziletti, Scheffler",
+      "year": 2019,
+      "venue": "npj Computational Materials",
+      "version": "Published article",
+      "url": "https://doi.org/10.1038/s41524-019-0239-3",
+      "doi": "10.1038/s41524-019-0239-3",
+      "locator": "Tables 1–4, Fig. 2 and Methods subsections on the three winning approaches",
+      "comparison": "The organizers crossed three crystalline representations with kernel methods, boosting and neural regression. They also compared input geometries and withheld an entire lattice symmetry in a separate experiment.",
+      "reported_finding": "On the held Ia3 symmetry the SOAP neural model reached MAE 132 meV/cation and 527 meV for the two targets; 4-gram KRR had 53 and 179. Table 4 shows that the 3/4-gram ensemble selected by CV had private RMSLE 0.0510 while the retrospectively scored 4-gram model alone had 0.0506.",
+      "limitations": "These are three oxides and six symmetry groups. Larger errors on held symmetry depend on both descriptors and regressors. Relaxed geometry is permitted only when equally available at inference. The 600 released outcomes combine public and private Kaggle test subsets.",
+      "snapshot_url": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content",
+      "source_sha256": "ff4756e00859741c59526437d9cbb42cafc66846841179db46a7ed0861097af4"
     }
   ]
 }

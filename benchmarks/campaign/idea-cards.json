@@ -7,7 +7,8 @@
     "rsna-c31-ranked-graphs.json",
     "optiver-c37-ranked-graphs.json",
     "airline-c40-ranked-graphs.json",
-    "vision-materials-ranked-graphs-20261210.json"
+    "vision-materials-ranked-graphs-20261210.json",
+    "nomad-c45-ranked-graphs.json"
   ],
   "cards": [
     {
@@ -1423,6 +1424,92 @@
         "stacked-regressions-shrinkage"
       ],
       "transfer_report": "reports/nonnegative-stack-c44.json"
+    },
+    {
+      "id": "periodic-radial-contact-kernels",
+      "stage": "features",
+      "title": "Add separate periodic radial and contact kernels to a composition baseline",
+      "mechanism": "Smooth minimum-image distance histograms and local coordination counts summarize different aspects of a crystal. Standardize blocks within fit and sum their RBF kernels.",
+      "keywords": "crystal periodic lattice atom xyz bandgap formation energy materials descriptor inorganic geometry radial contacts kernel ridge RMSLE кристалл структура",
+      "requires": [
+        "periodic-geometry",
+        "atomic-species",
+        "small-to-medium-regression"
+      ],
+      "conflicts": [
+        "geometry-unavailable-at-inference"
+      ],
+      "experiment": "Hold the regressor and grouped development folds fixed. Compare composition only, plus radial distances, plus typed contacts, and both. Freeze one aggregate OOF choice and check whether targetwise selection adds value.",
+      "scope": "C45 shared selection improved RMSLE from 0.06154 to 0.05747 on the 240 MLE-bench rows and from 0.06760 to 0.05200 on the 600 original test rows. The paired interval crossed zero on MLE-bench. Targetwise selection had no advantage. The original 600 rows combine two Kaggle subsets.",
+      "anchors": [
+        [
+          "nomad2018-predict-transparent-conductors",
+          1,
+          "bonds"
+        ],
+        [
+          "nomad2018-predict-transparent-conductors",
+          1,
+          "krr"
+        ],
+        [
+          "nomad2018-predict-transparent-conductors",
+          2,
+          "features"
+        ]
+      ],
+      "papers": [
+        "nomad2018-representation-regressor"
+      ],
+      "transfer_report": "reports/mle-nomad-c45.json",
+      "implementation": {
+        "module": "ml_system.campaign.crystal",
+        "entry_points": [
+          "parse_geometry",
+          "crystal_features",
+          "learn"
+        ],
+        "reproduction": "python -m benchmarks.campaign.mle_nomad_trial benchmarks/campaign/tasks/mle-nomad-c45.json --help",
+        "input_contract": "Periodic Al/Ga/In/O cells with three lattice vectors, stable structure IDs and nonnegative regression targets.",
+        "scope": "The research runner is executable. The sealed CSV recipe registry has no geometry adapter for this task."
+      }
+    },
+    {
+      "id": "periodic-rich-descriptor-ablation",
+      "stage": "features",
+      "title": "Compare bond paths, bond-order moments and SOAP with a shared regression control",
+      "mechanism": "Typed paths, analytical environment moments and smoothed density overlap encode different geometric invariances and may support different targets.",
+      "keywords": "materials crystals SOAP bond order potential n gram graph geometric descriptors composition bandgap property regression",
+      "requires": [
+        "periodic-geometry",
+        "atomic-species",
+        "group-split"
+      ],
+      "conflicts": [
+        "geometry-unavailable-at-inference"
+      ],
+      "experiment": "Run the same kernel and boosting controls with each descriptor separately. Fit feature selection on folds, compare on held compositions and reserve entire symmetries for a stronger shift test. Record target-wise losses and descriptor cost.",
+      "scope": "The organizer study compared nine descriptor-regressor combinations. The published ranks cover whole systems. C45 tested simplified distance and contact counts; a matched SuperML run of these richer descriptors is pending.",
+      "anchors": [
+        [
+          "nomad2018-predict-transparent-conductors",
+          1,
+          "ngrams"
+        ],
+        [
+          "nomad2018-predict-transparent-conductors",
+          2,
+          "features"
+        ],
+        [
+          "nomad2018-predict-transparent-conductors",
+          3,
+          "soap"
+        ]
+      ],
+      "papers": [
+        "nomad2018-representation-regressor"
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"
