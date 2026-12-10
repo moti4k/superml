@@ -2,6 +2,12 @@
 
 SuperML keeps a competition catalogue, a code evidence index, an anonymous task cohort, and a record of experiments. The benchmark tracks the coverage of each artifact separately. A catalogue row records a competition. A code observation locates a technique in a source file. A completed experiment reports measured predictions from an evaluator.
 
+The [SuperML research specification](SUPERML-RESEARCH.md) defines the top-five objective, the full task pipeline and the comparison against previously unread ranked solutions.
+
+## Blind comparison with ranked approaches
+
+The [Eedi and NFL audit](FAST-AUDIT.md) includes the anonymized plans, top-five graphs from both competitions, source anchors, final standings and controlled follow-up recipes. See the [diagram gallery](FAST-AUDIT-GRAPHS.md) and [machine-readable comparison](reports/fast-audit-20261210.json).
+
 ## Reproduce the catalogue and source index
 
 Install Python 3.12. Download the public [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) competition CSV. The file is roughly 195 MB for the snapshot used here. Store it outside the repository. The fixed cohort records its SHA-256 digest and selection date.
@@ -126,3 +132,19 @@ python -m ml_system.campaign.arc arc-reference runs/arc
 ```
 
 Orbit uses the pinned official interpreter, fixed development and held seeds, two- and four-player modes, and a declared opponent pool. ARC selects its program search tier using 120 public training tasks and scores the organizer's separate open evaluation panel. Both report evaluation provenance and keep local scores distinct from final platform places.
+
+### Kaggriculture and BEIR
+
+Kaggriculture fits no models. The [registered interpreter](tasks/kaggriculture-c15.json) pins six files with SHA-256. Place those files under their relative paths in an engine cache, then run the fixed local tournament. The report distinguishes changes in prices, policy actions and wins.
+
+```bash
+python -m ml_system.campaign.farm_search /path/to/engine-cache \
+  benchmarks/campaign/tasks/kaggriculture-c15.json runs/kaggriculture
+```
+
+For BEIR, obtain the four Hugging Face repositories at the revisions in the [C16 receipt](reports/beir-hard-negatives-c16-20261210.json). Copy its `sources` object to `sources.json` in the input directory. Store the files by their basename in a subdirectory for each repository name, such as `scifact/queries-00000-of-00001.parquet` or `scifact-qrels/test.tsv`. The loader checks the published digests before running. Install PyArrow in the benchmark environment.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m ml_system.campaign.retrieval_trial \
+  /path/to/beir benchmarks/campaign/tasks/beir-hard-negatives-c16.json runs/beir.json
+```

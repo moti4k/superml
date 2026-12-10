@@ -107,14 +107,14 @@ def audit_events(stdout):
     return {"events": events, "turn_completed": completed, "unexpected_item_types": sorted(set(observed))}
 
 
-def run_case(brief, model, timeout):
+def run_case(brief, model, timeout, reasoning="low"):
     validate_brief(brief)
     basic = ("Use the anonymous task contract below as your only source for this run. "
              "Return the registered structured response and make zero tool calls. "
              "Leave missing contract details unknown. Do not name or guess the original competition.\n\n")
     prompt = basic + WORKFLOW + "\n" + canonical(brief).decode()
     receipt = {"case": brief["case"], "brief_sha256": digest(brief),
-               "prompt_sha256": sha256(prompt.encode()).hexdigest(), "model": model}
+               "prompt_sha256": sha256(prompt.encode()).hexdigest(), "model": model, "reasoning": reasoning}
     started = monotonic()
     try:
         with tempfile.TemporaryDirectory(prefix="superml-blind-") as workdir:
@@ -125,7 +125,7 @@ def run_case(brief, model, timeout):
                 "codex", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules",
                 "--skip-git-repo-check", "--sandbox", "read-only", "--model", model, "--json",
                 "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-                "-c", 'model_reasoning_effort="low"', "--output-last-message", str(answer),
+                "-c", f"model_reasoning_effort={json.dumps(reasoning)}", "--output-last-message", str(answer),
                 "--output-schema", str(schema_path), "-",
             ]
             env = {key: value for key, value in os.environ.items() if not key.startswith("KAGGLE_")}
@@ -150,6 +150,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--model", default="gpt-6.2-sol")
     parser.add_argument("--timeout", type=int, default=120)
+    parser.add_argument("--reasoning", choices=("low", "medium", "high"), default="low")
     parser.add_argument("--case", action="append")
     args = parser.parse_args()
     briefs = json.loads(args.briefs.read_text())
@@ -165,7 +166,7 @@ def main():
         path = args.out / (brief["case"] + ".json")
         if path.exists():
             raise FileExistsError(f"An immutable blind receipt already exists for {brief['case']}")
-        receipt = run_case(brief, args.model, args.timeout)
+        receipt = run_case(brief, args.model, args.timeout, args.reasoning)
         with path.open("x", encoding="utf-8") as file:
             json.dump(receipt, file, ensure_ascii=False, indent=2)
             file.write("\n")

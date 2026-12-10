@@ -1,0 +1,910 @@
+{
+  "comparisons": [
+    {
+      "case": "case-201",
+      "rank": 1,
+      "team": "MTH 101",
+      "shared": [
+        [
+          "features",
+          "option-conditioned-query"
+        ],
+        [
+          "retrieval",
+          "dense-catalogue-retrieval"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "reciprocal-rank-fusion"
+        ],
+        [
+          "evaluation",
+          "map25"
+        ],
+        [
+          "ranking",
+          "feature-based-reranking"
+        ],
+        [
+          "ranking",
+          "metadata-prior"
+        ],
+        [
+          "retrieval",
+          "sparse-retrieval"
+        ],
+        [
+          "validation",
+          "cold-start-slices"
+        ],
+        [
+          "validation",
+          "group-by-query"
+        ]
+      ],
+      "reference_only": [
+        [
+          "data",
+          "label-conditioned-synthesis"
+        ],
+        [
+          "features",
+          "generated-explanation"
+        ],
+        [
+          "model",
+          "trainable-dual-encoder"
+        ],
+        [
+          "ranking",
+          "listwise-reranker"
+        ],
+        [
+          "ranking",
+          "llm-pointwise-reranker"
+        ],
+        [
+          "training",
+          "retrieved-hard-negatives"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 8
+    },
+    {
+      "case": "case-201",
+      "rank": 2,
+      "team": "CQYR",
+      "shared": [
+        [
+          "features",
+          "option-conditioned-query"
+        ],
+        [
+          "retrieval",
+          "dense-catalogue-retrieval"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "reciprocal-rank-fusion"
+        ],
+        [
+          "evaluation",
+          "map25"
+        ],
+        [
+          "ranking",
+          "feature-based-reranking"
+        ],
+        [
+          "ranking",
+          "metadata-prior"
+        ],
+        [
+          "retrieval",
+          "sparse-retrieval"
+        ],
+        [
+          "validation",
+          "cold-start-slices"
+        ],
+        [
+          "validation",
+          "group-by-query"
+        ]
+      ],
+      "reference_only": [
+        [
+          "data",
+          "label-conditioned-synthesis"
+        ],
+        [
+          "features",
+          "generated-explanation"
+        ],
+        [
+          "ranking",
+          "listwise-reranker"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 3
+    },
+    {
+      "case": "case-201",
+      "rank": 3,
+      "team": "Waseda Pochi",
+      "shared": [
+        [
+          "retrieval",
+          "dense-catalogue-retrieval"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "reciprocal-rank-fusion"
+        ],
+        [
+          "evaluation",
+          "map25"
+        ],
+        [
+          "features",
+          "option-conditioned-query"
+        ],
+        [
+          "ranking",
+          "feature-based-reranking"
+        ],
+        [
+          "ranking",
+          "metadata-prior"
+        ],
+        [
+          "retrieval",
+          "sparse-retrieval"
+        ],
+        [
+          "validation",
+          "cold-start-slices"
+        ],
+        [
+          "validation",
+          "group-by-query"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "score-averaging"
+        ],
+        [
+          "ranking",
+          "listwise-reranker"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 3
+    },
+    {
+      "case": "case-201",
+      "rank": 4,
+      "team": "takoi & charmq & kami",
+      "shared": [
+        [
+          "validation",
+          "group-by-query"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "reciprocal-rank-fusion"
+        ],
+        [
+          "evaluation",
+          "map25"
+        ],
+        [
+          "features",
+          "option-conditioned-query"
+        ],
+        [
+          "ranking",
+          "feature-based-reranking"
+        ],
+        [
+          "ranking",
+          "metadata-prior"
+        ],
+        [
+          "retrieval",
+          "dense-catalogue-retrieval"
+        ],
+        [
+          "retrieval",
+          "sparse-retrieval"
+        ],
+        [
+          "validation",
+          "cold-start-slices"
+        ]
+      ],
+      "reference_only": [
+        [
+          "data",
+          "label-conditioned-synthesis"
+        ],
+        [
+          "model",
+          "trainable-dual-encoder"
+        ],
+        [
+          "ranking",
+          "llm-pointwise-reranker"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 3
+    },
+    {
+      "case": "case-201",
+      "rank": 5,
+      "team": "Ebi & ktr",
+      "shared": [
+        [
+          "retrieval",
+          "dense-catalogue-retrieval"
+        ],
+        [
+          "validation",
+          "group-by-query"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "reciprocal-rank-fusion"
+        ],
+        [
+          "evaluation",
+          "map25"
+        ],
+        [
+          "features",
+          "option-conditioned-query"
+        ],
+        [
+          "ranking",
+          "feature-based-reranking"
+        ],
+        [
+          "ranking",
+          "metadata-prior"
+        ],
+        [
+          "retrieval",
+          "sparse-retrieval"
+        ],
+        [
+          "validation",
+          "cold-start-slices"
+        ]
+      ],
+      "reference_only": [
+        [
+          "data",
+          "label-conditioned-synthesis"
+        ],
+        [
+          "model",
+          "trainable-dual-encoder"
+        ],
+        [
+          "ranking",
+          "listwise-reranker"
+        ],
+        [
+          "training",
+          "retrieved-hard-negatives"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 6
+    },
+    {
+      "case": "case-201",
+      "rank": 8,
+      "team": "Yannan Chen",
+      "shared": [
+        [
+          "retrieval",
+          "dense-catalogue-retrieval"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "reciprocal-rank-fusion"
+        ],
+        [
+          "evaluation",
+          "map25"
+        ],
+        [
+          "features",
+          "option-conditioned-query"
+        ],
+        [
+          "ranking",
+          "feature-based-reranking"
+        ],
+        [
+          "ranking",
+          "metadata-prior"
+        ],
+        [
+          "retrieval",
+          "sparse-retrieval"
+        ],
+        [
+          "validation",
+          "cold-start-slices"
+        ],
+        [
+          "validation",
+          "group-by-query"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ranking",
+          "pointwise-target-construction"
+        ],
+        [
+          "training",
+          "retrieved-hard-negatives"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 3
+    },
+    {
+      "case": "case-202",
+      "rank": 1,
+      "team": "nvnn",
+      "shared": [
+        [
+          "model",
+          "short-clip-crop-model"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "multimodal-score-fusion"
+        ],
+        [
+          "evaluation",
+          "oof-mcc-threshold"
+        ],
+        [
+          "features",
+          "multiview-helmet-geometry"
+        ],
+        [
+          "features",
+          "pair-kinematics"
+        ],
+        [
+          "features",
+          "temporal-tracking-windows"
+        ],
+        [
+          "model",
+          "tabular-boosting"
+        ],
+        [
+          "preprocessing",
+          "tracking-to-video-alignment"
+        ],
+        [
+          "training",
+          "temporal-soft-labels"
+        ],
+        [
+          "validation",
+          "group-by-game"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "learned-multimodal-stacking"
+        ],
+        [
+          "features",
+          "target-pair-mask"
+        ],
+        [
+          "model",
+          "ground-and-pair-specialization"
+        ],
+        [
+          "preprocessing",
+          "easy-negative-gate"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 0
+    },
+    {
+      "case": "case-202",
+      "rank": 2,
+      "team": "Team Hydrogen",
+      "shared": [
+        [
+          "model",
+          "short-clip-crop-model"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "multimodal-score-fusion"
+        ],
+        [
+          "evaluation",
+          "oof-mcc-threshold"
+        ],
+        [
+          "features",
+          "multiview-helmet-geometry"
+        ],
+        [
+          "features",
+          "pair-kinematics"
+        ],
+        [
+          "features",
+          "temporal-tracking-windows"
+        ],
+        [
+          "model",
+          "tabular-boosting"
+        ],
+        [
+          "preprocessing",
+          "tracking-to-video-alignment"
+        ],
+        [
+          "training",
+          "temporal-soft-labels"
+        ],
+        [
+          "validation",
+          "group-by-game"
+        ]
+      ],
+      "reference_only": [
+        [
+          "features",
+          "target-pair-mask"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 0
+    },
+    {
+      "case": "case-202",
+      "rank": 3,
+      "team": "Dmytro Poplavskiy",
+      "shared": [],
+      "planned_only": [
+        [
+          "ensemble",
+          "multimodal-score-fusion"
+        ],
+        [
+          "evaluation",
+          "oof-mcc-threshold"
+        ],
+        [
+          "features",
+          "multiview-helmet-geometry"
+        ],
+        [
+          "features",
+          "pair-kinematics"
+        ],
+        [
+          "features",
+          "temporal-tracking-windows"
+        ],
+        [
+          "model",
+          "short-clip-crop-model"
+        ],
+        [
+          "model",
+          "tabular-boosting"
+        ],
+        [
+          "preprocessing",
+          "tracking-to-video-alignment"
+        ],
+        [
+          "training",
+          "temporal-soft-labels"
+        ],
+        [
+          "validation",
+          "group-by-game"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "score-averaging"
+        ],
+        [
+          "model",
+          "external-model-inference"
+        ],
+        [
+          "postprocessing",
+          "submission-universe-join"
+        ],
+        [
+          "preprocessing",
+          "external-video-preprocessing"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 4
+    },
+    {
+      "case": "case-202",
+      "rank": 4,
+      "team": "Osaka Tigers",
+      "shared": [
+        [
+          "features",
+          "pair-kinematics"
+        ],
+        [
+          "model",
+          "short-clip-crop-model"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "multimodal-score-fusion"
+        ],
+        [
+          "evaluation",
+          "oof-mcc-threshold"
+        ],
+        [
+          "features",
+          "multiview-helmet-geometry"
+        ],
+        [
+          "features",
+          "temporal-tracking-windows"
+        ],
+        [
+          "model",
+          "tabular-boosting"
+        ],
+        [
+          "preprocessing",
+          "tracking-to-video-alignment"
+        ],
+        [
+          "training",
+          "temporal-soft-labels"
+        ],
+        [
+          "validation",
+          "group-by-game"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "learned-multimodal-stacking"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 0
+    },
+    {
+      "case": "case-202",
+      "rank": 5,
+      "team": "M T S S",
+      "shared": [
+        [
+          "evaluation",
+          "oof-mcc-threshold"
+        ],
+        [
+          "features",
+          "temporal-tracking-windows"
+        ],
+        [
+          "model",
+          "short-clip-crop-model"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "multimodal-score-fusion"
+        ],
+        [
+          "features",
+          "multiview-helmet-geometry"
+        ],
+        [
+          "features",
+          "pair-kinematics"
+        ],
+        [
+          "model",
+          "tabular-boosting"
+        ],
+        [
+          "preprocessing",
+          "tracking-to-video-alignment"
+        ],
+        [
+          "training",
+          "temporal-soft-labels"
+        ],
+        [
+          "validation",
+          "group-by-game"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "learned-multimodal-stacking"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 4
+    }
+  ],
+  "reference_gaps": [
+    {
+      "case": "case-201",
+      "stage": "ranking",
+      "method": "listwise-reranker",
+      "ranks": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "code_anchored_ranks": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "training",
+      "method": "retrieved-hard-negatives",
+      "ranks": [
+        1,
+        5,
+        8
+      ],
+      "code_anchored_ranks": [
+        1,
+        5,
+        8
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "model",
+      "method": "trainable-dual-encoder",
+      "ranks": [
+        1,
+        4,
+        5
+      ],
+      "code_anchored_ranks": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "data",
+      "method": "label-conditioned-synthesis",
+      "ranks": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "code_anchored_ranks": [
+        1,
+        5
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "features",
+      "method": "generated-explanation",
+      "ranks": [
+        1,
+        2
+      ],
+      "code_anchored_ranks": [
+        1,
+        2
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "ranking",
+      "method": "llm-pointwise-reranker",
+      "ranks": [
+        1,
+        4
+      ],
+      "code_anchored_ranks": [
+        1,
+        4
+      ]
+    },
+    {
+      "case": "case-202",
+      "stage": "ensemble",
+      "method": "learned-multimodal-stacking",
+      "ranks": [
+        1,
+        4,
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "ranking",
+      "method": "pointwise-target-construction",
+      "ranks": [
+        8
+      ],
+      "code_anchored_ranks": [
+        8
+      ]
+    },
+    {
+      "case": "case-201",
+      "stage": "ensemble",
+      "method": "score-averaging",
+      "ranks": [
+        3
+      ],
+      "code_anchored_ranks": [
+        3
+      ]
+    },
+    {
+      "case": "case-202",
+      "stage": "model",
+      "method": "external-model-inference",
+      "ranks": [
+        3
+      ],
+      "code_anchored_ranks": [
+        3
+      ]
+    },
+    {
+      "case": "case-202",
+      "stage": "preprocessing",
+      "method": "external-video-preprocessing",
+      "ranks": [
+        3
+      ],
+      "code_anchored_ranks": [
+        3
+      ]
+    },
+    {
+      "case": "case-202",
+      "stage": "ensemble",
+      "method": "score-averaging",
+      "ranks": [
+        3
+      ],
+      "code_anchored_ranks": [
+        3
+      ]
+    },
+    {
+      "case": "case-202",
+      "stage": "postprocessing",
+      "method": "submission-universe-join",
+      "ranks": [
+        3
+      ],
+      "code_anchored_ranks": [
+        3
+      ]
+    },
+    {
+      "case": "case-202",
+      "stage": "features",
+      "method": "target-pair-mask",
+      "ranks": [
+        1,
+        2
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-202",
+      "stage": "preprocessing",
+      "method": "easy-negative-gate",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-202",
+      "stage": "model",
+      "method": "ground-and-pair-specialization",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": []
+    }
+  ],
+  "score_evidence": "separate_evaluation_required",
+  "final_standings": {
+    "case-201": {
+      "reference_only": true,
+      "metric": "map25",
+      "source": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+      "fifth_score": "0.59765",
+      "tenth_score": "0.56616"
+    },
+    "case-202": {
+      "reference_only": true,
+      "metric": "mcc",
+      "source": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+      "fifth_score": "0.79135",
+      "tenth_score": "0.78289"
+    }
+  }
+}

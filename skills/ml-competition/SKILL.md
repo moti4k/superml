@@ -21,3 +21,7 @@ When an archive is available, check coverage before generalizing. Review winners
 The [offline SuperML system](../../benchmarks/system/README.md) includes archive queries, registered recipes, and a holdout evaluator for supported tasks. Use its benchmark to test whether a change to the experiment policy transfers across problems.
 
 For a prospective competition campaign, freeze the anonymous task contract and proposed tests before opening the target competition's solutions. After the freeze, use code observations as leads and isolate promising changes on fixed development folds. Promote a change only after confirmation on distinct task families. The [campaign runner](../../benchmarks/campaign/README.md) implements source receipts, staged tabular trials and assessment checks.
+
+## Compare against previously unread solutions
+
+Freeze your own approach first. Build a graph of the data, model, validation and inference mechanisms in that approach. Then build corresponding graphs from several ranked submissions with source anchors. Compare mechanisms at the same stage and compare their inputs and dependencies. Classify each promising difference by task assumptions and record a controlled test in the experiment journal. Keep numerical comparisons tied to the exact evaluation population and budget. Use the [mechanism audit guide](references/mechanism-audit.md) to turn ranking, retrieval, multimodal and validation gaps into matched tests.

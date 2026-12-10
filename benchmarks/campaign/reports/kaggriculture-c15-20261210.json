@@ -1,0 +1,237 @@
+{
+  "registration_sha256": "4e1b0c8039264d756bb52bd37bce3f0fb1c8c9690773a623a2cf48af2a2dd5bd",
+  "selected": "rolling-volume",
+  "development": {
+    "instant": {
+      "wins": 32,
+      "draws": 16,
+      "losses": 0,
+      "win_equivalent": 0.8333333333333334,
+      "mean_bank_margin": 14468.666666666666,
+      "max_seconds": 0.00011379201896488667,
+      "median_of_match_p95_seconds": 2.4210184346884492e-05
+    },
+    "rolling": {
+      "wins": 32,
+      "draws": 16,
+      "losses": 0,
+      "win_equivalent": 0.8333333333333334,
+      "mean_bank_margin": 14468.666666666666,
+      "max_seconds": 0.00011066603474318981,
+      "median_of_match_p95_seconds": 2.519164700061083e-05
+    },
+    "rolling-volume": {
+      "wins": 42,
+      "draws": 0,
+      "losses": 6,
+      "win_equivalent": 0.875,
+      "mean_bank_margin": 14404.604166666666,
+      "max_seconds": 0.0001247500767931342,
+      "median_of_match_p95_seconds": 3.98895877879113e-05
+    }
+  },
+  "implementation_sha256": "dc13b213dd30be4ae1868f7ceb4cb993a48b070871377ca0ae653e851e36c5a2",
+  "evidence": "pinned_official_simulator_local_opponents",
+  "engine_commit": "5a4a7282b5d49fca7eb72efac00aa3781ec780ec",
+  "confirmation": {
+    "instant": {
+      "wins": 72,
+      "draws": 24,
+      "losses": 0,
+      "win_equivalent": 0.875,
+      "mean_bank_margin": 11148.427083333334,
+      "max_seconds": 0.00011858297511935234,
+      "median_of_match_p95_seconds": 2.4296133778989316e-05
+    },
+    "rolling": {
+      "wins": 72,
+      "draws": 24,
+      "losses": 0,
+      "win_equivalent": 0.875,
+      "mean_bank_margin": 11148.427083333334,
+      "max_seconds": 0.0001109590521082282,
+      "median_of_match_p95_seconds": 2.5049864780157806e-05
+    },
+    "rolling-volume": {
+      "wins": 86,
+      "draws": 0,
+      "losses": 10,
+      "win_equivalent": 0.8958333333333334,
+      "mean_bank_margin": 11216.25,
+      "max_seconds": 0.0001865830272436142,
+      "median_of_match_p95_seconds": 3.982035559602082e-05
+    }
+  },
+  "confirmation_by_opponent": {
+    "starter": {
+      "instant": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 23333.166666666668,
+        "max_seconds": 9.558303281664848e-05,
+        "median_of_match_p95_seconds": 2.4545658379793168e-05
+      },
+      "rolling": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 23333.166666666668,
+        "max_seconds": 0.0001109590521082282,
+        "median_of_match_p95_seconds": 2.5235721841454507e-05
+      },
+      "rolling-volume": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 23333.166666666668,
+        "max_seconds": 0.00014316604938358068,
+        "median_of_match_p95_seconds": 4.025206435471773e-05
+      }
+    },
+    "fixed-carrot": {
+      "instant": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 20936.916666666668,
+        "max_seconds": 0.00011600006837397814,
+        "median_of_match_p95_seconds": 2.4462561123073103e-05
+      },
+      "rolling": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 20936.916666666668,
+        "max_seconds": 0.00010470789857208729,
+        "median_of_match_p95_seconds": 2.5043560890480875e-05
+      },
+      "rolling-volume": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 20936.916666666668,
+        "max_seconds": 0.0001865830272436142,
+        "median_of_match_p95_seconds": 3.97788011468947e-05
+      }
+    },
+    "instant-dense": {
+      "instant": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 323.625,
+        "max_seconds": 0.00011858297511935234,
+        "median_of_match_p95_seconds": 2.40687164478004e-05
+      },
+      "rolling": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 323.625,
+        "max_seconds": 0.00010987499263137579,
+        "median_of_match_p95_seconds": 2.4712656158953906e-05
+      },
+      "rolling-volume": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 545.125,
+        "max_seconds": 0.00010208401363343,
+        "median_of_match_p95_seconds": 3.992688143625856e-05
+      }
+    },
+    "fixed-melon": {
+      "instant": {
+        "wins": 0,
+        "draws": 24,
+        "losses": 0,
+        "win_equivalent": 0.5,
+        "mean_bank_margin": 0.0,
+        "max_seconds": 0.00010125001426786184,
+        "median_of_match_p95_seconds": 2.4067092454060912e-05
+      },
+      "rolling": {
+        "wins": 0,
+        "draws": 24,
+        "losses": 0,
+        "win_equivalent": 0.5,
+        "mean_bank_margin": 0.0,
+        "max_seconds": 8.679099846631289e-05,
+        "median_of_match_p95_seconds": 2.4874985683709383e-05
+      },
+      "rolling-volume": {
+        "wins": 14,
+        "draws": 0,
+        "losses": 10,
+        "win_equivalent": 0.5833333333333334,
+        "mean_bank_margin": 49.791666666666664,
+        "max_seconds": 0.00012183398939669132,
+        "median_of_match_p95_seconds": 3.9464764995500445e-05
+      }
+    }
+  },
+  "paired_comparisons": {
+    "rolling": {
+      "win_equivalent_delta": 0.0,
+      "win_delta_95_interval": [
+        0.0,
+        0.0
+      ],
+      "bank_delta": 0.0,
+      "bank_delta_95_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    "rolling-volume": {
+      "win_equivalent_delta": 0.020833333333333332,
+      "win_delta_95_interval": [
+        -0.041666666666666664,
+        0.08333333333333333
+      ],
+      "bank_delta": 67.82291666666667,
+      "bank_delta_95_interval": [
+        -25.025,
+        156.76119791666662
+      ]
+    }
+  },
+  "price_forecast_on_control_games": {
+    "WHEAT": {
+      "observations": 2496,
+      "spot_mae": 3.0328525641025643,
+      "rolling_mae": 3.460897435897476
+    },
+    "CARROT": {
+      "observations": 2592,
+      "spot_mae": 3.675925925925926,
+      "rolling_mae": 4.188040123456815
+    },
+    "MELON": {
+      "observations": 1728,
+      "spot_mae": 60.170138888888886,
+      "rolling_mae": 62.32569444444398
+    }
+  },
+  "recorded_matches": 432,
+  "exact_repeat": {
+    "development": {
+      "matches": 144,
+      "stable_outcome_sha256": "66663e17ca05a1c8fafabb616aaad263312d70cc11c8d0a1f295db22c036cfbe"
+    },
+    "confirmation": {
+      "matches": 288,
+      "stable_outcome_sha256": "0e99424dec3b205bb75a73d5c21e6cc92acefd89cd0d084a120ebbc8fb522c0f"
+    }
+  }
+}

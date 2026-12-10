@@ -48,12 +48,13 @@ def rank_evidence(score, board):
     complete_tie_group = board["complete"] or target > sections[-1]
     result = {"status": "comparable", "rank_from": strictly_better + 1,
               "rank_to": worst if complete_tie_group else None, "seen_teams": len(sections)}
-    if complete_tie_group and worst <= 10:
-        result["top10"] = "within"
-    elif strictly_better >= 10:
-        result["top10"] = "outside"
-    else:
-        result["top10"] = "undetermined"
+    for cutoff in (5, 10):
+        if complete_tie_group and worst <= cutoff:
+            result[f"top{cutoff}"] = "within"
+        elif strictly_better >= cutoff:
+            result[f"top{cutoff}"] = "outside"
+        else:
+            result[f"top{cutoff}"] = "undetermined"
     return result
 
 

@@ -1,0 +1,115 @@
+{
+  "registration_sha256": "5b7be5a06ca8b6826f9d88aa1fd1fd38edacaaa82f02db4af4df4cc9aa789b09",
+  "implementation_sha256": "c8d8583d9ee665f7948f242ce90d8c7484b62a8f7120a73fa9de6975d34587a5",
+  "sources": {
+    "BeIR/fiqa": {
+      "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+      "files": {
+        "corpus/corpus-00000-of-00001.parquet": "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99",
+        "queries/queries-00000-of-00001.parquet": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6"
+      }
+    },
+    "BeIR/fiqa-qrels": {
+      "revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
+      "files": {
+        "test.tsv": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44",
+        "train.tsv": "e46a99529aa61b12e086a5c057e4e0ecaeda9502e53d5fe855efce778f1ec59a"
+      }
+    },
+    "BeIR/scifact": {
+      "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+      "files": {
+        "corpus/corpus-00000-of-00001.parquet": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45",
+        "queries/queries-00000-of-00001.parquet": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"
+      }
+    },
+    "BeIR/scifact-qrels": {
+      "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029",
+      "files": {
+        "test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
+        "train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+      }
+    }
+  },
+  "results": {
+    "scifact": {
+      "corpus_documents": 5183,
+      "fit_queries": 809,
+      "test_queries": 300,
+      "candidate_recall": 0.9102222222222222,
+      "lexical_ndcg10": 0.6156709043944062,
+      "lexical_ranking_sha256": "54d066e923aad289f204f37ce020a983b859f9ad69494d24fc399eabebe2f9cb",
+      "seeds": [
+        {
+          "seed": 41,
+          "random_ndcg10": 0.6556754182323696,
+          "hard_ndcg10": 0.5825256735918746,
+          "delta_ndcg10": -0.07314974464049506,
+          "paired_95_interval": [
+            -0.10080859137604244,
+            -0.047427392857451796
+          ],
+          "random_ranking_sha256": "5e482582940a1492dfcd7b0384e6dbfa85224bd49de7007fb1151e36606f4cd8",
+          "hard_ranking_sha256": "e536716191c3473a8ecff8bbde7d1d8a9ce1e29bbbf44ae6c4cff0b99f394b74"
+        },
+        {
+          "seed": 83,
+          "random_ndcg10": 0.6600478554258647,
+          "hard_ndcg10": 0.5825256735918746,
+          "delta_ndcg10": -0.07752218183399019,
+          "paired_95_interval": [
+            -0.10368084368711228,
+            -0.049136390148897605
+          ],
+          "random_ranking_sha256": "bfb5d16abc578358c7115f906881f190f904631c5c5d4eff0b7e45a3ea2cac14",
+          "hard_ranking_sha256": "e536716191c3473a8ecff8bbde7d1d8a9ce1e29bbbf44ae6c4cff0b99f394b74"
+        }
+      ]
+    },
+    "fiqa": {
+      "corpus_documents": 57638,
+      "fit_queries": 5500,
+      "test_queries": 648,
+      "candidate_recall": 0.4027900554520925,
+      "lexical_ndcg10": 0.18510773918273968,
+      "lexical_ranking_sha256": "198e714e3228a8d08880cc5b12a52443ebff24011a3047e4edd3c3a423c5fea3",
+      "seeds": [
+        {
+          "seed": 41,
+          "random_ndcg10": 0.0558093510592496,
+          "hard_ndcg10": 0.046246699159148384,
+          "delta_ndcg10": -0.009562651900101216,
+          "paired_95_interval": [
+            -0.017357144374173048,
+            -0.00190451511371357
+          ],
+          "random_ranking_sha256": "0caf2e959279bd5a10c659c6d1a9225c4b6784f2cc4d5d6f8ca5e5898b405ca7",
+          "hard_ranking_sha256": "f03bd4c6376fe308bab1fe275c2ec8e401f6b55a1aa5afe17c1f4dc521f3ce4c"
+        },
+        {
+          "seed": 83,
+          "random_ndcg10": 0.05561224612690114,
+          "hard_ndcg10": 0.046246699159148384,
+          "delta_ndcg10": -0.009365546967752757,
+          "paired_95_interval": [
+            -0.017594340891400957,
+            -0.0016088991591049935
+          ],
+          "random_ranking_sha256": "c805d76b88c4a2cbe8833433be92733a2ccf70465b50971a1c03dd37b6cc842d",
+          "hard_ranking_sha256": "f03bd4c6376fe308bab1fe275c2ec8e401f6b55a1aa5afe17c1f4dc521f3ce4c"
+        }
+      ]
+    }
+  },
+  "promoted": false,
+  "replay": {
+    "same_rankings_and_scores": true,
+    "ranking_hashes_matched": 10
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.7.2",
+    "pyarrow": "22.0.0"
+  }
+}

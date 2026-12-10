@@ -1,0 +1,142 @@
+[
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "metric": "map25",
+    "source": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "retrieval": "official Kaggle final leaderboard CLI, first ten teams, captured 2026-12-10 UTC",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "MTH 101",
+        "team_id": 12601869,
+        "score": "0.63881"
+      },
+      {
+        "rank": 2,
+        "team": "CQYR",
+        "team_id": 12624966,
+        "score": "0.60480"
+      },
+      {
+        "rank": 3,
+        "team": "Waseda Pochi",
+        "team_id": 12937798,
+        "score": "0.60248"
+      },
+      {
+        "rank": 4,
+        "team": "takoi & charmq & kami",
+        "team_id": 12686681,
+        "score": "0.60044"
+      },
+      {
+        "rank": 5,
+        "team": "Ebi & ktr",
+        "team_id": 12647413,
+        "score": "0.59765"
+      },
+      {
+        "rank": 6,
+        "team": "Nikita Babich",
+        "team_id": 12739725,
+        "score": "0.58998"
+      },
+      {
+        "rank": 7,
+        "team": "terekaerumasahmet",
+        "team_id": 12696994,
+        "score": "0.58693"
+      },
+      {
+        "rank": 8,
+        "team": "Yannan Chen",
+        "team_id": 12680691,
+        "score": "0.58160"
+      },
+      {
+        "rank": 9,
+        "team": "Study Hard",
+        "team_id": 12674927,
+        "score": "0.57114"
+      },
+      {
+        "rank": 10,
+        "team": "sayoulala",
+        "team_id": 12758881,
+        "score": "0.56616"
+      }
+    ],
+    "direction": "max"
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "metric": "mcc",
+    "source": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+    "retrieval": "official Kaggle final leaderboard CLI, first ten teams, captured 2026-12-10 UTC",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "nvnn",
+        "team_id": 9574046,
+        "score": "0.79817"
+      },
+      {
+        "rank": 2,
+        "team": "Team Hydrogen",
+        "team_id": 9588592,
+        "score": "0.79628"
+      },
+      {
+        "rank": 3,
+        "team": "Dmytro Poplavskiy",
+        "team_id": 9679275,
+        "score": "0.79558"
+      },
+      {
+        "rank": 4,
+        "team": "Osaka Tigers",
+        "team_id": 9577443,
+        "score": "0.79378"
+      },
+      {
+        "rank": 5,
+        "team": "M T S S",
+        "team_id": 9596025,
+        "score": "0.79135"
+      },
+      {
+        "rank": 6,
+        "team": "Q.B.T.P.",
+        "team_id": 9621120,
+        "score": "0.78845"
+      },
+      {
+        "rank": 7,
+        "team": "USA",
+        "team_id": 9573922,
+        "score": "0.78714"
+      },
+      {
+        "rank": 8,
+        "team": "Alumni",
+        "team_id": 9697823,
+        "score": "0.78529"
+      },
+      {
+        "rank": 9,
+        "team": "JK",
+        "team_id": 9582259,
+        "score": "0.78328"
+      },
+      {
+        "rank": 10,
+        "team": "HERKY",
+        "team_id": 9574913,
+        "score": "0.78289"
+      }
+    ],
+    "direction": "max"
+  }
+]

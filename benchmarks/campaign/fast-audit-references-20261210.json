@@ -1,0 +1,618 @@
+[
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 1,
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "team": "MTH 101",
+    "nodes": [
+      {
+        "id": "context",
+        "stage": "features",
+        "method": "option-conditioned-query",
+        "label": "Вопрос, правильный вариант и дистрактор",
+        "requires": [],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/ranker_pointwise/ranker_dataset.py#L59-L77",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "synth",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Синтетические вопросы и привязка дистракторов к ошибкам",
+        "requires": [],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/synthetic/generate_claude.py#L218-L226",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "neg",
+        "stage": "training",
+        "method": "retrieved-hard-negatives",
+        "label": "Обучение на найденных сложных отрицательных примерах",
+        "requires": [],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/train_llm_embedding.py#L293-L312",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "encoder",
+        "stage": "model",
+        "method": "trainable-dual-encoder",
+        "label": "Контрастивное обучение и дистилляция bi-encoder",
+        "requires": [
+          "synth",
+          "neg"
+        ],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/llm_embedding/eedi_model.py#L140-L166",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "dense",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Кандидаты из семантического индекса",
+        "requires": [
+          "encoder"
+        ],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/train_llm_embedding.py#L150-L163",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "rationale",
+        "stage": "features",
+        "method": "generated-explanation",
+        "label": "Текст рассуждения отдельным входом модели",
+        "requires": [
+          "context"
+        ],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/ranker_pointwise/ranker_dataset.py#L59-L77",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "point",
+        "stage": "ranking",
+        "method": "llm-pointwise-reranker",
+        "label": "Отдельная оценка каждой ошибки",
+        "requires": [
+          "context",
+          "rationale",
+          "dense"
+        ],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/ranker_pointwise/ranker_dataset.py#L59-L90",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "list",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Ранжирование списка с мягкими оценками учителя",
+        "requires": [
+          "point"
+        ],
+        "evidence": "https://github.com/rbiswasfc/eedi-mining-misconceptions/blob/ac1e00d1e0b9d7eea3606a8c6f7aa814f7022e99/code/ranker_listwise/ranker_model.py#L101-L117",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 2,
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "team": "CQYR",
+    "nodes": [
+      {
+        "id": "context",
+        "stage": "features",
+        "method": "option-conditioned-query",
+        "label": "Вопрос, правильный вариант и ответ ученика",
+        "requires": [],
+        "evidence": "https://github.com/wangqihanginthesky/Eedi_kaggle/blob/17a1bc3825c5354b7f70adbb5124198cca448e5f/src/1.chain_of_thought/run_misunderstanding_cot_infer.py#L34-L50",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "rationale",
+        "stage": "features",
+        "method": "generated-explanation",
+        "label": "Отдельный текст объяснения и выявленного заблуждения",
+        "requires": [
+          "context"
+        ],
+        "evidence": "https://github.com/wangqihanginthesky/Eedi_kaggle/blob/17a1bc3825c5354b7f70adbb5124198cca448e5f/src/1.chain_of_thought/run_misunderstanding_cot_infer.py#L34-L56",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "synth",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Обучающие примеры, сгенерированные по каталогу ошибок",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/writeups/cqyr-2nd-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "dense",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Семантический поиск среди ошибок",
+        "requires": [
+          "rationale",
+          "synth"
+        ],
+        "evidence": "https://github.com/wangqihanginthesky/Eedi_kaggle/blob/17a1bc3825c5354b7f70adbb5124198cca448e5f/src/3.retrieval/Pipeline1/Linq-Embed-Mistral/training/semantic_search.py#L18-L26",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "list",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Ранжирование кандидатов LLM",
+        "requires": [
+          "dense"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/writeups/cqyr-2nd-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 3,
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "team": "Waseda Pochi",
+    "nodes": [
+      {
+        "id": "dense",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Извлечение 35 кандидатов по средним оценкам поиска",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/code/threerabbits/eedi-11-21-myq14b-q32b-rerank-mod-novel-local-suf",
+        "evidence_kind": "code",
+        "snapshot_sha256": "080bfa7c310f50f5bdd733f56707d312a772c4393c37870c92b4fcd054baab8a",
+        "cell": 36,
+        "line": 1
+      },
+      {
+        "id": "list",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Вероятности токенов выбора из списка кандидатов",
+        "requires": [
+          "dense"
+        ],
+        "evidence": "https://www.kaggle.com/code/threerabbits/eedi-11-21-myq14b-q32b-rerank-mod-novel-local-suf",
+        "evidence_kind": "code",
+        "snapshot_sha256": "080bfa7c310f50f5bdd733f56707d312a772c4393c37870c92b4fcd054baab8a",
+        "cell": 39,
+        "line": 239
+      },
+      {
+        "id": "mix",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Усреднение оценок ранжирующих моделей",
+        "requires": [
+          "list"
+        ],
+        "evidence": "https://www.kaggle.com/code/threerabbits/eedi-11-21-myq14b-q32b-rerank-mod-novel-local-suf",
+        "evidence_kind": "code",
+        "snapshot_sha256": "080bfa7c310f50f5bdd733f56707d312a772c4393c37870c92b4fcd054baab8a",
+        "cell": 39,
+        "line": 255
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 4,
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "team": "takoi & charmq & kami",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "group-by-query",
+        "label": "Группировка по вопросу при присоединении фолдов",
+        "requires": [],
+        "evidence": "https://github.com/TakoiHirokazu/kaggle-Eedi-4th-solution/blob/07bb9d3d2f9424e23a4d898196467d2bc6a29ff7/exp345.py#L537-L556",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "encoder",
+        "stage": "model",
+        "method": "trainable-dual-encoder",
+        "label": "Обучаемый bi-encoder",
+        "requires": [
+          "split"
+        ],
+        "evidence": "https://github.com/TakoiHirokazu/kaggle-Eedi-4th-solution/blob/07bb9d3d2f9424e23a4d898196467d2bc6a29ff7/exp345.py#L554-L581",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "point",
+        "stage": "ranking",
+        "method": "llm-pointwise-reranker",
+        "label": "Отдельная оценка кандидатов с отрицательными примерами того же вопроса",
+        "requires": [],
+        "evidence": "https://github.com/TakoiHirokazu/kaggle-Eedi-4th-solution/blob/07bb9d3d2f9424e23a4d898196467d2bc6a29ff7/exp341.py#L334-L354",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "synth",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Синтетические данные с привязкой к ошибкам",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/writeups/takoi-charmq-kami-4th-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 5,
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "team": "Ebi & ktr",
+    "nodes": [
+      {
+        "id": "synth",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Синтетические вопросы и ответы для конкретных ошибок",
+        "requires": [],
+        "evidence": "https://github.com/ebinan92/Eedi-5th-solution/blob/b87ea760251fd24239cc64ffeba9b5a7d115e809/src/generate_question.py#L95-L110",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "group-by-query",
+        "label": "Групповые фолды и диагностическое перекрытие ошибок",
+        "requires": [],
+        "evidence": "https://github.com/ebinan92/Eedi-5th-solution/blob/b87ea760251fd24239cc64ffeba9b5a7d115e809/src/split_fold.py#L37-L48",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "neg",
+        "stage": "training",
+        "method": "retrieved-hard-negatives",
+        "label": "Поиск сложных отрицательных примеров",
+        "requires": [
+          "split",
+          "synth"
+        ],
+        "evidence": "https://github.com/ebinan92/Eedi-5th-solution/blob/b87ea760251fd24239cc64ffeba9b5a7d115e809/src/train_biencoder.py#L138-L160",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "encoder",
+        "stage": "model",
+        "method": "trainable-dual-encoder",
+        "label": "Контрастивное обучение bi-encoder",
+        "requires": [
+          "neg"
+        ],
+        "evidence": "https://github.com/ebinan92/Eedi-5th-solution/blob/b87ea760251fd24239cc64ffeba9b5a7d115e809/src/train_biencoder.py#L138-L160",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "dense",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Семантический поиск после обучения bi-encoder",
+        "requires": [
+          "encoder"
+        ],
+        "evidence": "https://github.com/ebinan92/Eedi-5th-solution/blob/b87ea760251fd24239cc64ffeba9b5a7d115e809/run_all.sh#L11-L19",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "list",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Выбор ошибки по токенам списка",
+        "requires": [
+          "dense"
+        ],
+        "evidence": "https://github.com/ebinan92/Eedi-5th-solution/blob/b87ea760251fd24239cc64ffeba9b5a7d115e809/src/inference_listwise_vllm.py#L210-L227",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 8,
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "team": "Yannan Chen",
+    "nodes": [
+      {
+        "id": "dense",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Косинусный поиск кандидатов",
+        "requires": [],
+        "evidence": "https://github.com/yannan90/kaggle-2024-Eedi-8th-place-training-code/blob/ff93ef0c8a39964eacf26a6072d1954207fba425/train/get_data.py#L267-L301",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "neg",
+        "stage": "training",
+        "method": "retrieved-hard-negatives",
+        "label": "Исключение положительной метки из отрицательных кандидатов",
+        "requires": [
+          "dense"
+        ],
+        "evidence": "https://github.com/yannan90/kaggle-2024-Eedi-8th-place-training-code/blob/ff93ef0c8a39964eacf26a6072d1954207fba425/train/get_data.py#L296-L312",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "point",
+        "stage": "ranking",
+        "method": "pointwise-target-construction",
+        "label": "Пометка истинных и найденных ложных кандидатов",
+        "requires": [
+          "neg"
+        ],
+        "evidence": "https://github.com/yannan90/kaggle-2024-Eedi-8th-place-training-code/blob/ff93ef0c8a39964eacf26a6072d1954207fba425/train/get_data.py#L320-L332",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "role": "ranked_reference",
+    "rank": 1,
+    "rank_evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+    "team": "nvnn",
+    "nodes": [
+      {
+        "id": "gate",
+        "stage": "preprocessing",
+        "method": "easy-negative-gate",
+        "label": "Дешёвый XGBoost отсеивает простые отрицательные пары",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/nvnn-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "mask",
+        "stage": "features",
+        "method": "target-pair-mask",
+        "label": "Явное выделение целевых игроков в кадре",
+        "requires": [
+          "gate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/nvnn-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "split",
+        "stage": "model",
+        "method": "ground-and-pair-specialization",
+        "label": "Отдельные модели контактов с игроком и с землёй",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/nvnn-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "visual",
+        "stage": "model",
+        "method": "short-clip-crop-model",
+        "label": "Видеомодель для двух ракурсов и треков",
+        "requires": [
+          "mask",
+          "split"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/nvnn-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "learned-multimodal-stacking",
+        "label": "XGBoost поверх предсказаний и табличных признаков",
+        "requires": [
+          "visual"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/nvnn-1st-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "role": "ranked_reference",
+    "rank": 2,
+    "rank_evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+    "team": "Team Hydrogen",
+    "nodes": [
+      {
+        "id": "mask",
+        "stage": "features",
+        "method": "target-pair-mask",
+        "label": "Канал масок целевых боксов",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/team-hydrogen-2nd-place-solution-team-hydrogen",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "visual",
+        "stage": "model",
+        "method": "short-clip-crop-model",
+        "label": "Временные 2D и 3D CNN",
+        "requires": [
+          "mask"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/team-hydrogen-2nd-place-solution-team-hydrogen",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "role": "ranked_reference",
+    "rank": 3,
+    "rank_evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+    "team": "Dmytro Poplavskiy",
+    "nodes": [
+      {
+        "id": "pre",
+        "stage": "preprocessing",
+        "method": "external-video-preprocessing",
+        "label": "Запуск предобработки из отдельного пакета",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/code/dmytropoplavskiy/nfl-sub-place3",
+        "evidence_kind": "code",
+        "snapshot_sha256": "3d22e280cf0d70261beda64a72cec641123629b1b3695b08cee059695ab70558",
+        "cell": 5,
+        "line": 1
+      },
+      {
+        "id": "predict",
+        "stage": "model",
+        "method": "external-model-inference",
+        "label": "Вызов отдельных моделей из пакета",
+        "requires": [
+          "pre"
+        ],
+        "evidence": "https://www.kaggle.com/code/dmytropoplavskiy/nfl-sub-place3",
+        "evidence_kind": "code",
+        "snapshot_sha256": "3d22e280cf0d70261beda64a72cec641123629b1b3695b08cee059695ab70558",
+        "cell": 6,
+        "line": 1
+      },
+      {
+        "id": "mean",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Среднее по группам чекпойнтов",
+        "requires": [
+          "predict"
+        ],
+        "evidence": "https://www.kaggle.com/code/dmytropoplavskiy/nfl-sub-place3",
+        "evidence_kind": "code",
+        "snapshot_sha256": "3d22e280cf0d70261beda64a72cec641123629b1b3695b08cee059695ab70558",
+        "cell": 9,
+        "line": 3
+      },
+      {
+        "id": "join",
+        "stage": "postprocessing",
+        "method": "submission-universe-join",
+        "label": "Восстановление всех строк и фиксированный порог",
+        "requires": [
+          "mean"
+        ],
+        "evidence": "https://www.kaggle.com/code/dmytropoplavskiy/nfl-sub-place3",
+        "evidence_kind": "code",
+        "snapshot_sha256": "3d22e280cf0d70261beda64a72cec641123629b1b3695b08cee059695ab70558",
+        "cell": 9,
+        "line": 11
+      }
+    ]
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "role": "ranked_reference",
+    "rank": 4,
+    "rank_evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+    "team": "Osaka Tigers",
+    "nodes": [
+      {
+        "id": "track",
+        "stage": "features",
+        "method": "pair-kinematics",
+        "label": "Признаки расстояний между игроками",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/osaka-tigers-4th-place-solution-overall-pipeline-t",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "visual",
+        "stage": "model",
+        "method": "short-clip-crop-model",
+        "label": "CNN-ветвь для видео",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/discussion/391719",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "learned-multimodal-stacking",
+        "label": "Агрегаты треков, шлемов и CNN на входе GBDT",
+        "requires": [
+          "track",
+          "visual"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/writeups/osaka-tigers-4th-place-solution-overall-pipeline-t",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "role": "ranked_reference",
+    "rank": 5,
+    "rank_evidence": "https://www.kaggle.com/competitions/nfl-player-contact-detection/leaderboard",
+    "team": "M T S S",
+    "nodes": [
+      {
+        "id": "visual",
+        "stage": "model",
+        "method": "short-clip-crop-model",
+        "label": "Видеоветвь EfficientNet либо ResNeXt с временными блоками",
+        "requires": [],
+        "evidence": "https://github.com/fuumin621/Kaggle-NFL-PlayerContactDetection/blob/ecf1db1f1f878fdba2607beb74732949b1bf41a4/code/train_1st.py#L552-L585",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "track",
+        "stage": "features",
+        "method": "temporal-tracking-windows",
+        "label": "Агрегаты последовательностей и признаки шлемов",
+        "requires": [],
+        "evidence": "https://github.com/fuumin621/Kaggle-NFL-PlayerContactDetection/blob/ecf1db1f1f878fdba2607beb74732949b1bf41a4/code/train_2nd.py#L788-L799",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "learned-multimodal-stacking",
+        "label": "LightGBM или XGBoost над признаками и выходами первого этапа",
+        "requires": [
+          "track",
+          "visual"
+        ],
+        "evidence": "https://github.com/fuumin621/Kaggle-NFL-PlayerContactDetection/blob/ecf1db1f1f878fdba2607beb74732949b1bf41a4/code/train_2nd.py#L734-L749",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "metric",
+        "stage": "evaluation",
+        "method": "oof-mcc-threshold",
+        "label": "OOF-оценка MCC и подбор порога после усреднения",
+        "requires": [
+          "stack"
+        ],
+        "evidence": "https://github.com/fuumin621/Kaggle-NFL-PlayerContactDetection/blob/ecf1db1f1f878fdba2607beb74732949b1bf41a4/code/postprocess.py#L148-L176",
+        "evidence_kind": "code"
+      }
+    ]
+  }
+]

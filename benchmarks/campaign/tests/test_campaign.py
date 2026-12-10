@@ -19,8 +19,10 @@ from ml_system.campaign.blind import audit_events, validate_brief
 from ml_system.campaign.blend_transfer import choose_weight, percentile
 from ml_system.campaign.catalog import freeze
 from ml_system.campaign.harvest import Throttled, collect, snapshot
+from ml_system.campaign.method_graph import align, verified_standings, verify_graph, verify_plan
 from ml_system.campaign.mle_replay import group_posterior
 from ml_system.campaign.orbit import clear_sun, predict_position
+from ml_system.campaign.retrieval_trial import ndcg10
 from ml_system.campaign.target_encoding import add_target_stats
 from ml_system.campaign.techniques import create_index, extract, search
 
@@ -223,6 +225,49 @@ class EvaluationAdapterTests(unittest.TestCase):
         self.assertTrue(clear_sun((0, 10), (100, 10)))
 
 
+class MethodGraphTests(unittest.TestCase):
+    def test_published_graphs_preserve_plan_and_verified_rank(self):
+        directory = Path(__file__).resolve().parents[1]
+        plans, refs, boards = (json.loads((directory / f"fast-audit-{name}-20261210.json").read_text())
+                               for name in ("superml", "references", "scoreboards"))
+        for graph in plans + refs:
+            verify_graph(graph)
+        for plan in plans:
+            verify_plan(plan, directory)
+        standings = verified_standings(plans, refs, boards)
+        self.assertEqual(standings["case-201"]["fifth_score"], "0.59765")
+        result = align(plans, refs)
+        gap = next(row for row in result["reference_gaps"] if row["method"] == "retrieved-hard-negatives")
+        self.assertEqual(gap["code_anchored_ranks"], [1, 5, 8])
+        with self.assertRaises(ValueError):
+            verified_standings(plans, [{**refs[0], "team": refs[1]["team"]}], boards)
+
+    def test_graph_rejects_cycles_and_traversal(self):
+        plan = {"case": "case-1", "slug": "one-task", "role": "superml_plan", "nodes": [
+            {"id": "early", "stage": "model", "method": "test", "label": "Early",
+             "evidence": "receipt", "requires": ["early"]}]}
+        with self.assertRaisesRegex(ValueError, "cycle"):
+            verify_graph(plan)
+        with self.assertRaisesRegex(ValueError, "identifier"):
+            verify_graph({**plan, "case": "../receipt"})
+
+    def test_alignment_compares_edges_even_when_methods_match(self):
+        first = {"id": "split", "stage": "validation", "method": "split", "requires": []}
+        second = {"id": "model", "stage": "model", "method": "learner", "requires": []}
+        graph = {"case": "case-1", "slug": "one-task", "nodes": [first, second]}
+        reference = {**graph, "rank": 1, "team": "Winner", "nodes": [
+            {**first, "evidence_kind": "code"},
+            {**second, "evidence_kind": "code", "requires": ["split"]}]}
+        result, = align([graph], [reference])["comparisons"]
+        self.assertEqual(len(result["shared"]), 2)
+        self.assertEqual(len(result["different_reference_dependencies"]), 1)
+        self.assertFalse(result["shared_dependencies"])
+
+    def test_ndcg_includes_unretrieved_relevant_documents_in_the_ideal(self):
+        self.assertAlmostEqual(ndcg10(["weak"], {"weak": 1, "strong": 4}),
+                               1 / (4 + 1 / np.log2(3)))
+
+
 class AssessmentTests(unittest.TestCase):
     def test_rank_guard_and_tie(self):
         board = {**measurement(), "evidence": "official_final_leaderboard", "scores": [.91] * 8 + [.84] * 2,
@@ -235,6 +280,15 @@ class AssessmentTests(unittest.TestCase):
         self.assertEqual((win["rank_from"], win["rank_to"], win["top10"]), (9, 9, "within"))
         miss = rank_evidence(measurement(.83), board)
         self.assertEqual(miss["top10"], "outside")
+
+    def test_top_five_handles_ties_across_the_boundary(self):
+        board = {**measurement(), "evidence": "official_final_leaderboard",
+                 "scores": [.91] * 3 + [.84] * 2 + [.83] * 5, "complete": False}
+        tied = rank_evidence(measurement(), board)
+        self.assertEqual((tied["rank_from"], tied["rank_to"], tied["top5"]), (4, 6, "undetermined"))
+        self.assertEqual(tied["top10"], "within")
+        self.assertEqual(rank_evidence(measurement(.85), board)["top5"], "within")
+        self.assertEqual(rank_evidence(measurement(.83), board)["top5"], "outside")
 
     def test_reject_incomplete_or_contaminated_promotion(self):
         policy = {"development_families": ["first"], "confirmation_families": ["later"],

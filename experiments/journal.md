@@ -219,3 +219,19 @@ The first Kaggle collection stopped at HTTP 429 after retaining 55 code snapshot
 ## 2026-12-10 — C09 second collection batch
 
 The 240-contest batch completed with 179 additional public notebook snapshots and no provider stop. A read-only ledger snapshot rebuilt the combined index and SQLite integrity checks passed. The index contains 712 files, 341 distinct provider/contest entries, 49 identified techniques and 2,625 static observations. The live ledger and immutable export were preserved separately. The remaining 2,908 registered contests are queued through the same official API with the three-second interval.
+
+## 2026-12-10 — C15 Kaggriculture
+
+The anonymous case plan proposed forecasting sale prices from earlier quotes and pricing the producer's own effect on later market quotes. Test both in the pinned official interpreter with a shared crop, cash and route policy. Restrict production to the three single-harvest crops. Each arm waters and routes the same way, sells from the shed and compares sale value per day before planting.
+
+Freeze one control using the current quote, one arm using a causal blend of current and earlier daily quotes, and a third applying a marginal-volume correction to the same causal quote. Record the observed next-harvest price error as a mechanism check. Choose by development win equivalents, then compare against the control on new seeds with both seats and a stronger adaptive opponent. Report wins, draws, margins, a seed-paired interval and action latency. The official tournament uses matchmaking and Bradley–Terry ratings.
+
+**C15 completed**: All 432 match traces, daily quotes, outcomes, and terminal balances reproduced. Causal smoothing changed no actions and increased price MAE for all three crops. The volume policy had 89.58% confirmation win-equivalents against 87.50% for the matched control. The seed-paired interval was −4.17 to +8.33 percentage points. All changes in win rate came against the fixed melon opponent. The interval crosses zero.
+
+## 2026-12-10 — Blind mechanism audit and C16
+
+The isolated Eedi and NFL Contact Detection plans and their graphs were committed before reviewing participant solutions. A ranked reference graph was constructed from each top-five team and Eedi rank 8 with code and author reports identified per node. Recurring gaps were listwise ranking and trainable retrieval on Eedi, plus target-pair masks and learned multimodal stacking on NFL.
+
+**C16 registered**: Isolate negative selection on BEIR SciFact and FiQA. Hold the 50 candidates, lexical features, logistic model, seed and counts fixed. Compare the nearest five unjudged or zero-rated candidates with five randomly selected from the same eligible pool. Exclude all known positives. Train on official train qrels and score on disjoint test queries with nDCG@10 and a paired query bootstrap. A positive conclusion requires intervals above zero in both seeds and both collections. This is a supervised reranking test; training a dual encoder would require a separate experiment.
+
+**C16 completed**: Hard-only negatives reduced nDCG@10 by 0.07315 to 0.07752 for SciFact and 0.00937 to 0.00956 for FiQA compared with random negatives from the same pool. The four query-paired intervals exclude zero. Both logistic rerankers severely underperformed simple lexical candidate ordering on FiQA. The repeat matched scores and prediction rankings for all arms. The reference method remains a hypothesis for representation learning. The default experiment guide now requires lexical controls and candidate recall diagnostics for staged retrieval.

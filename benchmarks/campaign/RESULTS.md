@@ -90,3 +90,28 @@ The official Spaceship Titanic preparation reproduced all four published file ch
 The fitted domain-feature recipe improved over the neutral policy by **2.99 percentage points**. The group-paired 95% interval was **+0.91 to +5.40 points**. The group-label correction changed only rows with a known training group, where accuracy fell by 2.25 points. The measured difference covers the whole selected feature recipe on this task.
 
 Published reference results for this task include **81.9%** from MESH, **82.2%** from AIDE with Thompson sampling, and **80.91%** from MLE-STAR in its DS-Agent comparison. MESH reports the same development task and held-row count. Checksum verification covers our run. The reference reports contribute task-level figures under different trial counts and compute budgets. This comparison covers one development case. Kaggle returned 403 when fetching the archived Spooky Author Identification training file for a scored main-suite case. [MESH Table 2](https://arxiv.org/html/2612.00733v1), [AIDE comparison](https://arxiv.org/html/2608.10424), [MLE-STAR Table 9](https://arxiv.org/html/2506.15692v3)
+
+## Kaggriculture local tournament
+
+Three policies played 432 total matches in the pinned official interpreter, across development and confirmation seeds, both seats, and four local opponents on confirmation. The same 719 callback turns, daily quotes, action-trace hashes and terminal balances reproduced in a second execution. Causal price smoothing made no difference to decisions and had higher next-harvest price error than the current quote on all three crops.
+
+The selected marginal-volume policy increased confirmation win-equivalents from **87.50% to 89.58%**, with a seed-paired 95% interval of **−4.17 to +8.33 points**. All changes in win rate came against the fixed melon opponent, where 24 draws became 14 wins and 10 losses. The policy beat the denser adaptive control 24 times in both arms. The result measures play in the official simulator against the listed local opponents. [Frozen protocol](tasks/kaggriculture-c15.json), [replay and breakdown](reports/kaggriculture-c15-20261210.json), [official engine](https://github.com/Kaggle/kaggle-environments/tree/5a4a7282b5d49fca7eb72efac00aa3781ec780ec/kaggle_environments/envs/kaggriculture)
+
+## Blind mechanism audit
+
+Two high-reasoning plans were committed before inspecting ranked Eedi and NFL Contact Detection solutions. The comparison covers ranks 1–5 on both, plus Eedi rank 8. The result identifies stage-specific gaps and defines controlled follow-ups. An official SuperML competition score is unavailable for both tasks. [Analysis](FAST-AUDIT.md), [diagrams](FAST-AUDIT-GRAPHS.md), [verified standings and similarities](reports/fast-audit-20261210.json)
+
+### C16 — Supervised BEIR reranking
+
+A fixed candidate pool, equal negative counts, the same lexical features and the same logistic scorer isolate the sampled negatives. The two released test splits contain 300 SciFact queries and 648 FiQA queries. The hard-only training arm reduced nDCG@10 relative to random negatives from the same pool on both seeds and both collections.
+
+| Data | Lexical nDCG@10 | Random within the pool, seeds 41 / 83 | Five nearest negatives, seeds 41 / 83 | Candidate recall@50 |
+|---|---:|---:|---:|---:|
+| SciFact | 0.61567 | 0.65568 / 0.66005 | 0.58253 / 0.58253 | 91.02% |
+| FiQA | 0.18511 | 0.05581 / 0.05561 | 0.04625 / 0.04625 | 40.28% |
+
+All four paired 95% intervals for the hard-versus-random change are negative. The FiQA lexical control also clearly exceeds both learned rerankers on the same shortlist. The experiment retains the retrieval-only baseline and records candidate recall before the second stage. The negative result applies to this supervised lexical reranker with potentially unjudged candidates, and does not resolve how mixed negatives affect an embedding model. All ten ranking hashes and metrics were reproduced. [Registered recipe](tasks/beir-hard-negatives-c16.json), [pinned data and exact scores](reports/beir-hard-negatives-c16-20261210.json), [BEIR](https://github.com/beir-cellar/beir)
+
+## Source collection during the blind audit
+
+A read-only snapshot of the continuing Kaggle catalogue pass recorded 704 inspected contests out of 3,271. Of these, 534 had an eligible notebook snapshot. The merged Kaggle and DrivenData static index contains **959 sources from 584 competitions** and 3,715 method observations. This measures indexed code coverage. The ranked mechanism audit above is a separate manual analysis. The rebuilt SQLite database passed its integrity check. [Coverage receipt](coverage-harvest-704-20261210.json)
