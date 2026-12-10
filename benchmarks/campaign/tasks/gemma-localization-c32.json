@@ -1,0 +1,64 @@
+{
+  "experiment": "C32",
+  "case": "gemma-4-developer-agent",
+  "evaluation_scope": "external_swebench_snapshot_file_localization",
+  "blind_plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
+  "source": {
+    "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified",
+    "paper": "https://arxiv.org/abs/2310.06770",
+    "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+    "parquet": "data/test-00000-of-00001.parquet",
+    "sha256": "030cfd7f2a704c4c0226e7f104c725a3b41230b1d3517f9c915ad7ea5be3fa25",
+    "rows": 500,
+    "repositories": [
+      "astropy/astropy",
+      "matplotlib/matplotlib",
+      "mwaskom/seaborn",
+      "pydata/xarray",
+      "scikit-learn/scikit-learn",
+      "sphinx-doc/sphinx",
+      "sympy/sympy"
+    ],
+    "snapshots": "Exact base-commit archives from public upstream GitHub projects. Consider existing regular Python source files only. Read and parse sources without executing repository code."
+  },
+  "panel": {
+    "max_tasks_per_repository": 8,
+    "selection_salt": "superml-c32-held-localization-v1",
+    "exclude_security_related": true,
+    "target": "Non-test Python paths edited in the reference diff. Reject patches with file creations or deletions in the target set. Do not execute reference edits, tests or candidate code."
+  },
+  "context": {
+    "max_files": 8,
+    "tokens_per_file": 512,
+    "max_issue_tokens": 1024,
+    "max_index_tokens_per_file": 2048,
+    "max_python_file_bytes": 2000000,
+    "max_snapshot_bytes": 100000000,
+    "max_scan_bytes": 180000000,
+    "max_cases": 56
+  },
+  "retrieval": {
+    "arms": [
+      "bm25",
+      "bm25_lsa",
+      "bm25_graph",
+      "bm25_lsa_graph"
+    ],
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "max_vocabulary": 16000,
+    "lsa_components": 48,
+    "lsa_iterations": 4,
+    "lsa_seed": 442,
+    "rrf_k": 60,
+    "keep_top_for_graph": 4,
+    "graph": "One-hop neighbors resolved from static Python imports in either direction. Keep the four leading files. Prioritize a neighbor by summed inverse ranks of adjacent anchors and then by its original retrieval rank. Fill uncovered slots from the original ranking."
+  },
+  "bootstrap": {
+    "seed": 318,
+    "draws": 4000,
+    "group": "repository"
+  },
+  "primary": "Fraction of all edited source files present among the paired fixed-budget context selections. Report hit rate, full-coverage rate, repository means, missing positives and group-paired intervals. Require a positive lower bound and gains in at least two repositories to promote any addition as a localization candidate.",
+  "limits": "No supervised calibration, patch generation, test execution or competition placement. External snapshot localization is a component of the original blind plan. Indexing and changes in per-query latency are included in resource reporting."
+}
