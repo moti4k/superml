@@ -1,0 +1,920 @@
+[
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "YUAN High-Tech",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "composed-grid-remapping",
+        "label": "Compare high-resolution homography followed by remapping with a single remap of the original image",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+        "source_lines": [
+          13,
+          16
+        ],
+        "normalized_text_sha256": "af847db4e81aeee0fa58f37270771b11375fa6b14128e8169f0e7525c2229964"
+      },
+      {
+        "id": "coord",
+        "stage": "features",
+        "method": "spatial-coordinate-channels",
+        "label": "Concatenate image intensity and coordinate channels",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+        "source_lines": [
+          15,
+          16
+        ],
+        "normalized_text_sha256": "af847db4e81aeee0fa58f37270771b11375fa6b14128e8169f0e7525c2229964"
+      },
+      {
+        "id": "regress",
+        "stage": "model",
+        "method": "strip-wise-waveform-regression",
+        "label": "Predict waveforms directly from four spatial or channel partitions of backbone features",
+        "requires": [
+          "coord"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+        "source_lines": [
+          18,
+          25
+        ],
+        "normalized_text_sha256": "af847db4e81aeee0fa58f37270771b11375fa6b14128e8169f0e7525c2229964"
+      },
+      {
+        "id": "resample",
+        "stage": "postprocessing",
+        "method": "fourier-signal-resampling",
+        "label": "Crop the covered time interval and resample to the requested length in the Fourier domain",
+        "requires": [
+          "regress"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+        "source_lines": [
+          27,
+          28
+        ],
+        "normalized_text_sha256": "af847db4e81aeee0fa58f37270771b11375fa6b14128e8169f0e7525c2229964"
+      },
+      {
+        "id": "correct",
+        "stage": "postprocessing",
+        "method": "conditional-linear-signal-constraints",
+        "label": "Correct overlapping signals and apply consistency equations only when residuals are small",
+        "requires": [
+          "resample"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+        "source_lines": [
+          28,
+          38
+        ],
+        "normalized_text_sha256": "af847db4e81aeee0fa58f37270771b11375fa6b14128e8169f0e7525c2229964"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Weight ten members with different backbones, feature partitions and output lengths",
+        "requires": [
+          "correct"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+        "source_lines": [
+          48,
+          62
+        ],
+        "normalized_text_sha256": "af847db4e81aeee0fa58f37270771b11375fa6b14128e8169f0e7525c2229964"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "Takashi Someya",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "page-coordinate-rectification",
+        "label": "Reuse the public page orientation and rectification stages",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669871",
+        "source_lines": [
+          3,
+          10
+        ],
+        "normalized_text_sha256": "3358a916c7f7462f7e21d91cd2c78a773ef57d1432bc38b4ba53fef2c81ed250"
+      },
+      {
+        "id": "target",
+        "stage": "training",
+        "method": "sparse-fractional-trace-targets",
+        "label": "Encode fractional heights as mass on the two neighboring pixels on a 500 Hz grid",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669871",
+        "source_lines": [
+          28,
+          34
+        ],
+        "normalized_text_sha256": "3358a916c7f7462f7e21d91cd2c78a773ef57d1432bc38b4ba53fef2c81ed250"
+      },
+      {
+        "id": "series",
+        "stage": "model",
+        "method": "cross-strip-feature-fusion",
+        "label": "Encode four series with shared weights and fuse features before mask decoding",
+        "requires": [
+          "rectify",
+          "target"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/someya-takashi/physionet-image-digitization/blob/9a7ce35b6cb80529c3555efdee434bbbf76a9baf/src/models/series_model.py#L278-L299",
+        "source_lines": [
+          42,
+          51
+        ],
+        "normalized_text_sha256": "3358a916c7f7462f7e21d91cd2c78a773ef57d1432bc38b4ba53fef2c81ed250",
+        "author_report": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669871",
+        "snapshot_sha256": "ac7f92d44beaaa2c5e8de2877bed03ca98870081c2f6aee1e17d88a97410528a"
+      },
+      {
+        "id": "whole",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Use a separate full-image segmentation model",
+        "requires": [
+          "rectify",
+          "target"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669871",
+        "source_lines": [
+          36,
+          41
+        ],
+        "normalized_text_sha256": "3358a916c7f7462f7e21d91cd2c78a773ef57d1432bc38b4ba53fef2c81ed250"
+      },
+      {
+        "id": "decode",
+        "stage": "postprocessing",
+        "method": "subpixel-mask-trace-decoding",
+        "label": "Recover the trace from per-column weighted positions and handle resampling and gaps",
+        "requires": [
+          "series",
+          "whole"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669871",
+        "source_lines": [
+          91,
+          121
+        ],
+        "normalized_text_sha256": "3358a916c7f7462f7e21d91cd2c78a773ef57d1432bc38b4ba53fef2c81ed250"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Tang",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "composed-grid-remapping",
+        "label": "Increase effective horizontal sampling by remapping directly from the source image",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669668",
+        "source_lines": [
+          21,
+          26
+        ],
+        "normalized_text_sha256": "69a9fcca6a05a3150cd05b6e138bc1b2949860222633dc4b01f25fe6cb9f8a18"
+      },
+      {
+        "id": "target",
+        "stage": "training",
+        "method": "thin-raster-trace-targets",
+        "label": "Train on thin signal targets rendered from the known waveforms",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669668",
+        "source_lines": [
+          9,
+          20
+        ],
+        "normalized_text_sha256": "69a9fcca6a05a3150cd05b6e138bc1b2949860222633dc4b01f25fe6cb9f8a18"
+      },
+      {
+        "id": "net",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Fit high-resolution segmentation models and combine ConvNeXt V2 and HRNet mask probabilities",
+        "requires": [
+          "rectify",
+          "target"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669668",
+        "source_lines": [
+          27,
+          33
+        ],
+        "normalized_text_sha256": "69a9fcca6a05a3150cd05b6e138bc1b2949860222633dc4b01f25fe6cb9f8a18"
+      },
+      {
+        "id": "peak",
+        "stage": "postprocessing",
+        "method": "subpixel-mask-trace-decoding",
+        "label": "Refine integer peaks with a local parabola and interpolate low-confidence gaps",
+        "requires": [
+          "net"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tanghaozhe/physionet-ecg-image-digitization-3rd-place/blob/f2b4ac2823007e3fb387a7e188e748ad832bb2b7/utils/postprocess.py#L19-L55",
+        "source_lines": [
+          55,
+          64
+        ],
+        "normalized_text_sha256": "69a9fcca6a05a3150cd05b6e138bc1b2949860222633dc4b01f25fe6cb9f8a18",
+        "author_report": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669668",
+        "snapshot_sha256": "1549fb734432cb6623b464e2e26da740b4baf552f808e5534c09038710008a25"
+      },
+      {
+        "id": "leads",
+        "stage": "postprocessing",
+        "method": "conditional-linear-signal-constraints",
+        "label": "Fuse the overlapping short and long Lead II estimates",
+        "requires": [
+          "peak"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669668",
+        "source_lines": [
+          65,
+          68
+        ],
+        "normalized_text_sha256": "69a9fcca6a05a3150cd05b6e138bc1b2949860222633dc4b01f25fe6cb9f8a18"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 4,
+    "role": "ranked_reference",
+    "team": "tomoon33",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "points",
+        "stage": "model",
+        "method": "grid-heatmap-keypoints",
+        "label": "Locate grid intersections and infer orientation",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+        "source_lines": [
+          13,
+          20
+        ],
+        "normalized_text_sha256": "6277aa79fad81f76304a7450cf1dfdf5b6a5b80bf7b2177962d8b04f4ac8e813"
+      },
+      {
+        "id": "index",
+        "stage": "preprocessing",
+        "method": "indexed-grid-correspondence",
+        "label": "Assign stable row and column indices with a nearby vote around each intersection",
+        "requires": [
+          "points"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+        "source_lines": [
+          21,
+          26
+        ],
+        "normalized_text_sha256": "6277aa79fad81f76304a7450cf1dfdf5b6a5b80bf7b2177962d8b04f4ac8e813"
+      },
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "composed-grid-remapping",
+        "label": "Unwarp and split the image into four strips using indexed coordinates",
+        "requires": [
+          "index"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+        "source_lines": [
+          27,
+          38
+        ],
+        "normalized_text_sha256": "6277aa79fad81f76304a7450cf1dfdf5b6a5b80bf7b2177962d8b04f4ac8e813"
+      },
+      {
+        "id": "regress",
+        "stage": "model",
+        "method": "strip-wise-waveform-regression",
+        "label": "Regress waveform values directly from the four strip representations",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+        "source_lines": [
+          39,
+          46
+        ],
+        "normalized_text_sha256": "6277aa79fad81f76304a7450cf1dfdf5b6a5b80bf7b2177962d8b04f4ac8e813"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "weighted-median-signal-fusion",
+        "label": "Aggregate predictions with a weighted median to reduce large isolated errors",
+        "requires": [
+          "regress"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+        "source_lines": [
+          47,
+          56
+        ],
+        "normalized_text_sha256": "6277aa79fad81f76304a7450cf1dfdf5b6a5b80bf7b2177962d8b04f4ac8e813"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 5,
+    "role": "ranked_reference",
+    "team": "Đăng",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "points",
+        "stage": "model",
+        "method": "grid-heatmap-keypoints",
+        "label": "Correct orientation and predict indexed grid and anchor keypoints using five folds",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+        "source_lines": [
+          39,
+          54
+        ],
+        "normalized_text_sha256": "f0a32ee949d2f62afd90d41ef00873b7832c6ccea1538692801ccd23d808b2d1"
+      },
+      {
+        "id": "crop",
+        "stage": "preprocessing",
+        "method": "indexed-grid-correspondence",
+        "label": "Register the grid and crop individual leads on the template coordinate system",
+        "requires": [
+          "points"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+        "source_lines": [
+          41,
+          62
+        ],
+        "normalized_text_sha256": "f0a32ee949d2f62afd90d41ef00873b7832c6ccea1538692801ccd23d808b2d1"
+      },
+      {
+        "id": "heatmap",
+        "stage": "model",
+        "method": "dual-resolution-trace-encoder",
+        "label": "Use full-resolution fine features and a half-resolution main encoder in the waveform heatmap model",
+        "requires": [
+          "crop"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dangnh0611/kaggle_ecg_digitization/blob/8358d5b09a5b9519275e9b54c11716da5752a9d6/src/ecg/model/signal_fine_heatmap_model.py#L296-L319",
+        "source_lines": [
+          65,
+          90
+        ],
+        "normalized_text_sha256": "f0a32ee949d2f62afd90d41ef00873b7832c6ccea1538692801ccd23d808b2d1",
+        "author_report": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+        "snapshot_sha256": "21d4e71c6b3b803f0d3237dda64e5bc745a3f9890aa02bb742c5038f0c35a972"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Combine the two full-range head variants and fuse the overlapping Lead II segment",
+        "requires": [
+          "heatmap"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+        "source_lines": [
+          119,
+          121
+        ],
+        "normalized_text_sha256": "f0a32ee949d2f62afd90d41ef00873b7832c6ccea1538692801ccd23d808b2d1"
+      },
+      {
+        "id": "fallback",
+        "stage": "postprocessing",
+        "method": "range-triggered-specialist",
+        "label": "Switch to a higher-range waveform predictor near the primary heatmap representation limit",
+        "requires": [
+          "fuse"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+        "source_lines": [
+          119,
+          123
+        ],
+        "normalized_text_sha256": "f0a32ee949d2f62afd90d41ef00873b7832c6ccea1538692801ccd23d808b2d1"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 6,
+    "role": "ranked_reference",
+    "team": "AnnieGo",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "page-coordinate-rectification",
+        "label": "Keep the earlier alignment pipeline and optimize the final signal reconstruction stage",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669562",
+        "source_lines": [
+          1,
+          7
+        ],
+        "normalized_text_sha256": "de208bf4f830b53c57b6e4bce71c4ab53322b1f1aa5cf65022a8344b189c77c8"
+      },
+      {
+        "id": "signal",
+        "stage": "model",
+        "method": "soft-coordinate-waveform-head",
+        "label": "Predict voltages using a differentiable soft expectation over the height of the rectified strip",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669562",
+        "source_lines": [
+          44,
+          65
+        ],
+        "normalized_text_sha256": "de208bf4f830b53c57b6e4bce71c4ab53322b1f1aa5cf65022a8344b189c77c8"
+      },
+      {
+        "id": "resample",
+        "stage": "postprocessing",
+        "method": "fourier-signal-resampling",
+        "label": "Use Fourier-domain resampling with a common intermediate target length",
+        "requires": [
+          "signal"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669562",
+        "source_lines": [
+          7,
+          16
+        ],
+        "normalized_text_sha256": "de208bf4f830b53c57b6e4bce71c4ab53322b1f1aa5cf65022a8344b189c77c8"
+      },
+      {
+        "id": "tta",
+        "stage": "inference",
+        "method": "test-time-augmentation",
+        "label": "Use a horizontal-flip inference view in the final 5120-sample comparison",
+        "requires": [
+          "resample"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669562",
+        "source_lines": [
+          67,
+          73
+        ],
+        "normalized_text_sha256": "de208bf4f830b53c57b6e4bce71c4ab53322b1f1aa5cf65022a8344b189c77c8"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 7,
+    "role": "ranked_reference",
+    "team": "Pixels2Pulses",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "generate",
+        "stage": "data",
+        "method": "synthetic-raster-domain-augmentation",
+        "label": "Render signal pages with labeled leads and photographic artifacts to train earlier stages",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+        "source_lines": [
+          6,
+          9
+        ],
+        "normalized_text_sha256": "4d738a09301e1dc04dbff7065da5716a0df205f593f9d1d9dcb870477578a217"
+      },
+      {
+        "id": "detect",
+        "stage": "preprocessing",
+        "method": "detected-strip-cropping",
+        "label": "Normalize orientation and detect, crop and segment leads in two passes",
+        "requires": [
+          "generate"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+        "source_lines": [
+          10,
+          16
+        ],
+        "normalized_text_sha256": "4d738a09301e1dc04dbff7065da5716a0df205f593f9d1d9dcb870477578a217"
+      },
+      {
+        "id": "mask",
+        "stage": "model",
+        "method": "trace-mask-conditioned-regression",
+        "label": "Use RGB plus target and competing-lead mask channels before a 1D decoder",
+        "requires": [
+          "detect"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+        "source_lines": [
+          17,
+          21
+        ],
+        "normalized_text_sha256": "4d738a09301e1dc04dbff7065da5716a0df205f593f9d1d9dcb870477578a217"
+      },
+      {
+        "id": "vit",
+        "stage": "model",
+        "method": "strip-wise-waveform-regression",
+        "label": "Predict a waveform from patch embeddings with progressively wider input strips",
+        "requires": [
+          "detect"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+        "source_lines": [
+          22,
+          34
+        ],
+        "normalized_text_sha256": "4d738a09301e1dc04dbff7065da5716a0df205f593f9d1d9dcb870477578a217"
+      },
+      {
+        "id": "ood",
+        "stage": "ensemble",
+        "method": "observable-domain-gate",
+        "label": "Detect unfamiliar image types with distance to training embedding centroids",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+        "source_lines": [
+          37,
+          39
+        ],
+        "normalized_text_sha256": "4d738a09301e1dc04dbff7065da5716a0df205f593f9d1d9dcb870477578a217"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Average branch predictions and suppress a specialist on detected out-of-distribution images",
+        "requires": [
+          "mask",
+          "vit",
+          "ood"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+        "source_lines": [
+          35,
+          39
+        ],
+        "normalized_text_sha256": "4d738a09301e1dc04dbff7065da5716a0df205f593f9d1d9dcb870477578a217"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 8,
+    "role": "ranked_reference",
+    "team": "Imanishi&James&Liu",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "composed-grid-remapping",
+        "label": "Apply independently developed page corrections, including a one-pass remap branch",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+        "source_lines": [
+          9,
+          25
+        ],
+        "normalized_text_sha256": "0d22c1986141e16fd2b1f968c86eddbe3dd95bf979476e67c9dbbbbb200e0c42"
+      },
+      {
+        "id": "coord",
+        "stage": "model",
+        "method": "soft-coordinate-waveform-head",
+        "label": "Decode voltage from heads that predict per-column vertical positions",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+        "source_lines": [
+          26,
+          37
+        ],
+        "normalized_text_sha256": "0d22c1986141e16fd2b1f968c86eddbe3dd95bf979476e67c9dbbbbb200e0c42"
+      },
+      {
+        "id": "mask",
+        "stage": "postprocessing",
+        "method": "lead-confidence-mask",
+        "label": "Mask conflicting lead clusters using a separate segmentation output before interpolation",
+        "requires": [
+          "coord"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+        "source_lines": [
+          26,
+          41
+        ],
+        "normalized_text_sha256": "0d22c1986141e16fd2b1f968c86eddbe3dd95bf979476e67c9dbbbbb200e0c42"
+      },
+      {
+        "id": "branch",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Extract an alternative signal from independently trained segmentation and alignment pipelines",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+        "source_lines": [
+          57,
+          121
+        ],
+        "normalized_text_sha256": "0d22c1986141e16fd2b1f968c86eddbe3dd95bf979476e67c9dbbbbb200e0c42"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Weight the three independently developed signal estimates",
+        "requires": [
+          "mask",
+          "branch"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+        "source_lines": [
+          1,
+          10
+        ],
+        "normalized_text_sha256": "0d22c1986141e16fd2b1f968c86eddbe3dd95bf979476e67c9dbbbbb200e0c42"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 9,
+    "role": "ranked_reference",
+    "team": "YumeNeko",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "align",
+        "stage": "preprocessing",
+        "method": "indexed-grid-correspondence",
+        "label": "Match a template across rotations and refine detected-grid correspondence with assignment and neighbor expansion",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+        "source_lines": [
+          14,
+          32
+        ],
+        "normalized_text_sha256": "5b657b469f40b8255222a4d3f086c58208b4fb5d31b5c0906f7e2f888533ea94"
+      },
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "composed-grid-remapping",
+        "label": "Rectify from the matched control points using piecewise affine transforms",
+        "requires": [
+          "align"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+        "source_lines": [
+          28,
+          32
+        ],
+        "normalized_text_sha256": "5b657b469f40b8255222a4d3f086c58208b4fb5d31b5c0906f7e2f888533ea94"
+      },
+      {
+        "id": "gate",
+        "stage": "ensemble",
+        "method": "observable-domain-gate",
+        "label": "Classify observable image types to route screen images to a specialist",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+        "source_lines": [
+          9,
+          12
+        ],
+        "normalized_text_sha256": "5b657b469f40b8255222a4d3f086c58208b4fb5d31b5c0906f7e2f888533ea94"
+      },
+      {
+        "id": "signal",
+        "stage": "model",
+        "method": "soft-coordinate-waveform-head",
+        "label": "Mix top- and bottom-biased coordinate expectations with a learned gate",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+        "source_lines": [
+          35,
+          40
+        ],
+        "normalized_text_sha256": "5b657b469f40b8255222a4d3f086c58208b4fb5d31b5c0906f7e2f888533ea94"
+      },
+      {
+        "id": "adapt",
+        "stage": "training",
+        "method": "domain-specific-final-finetuning",
+        "label": "Use a further fine-tuned model on identified screen images, retain the shared model on other types",
+        "requires": [
+          "signal",
+          "gate"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+        "source_lines": [
+          58,
+          76
+        ],
+        "normalized_text_sha256": "5b657b469f40b8255222a4d3f086c58208b4fb5d31b5c0906f7e2f888533ea94"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Average the selected views and combine three reconstruction variants",
+        "requires": [
+          "adapt"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+        "source_lines": [
+          77,
+          93
+        ],
+        "normalized_text_sha256": "5b657b469f40b8255222a4d3f086c58208b4fb5d31b5c0906f7e2f888533ea94"
+      }
+    ]
+  },
+  {
+    "case": "physionet-ecg-image-digitization",
+    "slug": "physionet-ecg-image-digitization",
+    "rank": 10,
+    "role": "ranked_reference",
+    "team": "Giba",
+    "rank_evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+    "nodes": [
+      {
+        "id": "points",
+        "stage": "model",
+        "method": "landmark-detection",
+        "label": "Estimate a coarse homography from YOLO keypoints",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670262",
+        "source_lines": [
+          5,
+          7
+        ],
+        "normalized_text_sha256": "b992c438d3fdf8313cc382850d46a8fe76c0e606350810c7902c09a83babef8b"
+      },
+      {
+        "id": "rectify",
+        "stage": "preprocessing",
+        "method": "indexed-grid-correspondence",
+        "label": "Rectify with indexed grid masks or triangulated intersection points",
+        "requires": [
+          "points"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670262",
+        "source_lines": [
+          8,
+          11
+        ],
+        "normalized_text_sha256": "b992c438d3fdf8313cc382850d46a8fe76c0e606350810c7902c09a83babef8b"
+      },
+      {
+        "id": "crop",
+        "stage": "preprocessing",
+        "method": "detected-strip-cropping",
+        "label": "Extract smaller lead crops to manage segmentation memory",
+        "requires": [
+          "rectify"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670262",
+        "source_lines": [
+          12,
+          13
+        ],
+        "normalized_text_sha256": "b992c438d3fdf8313cc382850d46a8fe76c0e606350810c7902c09a83babef8b"
+      },
+      {
+        "id": "mask",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Predict a waveform trace mask for each lead crop",
+        "requires": [
+          "crop"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670262",
+        "source_lines": [
+          12,
+          13
+        ],
+        "normalized_text_sha256": "b992c438d3fdf8313cc382850d46a8fe76c0e606350810c7902c09a83babef8b"
+      },
+      {
+        "id": "decode",
+        "stage": "postprocessing",
+        "method": "columnwise-trace-argmax",
+        "label": "Decode the vertical maximum in each column as the waveform location",
+        "requires": [
+          "mask"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670262",
+        "source_lines": [
+          12,
+          13
+        ],
+        "normalized_text_sha256": "b992c438d3fdf8313cc382850d46a8fe76c0e606350810c7902c09a83babef8b"
+      }
+    ]
+  }
+]

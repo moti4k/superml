@@ -5,7 +5,7 @@ from contextlib import closing, contextmanager
 import csv
 from decimal import Decimal
 import gzip
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 from os import environ
 from pathlib import Path
@@ -20,6 +20,7 @@ from .code_flow import summarize as summarize_flows
 from .file_flow import summarize as summarize_handoffs
 from .harvest import RESTRICTED
 from .ideas import CATALOG, PAPER_STOP_WORDS, load_catalog, tags, terms
+from .ranked_sources import document_graph, normal_text
 
 DEFAULT = CATALOG.with_name("research-index.sqlite3.gz")
 VERSION = 1
@@ -36,11 +37,17 @@ create table transition(source text references method(id), destination text refe
                         primary key(source,destination,pipeline,relation,evidence));
 create table placement(contest text, rank integer, team text, score text, source text, scope text, body text,
                        primary key(contest,rank,scope));
+create table primary_writeup(
+    contest text not null, rank integer not null check(rank between 1 and 10),
+    team_id integer not null, team text not null, topic integer not null, url text not null,
+    topic_status text not null, first_post integer, body_sha256 text, draft text,
+    primary key(contest,rank,team_id));
 create table contest(slug text primary key, body text not null);
 create table lead(contest text, rank integer, writeup text, technique text, concept text, stage text,
                   usage text, review text, method text references method(id));
 create index evidence_contest on evidence(contest,rank);
 create index transition_destination on transition(destination);
+create index transition_evidence on transition(evidence);
 create index placements_contest on placement(contest,rank);
 create index lead_contest on lead(contest,rank);
 create index lead_technique on lead(technique);
@@ -394,8 +401,44 @@ def add_boards(db, paths):
                                        "source_sha256": source_hash, "captured_at": available_at})))
 
 
+PRIMARY_FIELDS = "contest,rank,team_id,team,topic,url,topic_status,first_post,body_sha256"
+
+
+def has_primary_writeups(db):
+    return db.execute("select 1 from sqlite_master where name='primary_writeup'").fetchone() is not None
+
+
+def checked_primary_writeups(db, path):
+    """Keep attribution and source locators, omitting the original post bodies."""
+    digest = snapshot_checksum(path)
+    with closing(connect(path)) as source:
+        manifest = json.loads(source.execute("select body from metadata where name='report'").fetchone()[0])
+        if manifest["topics_only"]:
+            raise ValueError("Build the primary-writeup catalogue with its opener pass before indexing it")
+        for row in source.execute(f"""
+            select {PRIMARY_FIELDS},draft,body,body_kind,text_sha256
+            from writeup order by contest,rank,team_id
+        """):
+            slug, _, _, _, topic, url, status, first_post, body_hash, draft, body, kind, text_hash = row
+            if RESTRICTED.search(slug + " " + url):
+                continue
+            if url != f"https://www.kaggle.com/competitions/{slug}/discussion/{topic}":
+                raise ValueError(f"Unexpected primary writeup locator: {url}")
+            if status == "primary_text_available":
+                if (not first_post or not body or sha256(body.encode()).hexdigest() != body_hash
+                        or sha256(normal_text(body, kind).encode()).hexdigest() != text_hash
+                        or json.loads(draft)["text_sha256"] != text_hash):
+                    raise ValueError(f"Primary writeup digest mismatch: {url}")
+            elif status not in {"missing_opener", "missing_topic"} or any((draft, body, body_hash, text_hash)):
+                raise ValueError(f"Unexpected primary writeup state: {url}")
+            db.execute("insert into primary_writeup values (?,?,?,?,?,?,?,?,?,?)", row[:10])
+    if snapshot_checksum(path) != digest:
+        raise ValueError("Primary writeup catalogue changed while indexing it")
+    return {"database_sha256": digest, "export": manifest["manifest"]}
+
+
 def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None, handoffs=None, archive=None,
-          boards=(), registration=None, since=2016, until=2026):
+          boards=(), registration=None, primary_writeups=None, since=2016, until=2026):
     if output.exists():
         raise FileExistsError(output)
     base = catalog.parent
@@ -419,6 +462,7 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None
                     if not RESTRICTED.search(contest["slug"] + " " + contest["title"]):
                         db.execute("insert into contest values (?,?)", (contest["slug"], canonical(contest)))
             add_boards(db, boards)
+            primary = checked_primary_writeups(db, primary_writeups) if primary_writeups else None
             if archive:
                 add_archive(db, archive, since, until)
             manifest = {
@@ -427,6 +471,7 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None
                 "flows_sha256": sha(flows) if flows else None, "code_flow_coverage": dependencies,
                 "handoffs_sha256": sha(handoffs) if handoffs else None, "file_flow_coverage": file_dependencies,
                 "registration_sha256": sha(registration) if registration else None,
+                "primary_writeups": primary,
                 "archive": {"url": SOURCE, "revision": PIN, "database_sha256": sha(archive),
                             "years": [since, until]} if archive else None,
                 "static_coverage": static,
@@ -444,6 +489,8 @@ def coverage(db):
     def scalar(sql):
         return db.execute(sql).fetchone()[0]
 
+    primary = (dict(db.execute("select topic_status,count(*) from primary_writeup group by topic_status"))
+               if has_primary_writeups(db) else {})
     return {
         "manifest": json.loads(db.execute("select body from metadata where name='manifest'").fetchone()[0]),
         "method_guides": scalar("select count(*) from method where maturity='method_guide'"),
@@ -464,6 +511,9 @@ def coverage(db):
         "unavailable_provider_boards": scalar("select count(*) from metadata where name like 'board_unavailable:%'"),
         "official_reference_slots": scalar("select count(*) from placement where scope='verified_final_reference'"),
         "official_rank_only_slots": scalar("select count(*) from placement where scope='verified_final_rank_only'"),
+        "official_writeup_links": primary,
+        "official_writeup_contests": (scalar("select count(distinct contest) from primary_writeup")
+                                     if primary else 0),
         "default_provider_slots": scalar("select count(*) from placement where scope='provider_default_after_catalogue_close'"),
         "registered_competitions": scalar("select count(*) from contest"),
         "archive_top10_slots": scalar("select count(*) from (select distinct contest,rank from lead)"),
@@ -597,6 +647,7 @@ def leads(db, description, *, limit=20, contest=None):
 
 def gaps(db, slug):
     results = []
+    embedded = has_primary_writeups(db)
     for rank in range(1, 11):
         value = {"rank": rank}
         for table, columns, where in (
@@ -605,8 +656,13 @@ def gaps(db, slug):
                 ("lead", "distinct writeup,rank", "")):
             rows = db.execute(f"select {columns} from {table} where contest=? and rank=?{where} order by 1,2 limit 20", (slug, rank))
             value[table] = [list(row) for row in rows]
+        if embedded:
+            origins = db.execute(f"select {PRIMARY_FIELDS} from primary_writeup where contest=? and rank=? order by team_id",
+                                 (slug, rank))
+            value["official_topic_links"] = [dict(zip(PRIMARY_FIELDS.split(","), row, strict=True)) for row in origins]
         value["status"] = ("reviewed_graph" if value["evidence"] else "archive_writeup_lead" if value["lead"]
-                           else "placement_only" if value["placement"] else "unverified")
+                           else "placement_only" if value["placement"] or value.get("official_topic_links")
+                           else "unverified")
         results.append(value)
     return results
 
@@ -669,13 +725,12 @@ def graph_backlog(db, *, batch, size, primary=None):
     """)
     slots = {(row["contest"], row["rank"]): dict(row) for row in rows}
     linked = {}
-    source_graphs = source_graph_citations(db) if primary is not None else {}
-    if primary is not None:
-        primary.row_factory = sqlite3.Row
-        rows = primary.execute("""
-            select contest,rank,team_id,team,topic,url,topic_status,first_post,body_sha256
-            from writeup order by contest,rank,team_id
-        """)
+    embedded = has_primary_writeups(db)
+    if primary is not None or embedded:
+        source_graphs = source_graph_citations(db)
+        source, table = (db, "primary_writeup") if primary is None else (primary, "writeup")
+        source.row_factory = sqlite3.Row
+        rows = source.execute(f"select {PRIMARY_FIELDS} from {table} order by contest,rank,team_id")
         for row in rows:
             if RESTRICTED.search(row["contest"] + " " + row["url"]):
                 continue
@@ -707,13 +762,15 @@ def graph_backlog(db, *, batch, size, primary=None):
         links = linked.get(key, [])
         if len(links) > 1:
             next_step = "resolve_rank_tie"
+        elif links and links[0]["topic_status"] != "primary_text_available":
+            next_step = "recover_primary_writeup"
         elif links or slots[key]["has_final_reference"]:
             next_step = "review_primary_solution"
         else:
             next_step = "verify_final_placement"
         item = {"contest": key[0], "rank": key[1], "needs": next_step,
                 "writeup_leads": writeups, "placements": placements}
-        if primary is not None:
+        if primary is not None or embedded:
             item["official_topic_links"] = links
         result.append(item)
     return {"batch": batch, "batch_size": size, "rank_slots": len(slots),
@@ -804,6 +861,33 @@ def repository_graphs(db, contest):
     return [{**graph, "nodes": list(graph["nodes"].values())} for graph in groups.values()]
 
 
+def review_graphs(db, contest, rank, *, team_id=None):
+    """Present exact document structure and cited code for provenance review."""
+    if not has_primary_writeups(db):
+        raise ValueError("This snapshot has no primary-writeup table")
+    db.row_factory = sqlite3.Row
+    records = db.execute(f"""
+        select {PRIMARY_FIELDS},draft from primary_writeup where contest=? and rank=?
+        and (? is null or team_id=?) order by team_id
+    """, (contest, rank, team_id, team_id)).fetchall()
+    if not records:
+        return []
+    candidates = code_graphs(db, contest)
+    results = []
+    for row in records:
+        source = dict(row)
+        packed = source.pop("draft")
+        draft = json.loads(packed) if packed else {}
+        cited = [graph for graph in candidates if any(
+            all(item.get(field) == source[field] for field in ("rank", "team_id", "topic", "body_sha256"))
+            for item in graph["source"]["cited_in"])]
+        results.append({"classification": "unreviewed_author_evidence", "source": source,
+                        "normalized_text_sha256": draft.get("text_sha256"),
+                        "document_graph": document_graph(draft) if packed else None,
+                        "code_links": draft.get("code_links", []), "cited_source_graphs": cited})
+    return results
+
+
 def profile_index(profile):
     """Resolve the index used by a profile with a research brief."""
     if not profile.get("description"):
@@ -834,7 +918,7 @@ def main():
     parser.add_argument("--db", type=Path, help="SQLite database or packed .gz snapshot")
     commands = parser.add_subparsers(dest="action", required=True)
     importer = commands.add_parser("build")
-    for option in ("observations", "flows", "handoffs", "archive", "registration"):
+    for option in ("observations", "flows", "handoffs", "archive", "registration", "primary-writeups"):
         importer.add_argument(f"--{option}", type=Path)
     importer.add_argument("--board", type=Path, action="append", default=[])
     packing = commands.add_parser("pack")
@@ -859,6 +943,10 @@ def main():
     graph = commands.add_parser("pipeline")
     graph.add_argument("contest")
     graph.add_argument("rank", type=int, choices=range(1, 11))
+    review = commands.add_parser("review-graph")
+    review.add_argument("contest")
+    review.add_argument("rank", type=int, choices=range(1, 11))
+    review.add_argument("--team-id", type=int)
     source_graph = commands.add_parser("code-graphs")
     source_graph.add_argument("contest")
     source_graph.add_argument("--ranked-only", action="store_true")
@@ -885,7 +973,8 @@ def main():
         if args.db is None or args.db.suffix == ".gz":
             parser.error("build requires --db with an unpacked SQLite output path")
         build(args.db, observations=args.observations, flows=args.flows, handoffs=args.handoffs,
-              archive=args.archive, boards=args.board, registration=args.registration)
+              archive=args.archive, boards=args.board, registration=args.registration,
+              primary_writeups=args.primary_writeups)
     with materialize(args.db or DEFAULT) as database, closing(connect(database)) as db:
         if args.action in {"build", "coverage"}:
             value = coverage(db)
@@ -912,6 +1001,8 @@ def main():
             value = repository_graphs(db, args.contest)
         elif args.action == "pipeline":
             value = pipeline(db, args.contest, args.rank)
+        elif args.action == "review-graph":
+            value = review_graphs(db, args.contest, args.rank, team_id=args.team_id)
         else:
             value = gaps(db, args.contest)
     print(json.dumps(value, ensure_ascii=False, indent=2))

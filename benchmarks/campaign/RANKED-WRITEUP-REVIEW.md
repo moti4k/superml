@@ -6,7 +6,7 @@ There are **2,495 recovered originals** and two unresolved first posts. **1,353*
 
 The join independently matched team names at all 16 positions that overlap the pinned final boards and matched the exact discussion topic for 2,165 existing archive entries. It found 332 direct team-to-topic links absent from the archive. Replaying text ingestion from the frozen topic database recreated the catalogue bytes exactly. [Cross-check receipt](reports/ranked-writeups-c51.json)
 
-The March 2026 export cannot establish results for later competitions. The importer records final rank and team identity. Teams tied at a place stay separate. The source database stays local because it contains full posts, and the repository publishes aggregate receipts, original-source links and reviewed graph records.
+The March 2026 export cannot establish results for later competitions. The importer records final rank and team identity. Teams tied at a place stay separate. The source database stays local because it contains full posts. The bundled snapshot retains source links, exact hashes and coordinate-level review data for 2,480 placements. The portable import excludes 17 placements through the existing restricted-contest filter. It carries two unresolved originals as explicit data gaps. [Portable audit](reports/portable-writeup-review-c59.json)
 
 ## Reproduce the local catalogue
 
@@ -26,6 +26,17 @@ python -m ml_system.campaign.ranked_sources inspect /path/to/primary-writeups.sq
 ```
 
 The batch output pins both database hashes. Use contest, rank, team ID and topic as the durable review key. Candidates with recovered primary posts sort ahead of archive-only leads. Ties are marked for resolution. The optional text view gives a normalized line space. The draft records the body digest, normalized text digest, sections, ordered outlines, method spans and links. Review any negative or speculative language and open cited code before adding method guides and pipeline dependencies. Keep a draft outside ranked results until the sources establish its attribution and use. [Ranked graph schema and evidence rules](RESEARCH-INDEX.md)
+
+## Review from a bundled snapshot
+
+The portable command works without downloading the post archive. It returns sections and numbered steps, recognized method mentions with exact offsets, and candidate textual connectors. It attaches pinned partial source graphs only for exact citation matches. Candidate connectors keep their unreviewed status. Use the original writeup to verify whether a step ran, what it consumed, and how its result reached the final submission.
+
+```bash
+python -m ml_system.campaign.research_index graph-backlog --batch 1 --size 50
+python -m ml_system.campaign.research_index review-graph physionet-ecg-image-digitization 2
+```
+
+Use `--team-id` to select one team when a rank is tied. Keep the optional `--primary-writeups` argument to query an older snapshot against a separately downloaded primary source index. Build a new joined snapshot with `build --primary-writeups /path/to/primary-writeups.sqlite3`. Both versions use the same team, topic and post digest to join code citations. [Schema, coverage and reproduction](RESEARCH-INDEX.md)
 
 ## Eedi top ten
 

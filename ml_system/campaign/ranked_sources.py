@@ -367,6 +367,43 @@ def entries(db, contest, rank, *, include_text=False):
     return result
 
 
+def document_graph(review):
+    """Keep structural links and tentative pipeline connectors distinguishable."""
+    nodes = [{"id": "opener", "kind": "original_writeup"}]
+    edges = []
+    methods = {}
+    steps = {}
+    for section in review.get("sections", []):
+        key = f'section:{section["line"]}'
+        nodes.append({"id": key, "kind": "section", "line": section["line"], "level": section["level"]})
+        parent = "opener" if section["parent"] is None else f'section:{section["parent"]}'
+        edges.append({"from": parent, "to": key, "relation": "contains_section"})
+    for step in review.get("ordered_pipeline_steps", []):
+        key = steps.setdefault(step["line"], f'step:{step["line"]}')
+        nodes.append({"id": key, "kind": "numbered_step", **step})
+        edges.append({"from": f'section:{step["heading"]}', "to": key, "relation": "contains_numbered_step"})
+    for i, mention in enumerate(review.get("mentions", []), 1):
+        key = f"mention:{i}"
+        node = {"id": key, "kind": "method_mention", **mention}
+        nodes.append(node)
+        methods.setdefault((mention["line"], mention["method"]), []).append(node)
+        parent = "opener" if mention["section"] is None else f'section:{mention["section"]}'
+        edges.append({"from": steps.get(mention["line"], parent), "to": key, "relation": "contains_mention"})
+    for candidate in review.get("edges", []):
+        line = candidate["line"]
+        before = candidate["connector_start"]
+        after = candidate["connector_end"]
+        left = [node for node in methods.get((line, candidate["from"]), ()) if node["end"] <= before]
+        right = [node for node in methods.get((line, candidate["to"]), ()) if node["start"] >= after]
+        if not left or not right:
+            raise ValueError(f"Pipeline connector without matching spans on line {line}")
+        source = max(left, key=lambda node: node["end"])
+        destination = min(right, key=lambda node: node["start"])
+        edges.append({"from": source["id"], "to": destination["id"], "relation": "unreviewed_pipeline_connector",
+                      "line": line, "start": before, "end": after})
+    return {"nodes": nodes, "edges": edges}
+
+
 def linked_sources(db, source_type):
     """Round-robin across contests. A citation never assigns the author's rank to a source."""
     grouped = {}

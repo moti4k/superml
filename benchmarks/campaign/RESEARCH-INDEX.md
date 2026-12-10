@@ -66,14 +66,15 @@ The pack command reports the SQLite and gzip SHA256 values and sizes. The unpack
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 470 method guides and 76 experimental hypotheses | An implementable comparison or a research starting point |
-| Ranked solution graphs | 131 solutions in 38 ranked evaluation scopes, with 526 pipeline dependencies | Documented pipeline steps, including 199 code anchors and 409 author-reported observations |
-| Scientific research | 43 paper analyses | Comparators, reported results and limits of each claim |
+| Applicability and implementation | 494 method guides and 78 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 141 solutions in 39 ranked evaluation scopes, with 572 pipeline dependencies | Documented pipeline steps, including 202 code anchors and 458 author-reported observations |
+| Primary writeup evidence | 2,480 team and topic links in 538 contests. 2,478 original posts mapped to document coordinates | Team and source identity, document structure, mentions and links to pinned code graphs |
+| Scientific research | 44 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Partial source graphs | 2,166 pinned source records in 790 contests, with 2,067 distinct file digests and 21,186 edges. 1,932 records in 703 contests have edges between distinct methods | Exact code positions for explicit value flow, declared step order, augmentation choices, model construction, training and scoring |
 | File handoff graphs | 45 links across 15 repository revisions in 14 contests | Potential producer and consumer paths with exact I/O locations |
 | Ranked slots | 1,580 API placements, 95 verified slots with scores and 10 verified places from team records | Captured standings. The API can return the provider-default board. Final rank records without scores carry a separate scope |
-| Frozen catalogue | 3,269 contests, 163 with a captured board or verified rank records in scope | Queryable coverage and known gaps |
+| Frozen catalogue | 3,269 contests, 163 with a leaderboard receipt in the placement table | Queryable coverage and known gaps |
 | Local historical archive | 23,735 annotations for 2,361 attributed top-ten slots in 426 contests | Third-party writeups and tags awaiting primary-source review |
 
 The placement cohorts can overlap. Use `gaps` to inspect coverage for each rank from 1 through 10. Kaggle paused the new fetches with HTTP 429. The client has a saved receipt for each completed request and can resume after the provider's limit clears. [Coverage receipt](research-index-coverage-20261210.json)
@@ -82,21 +83,23 @@ The expanded graph batch covers speech recognition, raster segmentation and poly
 
 ### Review thousands of placements in batches
 
-Use the private index with the historical archive and the optional verified Meta Kaggle writeup catalogue. The combined queue has **3,862 distinct rank slots in 641 ranked scopes**, with **131 reviewed graphs** and **3,731 pending placements**. The Meta Kaggle join recovers **2,495 original first posts** using the direct team and topic IDs. Candidate text and code links help triage source review. Code dependencies are available immediately as partial source evidence. Review authorship and actual usage before publishing a ranked pipeline. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
+The bundled index includes 2,480 organizer-verified team and topic links. The graph review command returns document structure and candidate method mentions alongside code graphs cited by the exact team, topic and post digest. It also exposes a missing original post when only the placement and topic are available. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
 
 ```bash
-python -m ml_system.campaign.research_index \
-  --db /path/to/research-index-with-archive.sqlite3 graph-backlog \
-  --primary-writeups /path/to/primary-writeups.sqlite3 --batch 1 --size 50
+python -m ml_system.campaign.research_index graph-backlog --batch 1 --size 50
+python -m ml_system.campaign.research_index review-graph physionet-ecg-image-digitization 2
+python -m ml_system.campaign.research_index pipeline physionet-ecg-image-digitization 2
 ```
 
-Each result contains the alternative writeups for one rank, observed placements and the next review step. Keep the listed database digests with pending work. Publishing a reviewed graph removes that slot on the next research snapshot. The current queue has source graphs cited by 394 of the remaining entries, including 354 with dependencies between distinct methods. The batch matches citations to the exact team, topic and post digest, then prioritizes those entries.
+The combined local snapshot with the historical archive has 3,862 slots in 641 ranked scopes. Of 3,721 pending places, 387 already cite exact code graphs, including 347 with dependencies between distinct methods. Publishing a reviewed graph removes its slot on the next batch snapshot. Save the snapshot digest with each review batch. A document edge can represent a section or a textual connector. An attributed pipeline dependency requires a verified upstream output and downstream input. [Audit of the bundled source receipts](reports/portable-writeup-review-c59.json)
 
 The Google Fast or Slow audit includes every final placement from 1 to 10. Several teams used candidate-level ranking, but they made different choices about graph reduction, fusion, and shortlist metrics. The audit includes nine pinned code anchors and a controlled transfer hypothesis. [Ten solution diagrams](RUNTIME-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c55.json)
 
 The C56 audit includes all ten Sleep States placements, seven Feedback Prize solutions from the primary log-loss board and the two leading categorical encoding solutions. It registers separate comparisons for time-tolerance event decisions and contiguous masking. [Nineteen solution diagrams](EVENT-TEXT-TABULAR-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c56.json)
 
 The OTTO top ten adds 47 pipeline dependencies and 20 method guides for session retrieval, action weighting and candidate fusion. The new budget-allocation card compares a variable per-session candidate cap against a fixed cap at identical total row count. The ranking-loss card now returns isolated experiment evidence from two independent datasets and a primary ListMLE paper analysis. [OTTO diagrams and hypotheses](OTTO-RANKED-GRAPHS.md) · [Measured transfer](RUNTIME-RANKED-GRAPHS.md#c58-measured-transfer-to-text-retrieval-and-time-of-day-ranking)
+
+The ECG Digitization top ten adds 46 dependencies across orientation, reconstruction and waveform postprocessing. It compares geometry, trace supervision and specialist gating through two new registered hypotheses. [ECG diagrams and study](ECG-RANKED-GRAPHS.md)
 
 See [code flow extraction and examples](CODE-FLOW-GRAPHS.md) for reproduction and coverage limits.
 
@@ -110,6 +113,7 @@ python -m ml_system.campaign.rank_harvest "${campaign}/rank-scope-20261210.json"
 python -m ml_system.campaign.research_index --db research-index-new.sqlite3 build \
   --observations techniques.sqlite3 --flows source-flow.sqlite3 --handoffs file-flow.sqlite3 \
   --registration "${campaign}/rank-scope-20261210.json" \
+  --primary-writeups /path/to/primary-writeups.sqlite3 \
   --board "${campaign}/leaderboard-prefixes-20261210.json" \
   --board "${campaign}/fast-audit-scoreboards-20261210.json" \
   --board "${campaign}/rsna-c31-scoreboard.json" \

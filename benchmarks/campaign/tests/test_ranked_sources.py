@@ -1,10 +1,12 @@
 import csv
 from hashlib import sha256
 from pathlib import Path
+import sqlite3
 import tempfile
 import unittest
 
 from ml_system.campaign.ranked_sources import build, draft, entries
+from ml_system.campaign import research_index as index
 from ml_system.campaign.research_index import SCHEMA, connect, graph_backlog
 
 
@@ -70,8 +72,6 @@ class RankedSourcesTests(unittest.TestCase):
         self.fixture()
         path = self.root / "topics.sqlite3"
         build({"files": self.files}, self.root, path)
-        import sqlite3
-
         with sqlite3.connect(":memory:") as db, connect(path) as primary:
             db.executescript(SCHEMA)
             db.execute("insert into evidence values ('curated','ranked_code','checked-contest',1,'u','{}')")
@@ -79,6 +79,40 @@ class RankedSourcesTests(unittest.TestCase):
             self.assertEqual(row["rank"], 3)
             self.assertEqual(row["needs"], "resolve_rank_tie")
             self.assertEqual(len(row["official_topic_links"]), 2)
+
+    def test_portable_review_graph_keeps_provenance_without_promoting_mentions(self):
+        self.fixture()
+        primary = self.root / "source.sqlite3"
+        build({"files": self.files}, self.root, primary)
+        snapshot = self.root / "index.sqlite3"
+        index.build(snapshot, primary_writeups=primary)
+        with connect(snapshot) as db, connect(primary) as external:
+            local_queue = graph_backlog(db, batch=1, size=6)
+            self.assertEqual(local_queue, graph_backlog(db, batch=1, size=6, primary=external))
+            self.assertEqual(index.pipeline(db, "checked-contest", 1)["nodes"], [])
+            self.assertEqual(index.gaps(db, "checked-contest")[0]["status"], "placement_only")
+            packet, = index.review_graphs(db, "checked-contest", 1)
+            self.assertEqual(packet["source"]["first_post"], 900)
+            self.assertEqual(packet["classification"], "unreviewed_author_evidence")
+            nodes = {node["id"]: node for node in packet["document_graph"]["nodes"]}
+            connector, = [e for e in packet["document_graph"]["edges"]
+                          if e["relation"] == "unreviewed_pipeline_connector"]
+            self.assertEqual(nodes[connector["from"]]["method"], "features:tfidf")
+            self.assertEqual(nodes[connector["to"]]["method"], "model:lightgbm")
+            absent, = index.review_graphs(db, "checked-contest", 3, team_id=202)
+            self.assertIsNone(absent["document_graph"])
+            self.assertEqual(len(index.review_graphs(db, "checked-contest", 3)), 2)
+
+    def test_changed_original_post_blocks_index_publication(self):
+        self.fixture()
+        primary = self.root / "source.sqlite3"
+        build({"files": self.files}, self.root, primary)
+        with sqlite3.connect(primary) as db:
+            db.execute("update writeup set body='changed' where first_post=900")
+        snapshot = self.root / "index.sqlite3"
+        with self.assertRaisesRegex(ValueError, "digest mismatch"):
+            index.build(snapshot, primary_writeups=primary)
+        self.assertFalse(snapshot.exists())
 
     def test_draft_does_not_infer_edges_from_mention_order(self):
         text = """

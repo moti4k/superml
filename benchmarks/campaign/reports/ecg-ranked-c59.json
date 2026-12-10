@@ -1,0 +1,121 @@
+{
+  "slug": "physionet-ecg-image-digitization",
+  "rank_scope": "Verified final private placements from the pinned Meta Kaggle Teams export",
+  "source": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/leaderboard",
+  "metadata": "meta-kaggle-writeups-c51.json",
+  "teams": [
+    {
+      "rank": 1,
+      "team_id": 14706761,
+      "team": "YUAN High-Tech",
+      "topic": 669584,
+      "first_post": 3395556,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669584",
+      "body_sha256": "36d78664b4bbcc396ed9a88998cff9b1de7efc1a0671978a2dee2362dd5dacfd"
+    },
+    {
+      "rank": 2,
+      "team_id": 14573549,
+      "team": "Takashi Someya",
+      "topic": 669871,
+      "first_post": 3396350,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669871",
+      "body_sha256": "8b0c100a4ab0bd2f18bfb93cb7777261a900d78293202b2aa8884d5aa26fb20a"
+    },
+    {
+      "rank": 3,
+      "team_id": 14903732,
+      "team": "Tang",
+      "topic": 669668,
+      "first_post": 3395783,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669668",
+      "body_sha256": "6dd785da2e7872b9bf5584274765ff690f3e69a84c67b2d21f7b08c4271f735c"
+    },
+    {
+      "rank": 4,
+      "team_id": 14573481,
+      "team": "tomoon33",
+      "topic": 669897,
+      "first_post": 3396403,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+      "body_sha256": "af387f6bcfe7f7756c041e4a668ddf3dd76a6b019919401018cd7966a6e43ca9"
+    },
+    {
+      "rank": 5,
+      "team_id": 14572537,
+      "team": "Đăng",
+      "topic": 670227,
+      "first_post": 3397276,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+      "body_sha256": "478aa10d747e47e6cf03c04b37471fc9d1413756e7c3cc29ad814bb17f3c06e7"
+    },
+    {
+      "rank": 6,
+      "team_id": 14573890,
+      "team": "AnnieGo",
+      "topic": 669562,
+      "first_post": 3395478,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669562",
+      "body_sha256": "d095869c0a507ffb0af078dac80ac159cfc1f998489ec03f1f5eee7b2a579b16"
+    },
+    {
+      "rank": 7,
+      "team_id": 14574288,
+      "team": "Pixels2Pulses",
+      "topic": 669548,
+      "first_post": 3395437,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669548",
+      "body_sha256": "3afe33e7acf76c9da3eefa48b7626917871f9236c828fd5a89865f95fc7a7083"
+    },
+    {
+      "rank": 8,
+      "team_id": 14584078,
+      "team": "Imanishi&James&Liu",
+      "topic": 669740,
+      "first_post": 3395990,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+      "body_sha256": "fffe13c46a6a06cb5a5b26f8b5f663815a04d93b51873e6d1308ddfd4ac66197"
+    },
+    {
+      "rank": 9,
+      "team_id": 14620552,
+      "team": "YumeNeko",
+      "topic": 670169,
+      "first_post": 3397112,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670169",
+      "body_sha256": "9aa35c7c34747f6a716fcdbdbbea44b8b231ee1385fa24fd406c8e6ce67aeabd"
+    },
+    {
+      "rank": 10,
+      "team_id": 14576003,
+      "team": "Giba",
+      "topic": 670262,
+      "first_post": 3397352,
+      "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670262",
+      "body_sha256": "629b9a39a8b412f538afecc99a9780f7d3d5b44c4fc7d9ed98520524621bd09e"
+    }
+  ],
+  "graphs": 10,
+  "nodes": 52,
+  "dependencies": 46,
+  "code_anchors": [
+    {
+      "rank": 2,
+      "node": "series",
+      "url": "https://github.com/someya-takashi/physionet-image-digitization/blob/9a7ce35b6cb80529c3555efdee434bbbf76a9baf/src/models/series_model.py#L278-L299",
+      "source_sha256": "ac7f92d44beaaa2c5e8de2877bed03ca98870081c2f6aee1e17d88a97410528a"
+    },
+    {
+      "rank": 3,
+      "node": "peak",
+      "url": "https://github.com/tanghaozhe/physionet-ecg-image-digitization-3rd-place/blob/f2b4ac2823007e3fb387a7e188e748ad832bb2b7/utils/postprocess.py#L19-L55",
+      "source_sha256": "1549fb734432cb6623b464e2e26da740b4baf552f808e5534c09038710008a25"
+    },
+    {
+      "rank": 5,
+      "node": "heatmap",
+      "url": "https://github.com/dangnh0611/kaggle_ecg_digitization/blob/8358d5b09a5b9519275e9b54c11716da5752a9d6/src/ecg/model/signal_fine_heatmap_model.py#L296-L319",
+      "source_sha256": "21d4e71c6b3b803f0d3237dda64e5bc745a3f9890aa02bb742c5038f0c35a972"
+    }
+  ]
+}

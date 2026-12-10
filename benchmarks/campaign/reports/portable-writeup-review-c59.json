@@ -1,0 +1,35 @@
+{
+  "indexed": {
+    "team_links_checked": 2480,
+    "document_graphs": 2478,
+    "documents_with_connected_structure": 1857,
+    "with_candidate_pipeline_connector": 3,
+    "with_exact_cited_code_graphs": 426,
+    "missing_documents": 2,
+    "excluded_from_index": 17
+  },
+  "contests": 538,
+  "contests_with_cited_code": 214,
+  "document_coordinates_verified": 16743,
+  "document_edges": {
+    "contains_section": 11227,
+    "contains_mention": 5502,
+    "contains_numbered_step": 14,
+    "unreviewed_pipeline_connector": 3
+  },
+  "portable_index_sha256": "9185d2c50343815fd16d8524b5747a800a92a44bf2fa7716a4d289a2f1973dea",
+  "packed_sha256": "7ad9b7dad89d295c1f781d6bf0c43327efdb265ce800570248f628024dd18c91",
+  "source_catalogue_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+  "elapsed_audit_seconds": 5.51,
+  "byte_exact_rebuild_and_pack": true,
+  "portable_queue_agrees_with_external_opener_catalogue": true,
+  "archive_queue_agrees_with_external_opener_catalogue": true,
+  "matched_query_latency": {
+    "contest": "physionet-ecg-image-digitization",
+    "cold_start_timing": false,
+    "repetitions": 10,
+    "indexed_median_seconds": 0.001573125075083226,
+    "scan_median_seconds": 0.13189131201943383,
+    "identical_graphs": 24
+  }
+}

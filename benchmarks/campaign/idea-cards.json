@@ -1,6 +1,7 @@
 {
   "version": 1,
   "graph_files": [
+    "ecg-ranked-graphs-c59.json",
     "otto-top-ten-ranked-graphs.json",
     "c56-event-text-tabular-ranked-pipelines.json",
     "c55-runtime-ranked-pipelines.json",
@@ -2135,6 +2136,78 @@
           "otto-recommender-system",
           8,
           "widen"
+        ]
+      ]
+    },
+    {
+      "id": "matched-crossing-supervision-for-trace-digitization",
+      "stage": "training",
+      "title": "Test training-only crossing supervision for steep rasterized traces",
+      "keywords": "waveform digitization raster trace image coordinate regression crossing steep thin marks curve extraction QRS",
+      "requires": [
+        "rasterized-signal",
+        "paired-waveform-target",
+        "record-group-split",
+        "trace-geometry"
+      ],
+      "conflicts": [
+        "no-spatial-trace-labels"
+      ],
+      "mechanism": "A training-only auxiliary head supplies row-direction geometry where a steep curve can visit multiple heights within one image column.",
+      "experiment": "Freeze the rectifier, pixel grid, main head, reconstruction and fit records. Compare a main-only loss with a crossing head at identical optimizer counts and a separate wall-time match. Report whole-record bootstrap, steep and flat region errors, settings by image source and exported inference parity.",
+      "scope": "The cited ECG study used 98 development records. Its crossing head improved two wall-time-matched runs, and the error outside steep QRS regions increased. Test generalization under matched update counts on a separate raster-to-signal task family.",
+      "anchors": [
+        [
+          "physionet-ecg-image-digitization",
+          2,
+          "target"
+        ],
+        [
+          "physionet-ecg-image-digitization",
+          7,
+          "mask"
+        ],
+        [
+          "physionet-ecg-image-digitization",
+          8,
+          "coord"
+        ]
+      ],
+      "papers": [
+        "crossing-aware-ecg-digitisation"
+      ]
+    },
+    {
+      "id": "matched-single-pass-grid-remapping",
+      "stage": "preprocessing",
+      "title": "Compare composed and sequential raster interpolation at the same pose",
+      "keywords": "homography remap unwarp grid sample composed transforms preserve thin traces image keypoints",
+      "requires": [
+        "image-input",
+        "estimated-grid-map",
+        "continuous-geometric-warp"
+      ],
+      "conflicts": [
+        "no-common-output-grid"
+      ],
+      "mechanism": "Interpolate original pixels once by composing estimated inverse coordinate maps before sampling the output grid.",
+      "experiment": "Estimate maps once. Compare sequential raster resampling with sampling from the composed map at identical output shape, footprint, coordinate convention and interpolation kernel. Measure input pixel transfer, end-metric yield, border behavior, and final runtime across distortion and resolution groups.",
+      "scope": "Competition teams used variants of single-pass and multistage alignment. The leaderboard compares complete submissions with additional changes. Use fixed maps to isolate the number of sampling passes.",
+      "anchors": [
+        [
+          "physionet-ecg-image-digitization",
+          1,
+          "rectify"
+        ],
+        [
+          "physionet-ecg-image-digitization",
+          3,
+          "rectify"
+        ],
+        [
+          "physionet-ecg-image-digitization",
+          8,
+          "rectify"
         ]
       ]
     }

@@ -644,6 +644,21 @@
       "snapshot_url": "https://icml.cc/Conferences/2008/papers/167.pdf",
       "source_sha256": "59abee0a3ff275b6ce251a7ffbad4785dbb67b1aca3b32a7c84d56d4bd6963b1",
       "doi": "10.1145/1390156.1390306"
+    },
+    {
+      "id": "crossing-aware-ecg-digitisation",
+      "title": "Crossing-Aware Auxiliary Supervision for 12-Lead ECG Image Digitisation",
+      "authors": "Petryna, Lytvynenko",
+      "year": 2026,
+      "venue": "CEUR Workshop Proceedings",
+      "version": "Proceedings PDF, Vol. 4346",
+      "url": "https://ceur-ws.org/Vol-4346/paper16.pdf",
+      "locator": "Sections 3.4, 4.2 and 4.4, Table 1",
+      "comparison": "Compare a shared base reader with and without a training-only head for row-crossing geometry. Evaluate 882 pages from 98 grouped development records in two 75-minute runs.",
+      "reported_finding": "The auxiliary head gained +0.43 and +0.26 dB, with record bootstrap bounds above zero. Error improved around QRS peaks and increased outside those regions.",
+      "limitations": "The comparison matched elapsed time and had unequal optimizer counts. The strongest 24.42 dB single reader used a separate configuration. The paper does not establish a competition place or independently held test result.",
+      "snapshot_url": "https://ceur-ws.org/Vol-4346/paper16.pdf",
+      "source_sha256": "18b0830265a034e583fe87e41bb2ab1f913be7c9c35c5ab8c52e2c98039d08a9"
     }
   ]
 }
