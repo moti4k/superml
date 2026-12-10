@@ -42,9 +42,9 @@ def run(protocol, raw, model, output, hidden):
     subprocess.run([*prefix, "-c", LINUX_PROBE, os.readlink("/proc/self/ns/net"), *map(str, denied)], check=True, env=env)
     subprocess.run([*prefix, "-m", MODULE, "rank", str(protocol), str(output), "--model", str(model)],
                    check=True, env=env, timeout=spec["budget"]["ranking_wall_seconds"])
-    subprocess.run([*child, "grade", str(protocol), str(output)], check=True, env=env)
     write(output / "execution.json", {"network_namespace_probed": True, "held_file_denials_probed": len(denied),
                                       "cuda_devices": 1})
+    subprocess.run([*child, "grade", str(protocol), str(output)], check=True, env=env)
 
 
 def main():

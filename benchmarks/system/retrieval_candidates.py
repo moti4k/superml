@@ -215,9 +215,10 @@ def paired_effect(values, baseline, groups, options):
 
 def grade_panel(spec, queries, corpus, qrels, predictions):
     universe = {str(row["_id"]) for row in corpus}
-    if (set(queries) != set(qrels) or set(predictions) != set(spec["arms"])
-            or any(not set(items) <= universe for items in qrels.values())):
-        raise ValueError("Grading received a changed query, document or recipe population")
+    if set(queries) != set(qrels) or set(predictions) != set(spec["arms"]):
+        raise ValueError("Grading received a changed query or recipe population")
+    unreachable = [sum(score > 0 and (doc not in universe or doc == query)
+                       for doc, score in items.items()) for query, items in qrels.items()]
     groups = [" ".join(text.casefold().split()) for text in queries.values()]
     metrics = ("recall_at_50", "ndcg10", "hit_rate", "pool_oracle_ndcg10")
     matrices = {}
@@ -239,7 +240,9 @@ def grade_panel(spec, queries, corpus, qrels, predictions):
         effects[arm] = {key: {"delta": gain, "paired_95_interval": interval}
                         for key, gain, interval in zip(metrics, delta, ci, strict=True)}
     return {"queries": len(queries), "groups": len(set(groups)), "documents": len(universe), "scores": scores,
-            "no_hit": {arm: int((values[:, 2] == 0).sum()) for arm, values in matrices.items()}, "effects": effects}
+            "no_hit": {arm: int((values[:, 2] == 0).sum()) for arm, values in matrices.items()},
+            "unreachable_positive_qrels": sum(unreachable),
+            "queries_with_unreachable_positives": sum(n > 0 for n in unreachable), "effects": effects}
 
 
 def grade(spec_path, output):

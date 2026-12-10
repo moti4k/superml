@@ -25,5 +25,9 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(query_metrics(["a"], {"a": 1, "b": 2})[0], .5)
         spec = {"arms": ["tfidf"], "recall_k": 2, "bootstrap": {"seed": 2, "draws": 20}}
         corpus = [{"_id": item} for item in ("a", "b", "c")]
+        judged = grade_panel(spec, {"q": "words"}, corpus, {"q": {"a": 1, "absent": 1}},
+                             {"tfidf": {"q": ["a", "b"]}})
+        self.assertEqual(judged["unreachable_positive_qrels"], 1)
+        self.assertEqual(judged["scores"]["tfidf"]["recall_at_50"], .5)
         with self.assertRaisesRegex(ValueError, "candidate budget"):
             grade_panel(spec, {"q": "words"}, corpus, {"q": {"a": 1}}, {"tfidf": {"q": ["a", "a"]}})
