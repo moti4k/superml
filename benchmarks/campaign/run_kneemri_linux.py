@@ -8,6 +8,7 @@ import subprocess
 import sys
 from time import perf_counter
 
+from ml_system.fit_budget import sha
 from ml_system.sealed import read, write
 
 
@@ -44,7 +45,11 @@ def run(protocol, archive, metadata, output, workers):
     subprocess.run([*prepare, "-m", "ml_system.campaign.kneemri", str(protocol), str(archive),
                     str(metadata), str(output)], check=True, env=env)
     preparation_seconds = perf_counter() - started
-    spec = read(protocol)
+    frozen_protocol = output / "protocol.json"
+    frozen_protocol.write_bytes(protocol.read_bytes())
+    if sha(frozen_protocol) != read(output / "registration.json")["protocol_sha256"]:
+        raise ValueError("The protocol changed during input preparation")
+    spec = read(frozen_protocol)
     folds = [output / f"fold-{i}" for i in range(spec["folds"])]
     print(f"Prepared {len(folds)} isolated folds", flush=True)
 
@@ -57,7 +62,7 @@ def run(protocol, archive, metadata, output, workers):
         deny = [archive, metadata, private / "targets.npz", *(path / "train.npz" for path in others)]
         subprocess.run([*child, "-c", PROBE, original_net, *map(str, deny)], check=True, env=env)
         start = perf_counter()
-        subprocess.run([*child, "-m", "ml_system.campaign.kneemri_trial", "fit", str(protocol),
+        subprocess.run([*child, "-m", "ml_system.campaign.kneemri_trial", "fit", str(frozen_protocol),
                         str(output), "--fold", str(i)], check=True, env=env)
         seconds = perf_counter() - start
         print(f"Fit and verified fold {i} in {seconds:.1f} s", flush=True)
@@ -65,7 +70,7 @@ def run(protocol, archive, metadata, output, workers):
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         times = list(pool.map(fit_fold, range(len(folds))))
-    subprocess.run([python, "-m", "ml_system.campaign.kneemri_trial", "grade", str(protocol), str(output)],
+    subprocess.run([python, "-m", "ml_system.campaign.kneemri_trial", "grade", str(frozen_protocol), str(output)],
                    check=True, env=env)
     write(output / "execution.json", {
         "prep_network_namespace_probed": True, "fit_network_and_input_denials_probed": True,
