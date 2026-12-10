@@ -158,13 +158,18 @@
       "blind_receipt": "receipts/case-103.json",
       "blind_plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "data_403",
+      "measurement_scope": "external_kneemri_single_series_acl_holdout",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Public file list available. A direct download of train.csv returned HTTP 403 on 2026-12-10; no DICOM bundles fetched.",
-      "artifacts": [],
+      "scope_note": "C31 evaluated 909 external KneeMRI exams, one sagittal series and one ACL outcome. A direct download of the original Kaggle train.csv returned HTTP 403. The official twelve-label score and ranking are unmeasured.",
+      "artifacts": [
+        "reports/rsna-kneemri-c31-20261210.json",
+        "reports/rsna-c31-method-delta-20261210.json"
+      ],
       "official_source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data",
-      "access_artifact": "reports/cohort-access-refresh-20261210.json"
+      "access_artifact": "reports/cohort-access-refresh-20261210.json",
+      "kneemri_protocol": "tasks/rsna-acl-kneemri-c31.json",
+      "kneemri_report": "reports/rsna-kneemri-c31-20261210.json"
     },
     {
       "slug": "kaggriculture",

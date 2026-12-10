@@ -1,0 +1,88 @@
+[
+  {
+    "case": "case-103",
+    "slug": "rsna-knee-abnormality-detection",
+    "role": "superml_plan",
+    "frozen_plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
+    "nodes": [
+      {
+        "id": "groups",
+        "stage": "validation",
+        "method": "study-grouped-split",
+        "label": "Группировка исследований по пациенту",
+        "requires": [],
+        "evidence": "receipts/case-103.json#/plan/validation"
+      },
+      {
+        "id": "center",
+        "stage": "preprocessing",
+        "method": "geometry-ordered-slices",
+        "label": "Геометрия и выбор срезов",
+        "requires": [
+          "groups"
+        ],
+        "evidence": "receipts/case-103.json#/plan/hypotheses/2/preprocessing"
+      },
+      {
+        "id": "mean",
+        "stage": "model",
+        "method": "per-series-slice-pooling",
+        "label": "Общий 2D-кодировщик, пуллинг по серии",
+        "requires": [
+          "center"
+        ],
+        "evidence": "receipts/case-103.json#/plan/baseline"
+      },
+      {
+        "id": "attention",
+        "stage": "model",
+        "method": "attention-slice-pooling",
+        "label": "Контрольный тест внимания по срезам",
+        "requires": [
+          "center"
+        ],
+        "evidence": "receipts/case-103.json#/plan/hypotheses/0/controlled_change"
+      },
+      {
+        "id": "neighbors",
+        "stage": "features",
+        "method": "adjacent-slice-channels",
+        "label": "Контрольный тест соседних срезов",
+        "requires": [
+          "center"
+        ],
+        "evidence": "receipts/case-103.json#/plan/hypotheses/2/controlled_change"
+      },
+      {
+        "id": "fuse",
+        "stage": "model",
+        "method": "series-family-aware-fusion",
+        "label": "Маска и идентичность семейства серии",
+        "requires": [
+          "mean"
+        ],
+        "evidence": "receipts/case-103.json#/plan/hypotheses/1/controlled_change"
+      },
+      {
+        "id": "heads",
+        "stage": "model",
+        "method": "image-only-study-prediction",
+        "label": "Двенадцать вероятностей на исследование",
+        "requires": [
+          "fuse"
+        ],
+        "evidence": "receipts/case-103.json#/plan/baseline"
+      },
+      {
+        "id": "metric",
+        "stage": "evaluation",
+        "method": "study-macro-auc",
+        "label": "Проверка macro-AUC по 12 признакам",
+        "requires": [
+          "heads"
+        ],
+        "evidence": "receipts/case-103.json#/plan/metric_implementation_check"
+      }
+    ]
+  }
+]

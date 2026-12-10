@@ -1,0 +1,461 @@
+{
+  "comparisons": [
+    {
+      "case": "case-103",
+      "rank": 1,
+      "team": "Team Kangaroo🦘",
+      "shared": [
+        [
+          "model",
+          "image-only-study-prediction"
+        ],
+        [
+          "model",
+          "per-series-slice-pooling"
+        ]
+      ],
+      "planned_only": [
+        [
+          "evaluation",
+          "study-macro-auc"
+        ],
+        [
+          "features",
+          "adjacent-slice-channels"
+        ],
+        [
+          "model",
+          "attention-slice-pooling"
+        ],
+        [
+          "model",
+          "series-family-aware-fusion"
+        ],
+        [
+          "preprocessing",
+          "geometry-ordered-slices"
+        ],
+        [
+          "validation",
+          "study-grouped-split"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "prediction-group-ensemble"
+        ],
+        [
+          "model",
+          "spatially-constrained-pooling"
+        ],
+        [
+          "preprocessing",
+          "physical-anatomical-alignment"
+        ],
+        [
+          "training",
+          "report-and-lesion-auxiliary-heads"
+        ],
+        [
+          "training",
+          "training-only-privileged-targets"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 5
+    },
+    {
+      "case": "case-103",
+      "rank": 3,
+      "team": "DataTech Club",
+      "shared": [
+        [
+          "features",
+          "adjacent-slice-channels"
+        ],
+        [
+          "model",
+          "image-only-study-prediction"
+        ],
+        [
+          "preprocessing",
+          "geometry-ordered-slices"
+        ]
+      ],
+      "planned_only": [
+        [
+          "evaluation",
+          "study-macro-auc"
+        ],
+        [
+          "model",
+          "attention-slice-pooling"
+        ],
+        [
+          "model",
+          "per-series-slice-pooling"
+        ],
+        [
+          "model",
+          "series-family-aware-fusion"
+        ],
+        [
+          "validation",
+          "study-grouped-split"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "prediction-group-ensemble"
+        ],
+        [
+          "preprocessing",
+          "physical-anatomical-alignment"
+        ],
+        [
+          "training",
+          "external-partial-label-mask"
+        ],
+        [
+          "training",
+          "training-only-privileged-targets"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [
+        [
+          [
+            "features",
+            "adjacent-slice-channels"
+          ],
+          [
+            "model",
+            "image-only-study-prediction"
+          ]
+        ]
+      ],
+      "code_anchored_methods": 0
+    },
+    {
+      "case": "case-103",
+      "rank": 5,
+      "team": "RB & Matheus & Tucker & Tony",
+      "shared": [],
+      "planned_only": [
+        [
+          "evaluation",
+          "study-macro-auc"
+        ],
+        [
+          "features",
+          "adjacent-slice-channels"
+        ],
+        [
+          "model",
+          "attention-slice-pooling"
+        ],
+        [
+          "model",
+          "image-only-study-prediction"
+        ],
+        [
+          "model",
+          "per-series-slice-pooling"
+        ],
+        [
+          "model",
+          "series-family-aware-fusion"
+        ],
+        [
+          "preprocessing",
+          "geometry-ordered-slices"
+        ],
+        [
+          "validation",
+          "study-grouped-split"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "family-balanced-ensemble"
+        ],
+        [
+          "ensemble",
+          "prediction-group-ensemble"
+        ],
+        [
+          "evaluation",
+          "validated-inference-fallback"
+        ],
+        [
+          "inference",
+          "pinned-independent-members"
+        ],
+        [
+          "inference",
+          "regional-specialist-families"
+        ],
+        [
+          "postprocessing",
+          "target-specific-rank-blend"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 6
+    },
+    {
+      "case": "case-103",
+      "rank": 10,
+      "team": "MEJAL",
+      "shared": [
+        [
+          "features",
+          "adjacent-slice-channels"
+        ],
+        [
+          "model",
+          "image-only-study-prediction"
+        ],
+        [
+          "model",
+          "series-family-aware-fusion"
+        ],
+        [
+          "preprocessing",
+          "geometry-ordered-slices"
+        ]
+      ],
+      "planned_only": [
+        [
+          "evaluation",
+          "study-macro-auc"
+        ],
+        [
+          "model",
+          "attention-slice-pooling"
+        ],
+        [
+          "model",
+          "per-series-slice-pooling"
+        ],
+        [
+          "validation",
+          "study-grouped-split"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "prediction-group-ensemble"
+        ],
+        [
+          "training",
+          "external-partial-label-mask"
+        ],
+        [
+          "training",
+          "fold-excluded-label-distillation"
+        ],
+        [
+          "training",
+          "training-only-privileged-targets"
+        ]
+      ],
+      "shared_dependencies": [
+        [
+          [
+            "model",
+            "series-family-aware-fusion"
+          ],
+          [
+            "model",
+            "image-only-study-prediction"
+          ]
+        ],
+        [
+          [
+            "preprocessing",
+            "geometry-ordered-slices"
+          ],
+          [
+            "features",
+            "adjacent-slice-channels"
+          ]
+        ]
+      ],
+      "different_reference_dependencies": [
+        [
+          [
+            "features",
+            "adjacent-slice-channels"
+          ],
+          [
+            "model",
+            "image-only-study-prediction"
+          ]
+        ],
+        [
+          [
+            "preprocessing",
+            "geometry-ordered-slices"
+          ],
+          [
+            "model",
+            "series-family-aware-fusion"
+          ]
+        ]
+      ],
+      "code_anchored_methods": 0
+    }
+  ],
+  "reference_gaps": [
+    {
+      "case": "case-103",
+      "stage": "ensemble",
+      "method": "prediction-group-ensemble",
+      "ranks": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "preprocessing",
+      "method": "physical-anatomical-alignment",
+      "ranks": [
+        1,
+        3
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "ensemble",
+      "method": "family-balanced-ensemble",
+      "ranks": [
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "inference",
+      "method": "pinned-independent-members",
+      "ranks": [
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "inference",
+      "method": "regional-specialist-families",
+      "ranks": [
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "training",
+      "method": "report-and-lesion-auxiliary-heads",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "model",
+      "method": "spatially-constrained-pooling",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "postprocessing",
+      "method": "target-specific-rank-blend",
+      "ranks": [
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "evaluation",
+      "method": "validated-inference-fallback",
+      "ranks": [
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-103",
+      "stage": "training",
+      "method": "training-only-privileged-targets",
+      "ranks": [
+        1,
+        3,
+        10
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-103",
+      "stage": "training",
+      "method": "external-partial-label-mask",
+      "ranks": [
+        3,
+        10
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-103",
+      "stage": "training",
+      "method": "fold-excluded-label-distillation",
+      "ranks": [
+        10
+      ],
+      "code_anchored_ranks": []
+    }
+  ],
+  "score_evidence": "separate_evaluation_required",
+  "final_standings": {
+    "case-103": {
+      "reference_only": true,
+      "metric": "macro_roc_auc_12_labels",
+      "source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+      "fifth_score": "0.958",
+      "tenth_score": "0.957"
+    }
+  }
+}

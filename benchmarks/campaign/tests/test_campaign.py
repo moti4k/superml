@@ -15,7 +15,7 @@ import pandas as pd
 
 from ml_system.campaign.arc import grid, solve
 from ml_system.campaign.arc_interactive import Explorer, legal_actions
-from ml_system.campaign.assessment import promote, rank_evidence
+from ml_system.campaign.assessment import auc_pair_partition, promote, rank_evidence
 from ml_system.campaign.blind import audit_events, validate_brief
 from ml_system.campaign.blend_transfer import choose_weight, percentile
 from ml_system.campaign.catalog import freeze
@@ -325,6 +325,12 @@ class CohortEvidenceTests(unittest.TestCase):
         with patch("ml_system.campaign.cohort_review.read", side_effect=altered):
             with self.assertRaisesRegex(ValueError, "Official claims"):
                 audit_cohort(ledger, seals)
+
+    def test_pooled_auc_can_depend_on_pairs_from_different_fits(self):
+        folds = [{"exams": 2, "positives": 1, "auc": 1.0}] * 2
+        result = auc_pair_partition(.75, folds)
+        self.assertEqual(result, {"within_pairs": 2, "cross_pairs": 2,
+                                  "within_auc": 1.0, "cross_auc": .5})
 
     def test_racing_only_compares_equal_screen_budgets(self):
         directory = Path(__file__).resolve().parents[1]

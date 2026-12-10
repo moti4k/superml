@@ -1,0 +1,377 @@
+[
+  {
+    "case": "case-103",
+    "slug": "rsna-knee-abnormality-detection",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Team Kangaroo🦘",
+    "rank_evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "nodes": [
+      {
+        "id": "targets",
+        "stage": "training",
+        "method": "training-only-privileged-targets",
+        "label": "Вероятности и разметка от чтения отчёта и МРТ",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "roi",
+        "stage": "preprocessing",
+        "method": "physical-anatomical-alignment",
+        "label": "Физическая геометрия, область интереса и ориентация",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/code/tascj0/rsna-2026-knee-box-pooling-classifier",
+        "evidence_kind": "code",
+        "snapshot_sha256": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+        "cell": 4,
+        "line": 125
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "per-series-slice-pooling",
+        "label": "Модель срезов и пуллинг в области признака",
+        "requires": [
+          "roi"
+        ],
+        "evidence": "https://www.kaggle.com/code/tascj0/rsna-2026-knee-box-pooling-classifier",
+        "evidence_kind": "code",
+        "snapshot_sha256": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+        "cell": 6,
+        "line": 46
+      },
+      {
+        "id": "spatial",
+        "stage": "model",
+        "method": "spatially-constrained-pooling",
+        "label": "Внимание по ячейкам внутри бокса признака",
+        "requires": [
+          "pool"
+        ],
+        "evidence": "https://www.kaggle.com/code/tascj0/rsna-2026-knee-box-pooling-classifier",
+        "evidence_kind": "code",
+        "snapshot_sha256": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+        "cell": 6,
+        "line": 61
+      },
+      {
+        "id": "aux",
+        "stage": "training",
+        "method": "report-and-lesion-auxiliary-heads",
+        "label": "Вспомогательные головы отчёта и локализации",
+        "requires": [
+          "pool",
+          "targets"
+        ],
+        "evidence": "https://www.kaggle.com/code/tascj0/rsna-2026-knee-box-pooling-classifier",
+        "evidence_kind": "code",
+        "snapshot_sha256": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+        "cell": 6,
+        "line": 66
+      },
+      {
+        "id": "infer",
+        "stage": "model",
+        "method": "image-only-study-prediction",
+        "label": "Вероятности серий для исследования по МРТ",
+        "requires": [
+          "spatial",
+          "aux"
+        ],
+        "evidence": "https://www.kaggle.com/code/tascj0/rsna-2026-knee-box-pooling-classifier",
+        "evidence_kind": "code",
+        "snapshot_sha256": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+        "cell": 10,
+        "line": 54
+      },
+      {
+        "id": "ensemble",
+        "stage": "ensemble",
+        "method": "prediction-group-ensemble",
+        "label": "Ансамбль обученных групп и веток",
+        "requires": [
+          "infer"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/1st-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-103",
+    "slug": "rsna-knee-abnormality-detection",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "DataTech Club",
+    "rank_evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "nodes": [
+      {
+        "id": "targets",
+        "stage": "training",
+        "method": "training-only-privileged-targets",
+        "label": "Разметка на основе отчётов и прогноза по изображениям",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "oai",
+        "stage": "training",
+        "method": "external-partial-label-mask",
+        "label": "Отдельное сопоставление доступных внешних меток",
+        "requires": [
+          "targets"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "geometry",
+        "stage": "preprocessing",
+        "method": "geometry-ordered-slices",
+        "label": "Расположение срезов и отбор семейств серий",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "crop",
+        "stage": "preprocessing",
+        "method": "physical-anatomical-alignment",
+        "label": "Физически нормализованный кроп",
+        "requires": [
+          "geometry"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "neighbors",
+        "stage": "features",
+        "method": "adjacent-slice-channels",
+        "label": "2.5D окна из соседних срезов",
+        "requires": [
+          "crop"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "infer",
+        "stage": "model",
+        "method": "image-only-study-prediction",
+        "label": "Вероятности по изображениям",
+        "requires": [
+          "neighbors",
+          "oai"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "prediction-group-ensemble",
+        "label": "Смешивание групп моделей и отдельных экспертов",
+        "requires": [
+          "infer"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-103",
+    "slug": "rsna-knee-abnormality-detection",
+    "role": "ranked_reference",
+    "rank": 5,
+    "team": "RB & Matheus & Tucker & Tony",
+    "rank_evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "nodes": [
+      {
+        "id": "base",
+        "stage": "inference",
+        "method": "pinned-independent-members",
+        "label": "Проверка хешей и выполнение базовых моделей",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference",
+        "evidence_kind": "code",
+        "snapshot_sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+        "cell": 2,
+        "line": 14
+      },
+      {
+        "id": "baseblend",
+        "stage": "ensemble",
+        "method": "prediction-group-ensemble",
+        "label": "Объединение прошедших проверку базовых прогнозов",
+        "requires": [
+          "base"
+        ],
+        "evidence": "https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference",
+        "evidence_kind": "code",
+        "snapshot_sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+        "cell": 2,
+        "line": 271
+      },
+      {
+        "id": "region",
+        "stage": "inference",
+        "method": "regional-specialist-families",
+        "label": "Региональные модели с проверкой покрытия",
+        "requires": [
+          "baseblend"
+        ],
+        "evidence": "https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference",
+        "evidence_kind": "code",
+        "snapshot_sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+        "cell": 4,
+        "line": 78
+      },
+      {
+        "id": "families",
+        "stage": "ensemble",
+        "method": "family-balanced-ensemble",
+        "label": "Усреднение внутри семейства и между семействами",
+        "requires": [
+          "region",
+          "baseblend"
+        ],
+        "evidence": "https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference",
+        "evidence_kind": "code",
+        "snapshot_sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+        "cell": 5,
+        "line": 45
+      },
+      {
+        "id": "targetblend",
+        "stage": "postprocessing",
+        "method": "target-specific-rank-blend",
+        "label": "Добавление рангов специалиста по конкретной цели",
+        "requires": [
+          "families"
+        ],
+        "evidence": "https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference",
+        "evidence_kind": "code",
+        "snapshot_sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+        "cell": 6,
+        "line": 23
+      },
+      {
+        "id": "fallback",
+        "stage": "evaluation",
+        "method": "validated-inference-fallback",
+        "label": "Проверка итогового файла и переход к проверенному прогнозу",
+        "requires": [
+          "targetblend",
+          "baseblend"
+        ],
+        "evidence": "https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference",
+        "evidence_kind": "code",
+        "snapshot_sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+        "cell": 8,
+        "line": 11
+      }
+    ]
+  },
+  {
+    "case": "case-103",
+    "slug": "rsna-knee-abnormality-detection",
+    "role": "ranked_reference",
+    "rank": 10,
+    "team": "MEJAL",
+    "rank_evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "nodes": [
+      {
+        "id": "targets",
+        "stage": "training",
+        "method": "training-only-privileged-targets",
+        "label": "Согласование меток из отчётов, МРТ и экспертной разметки",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "mask",
+        "stage": "training",
+        "method": "external-partial-label-mask",
+        "label": "Контроль валидности цели на внешних исследованиях",
+        "requires": [
+          "targets"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "distill",
+        "stage": "training",
+        "method": "fold-excluded-label-distillation",
+        "label": "Дистилляция отдельных OOF-учителей",
+        "requires": [
+          "targets"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "geometry",
+        "stage": "preprocessing",
+        "method": "geometry-ordered-slices",
+        "label": "Отбор серий и сортировка по физической координате",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "neighbors",
+        "stage": "features",
+        "method": "adjacent-slice-channels",
+        "label": "Трёхсрезовые окна в ветке CoAtNet",
+        "requires": [
+          "geometry"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "fusion",
+        "stage": "model",
+        "method": "series-family-aware-fusion",
+        "label": "Последовательная агрегация и взвешивание по признаку",
+        "requires": [
+          "geometry"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "infer",
+        "stage": "model",
+        "method": "image-only-study-prediction",
+        "label": "Разные модели оценивают исследование по МРТ",
+        "requires": [
+          "neighbors",
+          "fusion",
+          "mask",
+          "distill"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "prediction-group-ensemble",
+        "label": "Ансамбль веток с разной супервизией и архитектурой",
+        "requires": [
+          "infer"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  }
+]

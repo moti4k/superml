@@ -292,3 +292,15 @@ python -m benchmarks.campaign.run_kneemri_linux benchmarks/campaign/tasks/rsna-a
 ```
 
 The fitter receives only the current fold's cached pixels and fitting labels. The launcher probes access to the original archive, current held targets and other folds' training labels. The grader checks every export receipt and study alignment before scoring.
+
+The [result receipt](reports/rsna-kneemri-c31-20261210.json) publishes fit, model and prediction hashes with aggregate metrics. The MRI volumes, transformed inputs and per-exam predictions stay on the research host. Use a fresh output directory to repeat planning, fitting and grading.
+
+The ranked RSNA solution review can be regenerated independently from the sealed plan and the registered sources.
+
+```bash
+python -m ml_system.campaign.method_graph benchmarks/campaign/rsna-c31-plan-graph.json \
+  benchmarks/campaign/rsna-c31-ranked-graphs.json /tmp/rsna-method-delta.json \
+  --scoreboards benchmarks/campaign/rsna-c31-scoreboard.json --diagrams /tmp/rsna-method-graphs.md
+```
+
+[Model scores and ranked source comparison](RESULTS.md#c31--slice-aggregation-on-external-kneemri-examinations)

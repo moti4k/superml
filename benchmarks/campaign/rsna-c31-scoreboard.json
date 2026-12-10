@@ -1,0 +1,73 @@
+[
+  {
+    "case": "case-103",
+    "slug": "rsna-knee-abnormality-detection",
+    "metric": "macro_roc_auc_12_labels",
+    "direction": "max",
+    "source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "placement_confirmation": "https://www.rsna.org/news/2026/november/2026-ai-challenge-winners",
+    "retrieval": "Official Kaggle leaderboard CLI first ten teams, captured 2026-12-10 UTC. Score strings retain the provider-reported three-decimal precision.",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Team Kangaroo🦘",
+        "team_id": 16672144,
+        "score": "0.960"
+      },
+      {
+        "rank": 2,
+        "team": "MURAD",
+        "team_id": 16783484,
+        "score": "0.960"
+      },
+      {
+        "rank": 3,
+        "team": "DataTech Club",
+        "team_id": 16800067,
+        "score": "0.959"
+      },
+      {
+        "rank": 4,
+        "team": "Ilya Kolb",
+        "team_id": 16785660,
+        "score": "0.958"
+      },
+      {
+        "rank": 5,
+        "team": "RB & Matheus & Tucker & Tony",
+        "team_id": 16668884,
+        "score": "0.958"
+      },
+      {
+        "rank": 6,
+        "team": "CentralyDS",
+        "team_id": 16722455,
+        "score": "0.958"
+      },
+      {
+        "rank": 7,
+        "team": "Barry",
+        "team_id": 16723080,
+        "score": "0.957"
+      },
+      {
+        "rank": 8,
+        "team": "joinT fusion",
+        "team_id": 16670731,
+        "score": "0.957"
+      },
+      {
+        "rank": 9,
+        "team": "Parag & Ian & Dieter & CroDoc",
+        "team_id": 16699030,
+        "score": "0.957"
+      },
+      {
+        "rank": 10,
+        "team": "MEJAL",
+        "team_id": 16735505,
+        "score": "0.957"
+      }
+    ]
+  }
+]

@@ -8,6 +8,7 @@ import subprocess
 import sys
 from time import perf_counter
 
+from ml_system.campaign.assessment import SHA256
 from ml_system.fit_budget import sha
 from ml_system.sealed import read, write
 
@@ -30,6 +31,8 @@ for filename in sys.argv[2:]:
 
 def run(protocol, archive, metadata, output, workers):
     protocol, archive, metadata, output = (path.resolve() for path in (protocol, archive, metadata, output))
+    if not SHA256.fullmatch(read(protocol)["blind_plan_sha256"]):
+        raise ValueError("The registered blind plan needs a complete SHA256")
     sources = {archive.parent, metadata.parent}
     if any(output.is_relative_to(path) for path in sources):
         raise ValueError("Put the run directory outside the data archive directory")

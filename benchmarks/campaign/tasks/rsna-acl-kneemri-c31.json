@@ -2,7 +2,7 @@
   "experiment": "C31",
   "case": "rsna-knee-abnormality-detection",
   "evaluation_scope": "external_kneemri_single_series_acl_holdout",
-  "blind_plan_sha256": "f066ec9d792a19c2163ef834ff72ff757b47f0ebb4490d5a9c539bf9d38dd9",
+  "blind_plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
   "source": {
     "dataset": "https://zenodo.org/records/14789903",
     "citation": "Štajduhar, Mamula, Miletić, and Unal. Clinical Hospital Centre Rijeka, Croatia.",

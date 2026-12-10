@@ -336,3 +336,10 @@ The repeat reproduced all 72 prediction hashes. The 21 binary differences in tex
 Used the CC0 Roadmap E047 mirror after the competition's original labeled file returned 403. The verified join produced 18,437 labeled autosomal windows. Five chromosome-held folds separated fitting, export verification and independent grading. The median expression cutoff was recomputed from training chromosomes in each fold. Both repetitions produced the same prediction hashes and model hashes.
 
 Fixed shallow boosting improved mean chromosome AUC from 0.90602 to 0.91390 with raw inputs. Appending three symmetric summaries per mark raised boosting to 0.91594 and changed logistic AUC by −0.000002. The added summaries improved 14 chromosomes and reduced AUC on eight. This gives the Tour case an external measured proxy with its original access limitation intact. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c30--expression-windows-on-held-chromosomes)
+
+
+## C31 External KneeMRI and ranked RSNA solution graphs
+
+Ran 24 matched CPU fits per replay on the Manjaro server. The external test covered 909 exams and a single ACL outcome. No registered contrast passed for both seeds. Pooled AUC was 0.51169 to 0.56025. Two thirds of the positive-negative pairs were cross-fold, and decomposing the pairs explained a reversal in the seed-41 attention comparison. A third replay fixed a truncated sealed-plan hash in the metadata and confirmed exact model exports, forecasts and metrics. The frozen cohort now has nine measured cases and zero official SuperML rankings.
+
+Compared source graphs for ranks 1, 3, 5 and 10. Added four context-gated ideas for weak supervision, partial targets, restricted pooling and inference fallback. The code review and the controlled external measurement have separate evidence. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c31--slice-aggregation-on-external-kneemri-examinations)

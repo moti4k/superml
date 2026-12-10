@@ -3,7 +3,8 @@
   "graph_files": [
     "m5-author-graphs.json",
     "fast-audit-references-20261210.json",
-    "arc-audit-references-20261210.json"
+    "arc-audit-references-20261210.json",
+    "rsna-c31-ranked-graphs.json"
   ],
   "cards": [
     {
@@ -590,6 +591,114 @@
         }
       ],
       "transfer_report": "reports/tour-expression-c30-20261210.json"
+    },
+    {
+      "id": "train-only-privileged-targets",
+      "stage": "training",
+      "title": "Compare training-only auxiliary teachers when deployment labels are scarce",
+      "mechanism": "Generate soft targets from an extra fit-time modality, preserve gold labels, and train a student that needs only the deployment modality.",
+      "keywords": "MRI image report weak labels gold annotations segmentation soft targets teacher privileged modality МРТ снимки отчеты дистилляция метки",
+      "requires": [
+        "fit-only-privileged-modality",
+        "independent-gold-labels"
+      ],
+      "conflicts": [
+        "gold-labels-exposed-to-teacher-selection"
+      ],
+      "experiment": "Freeze expert assessment groups before fitting generators. On identical student architecture and fit examples, compare report-derived targets, image-only teacher targets and combined targets. Hold the calibration and number of tuning attempts fixed. Grade on disjoint expert groups.",
+      "scope": "RSNA ranks 1, 3 and 10 describe supervision built from images and reports. Their ranks do not isolate this mechanism. KneeMRI C31 has no report modality and provides no test of it.",
+      "anchors": [
+        [
+          "rsna-knee-abnormality-detection",
+          1,
+          "targets"
+        ],
+        [
+          "rsna-knee-abnormality-detection",
+          3,
+          "targets"
+        ],
+        [
+          "rsna-knee-abnormality-detection",
+          10,
+          "targets"
+        ]
+      ]
+    },
+    {
+      "id": "finding-specific-spatial-pooling",
+      "stage": "model",
+      "title": "Restrict pooling to a region proposed from available inputs",
+      "mechanism": "Apply an inference-available anatomical prior before attention so that irrelevant regions cannot dilute weak localized evidence.",
+      "keywords": "MRI anatomy ROI spatial attention lesions bounding boxes physical crop localization МРТ анатомия локализация",
+      "requires": [
+        "localized-target-evidence",
+        "inference-available-roi"
+      ],
+      "conflicts": [
+        "held-label-derived-roi"
+      ],
+      "experiment": "Cross global versus restricted pooling with uniform versus trainable weights. Keep region detector, slice exposure, encoder and optimizer updates fixed. Predeclare how to handle missed regions and compare localization failure slices.",
+      "scope": "Verified in the ranked Team Kangaroo notebook. It combines region and attention mechanisms. A single-series global attention comparison such as C31 does not reproduce this anatomical restriction.",
+      "anchors": [
+        [
+          "rsna-knee-abnormality-detection",
+          1,
+          "spatial"
+        ]
+      ]
+    },
+    {
+      "id": "partial-supervision-validity-mask",
+      "stage": "training",
+      "title": "Separate label validity from missing input slots",
+      "mechanism": "Construct independent masks for unknown targets and missing inference modalities when mixing partially annotated data sources.",
+      "keywords": "external domain partial labels valid mask missing sequence MRI OAI heterogeneous training МРТ маска метки",
+      "requires": [
+        "partial-labels",
+        "verified-cross-source-target-mapping"
+      ],
+      "conflicts": [
+        "unknown-label-is-confirmed-negative"
+      ],
+      "experiment": "Hold examples, source mix and model fixed. Compare training on the targets with complete coverage in each source against adding the partially covered targets only where the corresponding label is verified. Record per-target loss weights, label support by source and held scores.",
+      "scope": "The 3rd/10th-place RSNA reports document incomplete experimental labels from external MRI. Verify compatibility and licenses of each source. Leaderboard changes combine source size, mapping and training changes.",
+      "anchors": [
+        [
+          "rsna-knee-abnormality-detection",
+          3,
+          "oai"
+        ],
+        [
+          "rsna-knee-abnormality-detection",
+          10,
+          "mask"
+        ]
+      ]
+    },
+    {
+      "id": "validated-inference-fallback",
+      "stage": "evaluation",
+      "title": "Rehearse partial inference failures against a validated base output",
+      "mechanism": "Check identifiers, ranges and stage receipts before publishing a prediction file. Keep a reproducible base output for degraded runs and refuse placeholder results.",
+      "keywords": "ensemble inference deployment fallback partial failure missing models timeout normalized ranks empty submission guard Kaggle стабильность резерв сабмит",
+      "requires": [
+        "runnable-base-model",
+        "multi-stage-inference",
+        "prediction-output-contract"
+      ],
+      "conflicts": [
+        "deployment-disallows-fallback"
+      ],
+      "experiment": "Compare all-member and base-only quality on the same held rows. Then inject one missing dependency, one timeout and one malformed prediction file. Verify fallback identity, outcome logging and the output contract at each step.",
+      "scope": "The fifth-place RSNA notebook implements a validated base fallback for a packaged submission. Its placement does not measure degraded-mode quality or prove the fallback activated during the selected run.",
+      "anchors": [
+        [
+          "rsna-knee-abnormality-detection",
+          5,
+          "fallback"
+        ]
+      ]
     }
   ]
 }

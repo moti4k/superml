@@ -148,7 +148,7 @@ ARC Prize reports **83.61%** at fifth place on the actual private test. The open
 
 ## Status for the ten deadline-selected cases
 
-All ten frozen plans match their registered content digests and recorded zero tool calls. Eight cases have numerical results from local holdouts, organizer-open panels, a simulator, external datasets, or published calibration logs. The main Gemma and RSNA knee cases still have only access evidence. The Tour case now has an external result, while its competition archive still has an HTTP 403 access receipt. Zero of the ten have comparable official SuperML rankings. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
+All ten frozen plans match their registered content digests and recorded zero tool calls. Nine cases have numerical results from local holdouts, organizer-open panels, a simulator, external datasets, or published calibration logs. The main Gemma case has only access evidence. The Tour and RSNA knee cases have external component results. Their original competition downloads returned HTTP 403. Zero of the ten have comparable official SuperML rankings. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
 
 ### Ranked ARC-AGI-2 approaches
 
@@ -232,3 +232,29 @@ Five folds held out whole chromosomes. Each fold defined high expression using t
 The summaries' paired effect was **−0.000002** for logistic regression and **+0.00204** for boosting. The respective unadjusted 95% chromosome-bootstrap intervals were **−0.000024 to +0.000021** and **+0.00045 to +0.00378**. With the raw inputs unchanged, switching to boosting added **+0.00788 AUC** with a paired interval of **+0.00556 to +0.01026**. The boosting summary improved 14 of 22 chromosomes and its largest loss versus raw boosting was **0.00425 AUC** on chromosome 19. The coordinate index was ascending for all windows, so the benchmark used symmetric regions without assigning transcription direction. [Full effects, fold receipts and predictions](reports/tour-expression-c30-20261210.json)
 
 Two executions reproduced all 20 model hashes, all five prediction file hashes and the independent grades. Fit and export replay ran with the original archive, the active fold's held targets, every other fold's directory and network access denied. This result measures transfer within the external E047 dataset. The competition's population and official ranking remain unavailable. [Reproduction commands](README.md#reproduce-the-chromosome-held-expression-ablation)
+
+
+## C31 — Slice aggregation on external KneeMRI examinations
+
+On the Manjaro server, the four arms completed three group-held folds with two seeds and identical update counts. The source supplies 917 sagittal volumes for 909 exams. The frozen protocol takes the first series for each exam and keeps exact duplicates together, leaving 908 pixel groups and 226 positive exams. It assesses ACL tears from one series. The competition evaluated 12 findings in multi-series studies. A single outside-fit dataset is insufficient to establish generalization across patients, hospitals or acquisition protocols. [C31 protocol](tasks/rsna-acl-kneemri-c31.json) · [KneeMRI dataset](https://zenodo.org/records/14789903) · [RSNA evaluation](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview)
+
+| Fixed input and pooling | Pooled outside-fit ACL AUC, seed 41 | Seed 79 |
+|---|---:|---:|
+| Center slice, mean | 0.53495 | 0.53366 |
+| Center slice, attention | 0.51169 | 0.56025 |
+| Adjacent slices, mean | 0.54383 | 0.53745 |
+| Adjacent slices, attention | 0.55452 | 0.54565 |
+
+None of the four registered effects had a positive paired interval for both seeds. Adjacent slices with mean pooling gained 0.00888 and 0.00379, with both intervals crossing zero. Attention on center slices changed sign across seeds. The tested small encoder and training budget produced weak discrimination, so the results do not resolve more capable anatomy-restricted or multi-series approaches.
+
+The post-hoc pair decomposition separates within-fold ranking from comparisons between independent model fits. Cross-fold pairs made up 66.7% of the pooled metric. At seed 41, adding attention to center slices improved the within-fold pair-weighted AUC from 0.58255 to 0.60548 and reduced cross-fold AUC from 0.51121 to 0.46492. The second seed left within-fold AUC almost unchanged at 0.59906 and 0.59905. This diagnostic explains where the pooled reversal appeared. It leaves the frozen primary metric and decision unchanged. The separate prediction scales motivate evaluating calibration on fit-only subpartitions before another pooled ranking comparison. [Aggregate scores, partition and checks](reports/rsna-kneemri-c31-20261210.json)
+
+The Linux launcher denied network access, the original source, the current held targets and the directories for the other folds during fit. Each exported checkpoint reproduced its held probabilities. Three runs reproduced the prediction file hashes, all 24 exported model hashes and the independent grades. The last run fixed a truncated plan digest in the protocol metadata. The frozen split, fits and scoring logic stayed identical. [Reproduction commands](README.md#reproduce-the-kneemri-slice-model-comparison)
+
+### Ranked RSNA approaches
+
+The frozen SuperML plan proposed adjacent slices and sequence-aware fusion. The 3rd- and 10th-place solutions used adjacent slices. The 10th-place solution also used sequence-aware fusion in one branch. The major gap was target construction. All three inspected teams generated training targets using reports and images, then predicted from images at test time. The public notebook from Team Kangaroo shows how the classifier uses physical geometry and localized visual evidence, with additional supervision used only during training. Adjacent-slice input is still architecture-dependent. The winning team reported that its 2.5D variant failed to improve its recipe, while the other two teams used adjacent slices. These are author reports about distinct systems. [Source-linked graphs](RSNA-SOLUTION-GRAPHS.md) · [Team Kangaroo report](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/1st-place-solution) · [DataTech report](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/3rd-place-solution-rsna-knee-abnormality-detectio) · [MEJAL report](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/writeups/10th-place-solution)
+
+The fifth-place release shows a separate engineering mechanism. It validates prediction alignment, adds rank-blended specialists by target and falls back to a checked base prediction when the packaged result fails. That permits a fixed fault-injection test and a separate base-only score. [Fifth-place inference notebook](https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference)
+
+All ten official placements and team identifiers are recorded from the provider. Mechanism evidence covers four teams. The first- and fifth-place graphs include eleven source-pinned nodes in total. The other six teams have standings only in this audit. [Final standings](rsna-c31-scoreboard.json) · [Reference deltas](reports/rsna-c31-method-delta-20261210.json) · [Organizer announcement](https://www.rsna.org/news/2026/november/2026-ai-challenge-winners)

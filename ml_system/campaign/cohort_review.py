@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from .assessment import rank_evidence
+from .assessment import SHA256, auc_pair_partition, rank_evidence
 from .blind import digest
 
 
@@ -62,6 +62,65 @@ def verify_expression(directory, entry, artifacts, scope, slug):
     if (held != autosomes or set(report["by_chromosome"]) != held
             or sum(row["held_gene_count"] for row in registered["folds"]) != registered["data_audit"]["matched_autosomal"]):
         raise ValueError("The expression evaluation must account for the entire held population")
+
+
+def verify_kneemri(directory, entry, artifacts, scope, slug):
+    protocol_bytes = relative(directory, entry["kneemri_protocol"]).read_bytes()
+    spec = json.loads(protocol_bytes)
+    report_path = relative(directory, entry["kneemri_report"])
+    report = read(report_path)
+    registration = report["registration"]
+    execution = report["execution"]
+    models = {f"{arm}_{seed}" for arm in spec["arms"] for seed in spec["seeds"]}
+    if (report_path not in artifacts or spec["case"] != slug or report["case"] != slug
+            or spec["evaluation_scope"] != scope or report["evaluation_scope"] != scope
+            or spec["blind_plan_sha256"] != entry["blind_plan_sha256"]
+            or sha256(protocol_bytes).hexdigest() != registration["protocol_sha256"]
+            or registration["exams"] != spec["source"]["metadata_exams"]
+            or report["bootstrap_draws"] != spec["bootstrap"]["draws"]
+            or not execution["prep_network_namespace_probed"]
+            or not execution["fit_network_and_input_denials_probed"]
+            or set(report["auc"]) != models or not all(0 <= score <= 1 for score in report["auc"].values())):
+        raise ValueError("KneeMRI result differs from the frozen source, plan or scoring protocol")
+    folds = report["folds"]
+    if ([row["fold"] for row in folds] != list(range(spec["folds"]))
+            or len(registration["folds"]) != len(folds)
+            or sum(row["exams"] for row in folds) != registration["exams"]
+            or sum(row["positives"] for row in folds) != report["positives"]):
+        raise ValueError("KneeMRI result does not cover the registered held population")
+    prediction_hashes = []
+    for registered, observed in zip(registration["folds"], folds, strict=True):
+        receipt = observed["prediction_receipt"]
+        hashes = [receipt["predictions_sha256"], *(model["sha256"] for model in receipt["models"].values())]
+        if (registered["fold"] != observed["fold"] or registered["held_exams"] != observed["exams"]
+                or registered["fit_exams"] + observed["exams"] != registration["exams"]
+                or receipt["fold_sha256"] != digest(registered)
+                or set(receipt["models"]) != models or set(observed["auc"]) != models
+                or not all(0 <= score <= 1 for score in observed["auc"].values())
+                or receipt["budget"]["attempts"] != spec["fit"]["max_fits_per_fold"]
+                or receipt["budget"]["refit"]["ok"] != len(models)
+                or any(model["export_check"] != "exact" for model in receipt["models"].values())
+                or not all(SHA256.fullmatch(value) for value in hashes)):
+            raise ValueError("KneeMRI fitted model or prediction receipt differs from the registered fold")
+        prediction_hashes.append(receipt["predictions_sha256"])
+    binding = report["plan_binding_correction"]
+    previous_reference = binding["original_plan_reference"].encode()
+    recorded_reference = spec["blind_plan_sha256"].encode()
+    reconstructed = protocol_bytes.replace(recorded_reference, previous_reference, 1)
+    if (reconstructed == protocol_bytes or binding["original_protocol_sha256"] != sha256(reconstructed).hexdigest()
+            or not binding["only_protocol_metadata_changed"] or not binding["predictions_and_grades_identical"]):
+        raise ValueError("The corrected plan binding must preserve the tested KneeMRI protocol")
+    replay = report["replay"]
+    if (replay["predictions_sha256"] != prediction_hashes or len(set(prediction_hashes)) != len(folds)
+            or replay["protocol_sha256"] != binding["original_protocol_sha256"]
+            or replay["matching_model_artifacts"] != len(folds) * len(models)
+            or not replay["registration_identical"] or not replay["grades_identical"]):
+        raise ValueError("KneeMRI replay does not account for the original folds and grades")
+    diagnostic = {key: auc_pair_partition(score, [
+        {**fold, "auc": fold["auc"][key]} for fold in folds
+    ]) for key, score in report["auc"].items()}
+    if report["post_hoc_auc_pair_partition"] != diagnostic:
+        raise ValueError("KneeMRI AUC pair diagnostic differs from the held-fold results")
 
 
 def keyed(rows):
@@ -125,6 +184,8 @@ def audit(ledger_path, seal_path):
                 raise ValueError("A published trace replay needs its own matching cohort receipt")
         if scope == "external_e047_chromosome_holdout":
             verify_expression(directory, entry, artifacts, scope, slug)
+        if scope == "external_kneemri_single_series_acl_holdout":
+            verify_kneemri(directory, entry, artifacts, scope, slug)
         if scope == "synthetic_clip_component":
             protocol = relative(directory, entry["simulation_protocol"]).read_bytes()
             primary_path = relative(directory, entry["simulation_report"])

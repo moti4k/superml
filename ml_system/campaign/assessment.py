@@ -16,6 +16,23 @@ def finite(value):
     return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
 
 
+def auc_pair_partition(pooled_auc, folds):
+    """Partition a binary pooled OOF AUC into within-fold and cross-fold pair comparisons."""
+    within_counts = [fold["positives"] * (fold["exams"] - fold["positives"]) for fold in folds]
+    within = sum(within_counts)
+    positives = sum(fold["positives"] for fold in folds)
+    negatives = sum(fold["exams"] - fold["positives"] for fold in folds)
+    cross = positives * negatives - within
+    if within <= 0 or cross <= 0:
+        raise ValueError("AUC partition requires within-fold and cross-fold positive-negative pairs")
+    concordant_within = sum(
+        pairs * fold["auc"] for pairs, fold in zip(within_counts, folds, strict=True) if pairs
+    )
+    return {"within_pairs": within, "cross_pairs": cross,
+            "within_auc": concordant_within / within,
+            "cross_auc": (pooled_auc * (within + cross) - concordant_within) / cross}
+
+
 def comparable(a, b):
     for field in MATCH_FIELDS:
         if field not in a or field not in b or a[field] != b[field]:
