@@ -1,0 +1,461 @@
+{
+  "experiment": "C33",
+  "implementation_commit": "678fc6e",
+  "environment": {
+    "host_os": "Manjaro Linux x86_64",
+    "bubblewrap": "0.11.0",
+    "python": "3.11.15",
+    "libraries": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "pyarrow": "19.0.1"
+    }
+  },
+  "comparison_environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "libraries": {
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "pyarrow": "22.0.0"
+    }
+  },
+  "original_replay": "sealed-v2-results.json",
+  "cases": {
+    "electricity": {
+      "inputs": {
+        "version": 1,
+        "source_sha256": "371ea0992c2c50bd9f63102dc5b7e1d486aa3203de2ec2eed12c5a05fe8cca1a",
+        "contract_sha256": "d814d6e35b857d032eb881813c7ec3740342938d67d4f2e259bde12247fe1d1c",
+        "isolation": "linux",
+        "code_index_sha256": null,
+        "archive_index_sha256": null,
+        "transfer_report_sha256": []
+      },
+      "isolation": {
+        "mode": "linux",
+        "filesystem_and_network_denials_probed": true
+      },
+      "export": {
+        "registration_sha256": "e0a46490109be58f1aa94eaf68ca27f25d7887c390576c66a5c9789718787763",
+        "receipt_sha256": "a44303ff754ebe8c1c3a947385bc8375d65c999266cdc29680ece0b8e7225071",
+        "checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "rows": 11376
+      },
+      "evaluation": {
+        "task": "electricity",
+        "metric": "auc",
+        "metric_value": 0.8525902063482049,
+        "higher_is_better": true,
+        "evaluation_scope": "independent_local_holdout",
+        "held_rows": 11376,
+        "population_sha256": "be9019066221c40117d9dc3f755920af28fcec322783894c3f1f663d1c0fc208",
+        "targets_sha256": "472ead3ba853d58cb57cb933ea028fdb3fdeb818b3bc4bce16e952d3635faa87",
+        "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+        "sealed": {
+          "format_version": 2,
+          "registration_sha256": "e0a46490109be58f1aa94eaf68ca27f25d7887c390576c66a5c9789718787763",
+          "selection_sha256": "c9a9be7b42376227b0f9cf1c08398278fbb8f5aca77c312950f2e71db54e16a9",
+          "plan_sha256": "9f700f02baf553bfd05e1c669382e3f71f7d20d7e740e6cfafea137b169b696b",
+          "research_sha256": "03b01544550acc90c0a7ed7b944c0769522b5abcabf83040855957297bcc6046",
+          "model_sha256": "cf31954807db68ffa9fad4a709cb4da4afe372994e620e9eac9d2718443a3ce6",
+          "predictions_sha256": "afeec104c3c0dd699820b52701b2c194a7adb8ac79e6a5de7c2bf73c2fe74b92",
+          "baseline": {
+            "recipe": "linear_onehot",
+            "model_sha256": "af33f5b0f9ddfffeb77d9856a4c031e1d959304d79f717db4a03e33c0210eeab",
+            "predictions_sha256": "8459840f9463301c9c31708f1e571d41d98085b6af7e485f4969b4cd3b6e5f07"
+          },
+          "policy": "guided",
+          "recipes": [
+            "linear_onehot",
+            "hist_ordinal"
+          ],
+          "refit_rows": 33840,
+          "prediction_rows": 11376,
+          "class_order": [
+            "DOWN",
+            "UP"
+          ],
+          "fit_budget": {
+            "max_fits": 10,
+            "attempts": 9,
+            "development": {
+              "ok": 7,
+              "failed": 0,
+              "started": 0,
+              "seconds": 1.091487587429583
+            },
+            "refit": {
+              "ok": 2,
+              "failed": 0,
+              "started": 0,
+              "seconds": 0.34314699098467827
+            }
+          },
+          "attempts_sha256": "119b59d58badbdf80019dc7cba65d27e4d6ab90892338a89b61444ede43b0058"
+        },
+        "baseline_metric_value": 0.8373144443743296,
+        "gain": 0.015275761973875368,
+        "paired_95_interval": [
+          0.006246282600080375,
+          0.023770163918262675
+        ],
+        "grader_sha256": "2ab818caa66ecf670c636233b0e1875847d780efacdccef8f33816311432f964"
+      },
+      "workflow_sha256": "3b4814af0c0793141ad127297c9ca7e0c5cdc544a55224d88ec28440e022382f",
+      "phase_wall_seconds": {
+        "prepare": 0.5825271876528859,
+        "isolation_probe": 0.016405797563493252,
+        "fit": 2.1605685809627175,
+        "verify_export": 0.6046815486624837,
+        "grade": 2.0653194477781653
+      },
+      "resume": {
+        "result_file_identical": true,
+        "result_sha256": "7707e3e010828138ad1a07ae4889c5ac8f7fbcb8e0647e765177a261b1ddbeb4",
+        "additional_fit_attempts": 0
+      },
+      "cross_host": {
+        "target_values_equal": true,
+        "ordered_prediction_rows_equal": true,
+        "prediction_values_exact": false,
+        "prediction_max_abs_difference": 1.901145907368118e-12,
+        "local_parquet_writer": "parquet-cpp-arrow version 22.0.0",
+        "server_parquet_writer": "parquet-cpp-arrow version 19.0.1",
+        "population_sha256_equal": true,
+        "mac_metric": 0.8525902063482049,
+        "linux_metric_delta": 0.0,
+        "target_parquet_hash_equal": false,
+        "selection_same": true
+      }
+    },
+    "spaceship": {
+      "inputs": {
+        "version": 1,
+        "source_sha256": "46f7bab495d5fa3fa83d0e7c53801f03cd47dc260aec017712df6790b389e329",
+        "contract_sha256": "4927530fad936e67657d19eb3f4bec30efe0fcbd829eae00493c510111bfacac",
+        "isolation": "linux",
+        "code_index_sha256": null,
+        "archive_index_sha256": null,
+        "transfer_report_sha256": []
+      },
+      "isolation": {
+        "mode": "linux",
+        "filesystem_and_network_denials_probed": true
+      },
+      "export": {
+        "registration_sha256": "91624851b25a0691ea63945d18d85067ca157925451106f07387ade3d2c2c8cf",
+        "receipt_sha256": "d463ca72dca6cf62266377883e84bd2ea0c40552484ab5b16175c1de318a7272",
+        "checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "rows": 2196
+      },
+      "evaluation": {
+        "task": "spaceship",
+        "metric": "accuracy",
+        "metric_value": 0.8101092896174863,
+        "higher_is_better": true,
+        "evaluation_scope": "independent_local_holdout",
+        "held_rows": 2196,
+        "population_sha256": "fb71de7397352e38d8569b783e7a40b3ece5c39049dfd52f059a4e025b5baca7",
+        "targets_sha256": "e29b24a7770db741764e03fc4c3d668973b56b5fa66aa6d600456c23a211f559",
+        "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+        "sealed": {
+          "format_version": 2,
+          "registration_sha256": "91624851b25a0691ea63945d18d85067ca157925451106f07387ade3d2c2c8cf",
+          "selection_sha256": "6ad93fa81da12f4571a09a75281c76c513aa693c676e64c8b2b2e53cdd56730d",
+          "plan_sha256": "2a3428c9741c4d1689508ba77ecad0fa0a76ad8bc19a033f6c9a79cfb5bef578",
+          "research_sha256": "6b76c09dadbf6ce6659233469cf948fbc5253857748a407a1043b8e64bee1636",
+          "model_sha256": "54f9e2a84623d5afb5a7fa35add9932b485ce12576019dc6f852e80b35298e2e",
+          "predictions_sha256": "2fc1727b9ba3c70d7e2c58b65f12ffa2113642347ebf4fc5254091e194492b05",
+          "baseline": {
+            "recipe": "linear_onehot",
+            "model_sha256": "5f688f5e74c66da592d7b8bf922aa810ee234d9f2583eee2840c2626685d2fe2",
+            "predictions_sha256": "769e79e2fc6a3e683ff70625f3f5adf939fd39fc087ece9a40ac8bb1ce698dc9"
+          },
+          "policy": "guided",
+          "recipes": [
+            "hist_spaceship"
+          ],
+          "refit_rows": 6497,
+          "prediction_rows": 2196,
+          "class_order": [
+            false,
+            true
+          ],
+          "fit_budget": {
+            "max_fits": 10,
+            "attempts": 9,
+            "development": {
+              "ok": 7,
+              "failed": 0,
+              "started": 0,
+              "seconds": 0.7851741509512067
+            },
+            "refit": {
+              "ok": 2,
+              "failed": 0,
+              "started": 0,
+              "seconds": 0.26665726490318775
+            }
+          },
+          "attempts_sha256": "a6ec5412cbbeb5ad9e3af81bfeff8dd338955a66e32021fd73e5ac20682a5716"
+        },
+        "baseline_metric_value": 0.7987249544626593,
+        "gain": 0.011384335154826952,
+        "paired_95_interval": [
+          -0.0013729977116705427,
+          0.02539890370702877
+        ],
+        "grader_sha256": "2ab818caa66ecf670c636233b0e1875847d780efacdccef8f33816311432f964"
+      },
+      "workflow_sha256": "3b4814af0c0793141ad127297c9ca7e0c5cdc544a55224d88ec28440e022382f",
+      "phase_wall_seconds": {
+        "prepare": 1.0369349149987102,
+        "isolation_probe": 0.01763840951025486,
+        "fit": 1.7122971937060356,
+        "verify_export": 0.5565365171059966,
+        "grade": 0.6591473631560802
+      },
+      "resume": {
+        "result_file_identical": true,
+        "result_sha256": "abecc586af0319e7cd7cee654a5daf3c4ba763196c8f37c7e54a0482b9eed7b8",
+        "additional_fit_attempts": 0
+      },
+      "cross_host": {
+        "target_values_equal": true,
+        "ordered_prediction_rows_equal": true,
+        "prediction_values_exact": false,
+        "prediction_max_abs_difference": 1.3877787807814457e-17,
+        "local_parquet_writer": "parquet-cpp-arrow version 22.0.0",
+        "server_parquet_writer": "parquet-cpp-arrow version 19.0.1",
+        "population_sha256_equal": true,
+        "mac_metric": 0.8101092896174863,
+        "linux_metric_delta": 0.0,
+        "target_parquet_hash_equal": false,
+        "selection_same": true
+      }
+    },
+    "spam": {
+      "inputs": {
+        "version": 1,
+        "source_sha256": "5d9596d5890bbda2dbbebc5a34d0ecacf6e763c383e32959713ba40210608593",
+        "contract_sha256": "4aa6ece456fbb8279e16478c91ed0596b2b3314ac6081e51f5e1c555f3ba54f6",
+        "isolation": "linux",
+        "code_index_sha256": null,
+        "archive_index_sha256": null,
+        "transfer_report_sha256": []
+      },
+      "isolation": {
+        "mode": "linux",
+        "filesystem_and_network_denials_probed": true
+      },
+      "export": {
+        "registration_sha256": "20a8df3e9e8214166a51673c6c93a7821e2433014d6ad657cb0b123d361a273e",
+        "receipt_sha256": "65021f98cd05d43566f85d674d15505aacc718f05c24f25cb239d9bda3b9d521",
+        "checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "rows": 1410
+      },
+      "evaluation": {
+        "task": "spam",
+        "metric": "average_precision",
+        "metric_value": 0.9839873552122033,
+        "higher_is_better": true,
+        "evaluation_scope": "independent_local_holdout",
+        "held_rows": 1410,
+        "population_sha256": "fe10a1df463614a94eee1fa20be43599c36b5b186f338f9a02f7b4a2cc62728e",
+        "targets_sha256": "7a61250727001096099fc370f67ae91090b1fb547882ac231abb60dbeb623856",
+        "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+        "sealed": {
+          "format_version": 2,
+          "registration_sha256": "20a8df3e9e8214166a51673c6c93a7821e2433014d6ad657cb0b123d361a273e",
+          "selection_sha256": "48d2ddbaa77a8068b5829e192d9230896ed8b1fa2a8c26aa5055d6297d6e982e",
+          "plan_sha256": "9e192b3d983e4ea32dc375b51bd678655da1e141bad33f05597f2b00aafcb6b1",
+          "research_sha256": "55f3704db6213edeb9c56833e1a0a912f1b443b8d288043c2e9047faae4dfc13",
+          "model_sha256": "bea89e0ce4bf32d4af3d75398bb4c5d50bdc8fabe1643ea04f5bbeaeb3e1a3be",
+          "predictions_sha256": "d8ee9832392c023532b758631ba107469307f292c5af9cab00b8304d8aaf430a",
+          "baseline": {
+            "recipe": "text_word",
+            "model_sha256": "22e81b8a13cba4ccecc24f5a31564a13d8475538d5dc729c234c0a2aad3fbb54",
+            "predictions_sha256": "3488e018d544fd7dabae5c7299c37dd4465a25f6c36a85e35816a59d90eba0aa"
+          },
+          "policy": "guided",
+          "recipes": [
+            "text_char"
+          ],
+          "refit_rows": 4164,
+          "prediction_rows": 1410,
+          "class_order": [
+            "ham",
+            "spam"
+          ],
+          "fit_budget": {
+            "max_fits": 10,
+            "attempts": 9,
+            "development": {
+              "ok": 7,
+              "failed": 0,
+              "started": 0,
+              "seconds": 2.155982330441475
+            },
+            "refit": {
+              "ok": 2,
+              "failed": 0,
+              "started": 0,
+              "seconds": 0.6747201876714826
+            }
+          },
+          "attempts_sha256": "7f9c50dcdfb5f9e5686f71cfba2bbd19c701fddd5557018d3f5af4ca329861b0"
+        },
+        "baseline_metric_value": 0.9735630315689247,
+        "gain": 0.01042432364327861,
+        "paired_95_interval": [
+          0.001299243158529509,
+          0.020303823965529558
+        ],
+        "grader_sha256": "2ab818caa66ecf670c636233b0e1875847d780efacdccef8f33816311432f964"
+      },
+      "workflow_sha256": "3b4814af0c0793141ad127297c9ca7e0c5cdc544a55224d88ec28440e022382f",
+      "phase_wall_seconds": {
+        "prepare": 0.966787657700479,
+        "isolation_probe": 0.016357104294002056,
+        "fit": 4.015109183266759,
+        "verify_export": 0.7154474286362529,
+        "grade": 0.7944077271968126
+      },
+      "resume": {
+        "result_file_identical": true,
+        "result_sha256": "61e71abcec989526787911a996bbdbafbdb3585f2fb1dcb771bbb269941b3d11",
+        "additional_fit_attempts": 0
+      },
+      "cross_host": {
+        "target_values_equal": true,
+        "ordered_prediction_rows_equal": true,
+        "prediction_values_exact": false,
+        "prediction_max_abs_difference": 0.026276292188878003,
+        "local_parquet_writer": "parquet-cpp-arrow version 22.0.0",
+        "server_parquet_writer": "parquet-cpp-arrow version 19.0.1",
+        "selected_char_vocabulary": {
+          "both": 36715,
+          "mac_only": 3285,
+          "linux_only": 3285,
+          "eligible_terms": 67420,
+          "mac_only_term_counts": [
+            3
+          ],
+          "linux_only_term_counts": [
+            3
+          ],
+          "tied_eligible_terms": 10461
+        },
+        "population_sha256_equal": true,
+        "mac_metric": 0.9838358827466616,
+        "linux_metric_delta": 0.00015147246554170213,
+        "target_parquet_hash_equal": false,
+        "selection_same": true
+      }
+    },
+    "diabetes": {
+      "inputs": {
+        "version": 1,
+        "source_sha256": "426680d9951496ddf9f014ef7b7db03463a026a5d5a6a04bf3afa2f890799172",
+        "contract_sha256": "a35c55d113d70b2bc39d1752eba02c157aa627bf24a4c2edd9ebbdbe52b978a4",
+        "isolation": "linux",
+        "code_index_sha256": null,
+        "archive_index_sha256": null,
+        "transfer_report_sha256": []
+      },
+      "isolation": {
+        "mode": "linux",
+        "filesystem_and_network_denials_probed": true
+      },
+      "export": {
+        "registration_sha256": "4268cd645c120f61a4ec68ed19e1540519ce6a605fe0e3c8d6c85f311b9c9ea3",
+        "receipt_sha256": "87615da4dd5663e6fe8168737afd45825aed9f762c8446b192c6e6146ecf5788",
+        "checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "rows": 111
+      },
+      "evaluation": {
+        "task": "sklearn-diabetes-offline-demo",
+        "metric": "rmse",
+        "metric_value": 53.204241789074636,
+        "higher_is_better": false,
+        "evaluation_scope": "independent_local_holdout",
+        "held_rows": 111,
+        "population_sha256": "18adf0965e00fd3d0eab27af310ecebd633f675c568bea91956e0c1a6c040924",
+        "targets_sha256": "9d52539e7e12ee1729a8983f1083bfa2c79cf53ed905f105fc1efc9ad79d9a15",
+        "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+        "sealed": {
+          "format_version": 2,
+          "registration_sha256": "4268cd645c120f61a4ec68ed19e1540519ce6a605fe0e3c8d6c85f311b9c9ea3",
+          "selection_sha256": "b2d48ec3a1cd48eaef841b08899f9b56cd257855dc6c785395a0d7e94f5f671c",
+          "plan_sha256": "a39c2df4c92ec48b111608dc8f6be8eecbf5f7edd868110912cab3e56c94167d",
+          "research_sha256": "f131c0e8cd8b25a851c782c5281d4635ec5b2f5d9298f713a342a0de8ea0ae73",
+          "model_sha256": "789a351decfcfb330f96fcfe0ee3f9f37b857e1f917d375e6349fcadbcdadf55",
+          "predictions_sha256": "3973187d6f630c62980a805683826212ab4f3c4bf60f4fa9971725dee00c4797",
+          "baseline": {
+            "recipe": "linear_onehot",
+            "model_sha256": "789a351decfcfb330f96fcfe0ee3f9f37b857e1f917d375e6349fcadbcdadf55",
+            "predictions_sha256": "3973187d6f630c62980a805683826212ab4f3c4bf60f4fa9971725dee00c4797"
+          },
+          "policy": "guided",
+          "recipes": [
+            "linear_onehot"
+          ],
+          "refit_rows": 331,
+          "prediction_rows": 111,
+          "class_order": null,
+          "fit_budget": {
+            "max_fits": 10,
+            "attempts": 8,
+            "development": {
+              "ok": 7,
+              "failed": 0,
+              "started": 0,
+              "seconds": 0.15424544550478458
+            },
+            "refit": {
+              "ok": 1,
+              "failed": 0,
+              "started": 0,
+              "seconds": 0.0033104782924056053
+            }
+          },
+          "attempts_sha256": "0bc8dca22e7f7094b7467f4b28db8547300b9e739f4b37bfe33e0da62be54076"
+        },
+        "baseline_metric_value": 53.204241789074636,
+        "gain": -0.0,
+        "paired_95_interval": [
+          0.0,
+          -0.0
+        ],
+        "grader_sha256": "2ab818caa66ecf670c636233b0e1875847d780efacdccef8f33816311432f964"
+      },
+      "workflow_sha256": "3b4814af0c0793141ad127297c9ca7e0c5cdc544a55224d88ec28440e022382f",
+      "phase_wall_seconds": {
+        "prepare": 0.5827302699908614,
+        "isolation_probe": 0.017802302725613117,
+        "fit": 0.8033047812059522,
+        "verify_export": 0.5649137254804373,
+        "grade": 0.5473736748099327
+      },
+      "resume": {
+        "result_file_identical": true,
+        "result_sha256": "77527495e93c60f23e34d6c4e7870200bb59abd5d829a52cdda6f6925da1f121",
+        "additional_fit_attempts": 0
+      }
+    }
+  }
+}

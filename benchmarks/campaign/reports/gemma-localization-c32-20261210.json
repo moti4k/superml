@@ -1,0 +1,843 @@
+{
+  "experiment": "C32",
+  "case": "gemma-4-developer-agent",
+  "evaluation_scope": "external_swebench_snapshot_file_localization",
+  "registration": {
+    "protocol_sha256": "2d2aaf4a12a4f2941db7aa4f734e2ea56d1374bd01db549a84e2633c8b4af1ab",
+    "source_sha256": "030cfd7f2a704c4c0226e7f104c725a3b41230b1d3517f9c915ad7ea5be3fa25",
+    "inputs_sha256": "79abbb69f73294abebd97ed5d595f5560406cce55b31b95dffde217e381f4b9f",
+    "targets_sha256": "3ea8de4268535e82b1c00022d013af04b51dda5c1d8993ad86c74f45fb800b05",
+    "issues": 50,
+    "snapshots": 50,
+    "selected_by_repository": {
+      "astropy/astropy": 8,
+      "matplotlib/matplotlib": 8,
+      "mwaskom/seaborn": 2,
+      "pydata/xarray": 8,
+      "scikit-learn/scikit-learn": 8,
+      "sphinx-doc/sphinx": 8,
+      "sympy/sympy": 8
+    },
+    "eligible_by_repository": {
+      "astropy/astropy": 21,
+      "matplotlib/matplotlib": 34,
+      "mwaskom/seaborn": 2,
+      "pydata/xarray": 22,
+      "scikit-learn/scikit-learn": 32,
+      "sphinx-doc/sphinx": 44,
+      "sympy/sympy": 75
+    },
+    "excluded": {
+      "no_eligible_existing_python_edits": 1,
+      "other_repository": 269
+    }
+  },
+  "rank_receipt": {
+    "predictions_sha256": "045413341470cbb26b2c8b4fa116ccbe602b7ccb2266aca62cbea83a61192b93",
+    "ranker_sha256": "da2df7d44013443d1c11fb3997b858577c9b727a82b955aeb9f928e14ec64367",
+    "workers": 2,
+    "snapshot_profiles": [
+      {
+        "issues": 1,
+        "files": 489,
+        "graph_edges": 1749,
+        "extraction_seconds": 0.128737467341125,
+        "lexical_seconds": 0.5719772344455123,
+        "additional_lsa_seconds": 0.061650970950722694,
+        "additional_graph_seconds": 1.3199531314894557
+      },
+      {
+        "issues": 1,
+        "files": 490,
+        "graph_edges": 1756,
+        "extraction_seconds": 0.3879930367693305,
+        "lexical_seconds": 0.3399709006771445,
+        "additional_lsa_seconds": 0.331547936424613,
+        "additional_graph_seconds": 1.2992605110630393
+      },
+      {
+        "issues": 1,
+        "files": 487,
+        "graph_edges": 1735,
+        "extraction_seconds": 0.596976182423532,
+        "lexical_seconds": 0.2776771252974868,
+        "additional_lsa_seconds": 0.4475210513919592,
+        "additional_graph_seconds": 1.0441099284216762
+      },
+      {
+        "issues": 1,
+        "files": 386,
+        "graph_edges": 1306,
+        "extraction_seconds": 0.11222858168184757,
+        "lexical_seconds": 0.34173889830708504,
+        "additional_lsa_seconds": 0.16092714108526707,
+        "additional_graph_seconds": 0.9766950765624642
+      },
+      {
+        "issues": 1,
+        "files": 424,
+        "graph_edges": 1424,
+        "extraction_seconds": 0.5846955236047506,
+        "lexical_seconds": 0.44161655846983194,
+        "additional_lsa_seconds": 0.04576635267585516,
+        "additional_graph_seconds": 1.1549871731549501
+      },
+      {
+        "issues": 1,
+        "files": 427,
+        "graph_edges": 1432,
+        "extraction_seconds": 0.3325974168255925,
+        "lexical_seconds": 0.23761784471571445,
+        "additional_lsa_seconds": 0.3735142508521676,
+        "additional_graph_seconds": 1.0354246590286493
+      },
+      {
+        "issues": 1,
+        "files": 495,
+        "graph_edges": 1764,
+        "extraction_seconds": 0.33939872216433287,
+        "lexical_seconds": 0.3487977357581258,
+        "additional_lsa_seconds": 0.23125970922410488,
+        "additional_graph_seconds": 1.4738157913088799
+      },
+      {
+        "issues": 1,
+        "files": 479,
+        "graph_edges": 1695,
+        "extraction_seconds": 0.39276248309761286,
+        "lexical_seconds": 0.2795309033244848,
+        "additional_lsa_seconds": 0.3764990009367466,
+        "additional_graph_seconds": 1.4034422412514687
+      },
+      {
+        "issues": 1,
+        "files": 260,
+        "graph_edges": 972,
+        "extraction_seconds": 0.7360678287222981,
+        "lexical_seconds": 0.37230839766561985,
+        "additional_lsa_seconds": 0.6109690517187119,
+        "additional_graph_seconds": 0.7229635762050748
+      },
+      {
+        "issues": 1,
+        "files": 260,
+        "graph_edges": 976,
+        "extraction_seconds": 0.27666702307760715,
+        "lexical_seconds": 0.16914832033216953,
+        "additional_lsa_seconds": 0.1766448663547635,
+        "additional_graph_seconds": 0.8044216968119144
+      },
+      {
+        "issues": 1,
+        "files": 264,
+        "graph_edges": 981,
+        "extraction_seconds": 0.9920898340642452,
+        "lexical_seconds": 0.16735491808503866,
+        "additional_lsa_seconds": 0.16710837371647358,
+        "additional_graph_seconds": 0.8108566645532846
+      },
+      {
+        "issues": 1,
+        "files": 259,
+        "graph_edges": 971,
+        "extraction_seconds": 0.4500434845685959,
+        "lexical_seconds": 0.7060378240421414,
+        "additional_lsa_seconds": 0.27591110300272703,
+        "additional_graph_seconds": 0.6641164347529411
+      },
+      {
+        "issues": 1,
+        "files": 266,
+        "graph_edges": 993,
+        "extraction_seconds": 0.930277812294662,
+        "lexical_seconds": 0.16842972207814455,
+        "additional_lsa_seconds": 0.16346193943172693,
+        "additional_graph_seconds": 0.8065611710771918
+      },
+      {
+        "issues": 1,
+        "files": 266,
+        "graph_edges": 993,
+        "extraction_seconds": 0.4359473865479231,
+        "lexical_seconds": 0.7106537753716111,
+        "additional_lsa_seconds": 0.258453038521111,
+        "additional_graph_seconds": 0.6566156325861812
+      },
+      {
+        "issues": 1,
+        "files": 261,
+        "graph_edges": 978,
+        "extraction_seconds": 0.9489234816282988,
+        "lexical_seconds": 0.16929331794381142,
+        "additional_lsa_seconds": 0.1640050821006298,
+        "additional_graph_seconds": 0.7818501722067595
+      },
+      {
+        "issues": 1,
+        "files": 260,
+        "graph_edges": 973,
+        "extraction_seconds": 0.46248132549226284,
+        "lexical_seconds": 0.722920123487711,
+        "additional_lsa_seconds": 0.23519382253289223,
+        "additional_graph_seconds": 0.7559663187712431
+      },
+      {
+        "issues": 1,
+        "files": 63,
+        "graph_edges": 149,
+        "extraction_seconds": 0.022418568842113018,
+        "lexical_seconds": 0.377993268892169,
+        "additional_lsa_seconds": 0.39664799347519875,
+        "additional_graph_seconds": 0.1457363311201334
+      },
+      {
+        "issues": 1,
+        "files": 62,
+        "graph_edges": 142,
+        "extraction_seconds": 0.16717376187443733,
+        "lexical_seconds": 0.04594221152365208,
+        "additional_lsa_seconds": 0.06370214093476534,
+        "additional_graph_seconds": 0.1543980250135064
+      },
+      {
+        "issues": 1,
+        "files": 84,
+        "graph_edges": 377,
+        "extraction_seconds": 0.06253543309867382,
+        "lexical_seconds": 0.056170097552239895,
+        "additional_lsa_seconds": 0.16340673249214888,
+        "additional_graph_seconds": 0.16819108836352825
+      },
+      {
+        "issues": 1,
+        "files": 99,
+        "graph_edges": 475,
+        "extraction_seconds": 0.20506440848112106,
+        "lexical_seconds": 0.15956997126340866,
+        "additional_lsa_seconds": 0.013588929548859596,
+        "additional_graph_seconds": 0.4937657667323947
+      },
+      {
+        "issues": 1,
+        "files": 97,
+        "graph_edges": 463,
+        "extraction_seconds": 0.02977330982685089,
+        "lexical_seconds": 0.1645668689161539,
+        "additional_lsa_seconds": 0.09830568358302116,
+        "additional_graph_seconds": 0.47225433588027954
+      },
+      {
+        "issues": 1,
+        "files": 89,
+        "graph_edges": 411,
+        "extraction_seconds": 0.08811498899012804,
+        "lexical_seconds": 0.10894370265305042,
+        "additional_lsa_seconds": 0.05855521187186241,
+        "additional_graph_seconds": 0.32592692226171494
+      },
+      {
+        "issues": 1,
+        "files": 88,
+        "graph_edges": 406,
+        "extraction_seconds": 0.019874263554811478,
+        "lexical_seconds": 0.11397960316389799,
+        "additional_lsa_seconds": 0.012964341789484024,
+        "additional_graph_seconds": 0.2998437974601984
+      },
+      {
+        "issues": 1,
+        "files": 85,
+        "graph_edges": 384,
+        "extraction_seconds": 0.09046892449259758,
+        "lexical_seconds": 0.05641268286854029,
+        "additional_lsa_seconds": 0.06796582601964474,
+        "additional_graph_seconds": 0.17501281294971704
+      },
+      {
+        "issues": 1,
+        "files": 98,
+        "graph_edges": 466,
+        "extraction_seconds": 0.08279886934906244,
+        "lexical_seconds": 0.2367523154243827,
+        "additional_lsa_seconds": 0.012595947831869125,
+        "additional_graph_seconds": 0.24258370511233807
+      },
+      {
+        "issues": 1,
+        "files": 97,
+        "graph_edges": 442,
+        "extraction_seconds": 0.27018127497285604,
+        "lexical_seconds": 0.06820936501026154,
+        "additional_lsa_seconds": 0.01451097708195448,
+        "additional_graph_seconds": 0.21541307028383017
+      },
+      {
+        "issues": 1,
+        "files": 280,
+        "graph_edges": 1237,
+        "extraction_seconds": 0.37311912700533867,
+        "lexical_seconds": 0.2103735925629735,
+        "additional_lsa_seconds": 0.176991100423038,
+        "additional_graph_seconds": 0.6132124867290258
+      },
+      {
+        "issues": 1,
+        "files": 247,
+        "graph_edges": 882,
+        "extraction_seconds": 0.2736425567418337,
+        "lexical_seconds": 0.31014768220484257,
+        "additional_lsa_seconds": 0.4842060348019004,
+        "additional_graph_seconds": 0.3875922691076994
+      },
+      {
+        "issues": 1,
+        "files": 247,
+        "graph_edges": 883,
+        "extraction_seconds": 0.459344451315701,
+        "lexical_seconds": 0.16811633482575417,
+        "additional_lsa_seconds": 0.17041930556297302,
+        "additional_graph_seconds": 0.5182342194020748
+      },
+      {
+        "issues": 1,
+        "files": 283,
+        "graph_edges": 1272,
+        "extraction_seconds": 0.25368470326066017,
+        "lexical_seconds": 0.6594240199774504,
+        "additional_lsa_seconds": 0.041539774276316166,
+        "additional_graph_seconds": 0.527583927847445
+      },
+      {
+        "issues": 1,
+        "files": 280,
+        "graph_edges": 986,
+        "extraction_seconds": 0.5937953870743513,
+        "lexical_seconds": 0.1880017090588808,
+        "additional_lsa_seconds": 0.02537342719733715,
+        "additional_graph_seconds": 0.5107041466981173
+      },
+      {
+        "issues": 1,
+        "files": 280,
+        "graph_edges": 986,
+        "extraction_seconds": 0.5496179005131125,
+        "lexical_seconds": 0.31757944356650114,
+        "additional_lsa_seconds": 0.026277150958776474,
+        "additional_graph_seconds": 0.4194970317184925
+      },
+      {
+        "issues": 1,
+        "files": 245,
+        "graph_edges": 876,
+        "extraction_seconds": 0.5844974210485816,
+        "lexical_seconds": 0.17492378130555153,
+        "additional_lsa_seconds": 0.024447431787848473,
+        "additional_graph_seconds": 0.3806821405887604
+      },
+      {
+        "issues": 1,
+        "files": 279,
+        "graph_edges": 1227,
+        "extraction_seconds": 0.6403863038867712,
+        "lexical_seconds": 0.23122983146458864,
+        "additional_lsa_seconds": 0.03152175433933735,
+        "additional_graph_seconds": 0.49844021908938885
+      },
+      {
+        "issues": 1,
+        "files": 186,
+        "graph_edges": 996,
+        "extraction_seconds": 0.8006698125973344,
+        "lexical_seconds": 0.12322019319981337,
+        "additional_lsa_seconds": 0.02134681958705187,
+        "additional_graph_seconds": 0.38409990910440683
+      },
+      {
+        "issues": 1,
+        "files": 180,
+        "graph_edges": 977,
+        "extraction_seconds": 0.5862349905073643,
+        "lexical_seconds": 0.12658164650201797,
+        "additional_lsa_seconds": 0.02631558198481798,
+        "additional_graph_seconds": 0.3851081682369113
+      },
+      {
+        "issues": 1,
+        "files": 186,
+        "graph_edges": 996,
+        "extraction_seconds": 0.5956941936165094,
+        "lexical_seconds": 0.11729909386485815,
+        "additional_lsa_seconds": 0.020337726920843124,
+        "additional_graph_seconds": 0.3833956001326442
+      },
+      {
+        "issues": 1,
+        "files": 180,
+        "graph_edges": 976,
+        "extraction_seconds": 0.5794783225283027,
+        "lexical_seconds": 0.1295203836634755,
+        "additional_lsa_seconds": 0.026589108631014824,
+        "additional_graph_seconds": 0.381642765365541
+      },
+      {
+        "issues": 1,
+        "files": 185,
+        "graph_edges": 990,
+        "extraction_seconds": 0.5956562599167228,
+        "lexical_seconds": 0.11659359373152256,
+        "additional_lsa_seconds": 0.02053669188171625,
+        "additional_graph_seconds": 0.377853493206203
+      },
+      {
+        "issues": 1,
+        "files": 186,
+        "graph_edges": 996,
+        "extraction_seconds": 0.567165364511311,
+        "lexical_seconds": 0.11693306267261505,
+        "additional_lsa_seconds": 0.025743314065039158,
+        "additional_graph_seconds": 0.37620952539145947
+      },
+      {
+        "issues": 1,
+        "files": 185,
+        "graph_edges": 984,
+        "extraction_seconds": 0.577393208630383,
+        "lexical_seconds": 0.11696471180766821,
+        "additional_lsa_seconds": 0.020014467649161816,
+        "additional_graph_seconds": 0.37191889714449644
+      },
+      {
+        "issues": 1,
+        "files": 175,
+        "graph_edges": 980,
+        "extraction_seconds": 0.578217800706625,
+        "lexical_seconds": 0.10075718816369772,
+        "additional_lsa_seconds": 0.01972431130707264,
+        "additional_graph_seconds": 0.4177774079144001
+      },
+      {
+        "issues": 1,
+        "files": 567,
+        "graph_edges": 3562,
+        "extraction_seconds": 0.603359641507268,
+        "lexical_seconds": 0.3794860849156976,
+        "additional_lsa_seconds": 0.03407250065356493,
+        "additional_graph_seconds": 1.492213717661798
+      },
+      {
+        "issues": 1,
+        "files": 796,
+        "graph_edges": 5062,
+        "extraction_seconds": 1.9676023926585913,
+        "lexical_seconds": 0.5149145685136318,
+        "additional_lsa_seconds": 0.04173198342323303,
+        "additional_graph_seconds": 7.473224902525544
+      },
+      {
+        "issues": 1,
+        "files": 738,
+        "graph_edges": 4733,
+        "extraction_seconds": 1.8880392080172896,
+        "lexical_seconds": 3.177011515945196,
+        "additional_lsa_seconds": 1.1778191914781928,
+        "additional_graph_seconds": 6.264450895600021
+      },
+      {
+        "issues": 1,
+        "files": 613,
+        "graph_edges": 3956,
+        "extraction_seconds": 4.5069568092003465,
+        "lexical_seconds": 0.681238504126668,
+        "additional_lsa_seconds": 0.07730139885097742,
+        "additional_graph_seconds": 9.511162081733346
+      },
+      {
+        "issues": 1,
+        "files": 569,
+        "graph_edges": 3583,
+        "extraction_seconds": 0.43061651289463043,
+        "lexical_seconds": 0.37460916861891747,
+        "additional_lsa_seconds": 0.4608027935028076,
+        "additional_graph_seconds": 5.397621568292379
+      },
+      {
+        "issues": 1,
+        "files": 688,
+        "graph_edges": 4427,
+        "extraction_seconds": 3.7761018369346857,
+        "lexical_seconds": 0.4515041708946228,
+        "additional_lsa_seconds": 0.27989050280302763,
+        "additional_graph_seconds": 10.50288189202547
+      },
+      {
+        "issues": 1,
+        "files": 805,
+        "graph_edges": 5184,
+        "extraction_seconds": 0.5640379693359137,
+        "lexical_seconds": 1.7332904115319252,
+        "additional_lsa_seconds": 2.0711771519854665,
+        "additional_graph_seconds": 9.061247997917235
+      },
+      {
+        "issues": 1,
+        "files": 705,
+        "graph_edges": 4619,
+        "extraction_seconds": 2.1738709239289165,
+        "lexical_seconds": 0.42621549032628536,
+        "additional_lsa_seconds": 0.034456146880984306,
+        "additional_graph_seconds": 5.290672035887837
+      }
+    ],
+    "wall_seconds": 74.39216412324458,
+    "implementation_commit": "678fc6e"
+  },
+  "grader_sha256": "da2df7d44013443d1c11fb3997b858577c9b727a82b955aeb9f928e14ec64367",
+  "scores": {
+    "bm25": {
+      "issues": 50,
+      "recall": 0.61,
+      "hit_rate": 0.66,
+      "all_files_rate": 0.56
+    },
+    "bm25_lsa": {
+      "issues": 50,
+      "recall": 0.6833333333333332,
+      "hit_rate": 0.72,
+      "all_files_rate": 0.64
+    },
+    "bm25_graph": {
+      "issues": 50,
+      "recall": 0.5733333333333334,
+      "hit_rate": 0.64,
+      "all_files_rate": 0.52
+    },
+    "bm25_lsa_graph": {
+      "issues": 50,
+      "recall": 0.6533333333333334,
+      "hit_rate": 0.7,
+      "all_files_rate": 0.6
+    }
+  },
+  "by_repository": {
+    "astropy/astropy": {
+      "bm25": {
+        "issues": 8,
+        "recall": 0.8125,
+        "hit_rate": 0.875,
+        "all_files_rate": 0.75
+      },
+      "bm25_lsa": {
+        "issues": 8,
+        "recall": 0.8125,
+        "hit_rate": 0.875,
+        "all_files_rate": 0.75
+      },
+      "bm25_graph": {
+        "issues": 8,
+        "recall": 0.5625,
+        "hit_rate": 0.625,
+        "all_files_rate": 0.5
+      },
+      "bm25_lsa_graph": {
+        "issues": 8,
+        "recall": 0.6875,
+        "hit_rate": 0.75,
+        "all_files_rate": 0.625
+      }
+    },
+    "matplotlib/matplotlib": {
+      "bm25": {
+        "issues": 8,
+        "recall": 0.8541666666666666,
+        "hit_rate": 1.0,
+        "all_files_rate": 0.75
+      },
+      "bm25_lsa": {
+        "issues": 8,
+        "recall": 0.75,
+        "hit_rate": 0.75,
+        "all_files_rate": 0.75
+      },
+      "bm25_graph": {
+        "issues": 8,
+        "recall": 0.9166666666666666,
+        "hit_rate": 1.0,
+        "all_files_rate": 0.875
+      },
+      "bm25_lsa_graph": {
+        "issues": 8,
+        "recall": 0.75,
+        "hit_rate": 0.75,
+        "all_files_rate": 0.75
+      }
+    },
+    "mwaskom/seaborn": {
+      "bm25": {
+        "issues": 2,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "all_files_rate": 1.0
+      },
+      "bm25_lsa": {
+        "issues": 2,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "all_files_rate": 1.0
+      },
+      "bm25_graph": {
+        "issues": 2,
+        "recall": 0.75,
+        "hit_rate": 1.0,
+        "all_files_rate": 0.5
+      },
+      "bm25_lsa_graph": {
+        "issues": 2,
+        "recall": 0.75,
+        "hit_rate": 1.0,
+        "all_files_rate": 0.5
+      }
+    },
+    "pydata/xarray": {
+      "bm25": {
+        "issues": 8,
+        "recall": 0.0,
+        "hit_rate": 0.0,
+        "all_files_rate": 0.0
+      },
+      "bm25_lsa": {
+        "issues": 8,
+        "recall": 0.3125,
+        "hit_rate": 0.375,
+        "all_files_rate": 0.25
+      },
+      "bm25_graph": {
+        "issues": 8,
+        "recall": 0.1875,
+        "hit_rate": 0.25,
+        "all_files_rate": 0.125
+      },
+      "bm25_lsa_graph": {
+        "issues": 8,
+        "recall": 0.3125,
+        "hit_rate": 0.375,
+        "all_files_rate": 0.25
+      }
+    },
+    "scikit-learn/scikit-learn": {
+      "bm25": {
+        "issues": 8,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "all_files_rate": 1.0
+      },
+      "bm25_lsa": {
+        "issues": 8,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "all_files_rate": 1.0
+      },
+      "bm25_graph": {
+        "issues": 8,
+        "recall": 0.875,
+        "hit_rate": 0.875,
+        "all_files_rate": 0.875
+      },
+      "bm25_lsa_graph": {
+        "issues": 8,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "all_files_rate": 1.0
+      }
+    },
+    "sphinx-doc/sphinx": {
+      "bm25": {
+        "issues": 8,
+        "recall": 0.5208333333333333,
+        "hit_rate": 0.625,
+        "all_files_rate": 0.375
+      },
+      "bm25_lsa": {
+        "issues": 8,
+        "recall": 0.5208333333333333,
+        "hit_rate": 0.625,
+        "all_files_rate": 0.375
+      },
+      "bm25_graph": {
+        "issues": 8,
+        "recall": 0.35416666666666663,
+        "hit_rate": 0.5,
+        "all_files_rate": 0.25
+      },
+      "bm25_lsa_graph": {
+        "issues": 8,
+        "recall": 0.5208333333333333,
+        "hit_rate": 0.625,
+        "all_files_rate": 0.375
+      }
+    },
+    "sympy/sympy": {
+      "bm25": {
+        "issues": 8,
+        "recall": 0.375,
+        "hit_rate": 0.375,
+        "all_files_rate": 0.375
+      },
+      "bm25_lsa": {
+        "issues": 8,
+        "recall": 0.625,
+        "hit_rate": 0.625,
+        "all_files_rate": 0.625
+      },
+      "bm25_graph": {
+        "issues": 8,
+        "recall": 0.5,
+        "hit_rate": 0.5,
+        "all_files_rate": 0.5
+      },
+      "bm25_lsa_graph": {
+        "issues": 8,
+        "recall": 0.625,
+        "hit_rate": 0.625,
+        "all_files_rate": 0.625
+      }
+    }
+  },
+  "effects": {
+    "bm25_lsa_vs_bm25": {
+      "delta": 0.07333333333333333,
+      "paired_95_interval": [
+        -0.03333333333333333,
+        0.1904761904761905
+      ],
+      "winning_repositories": [
+        "pydata/xarray",
+        "sympy/sympy"
+      ],
+      "supported": false
+    },
+    "bm25_graph_vs_bm25": {
+      "delta": -0.03666666666666666,
+      "paired_95_interval": [
+        -0.16,
+        0.08035714285714286
+      ],
+      "winning_repositories": [
+        "matplotlib/matplotlib",
+        "pydata/xarray",
+        "sympy/sympy"
+      ],
+      "supported": false
+    },
+    "bm25_lsa_graph_vs_bm25": {
+      "delta": 0.04333333333333334,
+      "paired_95_interval": [
+        -0.08666666666666666,
+        0.17857142857142858
+      ],
+      "winning_repositories": [
+        "pydata/xarray",
+        "sympy/sympy"
+      ],
+      "supported": false
+    },
+    "bm25_lsa_graph_vs_bm25_lsa": {
+      "delta": -0.03,
+      "paired_95_interval": [
+        -0.07142857142857142,
+        0.0
+      ],
+      "winning_repositories": [],
+      "supported": false
+    },
+    "bm25_lsa_graph_vs_bm25_graph": {
+      "delta": 0.08,
+      "paired_95_interval": [
+        -0.019999999999999997,
+        0.13999999999999999
+      ],
+      "winning_repositories": [
+        "astropy/astropy",
+        "pydata/xarray",
+        "scikit-learn/scikit-learn",
+        "sphinx-doc/sphinx",
+        "sympy/sympy"
+      ],
+      "supported": false
+    }
+  },
+  "multi_file_issues": 11,
+  "edited_files": 63,
+  "execution": {
+    "network_namespace_probed": true,
+    "truth_and_parquet_denial_probed": true,
+    "masked_held_target_directories": 2,
+    "workers": 2,
+    "platform": "Manjaro Linux x86_64",
+    "processor": "AMD Ryzen 9 7950X",
+    "openmp_threads": 1,
+    "blas_threads": 1,
+    "python": "3.11.15"
+  },
+  "replay": {
+    "scores_and_registration_identical": true,
+    "predictions_sha256": "045413341470cbb26b2c8b4fa116ccbe602b7ccb2266aca62cbea83a61192b93",
+    "isolated_execution": {
+      "network_namespace_probed": true,
+      "truth_and_parquet_denial_probed": true,
+      "masked_held_target_directories": 2,
+      "workers": 2
+    },
+    "runtime_seconds": 79.08543518930674
+  },
+  "post_hoc_candidate_audit": {
+    "scope": "post-hoc held-input audit; no recipe changes",
+    "issues": 50,
+    "missing_targets_by_repository": {
+      "astropy/astropy": 0,
+      "matplotlib/matplotlib": 0,
+      "mwaskom/seaborn": 0,
+      "pydata/xarray": 0,
+      "scikit-learn/scikit-learn": 0,
+      "sphinx-doc/sphinx": 0,
+      "sympy/sympy": 0
+    },
+    "panels": {
+      "single_file": {
+        "issues": 39,
+        "recall": {
+          "bm25": 0.6153846153846154,
+          "bm25_lsa": 0.6923076923076923,
+          "bm25_graph": 0.5897435897435898,
+          "bm25_lsa_graph": 0.6666666666666666
+        }
+      },
+      "no_explicit_path": {
+        "issues": 38,
+        "recall": {
+          "bm25": 0.5657894736842105,
+          "bm25_lsa": 0.6228070175438597,
+          "bm25_graph": 0.5043859649122806,
+          "bm25_lsa_graph": 0.6228070175438597
+        }
+      },
+      "multi_file": {
+        "issues": 11,
+        "recall": {
+          "bm25": 0.5909090909090909,
+          "bm25_lsa": 0.6515151515151515,
+          "bm25_graph": 0.5151515151515151,
+          "bm25_lsa_graph": 0.6060606060606061
+        }
+      },
+      "explicit_path": {
+        "issues": 12,
+        "recall": {
+          "bm25": 0.75,
+          "bm25_lsa": 0.875,
+          "bm25_graph": 0.7916666666666666,
+          "bm25_lsa_graph": 0.75
+        }
+      }
+    }
+  }
+}

@@ -343,3 +343,13 @@ Fixed shallow boosting improved mean chromosome AUC from 0.90602 to 0.91390 with
 Ran 24 matched CPU fits per replay on the Manjaro server. The external test covered 909 exams and a single ACL outcome. No registered contrast passed for both seeds. Pooled AUC was 0.51169 to 0.56025. Two thirds of the positive-negative pairs were cross-fold, and decomposing the pairs explained a reversal in the seed-41 attention comparison. A third replay fixed a truncated sealed-plan hash in the metadata and confirmed exact model exports, forecasts and metrics. The frozen cohort now has nine measured cases and zero official SuperML rankings.
 
 Compared source graphs for ranks 1, 3, 5 and 10. Added four context-gated ideas for weak supervision, partial targets, restricted pooling and inference fallback. The code review and the controlled external measurement have separate evidence. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c31--slice-aggregation-on-external-kneemri-examinations)
+
+
+## C32 File localization on independently graded repository snapshots
+
+Evaluated the frozen Gemma plan's localization stage on 50 tasks from seven SWE-bench Verified repositories. BM25 recall was 61.00%, latent-semantic fusion reached 68.33%, and replacing context with import neighbors fell to 57.33%. The test used one fixed LSA seed and repository-paired intervals. Neither technique met the promotion rule. The two isolated runs reproduced the prediction and grading receipts. [C32 result](../benchmarks/campaign/RESULTS.md#c32--locate-python-edits-from-a-frozen-repository-snapshot)
+
+
+## C33 Linux isolation for the single contract workflow
+
+The new explicit Linux backend reproduced exports and resumed Electricity, Spaceship, SMS and Diabetes with zero added fits. Cross-host inspection found one source of portability differences. The capped character vocabulary selected different terms from a shared frequency tie on SMS, even though datasets and recipe IDs matched. Record backend and package versions and validate stability of the selection rule before claiming equivalent refits. [C33 results](../benchmarks/system/RESULTS.md#c33--run-the-complete-workflow-under-linux-isolation)

@@ -1,0 +1,23 @@
+{
+  "method": "Authenticated official Kaggle CLI read-only file checks",
+  "cases": [
+    {
+      "slug": "gemma-4-developer-agent",
+      "file_list_accessible": true,
+      "original_access_receipt": "reports/cohort-access-refresh-20261210.json",
+      "download_probes": [
+        {
+          "file": "HARNESS_README.md",
+          "listed": true,
+          "http_status": 403
+        },
+        {
+          "file": "published/tasks.jsonl",
+          "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview",
+          "http_status": 404
+        }
+      ],
+      "private_grading_available": false
+    }
+  ]
+}

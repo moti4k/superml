@@ -123,6 +123,41 @@ def verify_kneemri(directory, entry, artifacts, scope, slug):
         raise ValueError("KneeMRI AUC pair diagnostic differs from the held-fold results")
 
 
+def verify_localization(directory, entry, artifacts, scope, slug):
+    protocol = relative(directory, entry["localization_protocol"]).read_bytes()
+    spec = json.loads(protocol)
+    report_path = relative(directory, entry["localization_report"])
+    report = read(report_path)
+    registration = report["registration"]
+    scores, replay = report["scores"], report["replay"]
+    references = spec["source"]["repositories"]
+    arms = set(spec["retrieval"]["arms"])
+    if (report_path not in artifacts or report["case"] != slug or spec["case"] != slug
+            or report["evaluation_scope"] != scope or spec["evaluation_scope"] != scope
+            or spec["blind_plan_sha256"] != entry["blind_plan_sha256"]
+            or sha256(protocol).hexdigest() != registration["protocol_sha256"]
+            or registration["source_sha256"] != spec["source"]["sha256"]
+            or set(scores) != arms or set(report["by_repository"]) != set(references)
+            or set(registration["selected_by_repository"]) != set(references)):
+        raise ValueError("Localization scores differ from the frozen source, recipes or blind plan")
+    issues = registration["issues"]
+    if (not 0 < issues <= spec["context"]["max_cases"]
+            or not 0 < registration["snapshots"] <= issues
+            or sum(registration["selected_by_repository"].values()) != issues
+            or len(report["rank_receipt"]["snapshot_profiles"]) != registration["snapshots"]
+            or any(row["issues"] != issues or not 0 <= row["recall"] <= 1 for row in scores.values())
+            or any(set(panel) != arms or any(row["issues"] != registration["selected_by_repository"][repo]
+                                            for row in panel.values())
+                   for repo, panel in report["by_repository"].items())):
+        raise ValueError("Localization score support does not match the held population")
+    if (not SHA256.fullmatch(report["rank_receipt"]["predictions_sha256"])
+            or replay["predictions_sha256"] != report["rank_receipt"]["predictions_sha256"]
+            or not replay["scores_and_registration_identical"]
+            or not all(phase["truth_and_parquet_denial_probed"] and phase["network_namespace_probed"]
+                       for phase in (report["execution"], replay["isolated_execution"]))):
+        raise ValueError("Localization evidence lacks a verified isolated replay")
+
+
 def keyed(rows):
     by_slug = {row["slug"]: row for row in rows}
     if len(by_slug) != len(rows):
@@ -186,6 +221,8 @@ def audit(ledger_path, seal_path):
             verify_expression(directory, entry, artifacts, scope, slug)
         if scope == "external_kneemri_single_series_acl_holdout":
             verify_kneemri(directory, entry, artifacts, scope, slug)
+        if scope == "external_swebench_snapshot_file_localization":
+            verify_localization(directory, entry, artifacts, scope, slug)
         if scope == "synthetic_clip_component":
             protocol = relative(directory, entry["simulation_protocol"]).read_bytes()
             primary_path = relative(directory, entry["simulation_report"])

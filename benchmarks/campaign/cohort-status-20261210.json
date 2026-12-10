@@ -10,13 +10,18 @@
       "blind_receipt": "receipts/case-01.json",
       "blind_plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "data_403",
+      "measurement_scope": "external_swebench_snapshot_file_localization",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Authenticated file listing succeeds. Direct release file tasks.jsonl returned HTTP 403. Official scoring still requires the separate evaluator and hidden tasks.",
-      "artifacts": [],
+      "scope_note": "C32 measures edited Python file retrieval on 50 independent public issues from seven SWE-bench Verified repositories. The original task data and hosted private issue pass rate are unavailable.",
+      "artifacts": [
+        "reports/gemma-localization-c32-20261210.json",
+        "reports/gemma-final-references-20261210.json"
+      ],
       "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/evaluation",
-      "access_artifact": "reports/cohort-access-refresh-20261210.json"
+      "access_artifact": "reports/gemma-access-refresh-c32-20261210.json",
+      "localization_protocol": "tasks/gemma-localization-c32.json",
+      "localization_report": "reports/gemma-localization-c32-20261210.json"
     },
     {
       "slug": "playground-series-s6e11",

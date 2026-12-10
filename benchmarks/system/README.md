@@ -119,7 +119,9 @@ The workflow command calls preparation, fitting, export verification and grading
 python -m ml_system.workflow /tmp/superml-evaluation --contract task.json --csv input.csv
 ```
 
-The default `--isolation auto` uses the macOS sandbox when available. `--isolation macos` requires that backend. Its child processes are denied file access to the original CSV and private directory, and socket access. The workflow actively probes the restrictions before fitting. With `--isolation phases`, and on hosts without this backend in automatic mode, the subprocesses have the caller's permissions. The report records which protection was used. If a probe fails, training stops.
+The default `--isolation auto` uses the macOS sandbox when available. `--isolation macos` requires that backend. On Linux, `--isolation linux` requires Bubblewrap and support for user and network namespaces. It masks the raw CSV and private held labels and runs fit and export verification in a separate network namespace. Both backends probe their restrictions before fitting and stop on failure. Automatic mode on Linux and explicit `--isolation phases` use separate processes with the caller's permissions. The report records the selected protection.
+
+The Linux run reproduced the results across a same-host resume on the four registered comparisons. The cross-host check exposed different tied character terms in the SMS vectorizer. [C33 execution and limits](RESULTS.md#c33--run-the-complete-workflow-under-linux-isolation)
 
 The directory can be resumed with the original contract, CSV, evidence files and isolation mode. A completed run replays export and grading without training any extra models. An interrupted attempt still counts toward `search.max_fits`. Leave headroom beyond the planned fits if you anticipate interruption. `result.json` joins the export and scoring receipts to the input fingerprints and phase timing. To inspect the decision path, open `search/research.json`, `search/plan.json`, `search/selection.json` and the receipts in `search/attempts`.
 
@@ -127,6 +129,8 @@ The offline demonstration writes its CSV from the unscaled dataset included in s
 
 ```bash
 python -m benchmarks.system.workflow_demo /tmp/superml-demo
+# Linux with Bubblewrap
+python -m benchmarks.system.workflow_demo /tmp/superml-demo-linux --isolation linux
 ```
 
 To confirm the C27 replay, reuse the exact registered C22 CSVs and contracts. Compare `evaluation.population_sha256`, `evaluation.targets_sha256`, and the selected and baseline prediction digests with the `registered` entry for the same case in the C22 result. Read the resulting `evaluation.sealed.fit_budget` and rerun the same command. [Frozen C27 checks](workflow-c27-protocol.json) · [C22 reference results](sealed-v2-results.json)

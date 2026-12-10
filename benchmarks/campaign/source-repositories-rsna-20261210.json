@@ -1,0 +1,30 @@
+[
+  {
+    "provider": "kaggle",
+    "contest": "rsna-knee-abnormality-detection",
+    "source_type": "kaggle-notebook",
+    "repository": "tascj0/rsna-2026-knee-box-pooling-classifier",
+    "commit": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+    "path": "rsna-2026-knee-box-pooling-classifier.ipynb",
+    "local": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e.ipynb",
+    "sha256": "58d50245eac0aac91c483e448b586cc567825ed2b52c3ed47ead19702e1eda0e",
+    "rank": 1,
+    "rank_source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "notebook_version": null,
+    "parents": []
+  },
+  {
+    "provider": "kaggle",
+    "contest": "rsna-knee-abnormality-detection",
+    "source_type": "kaggle-notebook",
+    "repository": "rashmibanthia/rsna-knee-5th-place-solution-inference",
+    "commit": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+    "path": "rsna-knee-5th-place-solution-inference.ipynb",
+    "local": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435.ipynb",
+    "sha256": "01e9e88bfcd1e8c99c69cab1616f5ebbf6aaa4fb6b42d4c359c309d51d75e435",
+    "rank": 5,
+    "rank_source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/leaderboard",
+    "notebook_version": 1,
+    "parents": []
+  }
+]

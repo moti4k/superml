@@ -1,0 +1,69 @@
+{
+  "case": "gemma-4-developer-agent",
+  "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard",
+  "metric": "hidden_issue_test_pass_rate",
+  "placement_scope": "official_final_reference_only",
+  "capture_time_utc": "2026-12-10T14:57:42.262615+00:00",
+  "teams": [
+    {
+      "rank": 1,
+      "team_id": 16948405,
+      "team": "yurnero x alehandreus x conor",
+      "displayed_score": "0.34"
+    },
+    {
+      "rank": 2,
+      "team_id": 16986834,
+      "team": "zegggg",
+      "displayed_score": "0.22"
+    },
+    {
+      "rank": 3,
+      "team_id": 17360747,
+      "team": "Frank G.",
+      "displayed_score": "0.22"
+    },
+    {
+      "rank": 4,
+      "team_id": 17347550,
+      "team": "SkyeWalk",
+      "displayed_score": "0.22"
+    },
+    {
+      "rank": 5,
+      "team_id": 17022901,
+      "team": "Neo Juan",
+      "displayed_score": "0.20"
+    },
+    {
+      "rank": 6,
+      "team_id": 17018899,
+      "team": "[misis x msu x hse] gemmatogen",
+      "displayed_score": "0.20"
+    },
+    {
+      "rank": 7,
+      "team_id": 17029840,
+      "team": "Duong Tran",
+      "displayed_score": "0.20"
+    },
+    {
+      "rank": 8,
+      "team_id": 16979857,
+      "team": "pranavpoduval",
+      "displayed_score": "0.20"
+    },
+    {
+      "rank": 9,
+      "team_id": 17057032,
+      "team": "Tensor-NX",
+      "displayed_score": "0.20"
+    },
+    {
+      "rank": 10,
+      "team_id": 17076831,
+      "team": "EkremKutukculer",
+      "displayed_score": "0.20"
+    }
+  ]
+}

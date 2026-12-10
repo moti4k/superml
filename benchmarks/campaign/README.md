@@ -54,7 +54,7 @@ python -m ml_system.campaign.techniques inputs expanded.sqlite3 owner/notebook
 
 Kaggle harvesting uses the locally authenticated official Python SDK. The experiment ran with `kaggle==2.2.5`. The [DrivenData registration](source-repositories-drivendata-20261210.json) pins archive submodules to their recorded commits. Rows from the [Codabench public API](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/) carry public metadata and participant counts. They enter discovery without an inferred final rank, task score or claim that code was reviewed.
 
-The latest verified build indexes 1,540 files from 1,146 competitions and records 5,551 code observations. It has 151 ranked entries. The Kaggle harvest has visited 2,534 of 3,271 registered competitions, and 1,096 yielded an eligible notebook. [Coverage receipt](coverage-c30-20261210.json)
+The latest verified index contains 1,548 source files from 1,153 competitions and 5,559 code observations. Observations were found in 922 files from 769 competitions. The index includes 153 entries with an attributed placement. The separate method audit contains 26 ranked solution graphs from 5 competitions. 19 graphs link to specific code. The Kaggle harvest had visited 2,559 of 3,271 registered competitions when the index was built. [Coverage receipt](coverage-c33-20261210.json)
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
@@ -304,3 +304,18 @@ python -m ml_system.campaign.method_graph benchmarks/campaign/rsna-c31-plan-grap
 ```
 
 [Model scores and ranked source comparison](RESULTS.md#c31--slice-aggregation-on-external-kneemri-examinations)
+
+
+## Reproduce file localization on open repository snapshots
+
+C32 reads the official SWE-bench Verified parquet at the revision and hash in its protocol. Preparation uses the task source for the queries and the edited source paths, and downloads each exact GitHub base commit archive. Save the parquet in a directory separate from the archives and outputs. The run command uses Bubblewrap on Linux and requires enabled user and network namespaces. No repository code is executed. [C32 protocol](tasks/gemma-localization-c32.json) · [Pinned parquet](https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified/blob/78f471bf655a3137b2e8a75af1501690ec009ec3/data/test-00000-of-00001.parquet)
+
+```bash
+protocol=benchmarks/campaign/tasks/gemma-localization-c32.json
+python -m ml_system.campaign.code_snapshot "$protocol" \
+  /path/to/data/verified.parquet /path/to/archive-cache /path/to/experiment/run
+python -m benchmarks.campaign.run_code_localization_linux "$protocol" \
+  /path/to/data/verified.parquet /path/to/archive-cache /path/to/experiment/run
+```
+
+Prepare and rank again in a fresh sibling directory to reproduce the prediction digest. Both registered runs used the same immutable archive cache. The fit receives only task descriptions and source snapshots. A separate grader reads the reference edit paths. [Scores and replay receipt](RESULTS.md#c32--locate-python-edits-from-a-frozen-repository-snapshot)

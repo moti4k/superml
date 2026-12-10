@@ -148,7 +148,7 @@ ARC Prize reports **83.61%** at fifth place on the actual private test. The open
 
 ## Status for the ten deadline-selected cases
 
-All ten frozen plans match their registered content digests and recorded zero tool calls. Nine cases have numerical results from local holdouts, organizer-open panels, a simulator, external datasets, or published calibration logs. The main Gemma case has only access evidence. The Tour and RSNA knee cases have external component results. Their original competition downloads returned HTTP 403. Zero of the ten have comparable official SuperML rankings. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
+All ten frozen plans match their registered content digests and recorded zero tool calls. All ten cases have numerical evidence from local holdouts, organizer-open panels, a simulator, external component tests or published calibration logs. The main Gemma, Tour and RSNA knee cases have external component results. The requested original competition files remained unavailable. Zero of the ten have comparable official SuperML rankings. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
 
 ### Ranked ARC-AGI-2 approaches
 
@@ -258,3 +258,21 @@ The frozen SuperML plan proposed adjacent slices and sequence-aware fusion. The 
 The fifth-place release shows a separate engineering mechanism. It validates prediction alignment, adds rank-blended specialists by target and falls back to a checked base prediction when the packaged result fails. That permits a fixed fault-injection test and a separate base-only score. [Fifth-place inference notebook](https://www.kaggle.com/code/rashmibanthia/rsna-knee-5th-place-solution-inference)
 
 All ten official placements and team identifiers are recorded from the provider. Mechanism evidence covers four teams. The first- and fifth-place graphs include eleven source-pinned nodes in total. The other six teams have standings only in this audit. [Final standings](rsna-c31-scoreboard.json) · [Reference deltas](reports/rsna-c31-method-delta-20261210.json) · [Organizer announcement](https://www.rsna.org/news/2026/november/2026-ai-challenge-winners)
+
+
+## C32 — Locate Python edits from a frozen repository snapshot
+
+The main Gemma blind plan proposed lexical retrieval, a lookup in embeddings and fixed-budget graph expansion before generating a patch. C32 tests the first two changes on **50 ordinary functional issues from seven SWE-bench Verified repositories**. Every issue uses its exact base commit. The input budget is eight files with at most 512 analyzer tokens of source per file. The primary metric is the mean per-issue fraction of edited Python source files found. The manifest excludes test files and patches that add or delete files. A separate audit confirmed that all 63 positive paths were indexed. [Blind plan](receipts/case-01.json) · [Frozen protocol](tasks/gemma-localization-c32.json) · [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/)
+
+| Retrieval policy | File recall | Issues with every edited file found | Paired recall change vs BM25 |
+|---|---:|---:|---:|
+| BM25 | 61.00% | 28/50 | — |
+| BM25 + snapshot-local LSA | 68.33% | 32/50 | +7.33 pp [−3.33, +19.05] |
+| BM25 + static import neighbors | 57.33% | 26/50 | −3.67 pp [−16.00, +8.04] |
+| BM25 + LSA + import neighbors | 65.33% | 30/50 | +4.33 pp [−8.67, +17.86] |
+
+LSA gains came from xarray and SymPy. Without an explicit edited file path in the issue description, recall was 56.58% for BM25 and 62.28% with LSA across 38 issues. This was a post-hoc check. Import expansion reduced recall by 3.00 points when added to LSA, and no repository improved in that comparison. Graph construction and reranking added 80.33 seconds of cumulative per-snapshot wall time on the first run, while LSA added 10.32 seconds on the same host. Neither change passed the registered promotion gate. [Per-repository scores, costs and intervals](reports/gemma-localization-c32-20261210.json)
+
+The two server runs finished retrieval in 74.4 and 79.1 seconds with two workers. They reproduced prediction bytes and independent grades. The fitter used the query text, pinned source files and a separate network namespace. A probe verified that the original dataset and held targets in both run directories were unreadable. [Reproduction commands](README.md#reproduce-file-localization-on-open-repository-snapshots)
+
+Gemma's official score is the share of hidden issues whose submitted patches pass validation. C32 evaluated file retrieval and did not generate or test patches. The organizer's data listing was accessible, while the listed harness readme returned HTTP 403 and the documented public task path returned 404 when requested through the CLI. The official final standings are retained as reference. [Access receipt](reports/gemma-access-refresh-c32-20261210.json) · [Final standings](reports/gemma-final-references-20261210.json) · [Organizer scoring](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview)

@@ -146,3 +146,17 @@ On Seoul, the new hourly-profile Ridge beat its raw parent in the first fold and
 The second execution reproduced all 36 policy scores and all 72 selected or baseline prediction digests. Fifty-one exported model files matched byte for byte. The other 21 were text models. Their in-memory fingerprints agreed after removing scikit-learn's process-specific stop-word consistency cache from the inspection copies. The stored exports were kept as produced and each reproduced its frozen predictions exactly. [Replay receipt](paired-evidence-c29-results.json)
 
 The Sentiment Labelled Sentences benchmark uses the 3,000 sentences released by Kotzias et al. Adult uses the original training archive by Becker and Kohavi, with the published Adult test file outside this comparison. Both are grouped local holdouts. [UCI Sentiment Labelled Sentences](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) · [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult)
+
+
+## C33 — Run the complete workflow under Linux isolation
+
+The Manjaro server used the single contract command to prepare data, fit, verify the exported artifacts and grade with held labels. Bubblewrap masked the source CSV and held targets during fit and export verification and put those subprocesses in a separate network namespace. The isolation probes passed. Each completed run resumed with the original receipt bytes and zero additional fits. [Execution receipts and environment](linux-isolation-c33-results.json)
+
+| Registered data and split | Metric | Selected | Control | Fits |
+|---|---|---:|---:|---:|
+| Electricity, chronological | AUC | 0.85259 | 0.83731 | 9 |
+| Spaceship, passenger groups | Accuracy | 0.81011 | 0.79872 | 9 |
+| SMS, duplicate message groups | Average precision | 0.98399 | 0.97356 | 9 |
+| Diabetes, offline regression demo | RMSE | 53.20424 | 53.20424 | 8 |
+
+Across the original macOS and Linux runs, all three C22 held populations and target values matched. Parquet bytes differed with different writer versions. Electricity and Spaceship retained their held scores. The SMS text recipe's average precision changed by +0.00015 and individual probabilities differed by up to 0.02628. On the same fitting rows, the two 40,000-term character vocabularies shared 36,715 terms. Each platform's 3,285 unique terms appeared exactly three times, at a cutoff shared by 10,461 eligible terms. This identifies a frequency tie at the vocabulary boundary. Exact replay of a saved model was verified on Linux. Exact equivalence of a fresh fit across these environments was not achieved. [C22 reference](sealed-v2-results.json) · [Cross-host audit](linux-isolation-c33-results.json)
