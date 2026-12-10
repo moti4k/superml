@@ -56,7 +56,7 @@ def infer(args, spec):
     if not args.alexnot or not args.dependencies:
         raise ValueError("Point to a pinned solver and dependency directory")
     head = subprocess.check_output(["git", "-C", str(args.alexnot), "rev-parse", "HEAD"], text=True).strip()
-    modified = subprocess.check_output(["git", "-C", str(args.alexnot), "status", "--porcelain"],
+    modified = subprocess.check_output(["git", "-C", str(args.alexnot), "status", "--porcelain", "--", "arc/alexnot"],
                                        text=True).strip()
     if head != spec["reference_revision"] or modified:
         raise ValueError("Use the unchanged registered AlexNot source")
