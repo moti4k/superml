@@ -310,3 +310,9 @@ C25 executed the perception part of the frozen robotics plan. Normalization plus
 C26 kept the weights, thresholds and clip aggregation on 242 CDnet motion clips. Both arms initialized camera backgrounds from the same 128-frame unlabeled prefix. The combined method scored 0.93141 versus a 0.92773 raw control. The shape branch reduced false clears from four to zero and increased false occupancy from 13 to 16. One camera improved, one tied, and one got worse. The consistent transfer gate failed. Both experiments repeated with byte-identical predictions and grades. The idea catalog keeps this method as a scoped experiment suggestion. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c25-and-c26--from-rendered-occupancy-to-real-video-motion)
 
 The verified index now contains 1,353 files across 959 competitions, 5,094 static observations and 151 ranked entries. [Coverage receipt](../benchmarks/campaign/coverage-c26-20261210.json)
+
+## C27 Resumable command and offline demonstration
+
+Added a single contract-to-report command for the registered workflow. It binds the source, contract, evidence and isolation mode. Fit, export verification and grading run in dedicated processes. The macOS run checks source, held target and network restrictions before fitting. The report declares when only process separation was applied.
+
+The C22 Electricity, Spaceship and SMS replays preserved the scores, paired intervals and prediction hashes with nine fits each. Re-running consumed zero fits. A clean Python 3.12 install generated the demo data and reproduced held RMSE 53.20424 with eight fits. The demo retained its linear control. [Protocol, cost and results](../benchmarks/system/RESULTS.md#c27--one-command-from-contract-to-independently-graded-report)

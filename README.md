@@ -38,6 +38,23 @@ Each suggestion links to its evidence and proposes a test. The benchmark records
 
 ## Run an ML experiment
 
+Run the bundled offline example from a checkout with Python 3.12. It uses the regression dataset shipped with scikit-learn and produces a model, matched control and independently graded report.
+
+```bash
+python3.12 -m venv /tmp/superml-venv
+/tmp/superml-venv/bin/python -m pip install -r ml_system/requirements.txt
+/tmp/superml-venv/bin/python -m benchmarks.system.workflow_demo /tmp/superml-demo
+```
+
+For your own data, supply a [task contract](benchmarks/system/workflow-demo.json) and a CSV.
+
+```bash
+/tmp/superml-venv/bin/python -m ml_system.workflow /tmp/superml-my-run \
+  --contract task.json --csv data.csv
+```
+
+Open `result.json` in the run directory to see the held score, control, paired interval, fit budget, timing and export verification. Running the same command again checks the same artifacts and reuses finished fits. The macOS workflow probes denial of source data, held targets and network access during fit and export verification. Other hosts default to separate processes and report the absence of OS isolation. [Workflow and replay instructions](benchmarks/system/README.md#run-or-resume-from-one-contract)
+
 The [offline ML system](benchmarks/system/README.md) takes a task contract and CSV through profiling, hypothesis screening, fold-local preprocessing, model and ensemble selection, and held-out evaluation. It saves the selected model and an auditable record of how it was chosen. The [sealed workflow](benchmarks/campaign/README.md#sealed-execution-from-one-contract) adds a fit-attempt budget, checkpoint resume and a separate grader.
 
 The [decade-wide index](benchmarks/system/README.md#historical-competition-index) searches competition solutions by modality, stage, rank and reported outcome. See the [numerical benchmark](benchmarks/system/RESULTS.md) and [research notes](benchmarks/system/RESEARCH.md) for measured results and comparisons with other systems.

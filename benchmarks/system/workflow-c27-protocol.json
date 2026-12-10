@@ -1,0 +1,17 @@
+{
+  "experiment": "C27",
+  "question": "Can the one-command workflow reproduce the staged C22 evaluation and its fit budget while enforcing the held-label boundaries?",
+  "reference_protocol": "sealed-v2-protocol.json",
+  "reference_results": "sealed-v2-results.json",
+  "cases": ["electricity", "spaceship", "spam"],
+  "pilot_contract": "workflow-demo.json",
+  "pilot_scope": "Offline bundled dataset, IID local holdout. Pipeline demonstration.",
+  "primary_checks": [
+    "Same source, held row IDs, held target hash and registered search contract as C22.",
+    "Exact selected and control prediction hashes, metrics and attempt counts.",
+    "Fit and export verification complete only after probing denial of source data, held targets and network.",
+    "Rerunning preserves the original workflow report and consumes no extra attempts.",
+    "Changed source data aborts resume before any fit."
+  ],
+  "cost": "Record phase wall times and model-fit seconds by phase. No model or search-policy changes."
+}

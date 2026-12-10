@@ -1,0 +1,21 @@
+{
+  "task": {
+    "name": "sklearn-diabetes-offline-demo",
+    "target": "target",
+    "metric": "rmse",
+    "split": "iid"
+  },
+  "research": {
+    "provider": "scikit-learn",
+    "contest": "diabetes-regression",
+    "description": "Small tabular regression on a fixed set of numeric features. Compare ridge and nonlinear tree models under a fixed search budget."
+  },
+  "search": {
+    "seed": 42,
+    "folds": 3,
+    "slots": 3,
+    "finalists": 2,
+    "policy": "guided",
+    "max_fits": 10
+  }
+}

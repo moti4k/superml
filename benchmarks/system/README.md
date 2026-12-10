@@ -110,3 +110,23 @@ python -m benchmarks.system.evidence_replay benchmarks/system/evidence-vs-guided
 The [protocol](evidence-vs-guided-20261210.json) pins six tasks and two seeds. See [data source digests](data.json) for the cache. Forecast contracts use calendar features observable for the whole evaluation horizon. Category roles preserve their source type when the input is written to CSV. Fitting and export verification use the same label and source-file isolation probe as C22.
 
 The C23 results record the original execution commit and catalog hash. Later catalog notes attach the measured outcomes to the same three bindings. [Results summary](RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)
+
+## Run or resume from one contract
+
+The workflow command calls preparation, fitting, export verification and grading in separate processes. Preparation saves the held labels separately and pins the development folds. Fit locks its recipe and budget before using the held inputs for prediction. Verification reloads the locally produced models and requires exact agreement with both prediction files. The grader sees the labels after predictions and export checks are complete. It computes the held score and a paired comparison against the same control and population. [Example contract](workflow-demo.json)
+
+```bash
+python -m ml_system.workflow /tmp/superml-evaluation --contract task.json --csv input.csv
+```
+
+The default `--isolation auto` uses the macOS sandbox when available. `--isolation macos` requires that backend. Its child processes are denied file access to the original CSV and private directory, and socket access. The workflow actively probes the restrictions before fitting. With `--isolation phases`, and on hosts without this backend in automatic mode, the subprocesses have the caller's permissions. The report records which protection was used. If a probe fails, training stops.
+
+The directory can be resumed with the original contract, CSV, evidence files and isolation mode. A completed run replays export and grading without training any extra models. An interrupted attempt still counts toward `search.max_fits`. Leave headroom beyond the planned fits if you anticipate interruption. `result.json` joins the export and scoring receipts to the input fingerprints and phase timing. To inspect the decision path, open `search/research.json`, `search/plan.json`, `search/selection.json` and the receipts in `search/attempts`.
+
+The offline demonstration writes its CSV from the unscaled dataset included in scikit-learn. The fitted preprocessing handles scaling within training. The score demonstrates the workflow on a small benchmark dataset. [Dataset documentation](https://scikit-learn.org/1.7/modules/generated/sklearn.datasets.load_diabetes.html)
+
+```bash
+python -m benchmarks.system.workflow_demo /tmp/superml-demo
+```
+
+To confirm the C27 replay, reuse the exact registered C22 CSVs and contracts. Compare `evaluation.population_sha256`, `evaluation.targets_sha256`, and the selected and baseline prediction digests with the `registered` entry for the same case in the C22 result. Read the resulting `evaluation.sealed.fit_budget` and rerun the same command. [Frozen C27 checks](workflow-c27-protocol.json) · [C22 reference results](sealed-v2-results.json)

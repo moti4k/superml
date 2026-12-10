@@ -93,3 +93,16 @@ The catalog changed ten shortlists. Nine obtained a lower point estimate and one
 The registered promotion gate failed. Replacing the calendar boosting recipe with a calendar linear model changed the learner as well as which hypothesis could advance. A matched calendar-feature ablation would keep the learner fixed. C23 also does not isolate a contribution from adding word features to a potential ensemble, since the text shortlist affects which ensembles are available. The catalog records these results against the specific recipe bindings.
 
 A CSV-schema check revealed that the provisional Amazon input had interpreted numeric roles as quantities. The sealed loader now preserves explicitly categorical values as strings. The panel was rerun on source-faithful types under the original protocol. The forecast and text prediction hashes reproduced after the fix. [Protocol](evidence-vs-guided-20261210.json) · [Per-case scores, artifacts and technical audit](evidence-vs-guided-20261210-results.json) · [Reproduction](README.md#compare-executable-evidence-against-guided-screening)
+
+## C27 — One command from contract to independently graded report
+
+The workflow reproduced the registered C22 scores, paired intervals, and selected and baseline prediction digests on all three earlier cases. Each run attempted nine fits under a limit of ten. Both model exports reproduced their frozen predictions exactly. A second run on each case preserved the report and consumed zero new fits. The grouped integration test rejected a changed CSV before launching any phase. The macOS run probed denial of the source CSV, held targets and network for fitting and export verification. [Protocol](workflow-c27-protocol.json) · [Results and fingerprints](workflow-c27-results.json)
+
+| Local panel | Metric | Selected | Control | Attempts | Phase wall time |
+|---|---|---:|---:|---:|---:|
+| Electricity, chronological | AUC ↑ | 0.85259 | 0.83731 | 9 | 9.11 s |
+| Spaceship, passenger groups | Accuracy ↑ | 0.81011 | 0.79872 | 9 | 7.45 s |
+| SMS, duplicate groups | Average precision ↑ | 0.98384 | 0.97356 | 9 | 10.65 s |
+| Offline scikit-learn demonstration | RMSE ↓ | 53.20424 | 53.20424 | 8 | 8.04 s |
+
+These are local holdouts. The workflow preserves the model-selection behavior in C22. The demonstration kept the linear control after screening. In a clean Python 3.12 environment, it reproduced the same held predictions using only the main ML requirements. The seven development fits and one refit spent about 0.20 seconds combined. Process startup, data preparation and independent checks dominate elapsed time at that size. The reported wall time excludes dependency installation. [Run and resume instructions](README.md#run-or-resume-from-one-contract) · [scikit-learn dataset](https://scikit-learn.org/1.7/modules/generated/sklearn.datasets.load_diabetes.html)
