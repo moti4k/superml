@@ -1,0 +1,50 @@
+{
+  "experiment": "C46",
+  "seeds": [41, 42, 43],
+  "search": {"slots": 2, "finalists": 2, "folds": 3, "max_fits": 8, "policy": "neutral"},
+  "control": "extra_trees_independent",
+  "candidate": "extra_trees_ordinal",
+  "comparison": "Compare independent versus shared randomized tree partitions on identical development folds with 100 trees per target, the same count of fitting attempts per arm, and metric-aligned transforms. Wall time and total tree count can differ. The standard selection policy can choose an available simple blend. Its outer forecast is compared with the prespecified independent forest.",
+  "criterion": "Evidence for transfer requires a pooled OOF improvement for shared partitions in every seed of both tasks and an independently supported positive selection gain on both outer populations. The repeated outer samples can overlap.",
+  "tasks": {
+    "energy": {
+      "source_url": "https://archive.ics.uci.edu/static/public/242/data.csv",
+      "source_sha256": "db44dbe453acd464b5cf65be2fb01a28aa9c5b2630300e65fbe28cde35f5d96f",
+      "rows": 768,
+      "contract": {
+        "task": {
+          "name": "energy-efficiency-c46",
+          "target": ["Y1", "Y2"],
+          "metric": "rmse",
+          "split": "group",
+          "group": "building_shape",
+          "categorical": ["X6", "X8"]
+        },
+        "research": {
+          "description": "Small tabular multiple target regression. Compare shared tree partitions with independent target regressors on heating and cooling loads for held-out building shapes."
+        }
+      }
+    },
+    "nomad": {
+      "source_url": "https://github.com/csutton7/nomad_2018_kaggle_dataset/tree/8ab1dd297a3692a3ec24fa9528c18bd0883ce85f",
+      "source_sha256": "642e9cbafe684de457c4223ab7d8b6bca67d2a954725ae6ff4251263be5cb817",
+      "rows": 2160,
+      "scope": "Only the public training panel prepared for C45. C46 outer scores use composition-group holdouts within that panel.",
+      "contract": {
+        "task": {
+          "name": "nomad-training-c46",
+          "target": ["formation_energy_ev_natom", "bandgap_energy_ev"],
+          "metric": "rmsle",
+          "split": "group",
+          "group": "composition",
+          "drop": ["id"],
+          "categorical": ["spacegroup"]
+        },
+        "research": {
+          "contest": "nomad2018-predict-transparent-conductors",
+          "description": "Small tabular multiple target regression. Compare shared tree partitions with independent target regressors for bandgap and formation energy using fixed periodic descriptor blocks."
+        }
+      }
+    }
+  }
+}

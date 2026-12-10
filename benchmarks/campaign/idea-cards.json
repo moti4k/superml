@@ -1510,6 +1510,39 @@
       "papers": [
         "nomad2018-representation-regressor"
       ]
+    },
+    {
+      "id": "shared-vs-independent-forest-partitions",
+      "stage": "model",
+      "title": "Compare shared and target-specific tree partitions",
+      "mechanism": "A multi-output ExtraTrees model shares feature thresholds and leaf membership while predicting one value per target. Independent ExtraTrees models can learn different partitions and keep the same number of votes per output.",
+      "keywords": "multiple target multioutput multi target regression shared representation extra trees forest partition grouped rmse rmsle heating cooling formation bandgap многомерная регрессия несколько целей",
+      "requires": [
+        "tabular-input",
+        "supervised-regression",
+        "multiple-targets",
+        "fully-observed-targets"
+      ],
+      "conflicts": [
+        "partially-observed-targets"
+      ],
+      "experiment": "Register the independent forest as control and run the shared forest on identical folds. Compare per-target and macro errors with groups held together. Fix tree votes per target and record refit cost and serialized size. For different target scales, separately test standardizing outcomes with fit-only statistics.",
+      "scope": "C46 shared ExtraTrees won two of three Energy Efficiency OOF panels and lost all three on the NOMAD training population, especially on formation energy. The two selected Energy Efficiency holdouts improved and their paired intervals crossed zero. The NOMAD outer panels use the selected independent control. This is a scope and cost check, with no different recipe promoted globally.",
+      "anchors": [],
+      "papers": [
+        "shared-forest-partitions"
+      ],
+      "transfer_report": "reports/multi-target-c46.json",
+      "implementation": {
+        "module": "ml_system.recipes",
+        "recipes": [
+          "extra_trees_independent",
+          "extra_trees_ordinal"
+        ],
+        "input_contract": "Tabular regression with two or more fully observed labels in a declared order.",
+        "reproduction": "python -m ml_system.workflow contract.json data.csv run-directory",
+        "routing": "The two arms occupy the first two neutral screening slots for ordered multi-target contracts."
+      }
     }
   ],
   "paper_catalog": "research-papers.json"

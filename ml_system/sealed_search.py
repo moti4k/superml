@@ -90,7 +90,7 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
         raise ValueError("A stack head requires the OOF stacking policy")
 
     x = feature_frame(train, task)
-    y = train[task.target].to_numpy()
+    y = task.target_values(train)
     joined = pd.concat([x, held], ignore_index=True)
     profile = audit(joined, y, task, np.arange(len(train)), np.arange(len(train), len(joined)))
     base_categories = base_model_features(x, task).select_dtypes(exclude=np.number)
@@ -180,7 +180,7 @@ def select(search, task, train, splits, plan_record):
         return json.loads(selection.read_bytes()), receipt
 
     x = feature_frame(train, task)
-    y = train[task.target].to_numpy()
+    y = task.target_values(train)
     labels = np.unique(y) if task.classification else None
     inner = [(np.array(item["fit"]), np.array(item["evaluate"])) for item in splits]
     budget = FitBudget(search / "attempts", plan_record["max_fits"])

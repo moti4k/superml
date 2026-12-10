@@ -34,13 +34,15 @@ python -m ml_system.campaign.research_index method idea:periodic-radial-contact-
 python -m ml_system.campaign.research_index pipeline nomad2018-predict-transparent-conductors 1
 ```
 
+The sealed tabular workflow recognizes ordered multi-target contracts and supplies the fully observed target requirements to the index. The resulting ExtraTrees comparison card records the shared and independent recipe IDs, the target-specific check, the primary paper, and the measured win/loss and fit-cost results. [Multi-target workflow and comparison](../system/MULTI-TARGET.md)
+
 ## Evidence and coverage
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 187 method guides and 58 experimental hypotheses | An implementable comparison or a research starting point |
+| Applicability and implementation | 187 method guides and 59 experimental hypotheses | An implementable comparison or a research starting point |
 | Ranked solution graphs | 49 solutions in 11 contests, with 185 pipeline dependencies | Documented pipeline steps, including 95 code anchors and 119 author-reported observations |
-| Scientific research | 32 paper analyses | Comparators, reported results and limits of each claim |
+| Scientific research | 33 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Ranked slots | 1,580 API placements plus 80 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
 | Frozen catalogue | 3,271 contests, 162 with a captured board in scope | Queryable coverage and known gaps |

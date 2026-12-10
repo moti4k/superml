@@ -11,6 +11,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostin
 from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer, TfidfVectorizer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.multioutput import MultiOutputRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
@@ -77,6 +78,12 @@ PAIRED_BANK = (
     Recipe("linear_rare_log_count", "linear", "rare_log_count", "none",
            "A fold-local log count adds rarity information to pooled category indicators.",
            "linear_onehot", ("category-encoding",)),
+)
+
+INDEPENDENT_FORESTS = Recipe(
+    "extra_trees_independent", "extra_trees_independent", "ordinal", "none",
+    "Separate tree partitions allow each target to use different features and thresholds.",
+    None, ("multi-target-partitions",),
 )
 
 TEXT_ENCODINGS = {"word", "unigram", "char", "char_stable", "stem", "word_char", "char_word_light"}
@@ -234,12 +241,14 @@ def build(task, recipe, seed):
         kind = HistGradientBoostingClassifier if task.classification else HistGradientBoostingRegressor
         estimator = kind(max_iter=150, learning_rate=.07, max_leaf_nodes=31,
                          early_stopping=False, random_state=seed)
-    elif recipe.model == "extra_trees":
+    elif recipe.model in {"extra_trees", "extra_trees_independent"}:
         kind = ExtraTreesClassifier if task.classification else ExtraTreesRegressor
         estimator = kind(n_estimators=100, min_samples_leaf=2, max_features=.8, random_state=seed, n_jobs=1)
     else:
         estimator = (LogisticRegression(C=1, max_iter=1000, random_state=seed)
                      if task.classification else Ridge(alpha=10, solver="lsqr"))
+    if task.multi_target and recipe.model in {"hist", "extra_trees_independent"}:
+        estimator = MultiOutputRegressor(estimator, n_jobs=1)
     model = make_pipeline(engineering, processors, estimator)
     if task.metric == "rmsle":
         return TransformedTargetRegressor(regressor=model, func=np.log1p, inverse_func=np.expm1, check_inverse=False)
@@ -266,4 +275,8 @@ def compatible(task, x, *, include_paired=False):
         if recipe.engineering == "hour_profile" and not {"hour", "workingday"} <= set(task.calendar) & set(base):
             continue
         recipes.append(recipe)
+    if task.multi_target:
+        forest = next(recipe for recipe in recipes if recipe.name == "extra_trees_ordinal")
+        recipes.remove(forest)
+        return [INDEPENDENT_FORESTS, forest, *recipes]
     return recipes

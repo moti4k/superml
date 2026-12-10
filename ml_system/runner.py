@@ -11,11 +11,11 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from .planner import plan
-from .recipes import BANK, PAIRED_BANK, base_model_features, build
+from .recipes import BANK, INDEPENDENT_FORESTS, PAIRED_BANK, base_model_features, build
 from .stacking import ensemble_values
-from .task import audit, digest_indices, feature_frame, make_splits, score
+from .task import audit, digest_indices, feature_frame, make_splits, regression_errors, score
 
-RECIPES = {recipe.name: recipe for recipe in (*BANK, *PAIRED_BANK)}
+RECIPES = {recipe.name: recipe for recipe in (*BANK, *PAIRED_BANK, INDEPENDENT_FORESTS)}
 
 
 def write_json(path, data):
@@ -31,7 +31,8 @@ def event(path, **record):
 
 def predictions(model, x, task, labels):
     if not task.classification:
-        return model.predict(x)
+        values = model.predict(x)
+        return np.maximum(values, 0) if task.multi_target and task.metric == "rmsle" else values
     if not np.array_equal(model.classes_, labels):
         raise ValueError("Model class order differs from evaluation contract")
     return model.predict_proba(x)
@@ -111,7 +112,7 @@ def run(frame, task, output, *, seed=42, folds=3, slots=4, finalists=3,
         raise ValueError(f"Unknown profile scope: {profile_scope}")
     task.validate(frame)
     x = feature_frame(frame, task)
-    y = frame[task.target].to_numpy()
+    y = task.target_values(frame)
     development, holdout, inner = make_splits(frame, task, seed, folds)
     labels = np.unique(y[development]) if task.classification else None
     profile = audit(x, y, task, development, holdout)
@@ -224,6 +225,11 @@ def run(frame, task, output, *, seed=42, folds=3, slots=4, finalists=3,
               "export_policy": export_policy}
     if additional:
         report["diverse_comparisons"] = additional
+    if task.multi_target:
+        report["per_target"] = {
+            key: dict(zip(task.targets, regression_errors(task, y_holdout, pred).tolist(), strict=True))
+            for key, pred in pool.items()
+        }
     write_json(output / "report.json", report)
     event(trace, phase="complete", scores=scores)
     return report
@@ -237,6 +243,8 @@ def predict_file(frame, saved_model, *, aggregation=None):
     with threadpool_limits(limits=1):
         values = ensemble_values([predictions(model, x, task, labels) for model in bundle["models"]],
                                  bundle.get("stacking_head"), aggregation=aggregation)
+    if task.multi_target:
+        return dict(zip(task.targets, values.T, strict=True))
     if labels is None:
         return {task.target: values}
     return {f"probability_{label}": values[:, col] for col, label in enumerate(labels)}

@@ -21,7 +21,7 @@ from .recipes import base_model_features, build
 from .runner import RECIPES, paired_interval, predict_file, run
 from .sealed_search import create_plan, implementation_sha256, manifest, select
 from .stacking import STACK_POLICY
-from .task import Task, digest_indices, feature_frame, make_splits, score
+from .task import Task, digest_indices, feature_frame, make_splits, regression_errors, score
 
 
 def read(path):
@@ -45,6 +45,10 @@ def task_from(contract):
 def splits_options(contract):
     return {"seed": contract.get("search", {}).get("seed", 42),
             "folds": contract.get("search", {}).get("folds", 3)}
+
+
+def truth_columns(task):
+    return [f"target_{i}" for i in range(len(task.targets))] if task.multi_target else ["target"]
 
 
 def stage_directory(location, name, produce):
@@ -81,7 +85,8 @@ def prepare(contract, csv, location):
     public.mkdir()
     private.mkdir(mode=0o700)
     truth = private / "targets.parquet"
-    pd.DataFrame({"target": chunks[task.target].to_numpy(), "unit": units}, index=chunks.index).to_parquet(truth)
+    labels = task.target_values(chunks)
+    pd.DataFrame(labels, columns=truth_columns(task), index=chunks.index).assign(unit=units).to_parquet(truth)
     inputs = (("train", frame.iloc[development]), ("holdout", x.iloc[holdout]))
     files = {}
     for name, part in inputs:
@@ -114,6 +119,8 @@ def link_evidence(task, contract, code_index, archive_index, reports, train=None
     traits = set(profile.get("traits", []))
     traits.add("text-input" if task.text else "tabular-input")
     traits.add("supervised-classification" if task.classification else "supervised-regression")
+    if task.multi_target:
+        traits.update(("multiple-targets", "fully-observed-targets"))
     if train is not None and not task.text:
         base = base_model_features(feature_frame(train, task), task)
         categorical = base.select_dtypes(exclude=np.number)
@@ -196,7 +203,7 @@ def fit_legacy(location, public, registration, code_index, archive_index, report
 
     def export(scratch):
         scratch.mkdir()
-        target, features = train[task.target].to_numpy(), feature_frame(train, task)
+        target, features = task.target_values(train), feature_frame(train, task)
         labels = np.unique(target) if task.classification else None
         policy = search_options["export_policy"]
         selected = choices[policy]
@@ -264,7 +271,7 @@ def fit_registered(location, public, registration, code_index, archive_index, re
 
     def export(scratch):
         scratch.mkdir()
-        target, features = train[task.target].to_numpy(), feature_frame(train, task)
+        target, features = task.target_values(train), feature_frame(train, task)
         labels = np.unique(target) if task.classification else None
         fitted = {}
         with threadpool_limits(limits=1):
@@ -390,7 +397,7 @@ def grade(location, out):
     task = task_from(registration["contract"])
     labels = receipt["class_order"]
     predictions = pd.read_parquet(predicted)
-    expected_columns = [task.target] if labels is None else [f"probability_{label}" for label in labels]
+    expected_columns = list(task.targets) if labels is None else [f"probability_{label}" for label in labels]
     if list(predictions.columns) != expected_columns:
         raise ValueError("Prediction columns or class order do not match the sealed model")
     truth_file = location / "private" / "targets.parquet"
@@ -399,23 +406,27 @@ def grade(location, out):
     targets = pd.read_parquet(truth_file)
     if not predictions.index.equals(targets.index) or digest_indices(targets.index) != holdout["ids_sha256"]:
         raise ValueError("Held predictions do not match the frozen target row order")
-    score_value = score(task, targets["target"].to_numpy(),
-                        predictions.to_numpy() if task.classification else predictions.iloc[:, 0].to_numpy(),
-                        np.array(labels) if labels is not None else None)
+    y = targets[truth_columns(task)].to_numpy() if task.multi_target else targets["target"].to_numpy()
+    native_labels = np.array(labels) if labels is not None else None
+    wide_predictions = task.classification or task.multi_target
+    chosen = predictions.to_numpy() if wide_predictions else predictions.iloc[:, 0].to_numpy()
+    score_value = score(task, y, chosen, native_labels)
     result = {"task": task.name, "metric": task.metric, "metric_value": score_value,
               "higher_is_better": task.higher, "evaluation_scope": "independent_local_holdout",
                 "held_rows": len(targets), "population_sha256": digest({
                     "source_sha256": registration["source_sha256"], "ids_sha256": holdout["ids_sha256"]}),
                 "targets_sha256": checksum(truth_file), "evaluator_sha256": checksum(Path(__file__).with_name("task.py")),
                 "sealed": receipt}
+    if task.multi_target:
+        result["target_metrics"] = {
+            "aggregation": "mean_of_target_metrics", "target_order": expected_columns,
+            "selected": dict(zip(task.targets, regression_errors(task, y, chosen).tolist(), strict=True)),
+        }
     if "baseline" in receipt:
         baseline = pd.read_parquet(sealed / "predictions-baseline.parquet")
         if not baseline.index.equals(predictions.index) or list(baseline.columns) != expected_columns:
             raise ValueError("Baseline predictions do not match the registered rows and columns")
-        y = targets["target"].to_numpy()
-        native_labels = np.array(labels) if labels is not None else None
-        chosen, control = (table.to_numpy() if task.classification else table.iloc[:, 0].to_numpy()
-                           for table in (predictions, baseline))
+        control = baseline.to_numpy() if wide_predictions else baseline.iloc[:, 0].to_numpy()
         control_score = score(task, y, control, native_labels)
         result["baseline_metric_value"] = control_score
         result["gain"] = (score_value - control_score) * (1 if task.higher else -1)
@@ -424,6 +435,10 @@ def grade(location, out):
             splits_options(registration["contract"])["seed"],
         )
         result["grader_sha256"] = checksum(Path(__file__))
+        if task.multi_target:
+            result["target_metrics"]["baseline"] = dict(
+                zip(task.targets, regression_errors(task, y, control).tolist(), strict=True)
+            )
     if "stack" in receipt:
         mean = pd.read_parquet(sealed / "predictions-logit-mean.parquet")
         if not mean.index.equals(targets.index) or list(mean.columns) != expected_columns:

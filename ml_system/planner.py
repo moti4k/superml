@@ -19,12 +19,15 @@ def plan(task, x, profile, slots, index=None, exclude=(), include_diverse=False,
     control, *rest = bank
     priorities = {
         "hist_ordinal": 6, "hist_frequency": 2, "extra_trees_ordinal": 4,
-        "linear_rare": 3, "hist_calendar": 9, "linear_calendar": 7,
+        "linear_onehot": 3, "linear_rare": 3, "hist_calendar": 9, "linear_calendar": 7,
         "hist_titanic": 7, "linear_titanic": 8, "text_char": 8,
         "text_word_char": 7, "text_stem": 6, "text_word_only": 3,
         "hist_spaceship": 8, "linear_spaceship": 7,
     }
     reasons = {}
+    if task.multi_target:
+        priorities["extra_trees_ordinal"] = 10
+        reasons["multi-target-partitions"] = "Compare shared and target-specific tree partitions on the same splits."
     if task.calendar:
         reasons["calendar"] = "Known calendar fields can express cycles and work-hour regimes."
     if task.titanic:

@@ -467,6 +467,22 @@
       "limitations": "These are three oxides and six symmetry groups. Larger errors on held symmetry depend on both descriptors and regressors. Relaxed geometry is permitted only when equally available at inference. The 600 released outcomes combine public and private Kaggle test subsets.",
       "snapshot_url": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content",
       "source_sha256": "ff4756e00859741c59526437d9cbb42cafc66846841179db46a7ed0861097af4"
+    },
+    {
+      "id": "shared-forest-partitions",
+      "title": "Ensembles of Extremely Randomized Trees for Multi-target Regression",
+      "authors": "Dragi Kocev and Michelangelo Ceci",
+      "year": 2015,
+      "venue": "Discovery Science, LNCS 9356",
+      "version": "Proceedings",
+      "url": "https://doi.org/10.1007/978-3-319-24282-8_9",
+      "doi": "10.1007/978-3-319-24282-8_9",
+      "locator": "Sections 2 to 4, Algorithm 2 and Figs. 1, 3 and 4",
+      "comparison": "The authors compare shared and independent ensembles of predictive clustering trees at multiple tree counts on ten multi-target data sets. The shared splitting rule sums target variances with min-max normalization.",
+      "reported_finding": "At 75 and 100 trees, differences among the ensemble algorithms were statistically inconclusive. The shared ensembles ran faster and produced smaller models than independent ensembles on the studied tasks.",
+      "limitations": "Their forest implementation, target-scale normalization, CV design and relative RMSE differ from the scikit-learn C46 benchmark. Shared partitions still need a held target-specific check when outcomes have different predictive drivers.",
+      "snapshot_url": "https://kt.ijs.si/DragiKocev/wikipage/lib/exe/fetch.php?media=2015ds_extra_pcts.pdf",
+      "source_sha256": "380472abd8cbfcc2b6288fbb3f3632ea61c72d0ec188d92d49c018958f382d8e"
     }
   ]
 }

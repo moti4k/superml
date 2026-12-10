@@ -18,7 +18,7 @@ REGRESSION = {"rmse", "rmsle", "log_rmse"}
 @dataclass(frozen=True)
 class Task:
     name: str
-    target: str
+    target: str | list[str] | tuple[str, ...]
     metric: str
     split: str
     drop: tuple = ()
@@ -40,6 +40,18 @@ class Task:
     def higher(self):
         return self.metric in CLASSIFICATION - {"log_loss"}
 
+    @property
+    def targets(self):
+        return (self.target,) if isinstance(self.target, str) else tuple(self.target)
+
+    @property
+    def multi_target(self):
+        return not isinstance(self.target, str)
+
+    def target_values(self, frame):
+        columns = list(self.targets) if self.multi_target else self.target
+        return frame[columns].to_numpy()
+
     def validate(self, frame):
         if self.metric not in CLASSIFICATION | REGRESSION:
             raise ValueError(f"Unknown metric: {self.metric}")
@@ -51,16 +63,25 @@ class Task:
             raise ValueError("A grouped split needs a group column")
         if self.gap < 0 or self.gap and self.split != "time":
             raise ValueError("A nonnegative gap is supported only for time splits")
-        required = {self.target, *self.drop, *self.features, *self.categorical}
+        if not isinstance(self.target, (str, list, tuple)):
+            raise ValueError("Provide a target column or an ordered list of regression targets")
+        if any(not isinstance(col, str) or not col.strip() for col in self.targets):
+            raise ValueError("Target column names must be nonempty strings")
+        if self.multi_target and (len(self.targets) < 2 or len(set(self.targets)) != len(self.targets)
+                                  or self.classification or self.text):
+            raise ValueError("An ordered target list requires at least two unique tabular regression targets")
+        if self.multi_target and set(self.targets).intersection({self.group, self.time, *self.categorical}):
+            raise ValueError("Regression targets cannot be split keys or categorical inputs")
+        required = {*self.targets, *self.drop, *self.features, *self.categorical}
         required.update(col for col in (self.group, self.time, self.text) if col)
         missing = required - set(frame.columns)
         if missing:
             raise ValueError(f"Columns absent from {self.name}: {sorted(missing)}")
-        for col in (self.target, self.group, self.time):
+        for col in (*self.targets, self.group, self.time):
             if col and frame[col].isna().any():
                 raise ValueError(f"Labels and split keys must be present: {col}")
         if not self.classification:
-            values = np.asarray(frame[self.target], dtype=float)
+            values = np.asarray(self.target_values(frame), dtype=float)
             if not np.isfinite(values).all():
                 raise ValueError("Regression labels must be finite")
             if self.metric == "rmsle" and (values < 0).any():
@@ -74,7 +95,7 @@ class Task:
 
 
 def feature_frame(frame, task):
-    excluded = {task.target, task.group, task.time, *task.drop, None}
+    excluded = {*task.targets, task.group, task.time, *task.drop, None}
     if task.features and excluded.intersection(task.features):
         raise ValueError("The feature allowlist includes a target, split key or dropped column")
     if task.text and task.text in excluded:
@@ -100,7 +121,7 @@ def feature_frame(frame, task):
 
 def make_splits(frame, task, seed, folds=3):
     """Create one outer holdout and development folds. Indices address original rows."""
-    y = frame[task.target].to_numpy()
+    y = task.target_values(frame)
     idx = np.arange(len(frame))
     group = frame[task.group].to_numpy() if task.group else None
     if task.split == "time":
@@ -158,13 +179,21 @@ def score(task, y, prediction, labels=None):
             raise ValueError(f"{task.metric} requires two target classes")
         metric = roc_auc_score if task.metric == "auc" else average_precision_score
         return float(metric(y == labels[1], prediction[:, 1]))
+    return float(regression_errors(task, y, prediction).mean())
+
+
+def regression_errors(task, y, prediction):
+    y, prediction = np.asarray(y), np.asarray(prediction)
+    if (y.shape != prediction.shape or y.ndim != (2 if task.multi_target else 1)
+            or task.multi_target and y.shape[1] != len(task.targets)):
+        raise ValueError("Regression predictions must match the declared target shape")
     if task.metric == "log_rmse":
         error = np.log(y) - np.log(np.maximum(prediction, np.finfo(float).tiny))
     elif task.metric == "rmsle":
         error = np.log1p(y) - np.log1p(np.maximum(prediction, 0))
     else:
         error = y - prediction
-    return float(np.sqrt(np.mean(error**2)))
+    return np.sqrt(np.mean(error**2, axis=0))
 
 
 def digest_indices(idx):
@@ -193,5 +222,8 @@ def audit(x, y, task, development, holdout):
             str(k): int(v) for k, v in pd.Series(y[development]).value_counts().items()
         }
     else:
-        result["development_target_percentiles"] = list(np.quantile(y[development], [0, .1, .5, .9, 1]))
+        quantiles = np.quantile(y[development], [0, .1, .5, .9, 1], axis=0)
+        result["development_target_percentiles"] = (
+            dict(zip(task.targets, quantiles.T.tolist(), strict=True)) if task.multi_target else quantiles.tolist()
+        )
     return result

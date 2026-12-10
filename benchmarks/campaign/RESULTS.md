@@ -95,6 +95,10 @@ Published reference results for this task include **81.9%** from MESH, **82.2%**
 
 Composition-group development selected a shared periodic geometry recipe. It reduced RMSLE from **0.06154 to 0.05747** on the official Lite holdout and from **0.06760 to 0.05200** on the published 600-row test, using the same fitted models. The paired interval crossed zero on the 240-row Lite split. The official MLE-bench threshold grades both the control and the combined model as silver. The measured case is additional to the frozen recent-ten cohort. [Protocol, results and ranked pipelines](MLE-BENCH.md#nomad-2018-periodic-descriptors)
 
+### Multi-target regression through the sealed workflow
+
+C46 compares shared and independent ExtraTrees under the same split and tree-vote budget on two unrelated regression tasks. The shared model won two of three Energy Efficiency development panels. It lost all three on the NOMAD training population, principally on formation energy. All 48 development and held prediction files matched on repeat, and exported predictions retained contract target order. [Results and reproduction](../system/MULTI-TARGET.md)
+
 ## Kaggriculture local tournament
 
 Three policies played 432 total matches in the pinned official interpreter, across development and confirmation seeds, both seats, and four local opponents on confirmation. The same 719 callback turns, daily quotes, action-trace hashes and terminal balances reproduced in a second execution. Causal price smoothing made no difference to decisions and had higher next-harvest price error than the current quote on all three crops.
