@@ -11,8 +11,9 @@ from pathlib import Path
 import sqlite3
 import warnings
 
+from . import keras_flow
 from .harvest import RESTRICTED
-from .techniques import CALLS, LIMIT, code_units, provenance, source_receipts
+from .techniques import CALLS, LIMIT, argument, code_units, provenance, source_receipts
 
 LIBRARIES = {"sklearn", "catboost", "lightgbm", "xgboost", "scipy", "numpy", "pandas", "torch"}
 TORCH_LAYERS = {
@@ -67,7 +68,7 @@ create table dependency (
     source_id integer not null references source(id), relation text not null,
     upstream text not null, downstream text not null,
     upstream_site text not null, downstream_site text not null,
-    primary key(source_id,relation,upstream_site,downstream_site)
+    primary key(source_id,relation,upstream_site,downstream_site,upstream,downstream)
 ) without rowid;
 create index by_dependency on dependency(upstream,downstream);
 """
@@ -122,14 +123,6 @@ def library_method(api):
     if len(parts) < 2 or parts[0] not in LIBRARIES:
         return None
     return CALLS.get(parts[-1])
-
-
-def argument(call, position, *keywords):
-    if any(isinstance(item, ast.Starred) for item in call.args[:position + 1]):
-        return None
-    if position < len(call.args):
-        return call.args[position]
-    return next((item.value for item in call.keywords if item.arg in keywords), None)
 
 
 class Bindings(ast.NodeVisitor):
@@ -203,7 +196,7 @@ class Trace:
         if sequence and isinstance(node, (ast.List, ast.Tuple)):
             return frozenset().union(*(self.sites(item, env) for item in node.elts))
         value = self.value(node, env)
-        if isinstance(value, Tabular):
+        if isinstance(value, (Tabular, keras_flow.Tensor)):
             return value.sites
         return value if isinstance(value, frozenset) else frozenset()
 
@@ -307,6 +300,9 @@ class Trace:
 
     def call(self, node, env):
         api = self.api(node.func, env)
+        keras_value = keras_flow.call(self, node, env, api)
+        if keras_value is not keras_flow.UNHANDLED:
+            return keras_value
         if api == "torch.nn.Sequential":
             return self.sequential(node, env)
         if api == "sklearn.model_selection.train_test_split":
@@ -404,12 +400,21 @@ class Trace:
             return env.get(node.id)
         if isinstance(node, ast.Attribute):
             if isinstance(node.value, ast.Name):
+                model = env.get(node.value.id)
+                if isinstance(model, keras_flow.Model):
+                    return keras_flow.model_port(model, node.attr)
                 member = env.get(f"{node.value.id}.{node.attr}")
                 if member is not None:
                     return member
             return self.api(node, env) or None
+        if isinstance(node, (ast.List, ast.Tuple)):
+            return keras_flow.collection(self, node, env)
         if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult)):
-            origins = self.sites(node.left, env) | self.sites(node.right, env)
+            left, right = self.value(node.left, env), self.value(node.right, env)
+            if (isinstance(node.op, ast.Add) and isinstance(left, keras_flow.Collection)
+                    and isinstance(right, keras_flow.Collection) and left.kind is right.kind):
+                return keras_flow.Collection(left.items + right.items, left.kind)
+            origins = frozenset().union(*(value for value in (left, right) if isinstance(value, frozenset)))
             if origins and all(site.api.startswith("torch.") for site in origins):
                 return origins
             return None
@@ -418,6 +423,10 @@ class Trace:
             if isinstance(container, ast.Attribute) and container.attr in {"iloc", "loc"}:
                 container = container.value
             value = self.value(container, env)
+            if isinstance(value, keras_flow.Collection) and isinstance(node.slice, ast.Constant):
+                index = node.slice.value
+                if type(index) is int and -len(value.items) <= index < len(value.items):
+                    return value.items[index]
             indices = node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
             for index in indices:
                 split_index = env.get(index.id) if isinstance(index, ast.Name) else None
@@ -447,7 +456,7 @@ class Trace:
         for name, api in imports:
             if name == "*":
                 env.clear()
-            elif api.split(".")[0] in LIBRARIES:
+            elif api.partition(".")[0] in LIBRARIES | keras_flow.ROOTS:
                 env[name] = api
             else:
                 env.pop(name, None)
@@ -491,7 +500,7 @@ class Trace:
     @staticmethod
     def invalidate(name, env):
         value = env.pop(name, None)
-        if isinstance(value, (Instance, Tabular)):
+        if isinstance(value, (Instance, Tabular, keras_flow.Model, keras_flow.Collection)):
             for alias, bound in list(env.items()):
                 if value is bound:
                     env.pop(alias)

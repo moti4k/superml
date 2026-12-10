@@ -1,6 +1,7 @@
 {
   "version": 1,
   "graph_files": [
+    "c54-ranked-pipelines.json",
     "c53-ranked-pipelines.json",
     "c52-ranked-pipelines.json",
     "m5-author-graphs.json",
@@ -1945,6 +1946,34 @@
           9,
           "rank"
         ]
+      ]
+    },
+    {
+      "id": "entity-embeddings-for-time-shifted-categories",
+      "stage": "features",
+      "title": "Learn entity embeddings on time-ordered fits",
+      "mechanism": "Fit categorical lookup vectors jointly with the regression model and keep the held time period out of both the vocabulary policy and learning updates.",
+      "keywords": "entity embedding categorical high cardinality one hot tabular forecast temporal time shift Rossmann категориальные признаки эмбеддинги",
+      "requires": [
+        "tabular-input",
+        "supervised-regression",
+        "high-cardinality-input",
+        "time-order"
+      ],
+      "conflicts": [
+        "categorical-identifiers-unavailable-at-inference"
+      ],
+      "experiment": "Compare an entity-embedding feed-forward model to on-the-fly one-hot encoding and to a native-category tree control. Freeze forward-time splits, fit-only vocabularies, update counts, model selection budgets and reporting metric. Report unseen-category behavior and costs.",
+      "scope": "The team paper reports 0.101 versus 0.093 MAPE on the latest held 10% for one-hot versus entity-embedding neural networks and 0.070 for both on its shuffled panel, after rounding. Both panels used subsampled fit sets. This paper metric differs from the competition metric and the fits alone do not establish transfer to another population.",
+      "anchors": [
+        [
+          "rossmann-store-sales",
+          3,
+          "embedding"
+        ]
+      ],
+      "papers": [
+        "entity-embeddings-categorical"
       ]
     }
   ],

@@ -5,10 +5,15 @@ SuperML now extracts partial graphs from pinned Python and notebook source. Each
 | Relation | Evidence required |
 | --- | --- |
 | `passes_explicit_value` | Python assignments or supported calls carry an intermediate value into another recognized step |
-| `declared_step_order` | A fully resolved scikit-learn Pipeline or PyTorch Sequential declares adjacent steps |
+| `declared_step_order` | Adjacent supported objects appear in a scikit-learn pipeline or a PyTorch or Keras sequence |
 | `uses_fitted_estimator` | A recognizable estimator binding carries a fit into a later transform or prediction |
+| `declared_model_output` | A functional model lists outputs whose known symbolic roots match its input declaration |
+| `wraps_declared_layer` | A supported wrapper receives an explicit Keras layer |
+| `declared_training_setting` | An explicit optimizer, loss or callback is associated with a subsequent fit call on the same Keras model binding |
 
 The extractor checks imports and assignment bindings. For direct PyTorch modules, it follows recognized layer fields from initialization into forward calls, including supported functional transforms and tensor merges. It handles scikit-learn holdouts and fold indices, selected pandas operations, explicit LightGBM and XGBoost input wrappers, and simple NumPy prediction averages. Notebook cells are read in stored order. Unknown control-flow joins and notebook magics stop value tracking. Dynamic calls, custom layers, control-flow joins and the exact submitted configuration still need source review. The analysis parses code without running it. See [scikit-learn Pipeline](https://scikit-learn.org/1.7/modules/generated/sklearn.pipeline.Pipeline.html), [GroupKFold](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GroupKFold.html) and [PyTorch modules](https://docs.pytorch.org/docs/2.12/generated/torch.nn.Module.html).
+
+For Keras and TensorFlow Keras, the extractor follows symbolic calls, branches, merges, explicit application outputs and registered training settings. A sequential model can be built from a declared list or from explicit `add` calls through a tracked alias. An opaque layer clears the trace across that step. Multiple types of loss may share one compile source location, so occurrence identity includes the method. Activation arguments fused into another layer remain available at the original call site. See [the Keras Functional API](https://keras.io/guides/functional_api/), [Sequential models](https://keras.io/guides/sequential_model/) and [training APIs](https://keras.io/api/models/model_training_apis/).
 
 ## Query the index
 
@@ -38,6 +43,14 @@ All three placements were matched to the team and original writeup through the v
 - **TensorFlow Speech Recognition and Word2Vec NLP, third place in each.** The speech solution exported teacher labels for controlled pseudo-label training and a clean-label fine-tuning branch. The sentiment solution combined a supervised sparse model, document vectors and a recurrent model. Any reuse of unlabeled evaluation inputs depends on the destination rules. [Speech report](https://www.kaggle.com/competitions/tensorflow-speech-recognition-challenge/discussion/47722) · [Sentiment report](https://www.kaggle.com/competitions/word2vec-nlp-tutorial/discussion/14966)
 
 The research index includes [all six ranked records](c53-ranked-pipelines.json) and a [measured comparison](reports/code-flow-c53.json). With the same 5,992 source records, expanding tensor tracing raised coverage from 606 to 721 partial graphs. The code pass recognized 26 cross-file handoff candidates. An experimental rule pass over original writeups found 31 candidate dependencies in 17 posts. It remains a local research result because coverage was sparse and the initial rules misattributed some citations.
+
+## Keras coverage and ranked pipelines
+
+On the same 5,992 pinned source records, extending the tracer increased coverage from 721 to 944 partial graphs. The original source scan found 485 files with Keras or TensorFlow Keras indicators. Of those, 435 had no graph in the previous snapshot. The final index also includes a new source wave seeded by original competition writeups. [Matched comparison and collection receipts](reports/code-flow-c54.json)
+
+The seven newly reviewed solutions cover demand forecasting, insurance classification, music recommendation, marketplace price prediction, vehicle segmentation, satellite image tagging and particle-event reconstruction. The [graph records](c54-ranked-pipelines.json) distinguish the ranked team report from the exact published code scope. For example, the Porto Seguro notebook and tree scripts anchor standalone components. The checked averaging script reads two files but repeats the same source in the weighted expression, so the graph records the separate branches.
+
+The Rossmann study adds a [registered transfer hypothesis](idea-cards.json) for fit-only entity embeddings on forward-time data. Its paper compares chronological and shuffled samples. The chronological neural comparison reports MAPE of 0.101 with one-hot inputs and 0.093 with embeddings. Both rounded scores were 0.070 on the shuffled panel. These are paper benchmark results on a subsample, with a different metric from the official contest. [Entity Embeddings of Categorical Variables, Tables III and IV](https://arxiv.org/pdf/1604.06737v1#page=7)
 
 ## Rebuild or expand coverage
 

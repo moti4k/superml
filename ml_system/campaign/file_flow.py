@@ -12,9 +12,9 @@ import posixpath
 import re
 import sqlite3
 
-from .code_flow import Tabular, Trace, argument, trace_source
+from .code_flow import Tabular, Trace, trace_source
 from .harvest import RESTRICTED
-from .techniques import LIMIT, provenance, source_receipts
+from .techniques import LIMIT, argument, provenance, source_receipts
 
 
 READERS = {

@@ -414,3 +414,9 @@ Reviewed the ranked American Express, IceCube and PlantTraits pipelines against 
 Captured source code from 332 additional contest and repository pairs. On the resulting 5,992 pinned source records, following explicit PyTorch fields and functional calls increased partial graph coverage from 606 to 721 records. The index gained 26 candidate file I/O handoffs. The SQL builds reproduced byte-for-byte, and 6,900 source locations matched exact parsed calls. A local author-text rule experiment had sparse coverage and incorrect attribution in its initial pass.
 
 Reviewed six original ranked solutions across five competitions. Two Google Universal Image Embedding pipelines shared a smaller backbone learning rate and differed in final fine-tuning. The new review queue links 104 remaining entries to cited code graphs with dependencies between distinct methods. [Coverage, run receipts and source anchors](../benchmarks/campaign/reports/code-flow-c53.json)
+
+## C54 Trace Keras branches and training declarations
+
+On the same 5,992 pinned source records, extending the analyzer to Keras increased partial graph coverage from 721 to 944. Traceable constructs now include functional branches, application inputs and outputs, sequential layer declarations, and optimizer, loss and callback bindings to fit. A database regression covers distinct losses declared at one source call. The expanded corpus contains 1,016 partial graphs across 654 contests and 997 distinct source digests. Independent checks matched 16,080 edge endpoints to exact AST calls. The code, handoff and joined indexes replayed byte-for-byte.
+
+Reviewed seven previously pending ranked solutions and added a fit-only categorical embedding hypothesis tied to the Rossmann team's chronological and shuffled paper comparisons. The paper's metric and populations are recorded independently from the contest. [Source provenance, audits and result counts](../benchmarks/campaign/reports/code-flow-c54.json)

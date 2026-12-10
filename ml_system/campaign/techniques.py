@@ -90,6 +90,14 @@ COMMIT = re.compile(r"[0-9a-f]{40}")
 PARENT_REF = re.compile(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?:/[1-9][0-9]*)?")
 
 
+def argument(call, position, *keywords):
+    if any(isinstance(item, ast.Starred) for item in call.args[:position + 1]):
+        return None
+    if position < len(call.args):
+        return call.args[position]
+    return next((item.value for item in call.keywords if item.arg in keywords), None)
+
+
 def call_name(node):
     if isinstance(node, ast.Name):
         return node.id

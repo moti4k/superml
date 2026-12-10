@@ -206,7 +206,7 @@ def add_flows(db, index):
         rows = source.execute("""
             select s.*,d.relation,d.upstream,d.downstream,d.upstream_site,d.downstream_site
             from source s join dependency d on s.id=d.source_id
-            order by s.id,d.relation,d.upstream_site,d.downstream_site
+            order by s.id,d.relation,d.upstream_site,d.downstream_site,d.upstream,d.downstream
         """)
         for idx, row in enumerate(rows):
             item = dict(row)
@@ -677,7 +677,7 @@ def code_graphs(db, contest, *, ranked_only=False):
         endpoints = []
         for term in ("upstream", "downstream"):
             site = item[term + "_site"]
-            key = canonical(site)
+            key = item[term], canonical(site)
             node = graph["nodes"].setdefault(key, {
                 "id": len(graph["nodes"]) + 1, "method": item[term], **site,
             })

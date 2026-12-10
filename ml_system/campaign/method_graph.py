@@ -13,7 +13,7 @@ from .blind import digest
 
 
 IDENTIFIER = re.compile(r"[a-z0-9][a-z0-9-]*")
-STAGES = {"validation", "preprocessing", "data", "features", "retrieval", "ranking", "model",
+STAGES = {"validation", "preprocessing", "data", "features", "retrieval", "ranking", "architecture", "model",
           "training", "ensemble", "evaluation", "postprocessing", "inference"}
 
 

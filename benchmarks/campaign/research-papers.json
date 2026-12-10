@@ -579,6 +579,25 @@
       "comparison": "Treat compression as repeated feasibility subproblems and use an explicit weighted collision-separation procedure. Benchmark on existing and new strip-packing instances.",
       "reported_finding": "The authors report improved results over prior strip-packing procedures on their tested instances.",
       "limitations": "Strip width and square bounding objective differ. Specialized angle tables and reusable motifs in the Santa entries are not isolated in the paper. Verify exact feasibility under the target scorer."
+    },
+    {
+      "id": "entity-embeddings-categorical",
+      "title": "Entity Embeddings of Categorical Variables",
+      "authors": "Cheng Guo and Felix Berkhahn",
+      "year": 2016,
+      "venue": "arXiv",
+      "version": "arXiv v1",
+      "url": "https://arxiv.org/abs/1604.06737v1",
+      "locator": "Section VI.B and Tables III–IV",
+      "comparison": "The authors compare one-hot and supervised categorical embeddings using neural regression, and reuse learned vectors with other learners. They report shuffled and latest-10% test sets with 200,000 fit samples.",
+      "reported_finding": "On the chronological panel, the neural network reports 0.101 MAPE with one-hot inputs and 0.093 with embeddings. Both rounded scores were 0.070 on the shuffled panel.",
+      "limitations": "The MAPE benchmark concerns one subsampled sales dataset and differs from the contest RMSPE. Treat embeddings as a candidate and compare fit-only vocabularies, unseen categories and an equally tuned tree control on other forward-time tasks.",
+      "snapshot_url": "https://arxiv.org/pdf/1604.06737v1",
+      "source_sha256": "6ebf179ad55c5a9ce5769181b6c0a0ecffdcedef2aae51341d616cb019f2e93b",
+      "doi": "10.48550/arXiv.1604.06737",
+      "competitions": [
+        "rossmann-store-sales"
+      ]
     }
   ]
 }

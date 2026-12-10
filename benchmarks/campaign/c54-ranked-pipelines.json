@@ -1,0 +1,493 @@
+[
+  {
+    "case": "rossmann-store-sales",
+    "slug": "rossmann-store-sales",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Neokami Inc",
+    "rank_evidence": "https://www.kaggle.com/competitions/rossmann-store-sales/leaderboard",
+    "nodes": [
+      {
+        "id": "covariates",
+        "stage": "features",
+        "method": "calendar-and-store-covariates",
+        "label": "Build store, calendar, promotion and regional inputs from known records",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/entron/entity-embedding-rossmann/blob/39b137968f75ac065d62f4703a3a42263858a169/prepare_features.py#L15-L37"
+      },
+      {
+        "id": "embedding",
+        "stage": "architecture",
+        "method": "embedding-lookup",
+        "label": "Learn store, weekday, year, month, day and state representations",
+        "requires": [
+          "covariates"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/entron/entity-embedding-rossmann/blob/39b137968f75ac065d62f4703a3a42263858a169/models.py#L194-L230"
+      },
+      {
+        "id": "regress",
+        "stage": "model",
+        "method": "keras-functional-model",
+        "label": "Fit the concatenated entity representations with a feed-forward regressor",
+        "requires": [
+          "embedding"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/entron/entity-embedding-rossmann/blob/39b137968f75ac065d62f4703a3a42263858a169/models.py#L227-L251"
+      },
+      {
+        "id": "logtarget",
+        "stage": "training",
+        "method": "log-scaled-regression",
+        "label": "Train on scaled log sales with absolute error and invert the logarithm for prediction",
+        "requires": [
+          "regress"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/entron/entity-embedding-rossmann/blob/39b137968f75ac065d62f4703a3a42263858a169/models.py#L240-L263"
+      },
+      {
+        "id": "seed-average",
+        "stage": "ensemble",
+        "method": "neural-seed-averaging",
+        "label": "Average predictions across independent neural fits",
+        "requires": [
+          "logtarget"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/rossmann-store-sales/discussion/17974"
+      }
+    ]
+  },
+  {
+    "case": "kkbox-music-recommendation-challenge",
+    "slug": "kkbox-music-recommendation-challenge",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "Bing Bai",
+    "rank_evidence": "https://www.kaggle.com/competitions/kkbox-music-recommendation-challenge/leaderboard",
+    "nodes": [
+      {
+        "id": "event-context",
+        "stage": "features",
+        "method": "event-history-statistics",
+        "label": "Build entity activity, interaction and context features from listening records",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kkbox-music-recommendation-challenge/discussion/45942"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Train boosted-tree models with different feature subsets",
+        "requires": [
+          "event-context"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lystdo/codes-for-wsdm-cup-music-rec-1st-place-solution/blob/1b8510aea8f4c16e0eef80368dc130f4f275db3e/lgb_training.py#L193-L243"
+      },
+      {
+        "id": "cat-embedding",
+        "stage": "architecture",
+        "method": "embedding-lookup",
+        "label": "Learn user, song and context representations with categorical lookups",
+        "requires": [
+          "event-context"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lystdo/codes-for-wsdm-cup-music-rec-1st-place-solution/blob/1b8510aea8f4c16e0eef80368dc130f4f275db3e/nn_training.py#L305-L354"
+      },
+      {
+        "id": "interaction",
+        "stage": "architecture",
+        "method": "tensor-dot-product",
+        "label": "Combine embeddings with pairwise interaction scores and feed the neural classifier",
+        "requires": [
+          "cat-embedding"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lystdo/codes-for-wsdm-cup-music-rec-1st-place-solution/blob/1b8510aea8f4c16e0eef80368dc130f4f275db3e/nn_training.py#L373-L398"
+      },
+      {
+        "id": "pool",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Mix bagged LightGBM and neural prediction pools using the author-reported fixed weights",
+        "requires": [
+          "tree",
+          "interaction"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kkbox-music-recommendation-challenge/discussion/45942"
+      }
+    ]
+  },
+  {
+    "case": "porto-seguro-safe-driver-prediction",
+    "slug": "porto-seguro-safe-driver-prediction",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "三个臭皮匠还是打不过诸葛亮",
+    "rank_evidence": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/leaderboard",
+    "nodes": [
+      {
+        "id": "aux-reconstruction",
+        "stage": "features",
+        "method": "cross-field-auxiliary-prediction",
+        "label": "Predict one observed feature group from the other groups and use these predictions as features",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/discussion/44558"
+      },
+      {
+        "id": "group-statistics",
+        "stage": "features",
+        "method": "group-aggregation",
+        "label": "Add grouped statistics and categorical occurrence counts",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/discussion/44558"
+      },
+      {
+        "id": "validation",
+        "stage": "validation",
+        "method": "stratified-cv",
+        "label": "Build stratified outer folds for the neural component",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xiaozhouwang/kaggle-porto-seguro/blob/83d794f6dce63246aef67209bf596bdae54fea22/code/nn_model290.py#L19-L25"
+      },
+      {
+        "id": "catlookups",
+        "stage": "architecture",
+        "method": "embedding-lookup",
+        "label": "Represent categorical fields with trainable embeddings and dropout",
+        "requires": [
+          "group-statistics"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xiaozhouwang/kaggle-porto-seguro/blob/83d794f6dce63246aef67209bf596bdae54fea22/code/nn_model290.py#L157-L180"
+      },
+      {
+        "id": "network",
+        "stage": "model",
+        "method": "keras-functional-model",
+        "label": "Fit the embedding and auxiliary feature network with two dense layers",
+        "requires": [
+          "aux-reconstruction",
+          "catlookups",
+          "validation"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xiaozhouwang/kaggle-porto-seguro/blob/83d794f6dce63246aef67209bf596bdae54fea22/code/nn_model290.py#L175-L200"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit the separately published boosted-tree component and accumulate fold predictions",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/xiaozhouwang/kaggle-porto-seguro/blob/83d794f6dce63246aef67209bf596bdae54fea22/code/gbm_model291.py#L126-L148"
+      }
+    ]
+  },
+  {
+    "case": "mercari-price-suggestion-challenge",
+    "slug": "mercari-price-suggestion-challenge",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "Paweł and Konstantin",
+    "rank_evidence": "https://www.kaggle.com/competitions/mercari-price-suggestion-challenge/leaderboard",
+    "nodes": [
+      {
+        "id": "sparse",
+        "stage": "features",
+        "method": "count-vectors",
+        "label": "Build sparse text inputs from names, descriptions and cleaned category fields",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/pjankiewicz/mercari-solution/blob/374301ad1c32cbc93dcc40313d5d7bb9c5503746/mercari/datasets_tf.py#L14-L67"
+      },
+      {
+        "id": "quantity",
+        "stage": "features",
+        "method": "text-quantity-extraction",
+        "label": "Parse product quantities from description text for one representation",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/mercari-price-suggestion-challenge/discussion/50256"
+      },
+      {
+        "id": "mlp",
+        "stage": "model",
+        "method": "sparse-input-mlp",
+        "label": "Fit sparse-input neural regressors on complementary dataset representations",
+        "requires": [
+          "sparse",
+          "quantity"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/mercari-price-suggestion-challenge/discussion/50256"
+      },
+      {
+        "id": "cnn",
+        "stage": "architecture",
+        "method": "temporal-convolution",
+        "label": "Fit a complementary Conv1D regressor on token sequences",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/mercari-price-suggestion-challenge/discussion/50256"
+      },
+      {
+        "id": "aggregate",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Combine predictions over several input representations and model families",
+        "requires": [
+          "mlp",
+          "cnn"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/mercari-price-suggestion-challenge/discussion/50256"
+      }
+    ]
+  },
+  {
+    "case": "carvana-image-masking-challenge",
+    "slug": "carvana-image-masking-challenge",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "lyakaap",
+    "rank_evidence": "https://www.kaggle.com/competitions/carvana-image-masking-challenge/leaderboard",
+    "nodes": [
+      {
+        "id": "bottleneck",
+        "stage": "architecture",
+        "method": "dilated-convolution",
+        "label": "Use dilated convolutions in the segmentation bottleneck",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lyakaap/kaggle-carvana-3rd-place-solution/blob/386653ec1eea0ee9416a14fc22d232a8fce33979/model.py#L25-L40"
+      },
+      {
+        "id": "network",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Decode masks through an upsampling path with skips from the encoder",
+        "requires": [
+          "bottleneck"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lyakaap/kaggle-carvana-3rd-place-solution/blob/386653ec1eea0ee9416a14fc22d232a8fce33979/model.py#L43-L72"
+      },
+      {
+        "id": "objective",
+        "stage": "training",
+        "method": "binary-cross-entropy-plus-dice",
+        "label": "Optimize segmentation with pixelwise binary cross-entropy and overlap loss",
+        "requires": [
+          "network"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lyakaap/kaggle-carvana-3rd-place-solution/blob/386653ec1eea0ee9416a14fc22d232a8fce33979/losses.py#L5-L22"
+      },
+      {
+        "id": "pseudo",
+        "stage": "training",
+        "method": "pseudo-label-training",
+        "label": "Use predicted masks from the unlabeled images for joint training or a preceding training stage",
+        "requires": [
+          "objective"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/carvana-image-masking-challenge/discussion/40199"
+      },
+      {
+        "id": "tta",
+        "stage": "inference",
+        "method": "invariant-view-averaging",
+        "label": "Invert and average predictions from original and horizontally flipped views",
+        "requires": [
+          "pseudo"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/carvana-image-masking-challenge/discussion/40199"
+      },
+      {
+        "id": "pool",
+        "stage": "ensemble",
+        "method": "multi-resolution-model-blend",
+        "label": "Blend models trained at the reported image resolutions across their folds",
+        "requires": [
+          "tta"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/carvana-image-masking-challenge/discussion/40199"
+      },
+      {
+        "id": "rle",
+        "stage": "postprocessing",
+        "method": "mask-run-length-encoding",
+        "label": "Threshold the prediction and serialize the foreground mask for submission",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/lyakaap/kaggle-carvana-3rd-place-solution/blob/386653ec1eea0ee9416a14fc22d232a8fce33979/make_submission.py#L61-L74"
+      }
+    ]
+  },
+  {
+    "case": "planet-understanding-the-amazon-from-space",
+    "slug": "planet-understanding-the-amazon-from-space",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Russian Bears",
+    "rank_evidence": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/leaderboard",
+    "nodes": [
+      {
+        "id": "family",
+        "stage": "model",
+        "method": "multi-head-multilabel-image-models",
+        "label": "Train CNNs with shared multilabel outputs and narrower label-specialist branches",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/discussion/38831"
+      },
+      {
+        "id": "cv-scores",
+        "stage": "features",
+        "method": "oof-prediction-features",
+        "label": "Collect fold-excluded CNN predictions for downstream training and fold predictions for inference",
+        "requires": [
+          "family"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/discussion/38831"
+      },
+      {
+        "id": "tta",
+        "stage": "inference",
+        "method": "invariant-view-averaging",
+        "label": "Average classifier outputs across image transformations",
+        "requires": [
+          "cv-scores"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/discussion/38831"
+      },
+      {
+        "id": "neighbor-features",
+        "stage": "features",
+        "method": "spatial-neighbor-prediction-aggregation",
+        "label": "Aggregate image scores over reconstructed spatial neighborhoods",
+        "requires": [
+          "tta"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/discussion/38831"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "tree-neural-stacking",
+        "label": "Fit per-label boosters and joint multilabel neural stackers on derived CNN features",
+        "requires": [
+          "tta",
+          "neighbor-features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/discussion/38831"
+      },
+      {
+        "id": "threshold",
+        "stage": "postprocessing",
+        "method": "per-label-fbeta-threshold",
+        "label": "Choose label-specific decision thresholds against the F2 development objective",
+        "requires": [
+          "stack"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/zfturbo/kaggle-planet-understanding-the-amazon-from-space/blob/af653700a627c9af1c07d2f379bc9dacd88034e0/a00_common_functions_scores.py#L10-L41"
+      }
+    ]
+  },
+  {
+    "case": "icecube-neutrinos-in-deep-ice",
+    "slug": "icecube-neutrinos-in-deep-ice",
+    "rank": 8,
+    "role": "ranked_reference",
+    "team": "WAIRD",
+    "rank_evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/leaderboard",
+    "nodes": [
+      {
+        "id": "cache",
+        "stage": "data",
+        "method": "per-event-object-cache",
+        "label": "Load materialized per-event graph objects for training",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/anjum48/icecube-neutrinos-in-deep-ice/blob/cfe1a33581ea81996146c1f881a3e5d45db67a30/datasaurus/src/datasets.py#L109-L130"
+      },
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "event-sensor-relation-features",
+        "label": "Build event sensor features with normalized time and neighborhood information",
+        "requires": [
+          "cache"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/403713"
+      },
+      {
+        "id": "holdout",
+        "stage": "validation",
+        "method": "holdout-split",
+        "label": "Hold out one fold stratified by the log hit count",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/403713"
+      },
+      {
+        "id": "graph-backbones",
+        "stage": "model",
+        "method": "multi-family-graph-encoders",
+        "label": "Define GraphGPS and GravNet alternatives to the dynamic-edge backbone",
+        "requires": [
+          "features",
+          "holdout"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/anjum48/icecube-neutrinos-in-deep-ice/blob/cfe1a33581ea81996146c1f881a3e5d45db67a30/datasaurus/src/modules.py#L470-L608"
+      },
+      {
+        "id": "direction",
+        "stage": "model",
+        "method": "direction-and-concentration-head",
+        "label": "Predict a Cartesian direction and concentration parameter from the event embedding",
+        "requires": [
+          "graph-backbones"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/403713"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "direction-vector-blending",
+        "label": "Average direction model predictions before submission",
+        "requires": [
+          "direction"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/403713"
+      }
+    ]
+  }
+]

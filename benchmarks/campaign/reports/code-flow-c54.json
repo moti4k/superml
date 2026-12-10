@@ -1,0 +1,1131 @@
+{
+  "format": 1,
+  "initial_keras_inventory": {
+    "files": {
+      "keras_files": 485,
+      "without_existing_graph": 435
+    },
+    "contests": 334,
+    "forms": {
+      "layers": 171,
+      "functional": 174,
+      "sequential": 193,
+      "add": 115,
+      "backbone": 40
+    },
+    "call_names": [
+      [
+        "Dense",
+        1265
+      ],
+      [
+        "Conv2D",
+        687
+      ],
+      [
+        "Dropout",
+        654
+      ],
+      [
+        "DataFrame",
+        533
+      ],
+      [
+        "Input",
+        460
+      ],
+      [
+        "BatchNormalization",
+        459
+      ],
+      [
+        "MODE",
+        312
+      ],
+      [
+        "Model",
+        297
+      ],
+      [
+        "Sequential",
+        281
+      ],
+      [
+        "NUM_UNIQUE",
+        274
+      ],
+      [
+        "ValueError",
+        269
+      ],
+      [
+        "Activation",
+        260
+      ],
+      [
+        "Flatten",
+        239
+      ],
+      [
+        "MaxPooling2D",
+        228
+      ],
+      [
+        "Adam",
+        200
+      ],
+      [
+        "Embedding",
+        178
+      ],
+      [
+        "Conv1D",
+        155
+      ],
+      [
+        "Convolution2D",
+        144
+      ],
+      [
+        "Series",
+        132
+      ],
+      [
+        "ModelCheckpoint",
+        130
+      ],
+      [
+        "Lambda",
+        117
+      ],
+      [
+        "ImageDataGenerator",
+        110
+      ],
+      [
+        "EarlyStopping",
+        109
+      ],
+      [
+        "ZeroPadding2D",
+        99
+      ],
+      [
+        "Concatenate",
+        87
+      ],
+      [
+        "LSTM",
+        85
+      ],
+      [
+        "MaxPool2D",
+        84
+      ],
+      [
+        "Path",
+        82
+      ],
+      [
+        "Bidirectional",
+        80
+      ],
+      [
+        "GlobalAveragePooling2D",
+        72
+      ],
+      [
+        "StandardScaler",
+        71
+      ],
+      [
+        "ReduceLROnPlateau",
+        61
+      ],
+      [
+        "Linear",
+        60
+      ]
+    ]
+  },
+  "collection": {
+    "github_nomination_by_authorship_phrase_or_repository_description": {
+      "github": {
+        "eligible_pairs": 23,
+        "states": {
+          "captured": 22,
+          "metadata_unavailable": 1
+        },
+        "source_receipts": 158,
+        "distinct_contests": 19,
+        "receipts_sha256": "13d90a253e84adf3633a3d990f1a258f88c126b6baa03300019c0026d0adc45d"
+      },
+      "description": {
+        "eligible_pairs": 472,
+        "states": {
+          "description_out_of_scope": 213,
+          "captured": 17,
+          "metadata_unavailable": 8,
+          "no_supported_source": 2
+        },
+        "source_receipts": 98,
+        "distinct_contests": 15,
+        "receipts_sha256": "c08f1d33210cbb589b6a2d93fcd55fc359cc5f47c3c9c8fac43eebcf04a433bf"
+      }
+    },
+    "public_kaggle_notebook_batches": [
+      {
+        "nominated": 72,
+        "attempted": 72,
+        "captured": 61,
+        "rate_limited": 0,
+        "receipts_sha256": "3f66733a92cb9be36faa811e7d001f315f845d25a178cd2ecb209967f445cdea"
+      },
+      {
+        "nominated": 96,
+        "attempted": 96,
+        "captured": 83,
+        "rate_limited": 0,
+        "receipts_sha256": "d5ebb96a056bf54f75b9c5340f2cb6f1fbeedb16501ee12b1ff0430dd8869dcf"
+      },
+      {
+        "nominated": 110,
+        "attempted": 110,
+        "captured": 91,
+        "rate_limited": 0,
+        "receipts_sha256": "2376720d732e1f6e73347c3529cce155aa1ba2506627a1fd6c3317eee3b755bc"
+      }
+    ],
+    "additional_pinned_review_files": 2
+  },
+  "matched_corpus": {
+    "prior_tracer": {
+      "sources": 5992,
+      "sources_with_edges": 721,
+      "sources_with_cross_method_edges": 448,
+      "contests": 1410,
+      "contests_with_edges": 484,
+      "contests_with_cross_method_edges": 286,
+      "edges_by_relation": {
+        "declared_step_order": 1113,
+        "passes_explicit_value": 1529,
+        "uses_fitted_estimator": 808
+      },
+      "cross_cell_edges": 456,
+      "explicit_sources": 385,
+      "declared_sources": 203,
+      "distinct_method_pair_dependencies": 147,
+      "cited_sources": 4123,
+      "cited_sources_with_edges": 305,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 13,
+          "contests": 11,
+          "rank_slots": 10
+        },
+        {
+          "provider": "kaggle",
+          "sources": 708,
+          "contests": 473,
+          "rank_slots": 6
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 354,
+        "ValueError": 2,
+        "restricted": 15,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 4
+      }
+    },
+    "keras_aware_tracer": {
+      "sources": 5992,
+      "sources_with_edges": 944,
+      "sources_with_cross_method_edges": 680,
+      "contests": 1410,
+      "contests_with_edges": 643,
+      "contests_with_cross_method_edges": 459,
+      "edges_by_relation": {
+        "declared_model_output": 60,
+        "declared_step_order": 2563,
+        "declared_training_setting": 418,
+        "passes_explicit_value": 3217,
+        "uses_fitted_estimator": 914,
+        "wraps_declared_layer": 51
+      },
+      "cross_cell_edges": 807,
+      "explicit_sources": 510,
+      "declared_sources": 347,
+      "distinct_method_pair_dependencies": 325,
+      "cited_sources": 4123,
+      "cited_sources_with_edges": 351,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 22,
+          "contests": 14,
+          "rank_slots": 16
+        },
+        {
+          "provider": "kaggle",
+          "sources": 922,
+          "contests": 629,
+          "rank_slots": 9
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 354,
+        "ValueError": 2,
+        "restricted": 15,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 4
+      }
+    }
+  },
+  "expanded_corpus": {
+    "sources": 6469,
+    "sources_with_edges": 1016,
+    "sources_with_cross_method_edges": 727,
+    "contests": 1413,
+    "contests_with_edges": 654,
+    "contests_with_cross_method_edges": 475,
+    "edges_by_relation": {
+      "declared_model_output": 68,
+      "declared_step_order": 2802,
+      "declared_training_setting": 423,
+      "passes_explicit_value": 3713,
+      "uses_fitted_estimator": 983,
+      "wraps_declared_layer": 51
+    },
+    "cross_cell_edges": 813,
+    "explicit_sources": 545,
+    "declared_sources": 371,
+    "distinct_method_pair_dependencies": 330,
+    "cited_sources": 4613,
+    "cited_sources_with_edges": 425,
+    "by_provider": [
+      {
+        "provider": "drivendata",
+        "sources": 22,
+        "contests": 14,
+        "rank_slots": 16
+      },
+      {
+        "provider": "kaggle",
+        "sources": 994,
+        "contests": 640,
+        "rank_slots": 9
+      }
+    ],
+    "issues": {
+      "unparsed_code_units": 378,
+      "ValueError": 2,
+      "restricted": 18,
+      "too_large": 1,
+      "UnicodeDecodeError": 1,
+      "duplicate_receipts_merged": 17
+    },
+    "distinct_graph_source_digests": 997
+  },
+  "flow_sha256": "6143bd755d3792ed21878ac07e79b5b547b795f8b05c681f9b6d7a1b195d3bfa",
+  "file_handoffs": {
+    "sha256": "dfb9031cae67acc34e228893fb5671af06f0f9377557031fd46fbfc05cf6cb0e",
+    "counts": {
+      "source_files": 4824,
+      "io_by_direction": {
+        "read": 955,
+        "write": 142
+      },
+      "handoffs": 26,
+      "repositories_with_handoffs": 8,
+      "contests_with_handoffs": 7,
+      "issues": {
+        "unparsed_code_units": 284,
+        "ValueError": 2,
+        "cwd_changes_discarded": 50,
+        "too_large": 1,
+        "UnicodeDecodeError": 1
+      }
+    }
+  },
+  "source_location_audit": {
+    "hashes_verified": 1016,
+    "call_locations_verified": 16080,
+    "sample": [
+      {
+        "contest": "vehicle",
+        "url": "https://github.com/schatt89/vehiclerecognition/blob/c5ff19fdc18ec2f20c3bc6d50329ca74539b0dff/part1/inception_v3.py",
+        "relation": "declared_model_output",
+        "upstream": "architecture:affine-layer",
+        "downstream": "model:keras-functional-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dense.call",
+          "cell": null,
+          "column": 18,
+          "end_column": 59,
+          "end_line": 41,
+          "line": 41
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.models.Model",
+          "cell": null,
+          "column": 12,
+          "end_column": 63,
+          "end_line": 44,
+          "line": 44
+        }
+      },
+      {
+        "contest": "cuboulder-image-labelling",
+        "url": "https://www.kaggle.com/code/kymo9890/image-class",
+        "relation": "declared_model_output",
+        "upstream": "architecture:affine-layer",
+        "downstream": "model:keras-functional-model",
+        "upstream_site": {
+          "api": "keras.layers.Dense.call",
+          "cell": 4,
+          "column": 16,
+          "end_column": 57,
+          "end_line": 22,
+          "line": 22
+        },
+        "downstream_site": {
+          "api": "keras.models.Model",
+          "cell": 4,
+          "column": 8,
+          "end_column": 54,
+          "end_line": 24,
+          "line": 24
+        }
+      },
+      {
+        "contest": "magnet-geomagnetic-field",
+        "url": "https://github.com/drivendataorg/magnet-geomagnetic-field/blob/06f99b80bd9cdd6ecea917b96d6dbb3bababbdcd/1st_Place/MagNet_Model_the_Geomagnetic_Field_first_place_solution.ipynb",
+        "relation": "declared_model_output",
+        "upstream": "architecture:affine-layer",
+        "downstream": "model:keras-functional-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dense.call",
+          "cell": 39,
+          "column": 8,
+          "end_column": 24,
+          "end_line": 23,
+          "line": 23
+        },
+        "downstream_site": {
+          "api": "keras.models.Model",
+          "cell": 39,
+          "column": 8,
+          "end_column": 56,
+          "end_line": 26,
+          "line": 26
+        }
+      },
+      {
+        "contest": "tsp-cv",
+        "url": "https://github.com/nazmi/kaggle/blob/48025d9af767db4f4e5e449a943b20e97a8dcb45/tsp-cv/tsp-cv-best.ipynb",
+        "relation": "declared_model_output",
+        "upstream": "architecture:affine-layer",
+        "downstream": "model:keras-functional-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dense.call",
+          "cell": 15,
+          "column": 10,
+          "end_column": 86,
+          "end_line": 11,
+          "line": 11
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.models.Model",
+          "cell": 15,
+          "column": 8,
+          "end_column": 37,
+          "end_line": 12,
+          "line": 12
+        }
+      },
+      {
+        "contest": "quora-insincere-questions-classification",
+        "url": "https://www.kaggle.com/code/sudalairajkumar/a-look-at-different-embeddings",
+        "relation": "declared_model_output",
+        "upstream": "architecture:affine-layer",
+        "downstream": "model:keras-functional-model",
+        "upstream_site": {
+          "api": "keras.layers.Dense.call",
+          "cell": 7,
+          "column": 4,
+          "end_column": 37,
+          "end_line": 7,
+          "line": 7
+        },
+        "downstream_site": {
+          "api": "keras.models.Model",
+          "cell": 7,
+          "column": 8,
+          "end_column": 36,
+          "end_line": 8,
+          "line": 8
+        }
+      },
+      {
+        "contest": "predict-volcanic-eruptions-ingv-oe",
+        "url": "https://www.kaggle.com/code/isaienkov/ingv-volcanic-eruption-prediction-eda-modeling",
+        "relation": "declared_step_order",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:batch-normalization",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dense",
+          "cell": 62,
+          "column": 8,
+          "end_column": 57,
+          "end_line": 8,
+          "line": 8
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.BatchNormalization",
+          "cell": 62,
+          "column": 8,
+          "end_column": 44,
+          "end_line": 9,
+          "line": 9
+        }
+      },
+      {
+        "contest": "stat441datachallenge2",
+        "url": "https://www.kaggle.com/code/jillwang87/fashion-cnn",
+        "relation": "declared_step_order",
+        "upstream": "architecture:leaky-relu",
+        "downstream": "architecture:batch-normalization",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.LeakyReLU",
+          "cell": 12,
+          "column": 10,
+          "end_column": 37,
+          "end_line": 37,
+          "line": 37
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.BatchNormalization",
+          "cell": 12,
+          "column": 10,
+          "end_column": 44,
+          "end_line": 38,
+          "line": 38
+        }
+      },
+      {
+        "contest": "tl-signs-hse-itmo-2020-winter",
+        "url": "https://www.kaggle.com/code/platvlad/kernel1f3a7b5810",
+        "relation": "declared_step_order",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dense",
+          "cell": 2,
+          "column": 4,
+          "end_column": 53,
+          "end_line": 12,
+          "line": 12
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.Dense",
+          "cell": 2,
+          "column": 4,
+          "end_column": 55,
+          "end_line": 13,
+          "line": 13
+        }
+      },
+      {
+        "contest": "deep-learning-competition-cs-2020",
+        "url": "https://www.kaggle.com/code/khalidmohamed/deep-learning-competition",
+        "relation": "declared_step_order",
+        "upstream": "architecture:dropout",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "keras.layers.Dropout",
+          "cell": 8,
+          "column": 8,
+          "end_column": 38,
+          "end_line": 13,
+          "line": 13
+        },
+        "downstream_site": {
+          "api": "keras.layers.Dense",
+          "cell": 8,
+          "column": 8,
+          "end_column": 50,
+          "end_line": 14,
+          "line": 14
+        }
+      },
+      {
+        "contest": "cafa-5-protein-function-prediction",
+        "url": "https://www.kaggle.com/code/gusthema/cafa-5-protein-function-with-tensorflow",
+        "relation": "declared_step_order",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dense",
+          "cell": 41,
+          "column": 4,
+          "end_column": 55,
+          "end_line": 6,
+          "line": 6
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.Dense",
+          "cell": 41,
+          "column": 4,
+          "end_column": 55,
+          "end_line": 7,
+          "line": 7
+        }
+      },
+      {
+        "contest": "spooky-author-identification",
+        "url": "https://www.kaggle.com/code/abhishek/approaching-almost-any-nlp-problem-on-kaggle",
+        "relation": "declared_training_setting",
+        "upstream": "training:cross-entropy",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "keras.models.Sequential.compile[loss]",
+          "cell": 56,
+          "column": 0,
+          "end_column": 64,
+          "end_line": 16,
+          "line": 16
+        },
+        "downstream_site": {
+          "api": "keras.models.Sequential.fit",
+          "cell": 57,
+          "column": 0,
+          "end_column": 57,
+          "end_line": 3,
+          "line": 1
+        }
+      },
+      {
+        "contest": "dataprix21",
+        "url": "https://www.kaggle.com/code/nitishputrevu/nitishputrevu-dataprix-hackathon",
+        "relation": "declared_training_setting",
+        "upstream": "training:binary-cross-entropy",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.models.Sequential.compile[loss]",
+          "cell": 35,
+          "column": 0,
+          "end_column": 81,
+          "end_line": 17,
+          "line": 17
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.models.Sequential.fit",
+          "cell": 35,
+          "column": 10,
+          "end_column": 126,
+          "end_line": 18,
+          "line": 18
+        }
+      },
+      {
+        "contest": "praktikum-rnn-if4074",
+        "url": "https://www.kaggle.com/code/aqilabdul1213/praktikum-rnn",
+        "relation": "declared_training_setting",
+        "upstream": "training:mean-squared-error-loss",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "keras.models.Sequential.compile[loss]",
+          "cell": 17,
+          "column": 0,
+          "end_column": 63,
+          "end_line": 1,
+          "line": 1
+        },
+        "downstream_site": {
+          "api": "keras.models.Sequential.fit",
+          "cell": 17,
+          "column": 0,
+          "end_column": 72,
+          "end_line": 2,
+          "line": 2
+        }
+      },
+      {
+        "contest": "dl50-project1",
+        "url": "https://www.kaggle.com/code/jemiaymen/aymen-jemi",
+        "relation": "declared_training_setting",
+        "upstream": "training:binary-cross-entropy",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.Sequential.compile[loss]",
+          "cell": 27,
+          "column": 0,
+          "end_column": 81,
+          "end_line": 7,
+          "line": 7
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.Sequential.fit",
+          "cell": 28,
+          "column": 0,
+          "end_column": 85,
+          "end_line": 1,
+          "line": 1
+        }
+      },
+      {
+        "contest": "ads5035-01",
+        "url": "https://www.kaggle.com/code/shooterboyx/data-driven-security-and-privacy-ads5035-01",
+        "relation": "declared_training_setting",
+        "upstream": "training:cross-entropy",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.Sequential.compile[loss]",
+          "cell": 13,
+          "column": 0,
+          "end_column": 97,
+          "end_line": 15,
+          "line": 15
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.Sequential.fit",
+          "cell": 15,
+          "column": 10,
+          "end_column": 96,
+          "end_line": 2,
+          "line": 2
+        }
+      },
+      {
+        "contest": "gendered-pronoun-resolution",
+        "url": "https://github.com/zake7749/fill-the-gap/blob/b1e47149b1827fdc8ef2b832835325b496a724d1/Stage%201.3%20NLI-MH-classifier.ipynb",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:tensor-concatenation",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "keras.layers.Concatenate.call",
+          "cell": 4,
+          "column": 15,
+          "end_column": 53,
+          "end_line": 32,
+          "line": 32
+        },
+        "downstream_site": {
+          "api": "keras.layers.Dense.call",
+          "cell": 4,
+          "column": 8,
+          "end_column": 69,
+          "end_line": 34,
+          "line": 34
+        }
+      },
+      {
+        "contest": "data-science-bowl-2018",
+        "url": "https://github.com/mirzaevinom/data_science_bowl_2018/blob/c2b9c490efc74b9fd8723cf74ec1b8aa32fc49a7/codes/model.py",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:elementwise-addition",
+        "downstream": "architecture:spatial-convolution",
+        "upstream_site": {
+          "api": "keras.layers.Add.call",
+          "cell": null,
+          "column": 13,
+          "end_column": 57,
+          "end_line": 1924,
+          "line": 1922
+        },
+        "downstream_site": {
+          "api": "keras.layers.Conv2D.call",
+          "cell": null,
+          "column": 13,
+          "end_column": 70,
+          "end_line": 1930,
+          "line": 1930
+        }
+      },
+      {
+        "contest": "fashion-mnist-itba-lab-ml",
+        "url": "https://www.kaggle.com/code/jganzabal/red-basica-con-softmax",
+        "relation": "passes_explicit_value",
+        "upstream": "validation:holdout-split",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "sklearn.model_selection.train_test_split",
+          "cell": 6,
+          "column": 37,
+          "end_column": 76,
+          "end_line": 1,
+          "line": 1
+        },
+        "downstream_site": {
+          "api": "keras.models.Sequential.fit",
+          "cell": 13,
+          "column": 0,
+          "end_column": 23,
+          "end_line": 8,
+          "line": 2
+        }
+      },
+      {
+        "contest": "asl-signs",
+        "url": "https://www.kaggle.com/code/markwijkhuizen/gislr-tf-data-processing-transformer-training",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:dropout",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dropout.call",
+          "cell": 63,
+          "column": 8,
+          "end_column": 60,
+          "end_line": 65,
+          "line": 65
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.Dense.call",
+          "cell": 63,
+          "column": 8,
+          "end_column": 126,
+          "end_line": 67,
+          "line": 67
+        }
+      },
+      {
+        "contest": "stanford-covid-vaccine",
+        "url": "https://github.com/gillesvandewiele/covid19-mrna-degradation-prediction/blob/17c2afe36df6fb23b8749f6599eca7c32c666afa/covid-19-mrna-4th-place-solution.ipynb",
+        "relation": "passes_explicit_value",
+        "upstream": "architecture:dropout",
+        "downstream": "architecture:leaky-relu",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.Dropout.call",
+          "cell": 27,
+          "column": 8,
+          "end_column": 26,
+          "end_line": 64,
+          "line": 64
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.LeakyReLU.call",
+          "cell": 27,
+          "column": 8,
+          "end_column": 24,
+          "end_line": 66,
+          "line": 66
+        }
+      },
+      {
+        "contest": "nn-regression",
+        "url": "https://www.kaggle.com/code/tojoh15/assignment-description",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:keras-sequential-model",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.models.Sequential.fit",
+          "cell": 6,
+          "column": 0,
+          "end_column": 38,
+          "end_line": 14,
+          "line": 14
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.models.Sequential.predict",
+          "cell": 8,
+          "column": 13,
+          "end_column": 34,
+          "end_line": 1,
+          "line": 1
+        }
+      },
+      {
+        "contest": "108-2-ntut-dl-app-hw2",
+        "url": "https://www.kaggle.com/code/kuantinglai/train-devise",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:keras-sequential-model",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "keras.models.Sequential.fit",
+          "cell": 34,
+          "column": 10,
+          "end_column": 75,
+          "end_line": 9,
+          "line": 9
+        },
+        "downstream_site": {
+          "api": "keras.models.Sequential.predict",
+          "cell": 37,
+          "column": 9,
+          "end_column": 30,
+          "end_line": 1,
+          "line": 1
+        }
+      },
+      {
+        "contest": "data-science-challenge-at-eef-2019",
+        "url": "https://www.kaggle.com/code/luckeciano/nn-with-tabular-data-baseline",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:keras-sequential-model",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "keras.models.Sequential.fit",
+          "cell": 12,
+          "column": 0,
+          "end_column": 124,
+          "end_line": 7,
+          "line": 7
+        },
+        "downstream_site": {
+          "api": "keras.models.Sequential.predict",
+          "cell": 12,
+          "column": 8,
+          "end_column": 24,
+          "end_line": 9,
+          "line": 9
+        }
+      },
+      {
+        "contest": "fashion-mnist-itba-lab-2020q2",
+        "url": "https://www.kaggle.com/code/cselmo/regresi-n-log-stica-con-keras",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:keras-sequential-model",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "keras.models.Sequential.fit",
+          "cell": 10,
+          "column": 0,
+          "end_column": 23,
+          "end_line": 7,
+          "line": 2
+        },
+        "downstream_site": {
+          "api": "keras.models.Sequential.predict",
+          "cell": 13,
+          "column": 18,
+          "end_column": 52,
+          "end_line": 2,
+          "line": 2
+        }
+      },
+      {
+        "contest": "nn-intro-classification",
+        "url": "https://www.kaggle.com/code/tojoh15/assignment-classification",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:keras-sequential-model",
+        "downstream": "model:keras-sequential-model",
+        "upstream_site": {
+          "api": "tensorflow.keras.models.Sequential.fit",
+          "cell": 6,
+          "column": 0,
+          "end_column": 38,
+          "end_line": 13,
+          "line": 13
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.models.Sequential.predict",
+          "cell": 8,
+          "column": 13,
+          "end_column": 34,
+          "end_line": 1,
+          "line": 1
+        }
+      },
+      {
+        "contest": "how-much-did-it-rain-ii",
+        "url": "https://www.kaggle.com/code/ilya16/lstm-models",
+        "relation": "wraps_declared_layer",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:time-distributed-layer",
+        "upstream_site": {
+          "api": "keras.layers.Dense",
+          "cell": 33,
+          "column": 24,
+          "end_column": 33,
+          "end_line": 4,
+          "line": 4
+        },
+        "downstream_site": {
+          "api": "keras.layers.TimeDistributed",
+          "cell": 33,
+          "column": 8,
+          "end_column": 34,
+          "end_line": 4,
+          "line": 4
+        }
+      },
+      {
+        "contest": "tabular-playground-series-apr-2022",
+        "url": "https://www.kaggle.com/code/kellibelcher/time-series-classification-with-lstms-sensor-eda",
+        "relation": "wraps_declared_layer",
+        "upstream": "architecture:lstm",
+        "downstream": "architecture:bidirectional-recurrence",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.LSTM",
+          "cell": 25,
+          "column": 27,
+          "end_column": 65,
+          "end_line": 24,
+          "line": 24
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.Bidirectional",
+          "cell": 25,
+          "column": 13,
+          "end_column": 66,
+          "end_line": 24,
+          "line": 24
+        }
+      },
+      {
+        "contest": "hecmontrealdeeplearningcourse",
+        "url": "https://www.kaggle.com/code/chauminhnguyenhec/second-homework-final-version-chau-minh-nguyen",
+        "relation": "wraps_declared_layer",
+        "upstream": "architecture:lstm",
+        "downstream": "architecture:bidirectional-recurrence",
+        "upstream_site": {
+          "api": "keras.layers.LSTM",
+          "cell": 40,
+          "column": 18,
+          "end_column": 85,
+          "end_line": 4,
+          "line": 4
+        },
+        "downstream_site": {
+          "api": "keras.layers.Bidirectional",
+          "cell": 40,
+          "column": 4,
+          "end_column": 86,
+          "end_line": 4,
+          "line": 4
+        }
+      },
+      {
+        "contest": "billion-word-imputation",
+        "url": "https://www.kaggle.com/code/mpwolke/billion-word-imputation-zip-file",
+        "relation": "wraps_declared_layer",
+        "upstream": "architecture:lstm",
+        "downstream": "architecture:bidirectional-recurrence",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.LSTM",
+          "cell": 22,
+          "column": 24,
+          "end_column": 32,
+          "end_line": 4,
+          "line": 4
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.Bidirectional",
+          "cell": 22,
+          "column": 10,
+          "end_column": 33,
+          "end_line": 4,
+          "line": 4
+        }
+      },
+      {
+        "contest": "msdchallenge",
+        "url": "https://www.kaggle.com/code/mpwolke/million-songs-zip-txt",
+        "relation": "wraps_declared_layer",
+        "upstream": "architecture:lstm",
+        "downstream": "architecture:bidirectional-recurrence",
+        "upstream_site": {
+          "api": "tensorflow.keras.layers.LSTM",
+          "cell": 13,
+          "column": 24,
+          "end_column": 55,
+          "end_line": 3,
+          "line": 3
+        },
+        "downstream_site": {
+          "api": "tensorflow.keras.layers.Bidirectional",
+          "cell": 13,
+          "column": 10,
+          "end_column": 81,
+          "end_line": 3,
+          "line": 3
+        }
+      }
+    ]
+  },
+  "reviewed_new_primary_and_code_anchors": [
+    {
+      "contest": "rossmann-store-sales",
+      "rank": 3,
+      "topic": 17974,
+      "primary_body_sha256": "8e77254e5f73f701763dfbe8320d7406fac10dbc42657e337b5d2f0ba7745e5f",
+      "pinned_code_anchors": 4,
+      "author_report_anchors": 1
+    },
+    {
+      "contest": "kkbox-music-recommendation-challenge",
+      "rank": 1,
+      "topic": 45942,
+      "primary_body_sha256": "ee51270c2b9ecbef3b4f3b6b2a6d40ef558a28b5652348c8abc1869ad98adb11",
+      "pinned_code_anchors": 3,
+      "author_report_anchors": 2
+    },
+    {
+      "contest": "porto-seguro-safe-driver-prediction",
+      "rank": 2,
+      "topic": 44558,
+      "primary_body_sha256": "87338e7ae934c6d68f5a31da1e89b00cb53d7c3e357d484552515e2f7468831c",
+      "pinned_code_anchors": 4,
+      "author_report_anchors": 2
+    },
+    {
+      "contest": "mercari-price-suggestion-challenge",
+      "rank": 1,
+      "topic": 50256,
+      "primary_body_sha256": "22fa42442d80a5489676b7d73a63f2a6507e9b713c23cbafb6ddb4fccb9aec22",
+      "pinned_code_anchors": 1,
+      "author_report_anchors": 4
+    },
+    {
+      "contest": "carvana-image-masking-challenge",
+      "rank": 3,
+      "topic": 40199,
+      "primary_body_sha256": "f456b65dd8a7d15735bae01adee488ecde009cc7029ff0d2442a3378ceec8be3",
+      "pinned_code_anchors": 4,
+      "author_report_anchors": 3
+    },
+    {
+      "contest": "planet-understanding-the-amazon-from-space",
+      "rank": 3,
+      "topic": 38831,
+      "primary_body_sha256": "ece4be7df40406c24376a617a29763d71efd5cf51b9b2783747abc856bc8e4eb",
+      "pinned_code_anchors": 1,
+      "author_report_anchors": 5
+    },
+    {
+      "contest": "icecube-neutrinos-in-deep-ice",
+      "rank": 8,
+      "topic": 403713,
+      "primary_body_sha256": "cc8e6e2f353e57ac75850d90925e8ad8328f3360924112852227fc8c63fbad1a",
+      "pinned_code_anchors": 2,
+      "author_report_anchors": 4
+    }
+  ],
+  "reviewed_pipeline_counts": {
+    "reviewed_ranked_solutions": 92,
+    "reviewed_ranked_contests": 33,
+    "pipeline_transitions": 374
+  },
+  "merged_graph_backlog": {
+    "batch": 1,
+    "batch_size": 50,
+    "rank_slots": 3862,
+    "contests": 641,
+    "reviewed_graphs": 92,
+    "queued": 3770,
+    "queued_with_cited_source_graphs": 215,
+    "queued_with_cross_method_graphs": 153,
+    "batches": 76,
+    "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "snapshot_sha256": "c26bdf681c2ba459123f00ac8aac365db029c5d138bc6741573bc23be4d4ad66"
+  },
+  "byte_exact_replay": {
+    "code_flow": true,
+    "file_handoffs": true,
+    "joined_index": true
+  }
+}
