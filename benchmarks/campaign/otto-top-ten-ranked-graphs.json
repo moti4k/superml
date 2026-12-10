@@ -1,0 +1,887 @@
+[
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "mrkmakr",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "seen",
+        "stage": "retrieval",
+        "method": "session-item-revisit",
+        "label": "Include items already visited in the observed session",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384022",
+        "source_lines": [
+          5,
+          5
+        ],
+        "normalized_text_sha256": "595e1cd06228d8d712126739e84f9f5541b3068a7df44c592ba5c902b70719ff"
+      },
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "Generate candidates from several action-weight and time-window matrices, including iterative expansion",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384022",
+        "source_lines": [
+          6,
+          8
+        ],
+        "normalized_text_sha256": "595e1cd06228d8d712126739e84f9f5541b3068a7df44c592ba5c902b70719ff"
+      },
+      {
+        "id": "nn",
+        "stage": "retrieval",
+        "method": "action-conditioned-neural-recall",
+        "label": "Generate and score additional candidates with MLP or transformer retrieval conditioned on the target action",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384022",
+        "source_lines": [
+          9,
+          16
+        ],
+        "normalized_text_sha256": "595e1cd06228d8d712126739e84f9f5541b3068a7df44c592ba5c902b70719ff"
+      },
+      {
+        "id": "rank",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Rerank candidates with LightGBM using recall ranks, neural similarity, session statistics and action-specific negative sampling",
+        "requires": [
+          "seen",
+          "cov",
+          "nn"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384022",
+        "source_lines": [
+          19,
+          45
+        ],
+        "normalized_text_sha256": "595e1cd06228d8d712126739e84f9f5541b3068a7df44c592ba5c902b70719ff"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Average the scores of nine LightGBM rankers",
+        "requires": [
+          "rank"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384022",
+        "source_lines": [
+          21,
+          24
+        ],
+        "normalized_text_sha256": "595e1cd06228d8d712126739e84f9f5541b3068a7df44c592ba5c902b70719ff"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "SOS3",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "recall",
+        "stage": "retrieval",
+        "method": "shared-session-candidates",
+        "label": "Use the shared candidate set produced by a teammate",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382790",
+        "source_lines": [
+          4,
+          6
+        ],
+        "normalized_text_sha256": "30255db00482efc10efb63ff4b48e57f065dec79795da8d55ab2cf8643f787f1"
+      },
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "session-item-association",
+        "label": "Aggregate action-specific item-pair counts, time gaps and sequence gaps",
+        "requires": [
+          "recall"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382790",
+        "source_lines": [
+          8,
+          17
+        ],
+        "normalized_text_sha256": "30255db00482efc10efb63ff4b48e57f065dec79795da8d55ab2cf8643f787f1"
+      },
+      {
+        "id": "boost",
+        "stage": "model",
+        "method": "xgboost",
+        "label": "Fit an XGBoost member in this documented second-stage branch",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382790",
+        "source_lines": [
+          23,
+          25
+        ],
+        "normalized_text_sha256": "30255db00482efc10efb63ff4b48e57f065dec79795da8d55ab2cf8643f787f1"
+      },
+      {
+        "id": "cat",
+        "stage": "model",
+        "method": "catboost",
+        "label": "Fit a CatBoost member in the same documented branch",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382790",
+        "source_lines": [
+          23,
+          25
+        ],
+        "normalized_text_sha256": "30255db00482efc10efb63ff4b48e57f065dec79795da8d55ab2cf8643f787f1"
+      },
+      {
+        "id": "fuse",
+        "stage": "postprocessing",
+        "method": "target-specific-rank-blend",
+        "label": "Merge the team members’ second-stage predictions by rank",
+        "requires": [
+          "boost",
+          "cat"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382790",
+        "source_lines": [
+          26,
+          29
+        ],
+        "normalized_text_sha256": "30255db00482efc10efb63ff4b48e57f065dec79795da8d55ab2cf8643f787f1"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "G & B & D & T",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "Generate candidates from multiple co-visitation matrices and observed items in Theo’s branch",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/TheoViel/kaggle_otto_rs/blob/b1507a8728cfed4edb7c36a48417c8603a697fcc/src/data/candidates.py#L61-L84",
+        "source_lines": [
+          5,
+          17
+        ],
+        "normalized_text_sha256": "03aa3c6e5cc7d66f0f9a72ded4ec32b855bec89b771783c1eaa24e51b6378383",
+        "author_report": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383013",
+        "snapshot_sha256": "89450e52e6f0cf9c0323d53653589d5a5251fac345c82fd5ce32eaf24c0e7ee5"
+      },
+      {
+        "id": "pairs",
+        "stage": "features",
+        "method": "session-item-association",
+        "label": "Aggregate weighted candidate-to-history co-visitation features on aligned session-item rows",
+        "requires": [
+          "cov"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/TheoViel/kaggle_otto_rs/blob/b1507a8728cfed4edb7c36a48417c8603a697fcc/src/fe_main.py#L260-L283",
+        "source_lines": [
+          13,
+          32
+        ],
+        "normalized_text_sha256": "03aa3c6e5cc7d66f0f9a72ded4ec32b855bec89b771783c1eaa24e51b6378383",
+        "author_report": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383013",
+        "snapshot_sha256": "04171bfe1838587393f62f5016e16ab75c005044b0cd443b6d03b797f357b440"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "xgboost",
+        "label": "Fit an XGBoost reranking branch on candidate features",
+        "requires": [
+          "pairs"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/TheoViel/kaggle_otto_rs/blob/b1507a8728cfed4edb7c36a48417c8603a697fcc/src/training/boosting.py#L226-L234",
+        "source_lines": [
+          31,
+          36
+        ],
+        "normalized_text_sha256": "03aa3c6e5cc7d66f0f9a72ded4ec32b855bec89b771783c1eaa24e51b6378383",
+        "author_report": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383013",
+        "snapshot_sha256": "5a5869c42d23c30b54d1e32ebafc0c1ec772928934a2f8e0a09ae4951a28b2c7"
+      },
+      {
+        "id": "fuse",
+        "stage": "postprocessing",
+        "method": "target-specific-rank-blend",
+        "label": "Combine member rankings per user and action for the team result",
+        "requires": [
+          "tree"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383013",
+        "source_lines": [
+          1,
+          2
+        ],
+        "normalized_text_sha256": "03aa3c6e5cc7d66f0f9a72ded4ec32b855bec89b771783c1eaa24e51b6378383"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 4,
+    "role": "ranked_reference",
+    "team": "CWKTJ",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "parallel-session-validation",
+        "label": "Use both the organizer-inspired split and a separately generated split in the final ensemble",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+        "source_lines": [
+          2,
+          19
+        ],
+        "normalized_text_sha256": "4d5b7a75bc50c4cd63defd379239b0c2912696b47221097407a20e6aa6600cad"
+      },
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "One branch retrieves with four click, cart and order co-visitation matrices",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+        "source_lines": [
+          20,
+          24
+        ],
+        "normalized_text_sha256": "4d5b7a75bc50c4cd63defd379239b0c2912696b47221097407a20e6aa6600cad"
+      },
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "session-item-embedding-similarity",
+        "label": "Add candidate similarities to recent-session embeddings and session latent factors",
+        "requires": [
+          "cov"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+        "source_lines": [
+          25,
+          32
+        ],
+        "normalized_text_sha256": "4d5b7a75bc50c4cd63defd379239b0c2912696b47221097407a20e6aa6600cad"
+      },
+      {
+        "id": "cat",
+        "stage": "model",
+        "method": "catboost",
+        "label": "Train CatBoost rankers including cross-branch selected features",
+        "requires": [
+          "split",
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+        "source_lines": [
+          5,
+          19
+        ],
+        "normalized_text_sha256": "4d5b7a75bc50c4cd63defd379239b0c2912696b47221097407a20e6aa6600cad"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "xgboost",
+        "label": "Fit XGBoost classifiers including a branch with features exchanged after the team merge",
+        "requires": [
+          "split",
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+        "source_lines": [
+          5,
+          19
+        ],
+        "normalized_text_sha256": "4d5b7a75bc50c4cd63defd379239b0c2912696b47221097407a20e6aa6600cad"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "score-and-position-fusion",
+        "label": "Combine raw score mixtures and weighted position-based votes in multiple levels",
+        "requires": [
+          "cat",
+          "tree"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+        "source_lines": [
+          5,
+          12
+        ],
+        "normalized_text_sha256": "4d5b7a75bc50c4cd63defd379239b0c2912696b47221097407a20e6aa6600cad"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 5,
+    "role": "ranked_reference",
+    "team": "NikhilMishra",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "Retrieve through action-typed, frequency-normalized co-visit weights and session recency",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382802",
+        "source_lines": [
+          9,
+          25
+        ],
+        "normalized_text_sha256": "577a48bb77ac9389c01ca0444c262f91a257b2efd84e6336e8a967eae7be0090"
+      },
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "session-item-association",
+        "label": "Combine session-item relationship counts, temporal distances and first-stage rank",
+        "requires": [
+          "cov"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382802",
+        "source_lines": [
+          26,
+          39
+        ],
+        "normalized_text_sha256": "577a48bb77ac9389c01ca0444c262f91a257b2efd84e6336e8a967eae7be0090"
+      },
+      {
+        "id": "gain",
+        "stage": "training",
+        "method": "action-graded-multiobjective-ranking",
+        "label": "Use a single session-level ranker with different gains for orders, carts and clicks",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382802",
+        "source_lines": [
+          33,
+          39
+        ],
+        "normalized_text_sha256": "577a48bb77ac9389c01ca0444c262f91a257b2efd84e6336e8a967eae7be0090"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit the LightGBM session ranker on the two latest training weeks with sampled negatives",
+        "requires": [
+          "features",
+          "gain"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382802",
+        "source_lines": [
+          33,
+          39
+        ],
+        "normalized_text_sha256": "577a48bb77ac9389c01ca0444c262f91a257b2efd84e6336e8a967eae7be0090"
+      },
+      {
+        "id": "infer",
+        "stage": "inference",
+        "method": "treelite-tree-export",
+        "label": "Use Treelite to speed reranking inference",
+        "requires": [
+          "tree"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382802",
+        "source_lines": [
+          40,
+          41
+        ],
+        "normalized_text_sha256": "577a48bb77ac9389c01ca0444c262f91a257b2efd84e6336e8a967eae7be0090"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 6,
+    "role": "ranked_reference",
+    "team": "THLUO",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "Pool standard co-visitation with two weighted item-to-item retrieval variants",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384120",
+        "source_lines": [
+          4,
+          8
+        ],
+        "normalized_text_sha256": "e27fb2a8b915e66f123352639ede4ebbb5be975f27d5fab1b596c710fc4165fe"
+      },
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "session-item-association",
+        "label": "Combine action statistics, co-visitation ranks, pair similarities and Word2Vec scores",
+        "requires": [
+          "cov"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384120",
+        "source_lines": [
+          10,
+          31
+        ],
+        "normalized_text_sha256": "e27fb2a8b915e66f123352639ede4ebbb5be975f27d5fab1b596c710fc4165fe"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit a binary LightGBM classifier and refit with the validation slice for the final forecast",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384120",
+        "source_lines": [
+          32,
+          37
+        ],
+        "normalized_text_sha256": "e27fb2a8b915e66f123352639ede4ebbb5be975f27d5fab1b596c710fc4165fe"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Blend probabilities with an earlier model version",
+        "requires": [
+          "tree"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384120",
+        "source_lines": [
+          45,
+          46
+        ],
+        "normalized_text_sha256": "e27fb2a8b915e66f123352639ede4ebbb5be975f27d5fab1b596c710fc4165fe"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 7,
+    "role": "ranked_reference",
+    "team": "Jack & toshi_k",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "recency-weighted-association-ratio",
+        "label": "Rank candidates with recency-weighted log association ratios and include previously visited items",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          8,
+          27
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      },
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "as-of-session-covisitation",
+        "label": "Build separate historical co-visitation periods for training, validation and test queries",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          31,
+          36
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Rerank with two LambdaRank fits trained on different weeks and average their scores",
+        "requires": [
+          "cov",
+          "split"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          31,
+          36
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      },
+      {
+        "id": "sub",
+        "stage": "retrieval",
+        "method": "session-transition-subgraphs",
+        "label": "Extract a candidate subgraph for each session from the global transition graph",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          88,
+          99
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      },
+      {
+        "id": "gnn",
+        "stage": "model",
+        "method": "multi-action-session-gcn",
+        "label": "Use eight graph-convolution layers with target-specific softmax and sigmoid heads",
+        "requires": [
+          "sub"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          126,
+          129
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      },
+      {
+        "id": "align",
+        "stage": "postprocessing",
+        "method": "group-bias-calibration",
+        "label": "Shift LambdaRank logits per session and action to match the GNN score mean",
+        "requires": [
+          "tree",
+          "gnn"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          145,
+          158
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Average the aligned tree and graph scores under two tried branch weight settings",
+        "requires": [
+          "align",
+          "gnn"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+        "source_lines": [
+          159,
+          166
+        ],
+        "normalized_text_sha256": "af7510892ddec91b13c7515bdbc63237a0a2e8c048fded3e0b676c5d5e84f89f"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 8,
+    "role": "ranked_reference",
+    "team": "rotto",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "Pool past visits with action-specific co-visitation across time and position windows",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383130",
+        "source_lines": [
+          4,
+          9
+        ],
+        "normalized_text_sha256": "58512964673ef5967fa3bd1c93cc7b6a5beed40ffc865eb79f7cc31cc3e84956"
+      },
+      {
+        "id": "neighbors",
+        "stage": "retrieval",
+        "method": "session-embedding-neighbors",
+        "label": "Retrieve cosine neighbors from click-transition ProNE and Word2Vec representations",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383130",
+        "source_lines": [
+          10,
+          16
+        ],
+        "normalized_text_sha256": "58512964673ef5967fa3bd1c93cc7b6a5beed40ffc865eb79f7cc31cc3e84956"
+      },
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "session-item-embedding-similarity",
+        "label": "Add similarity to last and all session items alongside co-visitation counts",
+        "requires": [
+          "cov",
+          "neighbors"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383130",
+        "source_lines": [
+          34,
+          49
+        ],
+        "normalized_text_sha256": "58512964673ef5967fa3bd1c93cc7b6a5beed40ffc865eb79f7cc31cc3e84956"
+      },
+      {
+        "id": "rank",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Train a separate LambdaRank model for clicks, carts and orders",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383130",
+        "source_lines": [
+          17,
+          23
+        ],
+        "normalized_text_sha256": "58512964673ef5967fa3bd1c93cc7b6a5beed40ffc865eb79f7cc31cc3e84956"
+      },
+      {
+        "id": "widen",
+        "stage": "inference",
+        "method": "inference-candidate-expansion",
+        "label": "Use 100 candidates per session during training and extend to 300 for inference",
+        "requires": [
+          "rank",
+          "cov",
+          "neighbors"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383130",
+        "source_lines": [
+          22,
+          33
+        ],
+        "normalized_text_sha256": "58512964673ef5967fa3bd1c93cc7b6a5beed40ffc865eb79f7cc31cc3e84956"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 9,
+    "role": "ranked_reference",
+    "team": "Apolo",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cand",
+        "stage": "retrieval",
+        "method": "adaptive-session-candidate-budget",
+        "label": "Allocate more candidate slots to longer visible session prefixes while merging item and user CF",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383792",
+        "source_lines": [
+          11,
+          17
+        ],
+        "normalized_text_sha256": "a6827b7563e942d131e60d6ac78080147b781a94084a6f0baf832a3fb65b652f"
+      },
+      {
+        "id": "first",
+        "stage": "model",
+        "method": "catboost",
+        "label": "Train separate CatBoost action models with action-dependent negative sampling",
+        "requires": [
+          "cand"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383792",
+        "source_lines": [
+          190,
+          218
+        ],
+        "normalized_text_sha256": "a6827b7563e942d131e60d6ac78080147b781a94084a6f0baf832a3fb65b652f"
+      },
+      {
+        "id": "cascade",
+        "stage": "ranking",
+        "method": "oof-shortlist-cascade",
+        "label": "Fit later rerankers on selected top-50 candidates for carts and orders, using OOF predictions to select cart examples",
+        "requires": [
+          "first"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383792",
+        "source_lines": [
+          193,
+          208
+        ],
+        "normalized_text_sha256": "a6827b7563e942d131e60d6ac78080147b781a94084a6f0baf832a3fb65b652f"
+      },
+      {
+        "id": "fuse",
+        "stage": "postprocessing",
+        "method": "target-specific-rank-blend",
+        "label": "Fuse five model and target-split seeds with weighted rank voting",
+        "requires": [
+          "first",
+          "cascade"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383792",
+        "source_lines": [
+          222,
+          225
+        ],
+        "normalized_text_sha256": "a6827b7563e942d131e60d6ac78080147b781a94084a6f0baf832a3fb65b652f"
+      },
+      {
+        "id": "fill",
+        "stage": "postprocessing",
+        "method": "popularity-candidate-backfill",
+        "label": "Fill short output lists with popular items",
+        "requires": [
+          "fuse"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383792",
+        "source_lines": [
+          226,
+          227
+        ],
+        "normalized_text_sha256": "a6827b7563e942d131e60d6ac78080147b781a94084a6f0baf832a3fb65b652f"
+      }
+    ]
+  },
+  {
+    "case": "otto-recommender-system",
+    "slug": "otto-recommender-system",
+    "rank": 10,
+    "role": "ranked_reference",
+    "team": "learn recsys / X-GBDT",
+    "rank_evidence": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+    "nodes": [
+      {
+        "id": "cov",
+        "stage": "retrieval",
+        "method": "action-typed-covisitation",
+        "label": "Use weighted co-visitation with buy-to-buy and last-item variants",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382851",
+        "source_lines": [
+          2,
+          8
+        ],
+        "normalized_text_sha256": "483ccfa4266a93e9dc566446961af79e390022795f28772762405b84bfe2a968"
+      },
+      {
+        "id": "session",
+        "stage": "retrieval",
+        "method": "sequence-aware-session-knn",
+        "label": "Retrieve from recent similar sessions using SKNN and a sequence- and time-aware variant",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382851",
+        "source_lines": [
+          9,
+          10
+        ],
+        "normalized_text_sha256": "483ccfa4266a93e9dc566446961af79e390022795f28772762405b84bfe2a968"
+      },
+      {
+        "id": "fe",
+        "stage": "features",
+        "method": "session-item-embedding-similarity",
+        "label": "Combine candidate ranks with Word2Vec, BPR and session-item features",
+        "requires": [
+          "cov",
+          "session"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382851",
+        "source_lines": [
+          11,
+          17
+        ],
+        "normalized_text_sha256": "483ccfa4266a93e9dc566446961af79e390022795f28772762405b84bfe2a968"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit three LambdaRank models for clicks, carts and orders",
+        "requires": [
+          "fe"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382851",
+        "source_lines": [
+          18,
+          18
+        ],
+        "normalized_text_sha256": "483ccfa4266a93e9dc566446961af79e390022795f28772762405b84bfe2a968"
+      }
+    ]
+  }
+]

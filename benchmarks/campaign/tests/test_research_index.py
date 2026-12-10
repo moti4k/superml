@@ -123,6 +123,25 @@ class ResearchIndexTests(unittest.TestCase):
             index.unpack(packed, output)
         self.assertFalse(output.exists())
 
+    def test_final_team_rank_without_score_is_a_verified_placement(self):
+        board = self.root / "rank-only.json"
+        board.write_text(json.dumps({
+            "slug": "rank-only-contest",
+            "scope": "verified_final_rank_only",
+            "source": "https://www.kaggle.com/competitions/rank-only-contest/leaderboard",
+            "teams": [{"rank": 1, "team": "Example", "team_id": 123}],
+        }))
+        snapshot = self.root / "rank-only.sqlite3"
+        index.build(snapshot, boards=[board, board])
+        with closing(index.connect(snapshot)) as db:
+            gap = index.gaps(db, "rank-only-contest")[0]
+            self.assertEqual(gap["status"], "placement_only")
+            self.assertEqual(gap["placement"][0][:2], ["Example", None])
+            self.assertEqual(index.coverage(db)["official_rank_only_slots"], 1)
+            self.assertEqual(index.coverage(db)["official_reference_slots"], 0)
+            backlog = index.graph_backlog(db, batch=1, size=1)
+            self.assertEqual(backlog["items"][0]["needs"], "review_primary_solution")
+
     def test_archive_lead_and_board_do_not_become_method_claims(self):
         archive = self.root / "archive.sqlite3"
         with sqlite3.connect(archive) as db:

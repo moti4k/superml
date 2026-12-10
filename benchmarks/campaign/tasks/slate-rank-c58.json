@@ -1,0 +1,43 @@
+{
+  "experiment": "C58",
+  "hypothesis": "At a fixed slate length and training budget, changing pointwise regression to pairwise hinge or ListMLE improves within-group ordering on both independent panels.",
+  "data": {
+    "scifact": {
+      "corpus": {"file": "scifact/corpus-00000-of-00001.parquet", "repository": "BeIR/scifact", "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5", "source_path": "corpus/corpus-00000-of-00001.parquet", "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45"},
+      "queries": {"file": "scifact/queries-00000-of-00001.parquet", "repository": "BeIR/scifact", "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5", "source_path": "queries/queries-00000-of-00001.parquet", "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034"},
+      "train": {"file": "scifact-qrels/train.tsv", "repository": "BeIR/scifact-qrels", "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029", "source_path": "train.tsv", "sha256": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"},
+      "test": {"file": "scifact-qrels/test.tsv", "repository": "BeIR/scifact-qrels", "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029", "source_path": "test.tsv", "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"},
+      "candidate_word_weight": 0.65,
+      "split": "BEIR query-disjoint train and test splits. Fit retains judged positives and fills remaining ranks with lexical candidates. Test candidates are constructed without qrels. Unjudged train candidates receive zero relevance."
+    },
+    "seoul_bike": {
+      "url": "https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip",
+      "sha256": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+      "held_from": "2018-09-01",
+      "split": "Whole 24-hour functioning days in chronological order. Calendar harmonics and holidays are known before the day. Weather and demand-history inputs are omitted."
+    }
+  },
+  "recipe": {
+    "panel_size": 24,
+    "slate_lengths": [8, 24],
+    "seeds": [17, 59, 211],
+    "arms": ["pointwise_mse", "pairwise_hinge", "listmle"],
+    "batch_groups": 32,
+    "updates": 160,
+    "hidden_width": 16,
+    "learning_rate": 0.005,
+    "pairwise_margin": 1.0,
+    "cpu_threads": 1,
+    "max_fit_cpu_seconds": 120,
+    "preprocessing": "Fit-only mean and standard deviation. Pointwise targets divided by the largest target in the fit panel. Shared sampler and initialization across losses at each panel, slate length and seed.",
+    "tie_policy": "Ignore ties in pairwise hinge. Shuffle the selected slate before stable relevance sorting in ListMLE. Preserve frozen candidate order for tied predictions. Fixed rectangular panels use no padding."
+  },
+  "evaluation": {
+    "primary": "nDCG@10 with linear relevance gains and the full judged group as the ideal reference",
+    "secondary": {"scifact": "miss@3 against judged relevant documents", "seoul_bike": "maximum observed hourly count minus maximum count in the top three hours"},
+    "paired_bootstrap_draws": 8000,
+    "bootstrap_seed": 15842,
+    "resampling": "Whole SciFact queries and nonoverlapping calendar weeks of held Seoul days. Average the per-group paired differences across seeds before resampling.",
+    "promotion_rule": "A fixed objective and slate length qualifies only if the simultaneous lower bound for nDCG gain is positive on both panels. Use Bonferroni-adjusted bootstrap percentiles across the eight primary panel comparisons. Report secondary changes and all three seed results."
+  }
+}

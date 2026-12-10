@@ -375,12 +375,21 @@ def add_boards(db, paths):
                 prior = db.execute("select team,score from placement where contest=? and rank=? and scope=?",
                                    (slug, team["rank"], scope)).fetchone()
                 raw_score = team.get("score", team.get("displayed_score"))
-                if raw_score is None or not Decimal(str(raw_score)).is_finite():
+                if scope == "verified_final_rank_only":
+                    if raw_score is not None:
+                        raise ValueError(f"Rank-only records cannot include scores: {slug}")
+                    score = None
+                elif raw_score is None or not Decimal(str(raw_score)).is_finite():
                     raise ValueError(f"Invalid score for {slug} rank {team['rank']}")
-                if prior and (prior[0] != team["team"] or Decimal(prior[1]) != Decimal(str(raw_score))):
-                    raise ValueError(f"Conflicting source records for {slug} rank {team['rank']} ({scope})")
+                else:
+                    score = str(raw_score)
+                if prior:
+                    previous = Decimal(prior[1]) if prior[1] is not None else None
+                    current = Decimal(score) if score is not None else None
+                    if prior[0] != team["team"] or previous != current:
+                        raise ValueError(f"Conflicting source records for {slug} rank {team['rank']} ({scope})")
                 db.execute("insert or ignore into placement values (?,?,?,?,?,?,?)",
-                           (slug, team["rank"], team["team"], str(raw_score), url, scope,
+                           (slug, team["rank"], team["team"], score, url, scope,
                             canonical({"metric": board.get("metric"), "team_id": team.get("team_id"),
                                        "source_sha256": source_hash, "captured_at": available_at})))
 
@@ -454,6 +463,7 @@ def coverage(db):
                                                  " and e.kind like 'ranked_%')"),
         "unavailable_provider_boards": scalar("select count(*) from metadata where name like 'board_unavailable:%'"),
         "official_reference_slots": scalar("select count(*) from placement where scope='verified_final_reference'"),
+        "official_rank_only_slots": scalar("select count(*) from placement where scope='verified_final_rank_only'"),
         "default_provider_slots": scalar("select count(*) from placement where scope='provider_default_after_catalogue_close'"),
         "registered_competitions": scalar("select count(*) from contest"),
         "archive_top10_slots": scalar("select count(*) from (select distinct contest,rank from lead)"),
@@ -654,7 +664,7 @@ def graph_backlog(db, *, batch, size, primary=None):
         select s.contest,s.rank,coalesce(r.evidence_nodes,0) as evidence_nodes,
                exists(select 1 from lead l where l.contest=s.contest and l.rank=s.rank) as has_lead,
                exists(select 1 from placement p where p.contest=s.contest and p.rank=s.rank
-                      and p.scope='verified_final_reference') as has_final_reference
+                      and p.scope in ('verified_final_reference','verified_final_rank_only')) as has_final_reference
         from slots s left join ranked r using(contest,rank)
     """)
     slots = {(row["contest"], row["rank"]): dict(row) for row in rows}

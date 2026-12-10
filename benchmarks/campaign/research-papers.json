@@ -628,6 +628,22 @@
       "limitations": "The comparison used a fixed model, text mixture and ablation checkpoint with masking near 15 percent. It does not isolate a higher masking rate or article domain adaptation.",
       "snapshot_url": "https://aclanthology.org/2020.tacl-1.5.pdf",
       "source_sha256": "86bad382bd3ba3bb1cae16636da6867a5846e10f7d881516af0e1ccd67a5925b"
+    },
+    {
+      "id": "listmle",
+      "title": "Listwise Approach to Learning to Rank: Theory and Algorithm",
+      "authors": "Xia, Liu, Wang, Zhang, Li",
+      "year": 2008,
+      "venue": "ICML",
+      "version": "Proceedings",
+      "url": "https://icml.cc/Conferences/2008/papers/167.pdf",
+      "locator": "Sections 6.1 and 6.2, Table 2 and Figure 4",
+      "comparison": "ListMLE, RankCosine and ListNet were compared on synthetic rankings across twenty initializations and on 106 OHSUMED queries using the five LETOR folds.",
+      "reported_finding": "Synthetic ordering accuracy was 0.920 for ListMLE versus 0.917 for the strongest listed ListNet mapping. Both rounded to 0.999 MAP. On OHSUMED the authors report more than a five-point gain in NDCG@1 over their next-best RankCosine run.",
+      "limitations": "The OHSUMED experiment sampled one valid total ordering per query to handle partial labels. The comparisons do not isolate shortlist length or compare the matched pointwise and pairwise controls used in C58.",
+      "snapshot_url": "https://icml.cc/Conferences/2008/papers/167.pdf",
+      "source_sha256": "59abee0a3ff275b6ce251a7ffbad4785dbb67b1aca3b32a7c84d56d4bd6963b1",
+      "doi": "10.1145/1390156.1390306"
     }
   ]
 }

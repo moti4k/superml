@@ -60,20 +60,20 @@ python -m ml_system.campaign.research_index --db /path/to/index.sqlite3 \
 python -m ml_system.campaign.research_index unpack /path/to/research-index.sqlite3
 ```
 
-The pack command reports the SQLite and gzip SHA256 values and sizes. The unpack command also accepts `--sha256` for the expected SQLite digest. Both commands publish a new file only after validation and preserve any existing destination. Timestamp and filename are excluded from compression metadata to allow byte-identical packing with the same zlib version. The bundled C56 database has the same SQLite SHA256 as the previous unpacked distribution. [Snapshot verification receipt](reports/index-bundle-c57.json) · [Python gzip format options](https://docs.python.org/3/library/gzip.html)
+The pack command reports the SQLite and gzip SHA256 values and sizes. The unpack command also accepts `--sha256` for the expected SQLite digest. Both commands publish a new file only after validation and preserve any existing destination. Timestamp and filename are excluded from compression metadata to allow byte-identical packing with the same zlib version. The C57 verification recreated the preceding C56 bundled snapshot. The current snapshot hash and rebuilt bundle sizes are in the coverage receipt. [Snapshot verification receipt](reports/index-bundle-c57.json) · [Current coverage and hashes](research-index-coverage-20261210.json) · [Python gzip format options](https://docs.python.org/3/library/gzip.html)
 
 ## Evidence and coverage
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 450 method guides and 75 experimental hypotheses | An implementable comparison or a research starting point |
-| Ranked solution graphs | 121 solutions in 37 ranked evaluation scopes, with 479 pipeline dependencies | Documented pipeline steps, including 196 code anchors and 362 author-reported observations |
-| Scientific research | 42 paper analyses | Comparators, reported results and limits of each claim |
+| Applicability and implementation | 470 method guides and 76 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 131 solutions in 38 ranked evaluation scopes, with 526 pipeline dependencies | Documented pipeline steps, including 199 code anchors and 409 author-reported observations |
+| Scientific research | 43 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Partial source graphs | 2,166 pinned source records in 790 contests, with 2,067 distinct file digests and 21,186 edges. 1,932 records in 703 contests have edges between distinct methods | Exact code positions for explicit value flow, declared step order, augmentation choices, model construction, training and scoring |
 | File handoff graphs | 45 links across 15 repository revisions in 14 contests | Potential producer and consumer paths with exact I/O locations |
-| Ranked slots | 1,580 API placements plus 95 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
-| Frozen catalogue | 3,269 contests, 162 with a captured board in scope | Queryable coverage and known gaps |
+| Ranked slots | 1,580 API placements, 95 verified slots with scores and 10 verified places from team records | Captured standings. The API can return the provider-default board. Final rank records without scores carry a separate scope |
+| Frozen catalogue | 3,269 contests, 163 with a captured board or verified rank records in scope | Queryable coverage and known gaps |
 | Local historical archive | 23,735 annotations for 2,361 attributed top-ten slots in 426 contests | Third-party writeups and tags awaiting primary-source review |
 
 The placement cohorts can overlap. Use `gaps` to inspect coverage for each rank from 1 through 10. Kaggle paused the new fetches with HTTP 429. The client has a saved receipt for each completed request and can resume after the provider's limit clears. [Coverage receipt](research-index-coverage-20261210.json)
@@ -82,7 +82,7 @@ The expanded graph batch covers speech recognition, raster segmentation and poly
 
 ### Review thousands of placements in batches
 
-Use the private index with the historical archive and the optional verified Meta Kaggle writeup catalogue. The combined queue has **3,862 distinct rank slots in 641 ranked scopes**, with **121 reviewed graphs**. The Meta Kaggle join recovers **2,495 original first posts** using the direct team and topic IDs. Candidate text and code links help triage source review. Code dependencies are available immediately as partial source evidence. Review authorship and actual usage before publishing a ranked pipeline. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
+Use the private index with the historical archive and the optional verified Meta Kaggle writeup catalogue. The combined queue has **3,862 distinct rank slots in 641 ranked scopes**, with **131 reviewed graphs** and **3,731 pending placements**. The Meta Kaggle join recovers **2,495 original first posts** using the direct team and topic IDs. Candidate text and code links help triage source review. Code dependencies are available immediately as partial source evidence. Review authorship and actual usage before publishing a ranked pipeline. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
 
 ```bash
 python -m ml_system.campaign.research_index \
@@ -94,7 +94,9 @@ Each result contains the alternative writeups for one rank, observed placements 
 
 The Google Fast or Slow audit includes every final placement from 1 to 10. Several teams used candidate-level ranking, but they made different choices about graph reduction, fusion, and shortlist metrics. The audit includes nine pinned code anchors and a controlled transfer hypothesis. [Ten solution diagrams](RUNTIME-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c55.json)
 
-The latest audit includes all ten Sleep States placements, seven Feedback Prize solutions from the primary log-loss board and the two leading categorical encoding solutions. It registers separate comparisons for time-tolerance event decisions and contiguous masking. [Nineteen solution diagrams](EVENT-TEXT-TABULAR-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c56.json)
+The C56 audit includes all ten Sleep States placements, seven Feedback Prize solutions from the primary log-loss board and the two leading categorical encoding solutions. It registers separate comparisons for time-tolerance event decisions and contiguous masking. [Nineteen solution diagrams](EVENT-TEXT-TABULAR-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c56.json)
+
+The OTTO top ten adds 47 pipeline dependencies and 20 method guides for session retrieval, action weighting and candidate fusion. The new budget-allocation card compares a variable per-session candidate cap against a fixed cap at identical total row count. The ranking-loss card now returns isolated experiment evidence from two independent datasets and a primary ListMLE paper analysis. [OTTO diagrams and hypotheses](OTTO-RANKED-GRAPHS.md) · [Measured transfer](RUNTIME-RANKED-GRAPHS.md#c58-measured-transfer-to-text-retrieval-and-time-of-day-ranking)
 
 See [code flow extraction and examples](CODE-FLOW-GRAPHS.md) for reproduction and coverage limits.
 
@@ -116,7 +118,8 @@ python -m ml_system.campaign.research_index --db research-index-new.sqlite3 buil
   --board "${campaign}/final-s6e11-top10.json" \
   --board "${campaign}/airline-c40-final-top10.json" \
   --board "${campaign}/reports/gemma-final-references-20261210.json" \
-  --board "${campaign}/organizer-ranked-speech-and-flood.json"
+  --board "${campaign}/organizer-ranked-speech-and-flood.json" \
+  --board "${campaign}/reports/otto-ranked-c58.json"
 ```
 
 Build the [historical archive](../system/README.md#historical-competition-index) in a private research directory under its existing license. Add `--archive /path/to/archive/index.sqlite3` to the build for the joined local view. This enables `leads 'cross validation'` and `queue` with that snapshot. To use it in the normal sealed workflow, export `SUPERML_RESEARCH_INDEX_PATH` with its absolute path.

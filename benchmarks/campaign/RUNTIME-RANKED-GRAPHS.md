@@ -13,7 +13,7 @@ The graphs describe documented stages. Some teams published only a subset of the
 
 In Table 8, EarlySAGE test top-five error on Tile:XLA is 4.2% with ListMLE and 10.3% with MSE. In Table 6, the full-graph model gets better Layout:XLA:Random test Kendall tau than segmented training, 0.37 vs 0.32, alongside worse top-one error, 12.2% vs 8.1%. Reproduce these comparisons using the destination collection and its decision metric. [TpuGraphs, Tables 6 and 8](https://proceedings.neurips.cc/paper_files/paper/2023/file/ded1a89e2b3b925444ada973af66336e-Paper-Datasets_and_Benchmarks.pdf)
 
-The registered follow-up matches candidates, entity splits, backbone, seeds and optimizer updates across pointwise, pairwise and listwise losses. It measures both within-entity ranking and the runtime regret of the shortlisted candidates. [Experiment card](idea-cards.json)
+The registered follow-up matches candidates, entity splits, backbone, seeds and optimizer updates across pointwise, pairwise and listwise losses. It measures within-entity ranking and the quality of the shortlisted candidates using the target units for each task. [Experiment card](idea-cards.json)
 
 ## Pipelines
 
@@ -185,3 +185,26 @@ flowchart LR
 ```
 
 Sources in node order. [1](https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129), [2](https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129), [3](https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129), [4](https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129), [5](https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129)
+
+## C58, measured transfer to text retrieval and time-of-day ranking
+
+The registered comparison froze the candidates, feature transform, 16-unit scorer, 160 Adam updates and sample frames at each slate length and seed. Both families score 24 candidates at inference. SciFact holds out 300 complete queries and uses a lexical pool with 86.7% mean judged-document recall. Seoul holds out 80 functioning days in 14 calendar weeks after the fit cutoff. It ranks the 24 hours using calendar variables available before each day. [Frozen protocol](tasks/slate-rank-c58.json) · [SciFact dataset](https://huggingface.co/datasets/BeIR/scifact) · [Seoul Bike Sharing dataset](https://archive.ics.uci.edu/dataset/560/seoul%2Bbike%2Bsharing%2Bdemand)
+
+| Objective and training slate | SciFact Δ nDCG@10 [simultaneous 95%] | Seoul Δ nDCG@10 [simultaneous 95%] |
+| --- | ---: | ---: |
+| Pairwise hinge, 8 | +0.03268 [0.00628, 0.05957] | +0.03602 [0.01616, 0.05229] |
+| ListMLE, 8 | +0.01965 [0.00357, 0.03687] | +0.03243 [0.01321, 0.05167] |
+| Pairwise hinge, 24 | +0.05447 [0.02263, 0.08656] | +0.04285 [0.02009, 0.06133] |
+| ListMLE, 24 | +0.01448 [0.00040, 0.02941] | +0.03316 [0.01228, 0.05280] |
+
+Deltas use the separate pointwise MSE control at each length. All four variants passed the preregistered transfer rule. At length 24 the pairwise scores were 0.64303 versus 0.58855 on SciFact and 0.92767 versus 0.88483 on Seoul. SciFact miss@3 dropped by 7 percentage points. Seoul's top-three regret dropped by an average of 21.36 rentals. The pairwise scores at length 8 were 0.64333 and 0.92786, close to the length-24 scores on both panels. The shorter fit saw 40,960 candidates across its slates per seed, compared with 122,880 at length 24. Across both families and all seeds, median CPU time per pairwise fit was 0.048 seconds at length 8 and 0.061 at length 24. The experiment establishes the within-length loss comparison. Changing slate length also changes the number of examples processed. SciFact has about 92% tied candidate pairs. Pairwise training excludes ties. ListMLE shuffles ties before sorting and follows the original paper's total-order approach. [Complete metric, seed and replay receipt](reports/slate-rank-c58.json) · [ListMLE paper, section 6.2](https://icml.cc/Conferences/2008/papers/167.pdf)
+
+The published report includes independent export scoring and the fixed candidate coverage. The updated index promotes a matched experiment on similar tasks. Absolute prediction calibration, larger slates, other candidate sources and compiler runtime require their own comparisons.
+
+To reproduce, fetch the two BEIR repositories at the revisions and paths in the protocol, preserving the local `file` paths under the BEIR directory. Download the original Seoul ZIP. The command checks their hashes and runs the fit inside the existing macOS sandbox before independent evaluation.
+
+```bash
+python -m benchmarks.campaign.slate_rank_trial run /path/to/new-run \
+  --protocol benchmarks/campaign/tasks/slate-rank-c58.json \
+  --beir /path/to/beir --bike /path/to/seoul.zip
+```

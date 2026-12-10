@@ -1,0 +1,141 @@
+{
+  "slug": "otto-recommender-system",
+  "source": "https://www.kaggle.com/competitions/otto-recommender-system/leaderboard",
+  "metric": "weighted-recall-at-20",
+  "scope": "verified_final_rank_only",
+  "graphs": 10,
+  "nodes": 50,
+  "dependencies": 47,
+  "rank_source": "Final private ranking in the organizer-verified Meta Kaggle export, matched on team ID and the linked original post",
+  "meta_kaggle_manifest": "meta-kaggle-writeups-c51.json",
+  "code_anchors": [
+    {
+      "rank": 3,
+      "node": "cov",
+      "url": "https://github.com/TheoViel/kaggle_otto_rs/blob/b1507a8728cfed4edb7c36a48417c8603a697fcc/src/data/candidates.py#L61-L84",
+      "source_sha256": "89450e52e6f0cf9c0323d53653589d5a5251fac345c82fd5ce32eaf24c0e7ee5",
+      "scope": "Theo’s documented third-place branch"
+    },
+    {
+      "rank": 3,
+      "node": "pairs",
+      "url": "https://github.com/TheoViel/kaggle_otto_rs/blob/b1507a8728cfed4edb7c36a48417c8603a697fcc/src/fe_main.py#L260-L283",
+      "source_sha256": "04171bfe1838587393f62f5016e16ab75c005044b0cd443b6d03b797f357b440",
+      "scope": "Theo’s documented third-place branch"
+    },
+    {
+      "rank": 3,
+      "node": "tree",
+      "url": "https://github.com/TheoViel/kaggle_otto_rs/blob/b1507a8728cfed4edb7c36a48417c8603a697fcc/src/training/boosting.py#L226-L234",
+      "source_sha256": "5a5869c42d23c30b54d1e32ebafc0c1ec772928934a2f8e0a09ae4951a28b2c7",
+      "scope": "Theo’s documented third-place branch"
+    }
+  ],
+  "differences_from_post_titles": [
+    4,
+    8
+  ],
+  "teams": [
+    {
+      "rank": 1,
+      "team": "mrkmakr",
+      "team_id": 9634273,
+      "topic": 384022,
+      "first_post": 2131588,
+      "title": "1st place solution",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384022",
+      "body_sha256": "4a90d12ec33d2af99120ed77974bae4a54af97473e527e77f2aabb64e70bbfbf"
+    },
+    {
+      "rank": 2,
+      "team": "SOS3",
+      "team_id": 9390366,
+      "topic": 382790,
+      "first_post": 2124468,
+      "title": "2nd Place Solution(ONODERA part)",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382790",
+      "body_sha256": "b2db4e385369d0439dc2004ad86e85bed55b5a5480a70c8bb2a865b3391f9fc4"
+    },
+    {
+      "rank": 3,
+      "team": "G & B & D & T",
+      "team_id": 9390268,
+      "topic": 383013,
+      "first_post": 2125843,
+      "title": "3rd Place - Using Only Rules Achieves LB 0.590!",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383013",
+      "body_sha256": "be6a43d205aa12e01b0d4c804848d727aa3f68c3ea212f64f271e7c877f958a1"
+    },
+    {
+      "rank": 4,
+      "team": "CWKTJ",
+      "team_id": 9404515,
+      "topic": 382783,
+      "first_post": 2124420,
+      "title": "5th place (yet) solution (Carno & 2U & Jiahong's part)",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382783",
+      "body_sha256": "9ed8f6ae903ce279ab217b6568c1be4ff4ef3ddd852fa4fd4fd9803718ebaaf4"
+    },
+    {
+      "rank": 5,
+      "team": "NikhilMishra",
+      "team_id": 9399184,
+      "topic": 382802,
+      "first_post": 2124549,
+      "title": "5th place Solution",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382802",
+      "body_sha256": "23096a679db1fbc3c5376f8958e07c85b594d7942af72233fc9f995c70a03bef"
+    },
+    {
+      "rank": 6,
+      "team": "THLUO",
+      "team_id": 9395373,
+      "topic": 384120,
+      "first_post": 2132260,
+      "title": "6th place solution (single model LB 0.603)",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/384120",
+      "body_sha256": "0ac8a77c10bb081104076d5fd42321eec860667a24330300d66cd7fd4a82426e"
+    },
+    {
+      "rank": 7,
+      "team": "Jack & toshi_k",
+      "team_id": 9389846,
+      "topic": 383769,
+      "first_post": 2130054,
+      "title": "7th Place Solution",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383769",
+      "body_sha256": "67884e607211326c5f9a053a20e94a69bee16c19b4d765c2526a8d6fe9339c59"
+    },
+    {
+      "rank": 8,
+      "team": "rotto",
+      "team_id": 9389882,
+      "topic": 383130,
+      "first_post": 2126572,
+      "title": "9th Place Solution",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383130",
+      "body_sha256": "9613dbb3c240030deaeae5571735ddbfb39971532e692fd65bfeefc424642447"
+    },
+    {
+      "rank": 9,
+      "team": "Apolo",
+      "team_id": 9390407,
+      "topic": 383792,
+      "first_post": 2130249,
+      "title": "9th place solution🥇 [single model LB 0.602]",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383792",
+      "body_sha256": "b1868a967066c71abc0d84ae8d6076f6846dd59f512f2b93c8c35989414a1c4e"
+    },
+    {
+      "rank": 10,
+      "team": "learn recsys / X-GBDT",
+      "team_id": 9390349,
+      "topic": 382851,
+      "first_post": 2124826,
+      "title": "10th Place Solution",
+      "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/382851",
+      "body_sha256": "a500d7edc19ff968a8c9cbccca98d4bd67969aab99c461ecfd69616b84afa851"
+    }
+  ],
+  "graph_scope": "Documented branches and dependencies. Author-specific scoring and ablations stay separate from the measured SuperML transfer."
+}

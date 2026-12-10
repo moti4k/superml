@@ -1,10 +1,10 @@
 {
   "portable": {
-    "sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+    "sha256": "e2ecd6efccb9e34c201b679fd6231c520b26c23cdc5eae562aea166f4b02e2c1",
     "manifest": {
       "archive": null,
-      "builder_sha256": "4b711f2aa4539639cad52d818768f52ab593d97aea85f5d354ada87061179aff",
-      "catalog_sha256": "ce4454207eef6c53ec280baf931c3e5111a13718b28330af7cb5eaab7d741c54",
+      "builder_sha256": "0bf2cb970c5b6b76f4d087de4faf2f475c057705021a307aea12c4895e990821",
+      "catalog_sha256": "6e63dceba75c1c4903136dd5ff46b437a72965c54deefb2e9d40aaab6e0a3960",
       "code_flow_coverage": {
         "by_provider": [
           {
@@ -58,7 +58,7 @@
         "source_files": 9765
       },
       "flows_sha256": "23e12d00919baefe33d1cab89f4edb5f9373d539d2ddf9f3ffab2fa6aa53be44",
-      "guides_sha256": "41705a2f2625a9158c8fd5f2a12262b3ae4f8688bfcebb3f0c3575b617335dee",
+      "guides_sha256": "172d9bb916b36d73af9af51c746fc60d28b4cf46cab79b7f0d0f016bd5f4c07c",
       "handoffs_sha256": "8362ec5b88507b29f0f7103906735a86e29805ad78fd1cac00eaa0f064383443",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
@@ -68,29 +68,30 @@
       },
       "version": 1
     },
-    "method_guides": 450,
-    "curated_experiments": 75,
+    "method_guides": 470,
+    "curated_experiments": 76,
     "evidence_by_kind": {
-      "independent_experiment": 15,
-      "paper_analysis": 42,
+      "independent_experiment": 16,
+      "paper_analysis": 43,
       "primary_research": 9,
-      "ranked_author_report": 362,
-      "ranked_code": 196,
+      "ranked_author_report": 409,
+      "ranked_code": 199,
       "static_code_call": 3388,
       "static_code_dependency": 21186,
       "static_code_heuristic": 3067,
       "static_file_handoff": 45
     },
-    "pipeline_transitions": 479,
+    "pipeline_transitions": 526,
     "static_code_transitions": 21186,
     "static_file_handoffs": 45,
-    "hypothesis_links": 89,
-    "reviewed_ranked_solutions": 121,
-    "reviewed_ranked_contests": 37,
-    "registered_with_board": 162,
-    "registered_with_reviewed_graph": 29,
+    "hypothesis_links": 92,
+    "reviewed_ranked_solutions": 131,
+    "reviewed_ranked_contests": 38,
+    "registered_with_board": 163,
+    "registered_with_reviewed_graph": 30,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 95,
+    "official_rank_only_slots": 10,
     "default_provider_slots": 1580,
     "registered_competitions": 3269,
     "archive_top10_slots": 0,
@@ -99,9 +100,9 @@
     "archive_distinct_labels": 0,
     "archive_labels_with_guide": 0,
     "graph_review_backlog": {
-      "rank_slots": 1709,
-      "ranked_scopes": 184,
-      "reviewed": 121,
+      "rank_slots": 1719,
+      "ranked_scopes": 185,
+      "reviewed": 131,
       "pending": 1588,
       "pending_with_writeup_leads": 0,
       "pending_with_confirmed_placement_and_writeup": 0,
@@ -110,13 +111,14 @@
     "bundle": {
       "format": "gzip",
       "file": "research-index.sqlite3.gz",
-      "sha256": "5d3fedd5c851e49969a39f187d3dc515a92d38ef7170866f9caae7823686c039",
-      "bytes": 6112592,
-      "unpacked_bytes": 56573952
+      "sha256": "fdf02320bd6d52c72d8f66c39321caa1ff25cc0478174634c02006c2fead0d45",
+      "bytes": 6129308,
+      "unpacked_bytes": 56655872,
+      "byte_exact_rebuild_and_repack": true
     }
   },
   "with_local_archive": {
-    "sha256": "d57a0481338a04cb6b7e151aec2852ab27bbfaf982827f043127a760ace58a07",
+    "sha256": "43ce4baba3dbc2eb5aff690b437a153145d0877b748ff7583ea07685d92bb4a0",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -127,8 +129,8 @@
           2026
         ]
       },
-      "builder_sha256": "4b711f2aa4539639cad52d818768f52ab593d97aea85f5d354ada87061179aff",
-      "catalog_sha256": "ce4454207eef6c53ec280baf931c3e5111a13718b28330af7cb5eaab7d741c54",
+      "builder_sha256": "0bf2cb970c5b6b76f4d087de4faf2f475c057705021a307aea12c4895e990821",
+      "catalog_sha256": "6e63dceba75c1c4903136dd5ff46b437a72965c54deefb2e9d40aaab6e0a3960",
       "code_flow_coverage": {
         "by_provider": [
           {
@@ -182,7 +184,7 @@
         "source_files": 9765
       },
       "flows_sha256": "23e12d00919baefe33d1cab89f4edb5f9373d539d2ddf9f3ffab2fa6aa53be44",
-      "guides_sha256": "41705a2f2625a9158c8fd5f2a12262b3ae4f8688bfcebb3f0c3575b617335dee",
+      "guides_sha256": "172d9bb916b36d73af9af51c746fc60d28b4cf46cab79b7f0d0f016bd5f4c07c",
       "handoffs_sha256": "8362ec5b88507b29f0f7103906735a86e29805ad78fd1cac00eaa0f064383443",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
@@ -192,29 +194,30 @@
       },
       "version": 1
     },
-    "method_guides": 450,
-    "curated_experiments": 75,
+    "method_guides": 470,
+    "curated_experiments": 76,
     "evidence_by_kind": {
-      "independent_experiment": 15,
-      "paper_analysis": 42,
+      "independent_experiment": 16,
+      "paper_analysis": 43,
       "primary_research": 9,
-      "ranked_author_report": 362,
-      "ranked_code": 196,
+      "ranked_author_report": 409,
+      "ranked_code": 199,
       "static_code_call": 3388,
       "static_code_dependency": 21186,
       "static_code_heuristic": 3067,
       "static_file_handoff": 45
     },
-    "pipeline_transitions": 479,
+    "pipeline_transitions": 526,
     "static_code_transitions": 21186,
     "static_file_handoffs": 45,
-    "hypothesis_links": 89,
-    "reviewed_ranked_solutions": 121,
-    "reviewed_ranked_contests": 37,
-    "registered_with_board": 162,
-    "registered_with_reviewed_graph": 29,
+    "hypothesis_links": 92,
+    "reviewed_ranked_solutions": 131,
+    "reviewed_ranked_contests": 38,
+    "registered_with_board": 163,
+    "registered_with_reviewed_graph": 30,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 95,
+    "official_rank_only_slots": 10,
     "default_provider_slots": 1580,
     "registered_competitions": 3269,
     "archive_top10_slots": 2361,
@@ -225,11 +228,11 @@
     "graph_review_backlog": {
       "rank_slots": 3600,
       "ranked_scopes": 524,
-      "reviewed": 121,
-      "pending": 3479,
-      "pending_with_writeup_leads": 2273,
+      "reviewed": 131,
+      "pending": 3469,
+      "pending_with_writeup_leads": 2263,
       "pending_with_confirmed_placement_and_writeup": 1,
-      "pending_needing_placement_verification": 3425
+      "pending_needing_placement_verification": 3415
     }
   },
   "provider_collection": {
@@ -270,12 +273,12 @@
     "batch_size": 4000,
     "rank_slots": 3862,
     "contests": 641,
-    "reviewed_graphs": 121,
-    "queued": 3741,
+    "reviewed_graphs": 131,
+    "queued": 3731,
     "queued_with_cited_source_graphs": 394,
     "queued_with_cross_method_graphs": 354,
     "batches": 1,
     "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
-    "snapshot_sha256": "d57a0481338a04cb6b7e151aec2852ab27bbfaf982827f043127a760ace58a07"
+    "snapshot_sha256": "43ce4baba3dbc2eb5aff690b437a153145d0877b748ff7583ea07685d92bb4a0"
   }
 }
