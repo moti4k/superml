@@ -14,6 +14,7 @@ from threadpoolctl import threadpool_limits
 
 from .campaign.blind import digest
 from .campaign.ideas import load_catalog, search as search_ideas
+from .campaign.research_index import profile_lookup
 from .campaign.transfer import recommend
 from .fit_budget import FitBudget, sha as checksum
 from .recipes import base_model_features, build
@@ -145,6 +146,9 @@ def link_profile(profile, name, traits, code_index, archive_index, reports):
     if "description" in profile:
         suggestions = search_ideas(ideas, description, traits, unavailable, exclude=(contest,))
         evidence["idea_lookup"] = {"catalog_sha256": receipt, **suggestions}
+    index_references = profile_lookup(profile, traits, contest)
+    if index_references is not None:
+        evidence["research_index"] = index_references
     papers = search_ideas(ideas, description, traits, unavailable, exclude=(contest,), source="paper")
     evidence["paper_lookup"] = {"catalog_sha256": receipt, **papers}
     return evidence

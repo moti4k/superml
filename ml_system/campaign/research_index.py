@@ -1,0 +1,533 @@
+"""Build and query the joined catalogue of methods, evidence and pipeline steps."""
+
+import argparse
+from contextlib import closing
+import csv
+from decimal import Decimal
+from hashlib import file_digest
+import json
+from os import environ
+from pathlib import Path
+import sqlite3
+from urllib.parse import urlsplit
+
+from ml_system.archive import OFFICIAL, REAL_WRITEUP, PIN, SOURCE
+
+from .harvest import RESTRICTED
+from .ideas import CATALOG, PAPER_STOP_WORDS, load_catalog, tags, terms
+
+DEFAULT = CATALOG.with_name("research-index.sqlite3")
+VERSION = 1
+
+SCHEMA = """
+pragma foreign_keys=on;
+create table metadata(name text primary key, body text not null);
+create table method(id text primary key, stage text not null, title text not null, maturity text not null, body text not null);
+create table evidence(id text primary key, kind text not null, contest text, rank integer, url text not null, body text not null);
+create table method_evidence(method text references method(id), evidence text references evidence(id), primary key(method,evidence));
+create table transition(source text references method(id), destination text references method(id),
+                        pipeline text not null, relation text not null, evidence text references evidence(id),
+                        primary key(source,destination,pipeline,relation,evidence));
+create table placement(contest text, rank integer, team text, score text, source text, scope text, body text,
+                       primary key(contest,rank,scope));
+create table contest(slug text primary key, body text not null);
+create table lead(contest text, rank integer, writeup text, technique text, concept text, stage text,
+                  usage text, review text, method text references method(id));
+create index evidence_contest on evidence(contest,rank);
+create index transition_destination on transition(destination);
+create index placements_contest on placement(contest,rank);
+create index lead_contest on lead(contest,rank);
+create index lead_technique on lead(technique);
+create virtual table lead_text using fts5(concept,technique,stage,content=lead,content_rowid=rowid);
+"""
+
+STAGES = {"modeling": "model", "feature-engineering": "features", "data-selection": "data"}
+# Use only reviewed equivalences. Archive categories and names remain available verbatim.
+LEAD_LINKS = {
+    ("validation", "group-k-fold"): "validation:grouped-cv",
+    ("validation", "stratified-k-fold"): "validation:stratified-cv",
+    ("validation", "k-fold-cross-validation"): "validation:row-kfold",
+    ("features", "aggregation-features"): "features:group-aggregation",
+    ("features", "target-encoding"): "preprocessing:target-encoding",
+    ("features", "rolling-window-features"): "features:rolling-window",
+    ("ensemble", "prediction-averaging"): "ensemble:score-averaging",
+    ("model", "lstm"): "architecture:lstm",
+    ("model", "gru"): "architecture:gru",
+}
+KIND_ORDER = (
+    "ranked_code", "paper_analysis", "independent_experiment",
+    "ranked_author_report", "static_code_call", "static_code_heuristic", "primary_research",
+)
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def connect(path):
+    return sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+
+
+def http_url(value):
+    return isinstance(value, str) and urlsplit(value).scheme == "https" and urlsplit(value).hostname
+
+
+def graph_evidence(graph, node):
+    return f'graph:{graph["slug"]}:{graph["rank"]}:{node["id"]}'
+
+
+def add_evidence(db, key, kind, url, body, contest=None, rank=None):
+    if not http_url(url) and not (kind == "independent_experiment" and Path(url).parts[0] == "benchmarks"):
+        raise ValueError(f"Unattributed evidence {key}")
+    db.execute("insert into evidence values (?,?,?,?,?,?)", (key, kind, contest, rank, url, canonical(body)))
+
+
+def known_methods(db):
+    return {row[0] for row in db.execute("select id from method")}
+
+
+def load_guides(db, path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        for record in csv.DictReader(stream, delimiter="\t"):
+            key = record.pop("id")
+            stage, _, name = key.partition(":")
+            if not stage or not name or not all(record.values()):
+                raise ValueError(f"Incomplete method guide: {key}")
+            db.execute("insert into method values (?,?,?,?,?)",
+                       (key, stage, name.replace("-", " "), "method_guide", canonical(record)))
+
+
+def load_graphs(db, base, graph_files):
+    methods = known_methods(db)
+    for name in graph_files:
+        for graph in read(base / name):
+            node_keys = {node["id"]: f'{node["stage"]}:{node["method"]}' for node in graph["nodes"]}
+            for node in graph["nodes"]:
+                key = node_keys[node["id"]]
+                if key not in methods:
+                    raise ValueError(f"Ranked mechanism needs a concrete guide: {key}")
+                ev = graph_evidence(graph, node)
+                kind = "ranked_code" if node["evidence_kind"] == "code" else "ranked_author_report"
+                pipeline = f'{graph["slug"]}/{graph["rank"]}'
+                add_evidence(db, ev, kind, node["evidence"],
+                             {"node": node, "team": graph["team"], "rank_source": graph["rank_evidence"],
+                              "pipeline": pipeline, "graph_file": name}, graph["slug"], graph["rank"])
+                db.execute("insert into method_evidence values (?,?)", (key, ev))
+                db.executemany("insert into transition values (?,?,?,?,?)",
+                               ((node_keys[parent], key, pipeline, "feeds", ev) for parent in node["requires"]))
+
+
+def add_cards(db, base, cards):
+    for card in cards:
+        key = f'idea:{card["id"]}'
+        body = {k: v for k, v in card.items() if k != "evidence"}
+        body.update(when="Requires " + ", ".join(card["requires"]) + ".",
+                    benefit=card["mechanism"], usage=card["experiment"], validation=card["scope"])
+        db.execute("insert into method values (?,?,?,?,?)",
+                   (key, card["stage"], card["title"], "curated_experiment", canonical(body)))
+        for index, ev in enumerate(card["evidence"]):
+            if "node" in ev:
+                evidence_id = f'graph:{ev["competition"]}:{ev["rank"]}:{ev["node"]["id"]}'
+                node = ev["node"]
+                source = f'{node["stage"]}:{node["method"]}'
+                db.execute("insert or ignore into transition values (?,?,?,?,?)",
+                           (source, key, "catalogue", "supports_hypothesis", evidence_id))
+            elif ev.get("kind") == "paper_analysis":
+                evidence_id = f'paper:{ev["id"]}'
+                db.execute("insert or ignore into evidence values (?,?,?,?,?,?)",
+                           (evidence_id, "paper_analysis", None, None, ev["url"], canonical(ev)))
+            else:
+                evidence_id = f'{key}:primary:{index}'
+                add_evidence(db, evidence_id, "primary_research", ev["url"], ev)
+            db.execute("insert or ignore into method_evidence values (?,?)", (key, evidence_id))
+        if "transfer_report" in card:
+            relative = card["transfer_report"]
+            path = (base / relative).resolve()
+            if not path.is_relative_to(base.resolve().parent) or not path.is_file():
+                raise ValueError(f"Missing measured transfer report: {relative}")
+            ev = f'{key}:transfer'
+            add_evidence(db, ev, "independent_experiment", str(path.relative_to(base.resolve().parents[1])),
+                         {"report_sha256": sha(path), "outcome": card["scope"], "scope": "registered_local_experiment"})
+            db.execute("insert into method_evidence values (?,?)", (key, ev))
+
+
+def add_observations(db, index):
+    valid = known_methods(db)
+    with closing(connect(index)) as source:
+        source.row_factory = sqlite3.Row
+        rows = source.execute("""select s.provider,s.contest,s.rank,s.rank_source,s.url,s.source_sha256,
+            s.repository,s.revision,s.path,o.stage,o.technique,o.call_name,o.cell,o.line,o.end_line,o.evidence,o.settings
+            from source s join observation o on s.id=o.source_id order by s.id,o.cell,o.line,o.technique,o.call_name""")
+        for idx, row in enumerate(rows):
+            key = f'{row["stage"]}:{row["technique"]}'
+            if key not in valid:
+                raise ValueError(f"Observed technique needs a concrete guide: {key}")
+            evidence = dict(row)
+            evidence["settings"] = json.loads(evidence["settings"])
+            kind = "static_code_heuristic" if row["evidence"] == "code-heuristic" else "static_code_call"
+            name = f"static:{idx}"
+            add_evidence(db, name, kind, row["url"], evidence, row["contest"], row["rank"])
+            db.execute("insert into method_evidence values (?,?)", (key, name))
+        return {
+            "files": source.execute("select count(*) from source").fetchone()[0],
+            "contests": source.execute("select count(*) from (select distinct provider,contest from source)").fetchone()[0],
+        }
+
+
+def add_archive(db, archive, since, until):
+    valid = known_methods(db)
+    with closing(connect(archive)) as source:
+        rows = source.execute(f"""select distinct s.competition_slug,s.rank,s.writeup_url,t.technique_id,
+                t.technique_name,t.pipeline_stage,t.usage_status,t.review_status
+            from strategies t join solutions s using(writeup_id) join competitions c using(competition_slug)
+            where {OFFICIAL} and {REAL_WRITEUP} and s.rank between 1 and 10
+            and c.year between ? and ?
+            order by s.competition_slug,s.rank,s.writeup_url,t.technique_id,t.usage_status""", (since, until))
+        for slug, rank, url, technique, concept, stage, usage, review in rows:
+            if not http_url(url) or RESTRICTED.search(slug) or RESTRICTED.search(f"{technique} {concept}"):
+                continue
+            stage = STAGES.get(stage, stage)
+            key = LEAD_LINKS.get((stage, technique), f"{stage}:{technique}")
+            db.execute("insert into lead values (?,?,?,?,?,?,?,?,?)",
+                       (slug, rank, url, technique, concept, stage, usage, review, key if key in valid else None))
+    db.execute("insert into lead_text(lead_text) values ('rebuild')")
+
+
+def add_boards(db, paths):
+    for path in paths:
+        payload = read(path)
+        captured = payload if isinstance(payload, list) else [payload]
+        for board in captured:
+            url = board["source"]
+            if not http_url(url):
+                raise ValueError("Leaderboard source must be HTTPS")
+            slug = board.get("slug") or urlsplit(url).path.split("/")[-2]
+            teams = board.get("teams", board.get("top10", board.get("top_ten", [])))
+            if [x["rank"] for x in teams] != list(range(1, len(teams) + 1)):
+                raise ValueError(f"Invalid leaderboard order: {slug}")
+            teams = teams[:10]
+            if board.get("scope") == "provider_default_after_catalogue_close" and not board.get("slug"):
+                raise ValueError(f"Invalid leaderboard prefix: {slug}")
+            scope = board.get("scope", "verified_final_reference")
+            source_hash = sha(path)
+            available_at = board.get("at") or board.get("capture_time_utc") or board.get("retrieved_utc")
+            if scope == "provider_default_after_catalogue_close" and not teams:
+                db.execute("insert or ignore into metadata values (?,?)",
+                           (f"board_unavailable:{slug}", canonical({"status": board.get("status"), "url": url})))
+            for team in teams:
+                prior = db.execute("select team,score from placement where contest=? and rank=? and scope=?",
+                                   (slug, team["rank"], scope)).fetchone()
+                raw_score = team.get("score", team.get("displayed_score"))
+                if raw_score is None or not Decimal(str(raw_score)).is_finite():
+                    raise ValueError(f"Invalid score for {slug} rank {team['rank']}")
+                if prior and (prior[0] != team["team"] or Decimal(prior[1]) != Decimal(str(raw_score))):
+                    raise ValueError(f"Conflicting source records for {slug} rank {team['rank']} ({scope})")
+                db.execute("insert or ignore into placement values (?,?,?,?,?,?,?)",
+                           (slug, team["rank"], team["team"], str(raw_score), url, scope,
+                            canonical({"metric": board.get("metric"), "team_id": team.get("team_id"),
+                                       "source_sha256": source_hash, "captured_at": available_at})))
+
+
+def build(output, *, catalog=CATALOG, guides=None, observations=None, archive=None, boards=(), registration=None,
+          since=2016, until=2026):
+    if output.exists():
+        raise FileExistsError(output)
+    base = catalog.parent
+    guides = guides or base / "method-guides.tsv"
+    raw = read(catalog)
+    cards, card_sha = load_catalog(catalog)
+    staging = output.with_suffix(output.suffix + ".building")
+    with staging.open("xb"):
+        pass
+    try:
+        with sqlite3.connect(staging) as db:
+            db.executescript(SCHEMA)
+            load_guides(db, guides)
+            load_graphs(db, base, raw["graph_files"])
+            add_cards(db, base, cards)
+            static = add_observations(db, observations) if observations else {}
+            if registration:
+                for contest in read(registration)["contests"]:
+                    if not RESTRICTED.search(contest["slug"] + " " + contest["title"]):
+                        db.execute("insert into contest values (?,?)", (contest["slug"], canonical(contest)))
+            add_boards(db, boards)
+            if archive:
+                add_archive(db, archive, since, until)
+            manifest = {
+                "version": VERSION, "catalog_sha256": card_sha, "guides_sha256": sha(guides),
+                "observations_sha256": sha(observations) if observations else None,
+                "registration_sha256": sha(registration) if registration else None,
+                "archive": {"url": SOURCE, "revision": PIN, "database_sha256": sha(archive),
+                            "years": [since, until]} if archive else None,
+                "static_coverage": static,
+                "builder_sha256": sha(Path(__file__)),
+            }
+            db.execute("insert into metadata values ('manifest',?)", (canonical(manifest),))
+            if db.execute("pragma integrity_check").fetchone()[0] != "ok" or db.execute("pragma foreign_key_check").fetchone():
+                raise ValueError("Index integrity check failed")
+        output.hardlink_to(staging)
+    finally:
+        staging.unlink()
+
+
+def coverage(db):
+    scalar = lambda sql: db.execute(sql).fetchone()[0]
+    return {
+        "manifest": json.loads(db.execute("select body from metadata where name='manifest'").fetchone()[0]),
+        "method_guides": scalar("select count(*) from method where maturity='method_guide'"),
+        "curated_experiments": scalar("select count(*) from method where maturity='curated_experiment'"),
+        "evidence_by_kind": dict(db.execute("select kind,count(*) from evidence group by kind")),
+        "pipeline_transitions": scalar("select count(*) from transition where relation='feeds'"),
+        "hypothesis_links": scalar("select count(*) from transition where relation='supports_hypothesis'"),
+        "reviewed_ranked_solutions": scalar(
+            "select count(*) from (select distinct contest,rank from evidence where kind like 'ranked_%')"),
+        "reviewed_ranked_contests": scalar("select count(distinct contest) from evidence where kind like 'ranked_%'"),
+        "registered_with_board": scalar("select count(*) from contest c where exists"
+                                        " (select 1 from placement p where p.contest=c.slug)"),
+        "registered_with_reviewed_graph": scalar("select count(*) from contest c where exists"
+                                                 " (select 1 from evidence e where e.contest=c.slug"
+                                                 " and e.kind like 'ranked_%')"),
+        "unavailable_provider_boards": scalar("select count(*) from metadata where name like 'board_unavailable:%'"),
+        "official_reference_slots": scalar("select count(*) from placement where scope='verified_final_reference'"),
+        "default_provider_slots": scalar("select count(*) from placement where scope='provider_default_after_catalogue_close'"),
+        "registered_competitions": scalar("select count(*) from contest"),
+        "archive_top10_slots": scalar("select count(*) from (select distinct contest,rank from lead)"),
+        "archive_top10_contests": scalar("select count(distinct contest) from lead"),
+        "archive_annotation_rows": scalar("select count(*) from lead"),
+        "archive_distinct_labels": scalar("select count(distinct technique) from lead"),
+        "archive_labels_with_guide": scalar("select count(distinct technique) from lead where method is not null"),
+    }
+
+
+def evidence_for(db, key, exclude, limit):
+    rows = db.execute("""select e.* from method_evidence m join evidence e on e.id=m.evidence
+                         where m.method=? order by e.rank is null,e.rank,e.id""", (key,))
+    seen, answer, available = set(), [], []
+    for row in rows:
+        item = dict(row)
+        if item["contest"] in exclude:
+            continue
+        signature = (item["kind"], item["contest"], item["rank"], item["url"])
+        if signature not in seen:
+            seen.add(signature)
+            item["body"] = json.loads(item["body"])
+            available.append(item)
+    for kind in KIND_ORDER:
+        answer.extend([row for row in available if row["kind"] == kind][:limit])
+    return answer[:limit]
+
+
+def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=None, limit=8):
+    if limit < 1:
+        raise ValueError("Use a positive result limit")
+    available, unavailable = tags(available), tags(unavailable)
+    if available & unavailable:
+        raise ValueError("A capability cannot be both available and unavailable")
+    db.row_factory = sqlite3.Row
+    words = terms(description) - PAPER_STOP_WORDS
+    matched = []
+    for row in db.execute("select * from method order by id"):
+        if stage and row["stage"] != stage:
+            continue
+        info = json.loads(row["body"])
+        title = terms(row["title"] + " " + row["id"] + " " + info.get("keywords", ""))
+        narrative = terms(" ".join(info[key] for key in ("usage", "when", "benefit")))
+        score = 4 * len(title & words) + len(narrative & words)
+        if not score:
+            continue
+        if row["maturity"] == "curated_experiment":
+            # Use explicit availability checks for authored cards. The index never triggers training.
+            required, conflicts = set(info["requires"]), set(info["conflicts"])
+            blocked = sorted((required & unavailable) | (conflicts & available))
+            missing = sorted(required - available - unavailable)
+        else:
+            missing, blocked = [], []
+        matched.append((score, row, info, blocked, missing))
+    excluded_cards = set()
+    for contest in sorted(exclude):
+        excluded_cards.update(row[0] for row in db.execute(
+            """select m.method from method_evidence m join evidence e on e.id=m.evidence
+               where e.contest=? and m.method like 'idea:%'""", (contest,)))
+    results = []
+    for score, row, info, blocked, missing in sorted(matched, key=lambda x: (-x[0], x[1]["id"])):
+        key = row["id"]
+        if key in excluded_cards:
+            continue
+        evidence = evidence_for(db, key, exclude, 6)
+        if not evidence:
+            continue
+        transitions = [dict(edge) for edge in db.execute(
+            """select source,destination,pipeline,relation from transition t join evidence e on t.evidence=e.id
+                where (source=? or destination=?) and e.contest is not null order by pipeline,source,destination""",
+            (key, key)) if edge["pipeline"].split("/")[0] not in exclude]
+        status = "blocked" if blocked else ("needs_data" if missing else
+                 ("experimental_candidate" if row["maturity"] == "curated_experiment" else "review_source"))
+        results.append({"id": key, "stage": row["stage"], "title": row["title"], "status": status,
+                        "score": score, "blocked_by": blocked, "missing": missing, "guide": info,
+                        "sources": evidence, "transitions": transitions[:16]})
+        if len(results) >= limit:
+            break
+    return results
+
+
+def leads(db, description, *, limit=20, contest=None):
+    if limit < 1:
+        raise ValueError("Use a positive result limit")
+    words = terms(description) - PAPER_STOP_WORDS
+    query = " OR ".join(f'"{word}"' for word in sorted(words))
+    if not query and not contest:
+        raise ValueError("Supply query terms or a contest")
+    db.row_factory = sqlite3.Row
+    values = []
+    if query:
+        condition = "lead_text match ?"
+        table = "lead_text join lead l on l.rowid=lead_text.rowid"
+        values.append(query)
+        order = "bm25(lead_text),"
+    else:
+        condition, table, order = "1=1", "lead l", ""
+    if contest:
+        condition += " and l.contest=?"
+        values.append(contest)
+    rows = db.execute(f"select l.* from {table} where {condition} order by {order} l.rank,l.contest,l.technique limit ?",
+                      [*values, limit])
+    return [dict(row) for row in rows]
+
+
+def gaps(db, slug):
+    results = []
+    for rank in range(1, 11):
+        value = {"rank": rank}
+        for table, columns, where in (
+                ("placement", "team,score,source,scope", ""),
+                ("evidence", "kind,url", " and kind like 'ranked_%'"),
+                ("lead", "distinct writeup,rank", "")):
+            rows = db.execute(f"select {columns} from {table} where contest=? and rank=?{where} order by 1,2 limit 20", (slug, rank))
+            value[table] = [list(row) for row in rows]
+        value["status"] = ("reviewed_graph" if value["evidence"] else "archive_writeup_lead" if value["lead"]
+                           else "placement_only" if value["placement"] else "unverified")
+        results.append(value)
+    return results
+
+
+def review_queue(db, limit):
+    if limit < 1:
+        raise ValueError("Use a positive result limit")
+    db.row_factory = sqlite3.Row
+    return [dict(row) for row in db.execute("""
+        with primary_review as (
+            select distinct contest, rank from evidence where kind like 'ranked_%'
+        ), unreviewed as (
+            select contest,rank,writeup,count(*) as archive_annotations
+            from lead group by contest,rank,writeup
+        )
+        select u.*, exists(select 1 from placement p where p.contest=u.contest and p.rank=u.rank)
+               as has_placement_record
+        from unreviewed u left join primary_review r using(contest,rank)
+        where r.rank is null
+        order by has_placement_record desc,u.rank,u.contest,u.writeup limit ?
+    """, (limit,))]
+
+
+def details(db, key):
+    db.row_factory = sqlite3.Row
+    row = db.execute("select * from method where id=?", (key,)).fetchone()
+    if row is None:
+        raise ValueError(f"Unknown method: {key}")
+    info = dict(row)
+    info["guide"] = json.loads(info.pop("body"))
+    info["sources"] = evidence_for(db, key, (), 12)
+    info["source_count"] = db.execute("select count(*) from method_evidence where method=?", (key,)).fetchone()[0]
+    info["transitions"] = [dict(edge) for edge in db.execute(
+        """select * from transition where source=? or destination=? order by pipeline,source,destination,evidence""",
+        (key, key))]
+    return info
+
+
+def pipeline(db, slug, rank):
+    db.row_factory = sqlite3.Row
+    return {"contest": slug, "rank": rank, "nodes": [json.loads(row[0]) for row in db.execute(
+        "select body from evidence where contest=? and rank=? and kind like 'ranked_%' order by id", (slug, rank))],
+        "transitions": [dict(row) for row in db.execute(
+            "select * from transition where pipeline=? order by source,destination", (f"{slug}/{rank}",))]}
+
+
+def profile_lookup(profile, traits, contest):
+    """Offer source-grounded reference guides alongside the existing executable idea lookup."""
+    if not profile.get("description"):
+        return None
+    configured = environ.get("SUPERML_RESEARCH_INDEX_PATH")
+    path = Path(configured).expanduser() if configured else DEFAULT
+    if not configured and not path.is_file():
+        return None
+    with closing(connect(path)) as db:
+        manifest = json.loads(db.execute("select body from metadata where name='manifest'").fetchone()[0])
+        if manifest["version"] != VERSION:
+            raise ValueError("Unsupported research index")
+        return {"sha256": sha(path), "references": lookup(db, profile["description"], available=traits,
+                unavailable=profile.get("unavailable", []), exclude={contest}, limit=4)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--db", type=Path, default=DEFAULT)
+    commands = parser.add_subparsers(dest="action", required=True)
+    importer = commands.add_parser("build")
+    for option in ("observations", "archive", "registration"):
+        importer.add_argument(f"--{option}", type=Path)
+    importer.add_argument("--board", type=Path, action="append", default=[])
+    commands.add_parser("coverage")
+    query = commands.add_parser("search")
+    query.add_argument("text")
+    query.add_argument("--stage")
+    query.add_argument("--available", action="append", default=[])
+    query.add_argument("--unavailable", action="append", default=[])
+    query.add_argument("--exclude", action="append", default=[])
+    query.add_argument("--limit", type=int, default=8)
+    discovery = commands.add_parser("leads")
+    discovery.add_argument("text", nargs="?", default="")
+    discovery.add_argument("--contest")
+    discovery.add_argument("--limit", type=int, default=20)
+    inspect = commands.add_parser("method")
+    inspect.add_argument("id")
+    graph = commands.add_parser("pipeline")
+    graph.add_argument("contest")
+    graph.add_argument("rank", type=int, choices=range(1, 11))
+    backlog = commands.add_parser("queue")
+    backlog.add_argument("--limit", type=int, default=20)
+    missing = commands.add_parser("gaps")
+    missing.add_argument("contest")
+    args = parser.parse_args()
+    if args.action == "build":
+        build(args.db, observations=args.observations, archive=args.archive, boards=args.board,
+              registration=args.registration)
+    with closing(connect(args.db)) as db:
+        if args.action in {"build", "coverage"}:
+            value = coverage(db)
+        elif args.action == "search":
+            value = lookup(db, args.text, stage=args.stage, available=args.available, unavailable=args.unavailable,
+                           exclude=args.exclude, limit=args.limit)
+        elif args.action == "leads":
+            value = leads(db, args.text, contest=args.contest, limit=args.limit)
+        elif args.action == "queue":
+            value = review_queue(db, args.limit)
+        elif args.action == "method":
+            value = details(db, args.id)
+        elif args.action == "pipeline":
+            value = pipeline(db, args.contest, args.rank)
+        else:
+            value = gaps(db, args.contest)
+    print(json.dumps(value, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

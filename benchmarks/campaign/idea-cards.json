@@ -6,7 +6,8 @@
     "arc-audit-references-20261210.json",
     "rsna-c31-ranked-graphs.json",
     "optiver-c37-ranked-graphs.json",
-    "airline-c40-ranked-graphs.json"
+    "airline-c40-ranked-graphs.json",
+    "vision-materials-ranked-graphs-20261210.json"
   ],
   "cards": [
     {
@@ -1203,6 +1204,182 @@
         "stacked-regressions"
       ],
       "transfer_report": "reports/oof-stack-c42.json"
+    },
+    {
+      "id": "complementary-retrieval-fixed-budget",
+      "stage": "retrieval",
+      "title": "Increase recall with complementary cheap candidate generators",
+      "mechanism": "Shortlist candidates with several fast views before expensive scoring. Evaluate the union at the same candidate budget.",
+      "keywords": "retrieval recall shortlist nearest neighbors expensive reranking image matches candidate matching поиск кандидатов",
+      "requires": [
+        "candidate-retrieval",
+        "candidate-budget"
+      ],
+      "conflicts": [
+        "complete-pair-inference-required"
+      ],
+      "experiment": "Freeze downstream scoring. Compare the union with each constituent on grouped examples at the same candidate cap; measure upstream recall and end-to-end quality.",
+      "scope": "IMC rank 1 describes the union and rank 2 describes inexpensive correspondence gating. The evidence supports a transfer hypothesis; the shortlist effect is not isolated on an independent held panel.",
+      "anchors": [
+        [
+          "image-matching-challenge-2025",
+          1,
+          "shortlist"
+        ],
+        [
+          "image-matching-challenge-2025",
+          2,
+          "screen"
+        ]
+      ],
+      "papers": [
+        "mast3r-sfm"
+      ]
+    },
+    {
+      "id": "partial-output-supervision",
+      "stage": "training",
+      "title": "Mask missing supervision in a multi-output learner",
+      "mechanism": "Use shared features when outputs have sparse overlap and retain all observed output entries for loss computation.",
+      "keywords": "missing targets partial labels multioutput sparse property masked loss таргеты маска отсутствующих целей",
+      "requires": [
+        "multiple-targets",
+        "partially-observed-targets"
+      ],
+      "conflicts": [
+        "missing-target-value-is-semantic"
+      ],
+      "experiment": "Compare separate predictors with a shared encoder at equal fit budget. Mask before subtraction; check gradients and per-output denominators.",
+      "scope": "The polymer rank 3 code provides a source anchor for the masking and head structure. Its reported overall placement does not identify the individual effect.",
+      "anchors": [
+        [
+          "neurips-open-polymer-prediction-2025",
+          3,
+          "mask"
+        ],
+        [
+          "neurips-open-polymer-prediction-2025",
+          3,
+          "fusion"
+        ]
+      ]
+    },
+    {
+      "id": "encoding-invariance-test-time-averaging",
+      "stage": "inference",
+      "title": "Average equivalent encodings of the same entity",
+      "mechanism": "Use a small predetermined set of semantics-preserving views to lower sensitivity to encoding choice.",
+      "keywords": "test time augmentation alternate invariant encoding SMILES variants consensus several views аугментация инференс",
+      "requires": [
+        "semantic-invariant-views",
+        "inference-budget"
+      ],
+      "conflicts": [
+        "orientation-defines-target"
+      ],
+      "experiment": "Compare one deterministic representation with several variants on the same groups and fixed weights. Validate bijective group alignment after skipped views.",
+      "scope": "The polymer rank 3 inference code averages by original sample. This is a pipeline observation, with independent quality and latency tests required.",
+      "anchors": [
+        [
+          "neurips-open-polymer-prediction-2025",
+          3,
+          "augmentation"
+        ]
+      ]
+    },
+    {
+      "id": "source-label-discipline",
+      "stage": "data",
+      "title": "Reconcile noisy auxiliary sources against fit-only anchors",
+      "mechanism": "Audit overlap, transform measured labels between protocols using independent fit anchors and compare screened or downweighted auxiliary data.",
+      "keywords": "external observed labels source shift noisy regression overlap duplicates calibration dataset auxiliary внешние данные сдвиг меток",
+      "requires": [
+        "allowed-auxiliary-labels",
+        "source-identifier"
+      ],
+      "conflicts": [
+        "external-data-disallowed"
+      ],
+      "experiment": "Use grouped folds and a source-held panel. Compare primary-only, raw auxiliary, and screened or reweighted auxiliary with the same learner.",
+      "scope": "The polymer winner code shows source weighting and screening; the proposed transfer learns thresholds in fit folds only and uses no held labels.",
+      "anchors": [
+        [
+          "neurips-open-polymer-prediction-2025",
+          1,
+          "extra-audit"
+        ],
+        [
+          "neurips-open-polymer-prediction-2025",
+          1,
+          "extra-labels"
+        ]
+      ]
+    },
+    {
+      "id": "confidence-adaptive-inference",
+      "stage": "inference",
+      "title": "Allocate inference compute by confidence and example difficulty",
+      "mechanism": "Add an intermediate confidence head and stop or prune work only where it is calibrated against the full prediction.",
+      "keywords": "adaptive inference early exit confidence pruning conditional compute latency lightglue image matching инференс задержка",
+      "requires": [
+        "intermediate-predictions",
+        "latency-budget"
+      ],
+      "conflicts": [
+        "fixed-runtime-required"
+      ],
+      "experiment": "Compare fixed full and fixed shallow inference with confidence-gated inference at equal mean compute on held groups. Report fifth-percentile quality by hard subgroup and p95 latency.",
+      "scope": "LightGlue reports stage-specific speed and quality effects on image matching. Other task families need a calibrated confidence signal and independent paired evaluation.",
+      "anchors": [],
+      "papers": [
+        "lightglue"
+      ]
+    },
+    {
+      "id": "purge-near-neighbors-across-folds",
+      "stage": "validation",
+      "title": "Purge close neighbors across group splits",
+      "mechanism": "Enforce a held-group split and remove fit rows near held rows under a registered, observable similarity rule.",
+      "keywords": "cross validation similarity near duplicates fingerprint group split unseen entity block purge валидация похожие группы",
+      "requires": [
+        "observable-entity-similarity",
+        "group-dependent-rows"
+      ],
+      "conflicts": [
+        "holdout-features-unavailable-for-split"
+      ],
+      "experiment": "Compare grouped folds and similarity-purged folds alongside a size-matched random purge. Report fold-wise retained counts and neighbor distances.",
+      "scope": "Open Polymer rank 8 reports this protocol with fingerprints. The transfer requires evidence that novelty is representative of deployment.",
+      "anchors": [
+        [
+          "neurips-open-polymer-prediction-2025",
+          8,
+          "groups"
+        ]
+      ]
+    },
+    {
+      "id": "prediction-chains-under-partial-supervision",
+      "stage": "model",
+      "title": "Cross-fit upstream predictions before chaining sparse outputs",
+      "mechanism": "Generate upstream predictions without the downstream row's entity group, then supply those predictions as auxiliary features.",
+      "keywords": "multioutput chained regression cascade OOF predictions partial labels targets physics таргеты",
+      "requires": [
+        "multiple-targets",
+        "fold-local-upstream-models"
+      ],
+      "conflicts": [
+        "upstream-fields-unavailable-at-inference"
+      ],
+      "experiment": "Compare independent predictors and a prediction chain on fixed grouped splits. Run a split integrity assertion and test performance after dropping the upstream predictions.",
+      "scope": "Open Polymer rank 5 reports a dependency between property models. These sources motivate a cross-fitted transfer without demonstrating its effect.",
+      "anchors": [
+        [
+          "neurips-open-polymer-prediction-2025",
+          5,
+          "chains"
+        ]
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"

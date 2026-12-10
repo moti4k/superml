@@ -1,0 +1,62 @@
+# SuperML research index
+
+Use the bundled [SQLite snapshot](research-index.sqlite3) to research a task, inspect individual methods and follow the steps of ranked solutions. The [method guides](method-guides.tsv) record the data and inference conditions, the expected benefit, an implementation outline and a matched check. [Experiment cards](idea-cards.json) add machine-readable prerequisites and conflicts. The [paper records](research-papers.json) preserve the original comparison, result location and limitations.
+
+## Search while planning a task
+
+Run commands from the repository root with Python 3.12 and SQLite FTS5.
+
+```bash
+python -m ml_system.campaign.research_index search \
+  'masked loss for output with partial labels' \
+  --available multiple-targets --available partially-observed-targets
+
+python -m ml_system.campaign.research_index method training:observed-target-masked-loss
+python -m ml_system.campaign.research_index pipeline neurips-open-polymer-prediction-2025 3
+python -m ml_system.campaign.research_index gaps image-matching-challenge-2025
+python -m ml_system.campaign.research_index coverage
+```
+
+The first query surfaces a shared encoder as a candidate when several targets and sparse labels are available. The card specifies the control, separate output models on the same fit splits and budget. The guide adds a test for NaN gradients and batches without labels. The source graph connects graph and fingerprint features to the property heads, masked loss, per-property calibration and averaging. The ranking supports the full pipeline. A matched comparison estimates the effect of masking or sharing separately. [Image Matching and Open Polymer solution diagrams](VISION-MATERIALS-SOLUTION-GRAPHS.md)
+
+Search scores reflect relevance to the brief. An `experimental_candidate` has the declared capabilities for a registered test. `needs_data` lists unconfirmed capabilities. `blocked` lists explicit conflicts. `review_source` points to a method and illustrates how to check it. Use `--stage` when focusing on a specific pipeline stage and `--exclude` to remove target-competition evidence for a solution-blind evaluation.
+
+The sealed CSV and retrieval workflows save references and the index SHA-256 in `search/research.json` when the contract supplies `research.description`. For blind evaluation, use an anonymous profile and identify the target in `research.contest` so its indexed entries can be excluded. Callable recipes still need an explicit implementation binding and the existing evaluation workflow. Improving retrieval relevance and improving held scores are separate outcomes.
+
+## Evidence and coverage
+
+| Signal | Current coverage | What it establishes |
+|---|---:|---|
+| Applicability and implementation | 176 method guides and 54 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 46 solutions in 10 contests, with 177 pipeline dependencies | Documented pipeline steps, including 95 code anchors and 108 author-reported observations |
+| Scientific research | 29 paper analyses | Comparators, reported results and limits of each claim |
+| Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
+| Ranked slots | 1,580 API placements plus 80 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
+| Frozen catalogue | 3,271 contests, 162 with a captured board in scope | Queryable coverage and known gaps |
+| Local historical archive | 23,876 annotations for 2,374 attributed top-ten slots in 428 contests | Third-party writeups and tags awaiting primary-source review |
+
+The placement cohorts can overlap. Use `gaps` to inspect coverage for each rank from 1 through 10. Kaggle paused the new fetches with HTTP 429. The client has a saved receipt for each completed request and can resume after the provider's limit clears. [Coverage receipt](research-index-coverage-20261210.json)
+
+## Build or extend the snapshot
+
+Follow the [source collection commands](README.md#reproduce-the-catalogue-and-source-index) to supply the static observations database. Use the same frozen registration for subsequent leaderboard batches. The local collector uses the authenticated Kaggle SDK and stores each response. Supply selected JSON receipts using additional `--board` options when rebuilding.
+
+```bash
+campaign=benchmarks/campaign
+python -m ml_system.campaign.rank_harvest "${campaign}/rank-scope-20261210.json" rank-cache --limit 50
+python -m ml_system.campaign.research_index --db research-index-new.sqlite3 build \
+  --observations techniques.sqlite3 \
+  --registration "${campaign}/rank-scope-20261210.json" \
+  --board "${campaign}/leaderboard-prefixes-20261210.json" \
+  --board "${campaign}/fast-audit-scoreboards-20261210.json" \
+  --board "${campaign}/rsna-c31-scoreboard.json" \
+  --board "${campaign}/final-arc-agi-2-top10-20261210.json" \
+  --board "${campaign}/final-arc-agi-3-top10.json" \
+  --board "${campaign}/final-s6e11-top10.json" \
+  --board "${campaign}/airline-c40-final-top10.json" \
+  --board "${campaign}/reports/gemma-final-references-20261210.json"
+```
+
+Build the [historical archive](../system/README.md#historical-competition-index) in a private research directory under its existing license. Add `--archive /path/to/archive/index.sqlite3` to the build for the joined local view. This enables `leads 'cross validation'` and `queue` with that snapshot. To use it in the normal sealed workflow, export `SUPERML_RESEARCH_INDEX_PATH` with its absolute path.
+
+To promote a lead, open the primary implementation or paper, verify the version and attributed placement, and add or update the guide. Record pipeline edges only when the source shows how an upstream step feeds a downstream step. Record contradictory evidence as well as improvements. Update the experiment card when the method has specific prerequisites and a matched control. The builder requires a guide for each reviewed graph node and each recognized static technique.

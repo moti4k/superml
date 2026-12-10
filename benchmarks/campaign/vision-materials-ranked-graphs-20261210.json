@@ -1,0 +1,755 @@
+[
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "ns64",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "shortlist",
+        "stage": "retrieval",
+        "method": "cross-descriptor-shortlist",
+        "label": "Union of global descriptor neighborhoods produces a candidate graph",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ns-rokuyon/kaggle-image-matching-challenge-2025/blob/07b5695b99a8ae4725d5d952f0065c2157fadd7d/REPORT.md#L46-L66"
+      },
+      {
+        "id": "match",
+        "stage": "model",
+        "method": "hybrid-local-correspondence",
+        "label": "Combine semi-dense matches with keypoints supplied to the same matcher",
+        "requires": [
+          "shortlist"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ns-rokuyon/kaggle-image-matching-challenge-2025/blob/07b5695b99a8ae4725d5d952f0065c2157fadd7d/REPORT.md#L69-L83"
+      },
+      {
+        "id": "reconstruct",
+        "stage": "postprocessing",
+        "method": "structure-from-motion",
+        "label": "Pass verified local correspondences into multi-reconstruction SfM",
+        "requires": [
+          "match"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/ns-rokuyon/kaggle-image-matching-challenge-2025/blob/07b5695b99a8ae4725d5d952f0065c2157fadd7d/REPORT.md#L30-L35"
+      },
+      {
+        "id": "parallel",
+        "stage": "inference",
+        "method": "independent-shard-execution",
+        "label": "Split independent scenes by dataset and run separate device workers",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/ns-rokuyon/kaggle-image-matching-challenge-2025/blob/07b5695b99a8ae4725d5d952f0065c2157fadd7d/kernel.py#L45-L60"
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Nazarko99",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "screen",
+        "stage": "retrieval",
+        "method": "cheap-correspondence-gating",
+        "label": "Use inexpensive downsized matching to keep plausible pairs",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution"
+      },
+      {
+        "id": "match",
+        "stage": "model",
+        "method": "hybrid-local-correspondence",
+        "label": "Use learned keypoint matching and SIFT on retained pairs",
+        "requires": [
+          "screen"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution"
+      },
+      {
+        "id": "refine",
+        "stage": "inference",
+        "method": "match-guided-crop-refinement",
+        "label": "Rematch local crops around clouds of initial correspondences",
+        "requires": [
+          "match"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution"
+      },
+      {
+        "id": "inliers",
+        "stage": "postprocessing",
+        "method": "geometric-inlier-filter",
+        "label": "Filter combined correspondences with robust geometry",
+        "requires": [
+          "match",
+          "refine"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution"
+      },
+      {
+        "id": "reconstruct",
+        "stage": "postprocessing",
+        "method": "structure-from-motion",
+        "label": "Cluster and recover camera poses using COLMAP",
+        "requires": [
+          "inliers"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution"
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "Roni Heka",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "screen",
+        "stage": "retrieval",
+        "method": "global-similarity-shortlist",
+        "label": "Use DINOv2 neighbors to shortlist likely image pairs",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583401",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "rotation",
+        "stage": "preprocessing",
+        "method": "orientation-normalization",
+        "label": "Evaluate rotation variants of candidate views",
+        "requires": [
+          "screen"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583401",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "tiles",
+        "stage": "inference",
+        "method": "multi-resolution-correspondence",
+        "label": "Combine tiled image matches with original-image matches",
+        "requires": [
+          "rotation"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583401",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "poses",
+        "stage": "postprocessing",
+        "method": "structure-from-motion",
+        "label": "Pass correspondences to pycolmap to register views",
+        "requires": [
+          "tiles"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583401",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 4,
+    "team": "xtcpete",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "rotation",
+        "stage": "preprocessing",
+        "method": "orientation-normalization",
+        "label": "Align orientations before extracting matching features",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582959",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "screen",
+        "stage": "retrieval",
+        "method": "global-similarity-shortlist",
+        "label": "Shortlist candidates with NetVLAD using bounded scene-relative counts",
+        "requires": [
+          "rotation"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582959",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "remove",
+        "stage": "ranking",
+        "method": "learned-pair-rejection",
+        "label": "Reject selected unreliable pairs with a learned classifier",
+        "requires": [
+          "screen"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582959",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author table reports 45.16 private before pair removal and 45.15 afterwards. Pair removal alone gave no measured gain in this sequence."
+      },
+      {
+        "id": "multi",
+        "stage": "inference",
+        "method": "multi-resolution-correspondence",
+        "label": "Merge RDD and LightGlue matches at two input sizes",
+        "requires": [
+          "remove"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582959",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author table reports 45.48 before and 47.88 after adding TTA on the private board. This follows earlier changes and is evidence for that pipeline."
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 6,
+    "team": "Never happen 🥇 ➡ 🥈 😢",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "rotation",
+        "stage": "preprocessing",
+        "method": "orientation-normalization",
+        "label": "Estimate each image orientation and rotate to a common reference",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/never-happen-6th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "gate",
+        "stage": "retrieval",
+        "method": "cheap-correspondence-gating",
+        "label": "Match each pair cheaply and retain a scene-size-dependent fraction",
+        "requires": [
+          "rotation"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/never-happen-6th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "crop",
+        "stage": "inference",
+        "method": "match-guided-crop-refinement",
+        "label": "Refine dense correspondence regions at higher resolutions",
+        "requires": [
+          "gate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/never-happen-6th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "tiles",
+        "stage": "inference",
+        "method": "multi-resolution-correspondence",
+        "label": "Add matches from image quadrants to widen coverage",
+        "requires": [
+          "gate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/never-happen-6th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "poses",
+        "stage": "postprocessing",
+        "method": "structure-from-motion",
+        "label": "Reconstruct from the retained and refined pair set",
+        "requires": [
+          "crop",
+          "tiles"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/never-happen-6th-place-solution",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author tuned on the public board and reports broad score ranges. Treat the cropping and tiling changes as hypotheses for a scene-held ablation."
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 7,
+    "team": "KaQlN",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "rotation",
+        "stage": "preprocessing",
+        "method": "orientation-normalization",
+        "label": "Correct pair orientation and evaluate all image pairs",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/kaqln-7th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "inliers",
+        "stage": "postprocessing",
+        "method": "geometric-inlier-filter",
+        "label": "Use geometric inlier counts to score the pair graph",
+        "requires": [
+          "rotation"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/kaqln-7th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "clusters",
+        "stage": "postprocessing",
+        "method": "verified-edge-components",
+        "label": "Threshold verified pair edges and take connected components",
+        "requires": [
+          "inliers"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/kaqln-7th-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 8,
+    "team": "yangyefd",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "screen",
+        "stage": "retrieval",
+        "method": "global-similarity-shortlist",
+        "label": "Use CLIP similarity to restrict candidate images",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/yangyefd-8th-place-solution",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author reports a public increment after replacing DINO in this pipeline and notes scene confusion on challenging stair images."
+      },
+      {
+        "id": "matching",
+        "stage": "model",
+        "method": "local-descriptor-matching",
+        "label": "Compute initial local correspondences with GIM-LightGlue",
+        "requires": [
+          "screen"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/yangyefd-8th-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "crop",
+        "stage": "inference",
+        "method": "match-guided-crop-refinement",
+        "label": "Rematch the overlap region using ALIKE-LightGlue",
+        "requires": [
+          "matching"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/yangyefd-8th-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 9,
+    "team": "ymg_aq",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "screen",
+        "stage": "retrieval",
+        "method": "global-similarity-shortlist",
+        "label": "Use DINOv2 for larger datasets and exhaustive pairs for small ones",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/ymg-aq-9th-place-solution-dinov2-optimized-filteri",
+        "evidence_kind": "author_report",
+        "reported_comparison": "One author-reported filtered setting scored 44.69 private versus 41.74 for exhaustive matching."
+      },
+      {
+        "id": "crop",
+        "stage": "inference",
+        "method": "match-guided-crop-refinement",
+        "label": "Cluster correspondence locations to find crops and increase resolution on selected pairs",
+        "requires": [
+          "screen"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/ymg-aq-9th-place-solution-dinov2-optimized-filteri",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "inliers",
+        "stage": "postprocessing",
+        "method": "geometric-inlier-filter",
+        "label": "Merge matches and use RANSAC to remove outliers",
+        "requires": [
+          "crop"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/ymg-aq-9th-place-solution-dinov2-optimized-filteri",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "poses",
+        "stage": "postprocessing",
+        "method": "structure-from-motion",
+        "label": "Use verified matches, geometry and multiple initializations for reconstruction",
+        "requires": [
+          "inliers"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/ymg-aq-9th-place-solution-dinov2-optimized-filteri",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "shards",
+        "stage": "inference",
+        "method": "independent-shard-execution",
+        "label": "Balance scenes across GPUs with a cost proxy proportional to image count squared",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/ymg-aq-9th-place-solution-dinov2-optimized-filteri",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "image-matching-challenge-2025",
+    "slug": "image-matching-challenge-2025",
+    "role": "ranked_reference",
+    "rank": 10,
+    "team": "Team Sony Matching",
+    "rank_evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "matching",
+        "stage": "model",
+        "method": "local-descriptor-matching",
+        "label": "Use ALIKED as the primary extractor and local matchers with scale and rotation robustness",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582898",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author reports excluding extra extractors after local gains failed to carry to the leaderboard."
+      },
+      {
+        "id": "inliers",
+        "stage": "postprocessing",
+        "method": "geometric-inlier-filter",
+        "label": "Filter matches and low-confidence pairs with MAGSAC++",
+        "requires": [
+          "matching"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582898",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "poses",
+        "stage": "postprocessing",
+        "method": "structure-from-motion",
+        "label": "Export filtered correspondences to pycolmap for camera estimation",
+        "requires": [
+          "inliers"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/582898",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "neurips-open-polymer-prediction-2025",
+    "slug": "neurips-open-polymer-prediction-2025",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "James Day",
+    "rank_evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "extra-audit",
+        "stage": "data",
+        "method": "canonical-similarity-dedup",
+        "label": "Canonicalize external compounds and filter exact and near overlap",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jday96314/NeurIPS-polymer-prediction/blob/a7a2bc90e6f5e6f1f3e00ab556e4f7ff555aae53/bert/dataset.py#L238-L267"
+      },
+      {
+        "id": "extra-labels",
+        "stage": "training",
+        "method": "source-aware-label-filter",
+        "label": "Mix transformed and original external labels, screen large disagreements, and retain source weights",
+        "requires": [
+          "extra-audit"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jday96314/NeurIPS-polymer-prediction/blob/a7a2bc90e6f5e6f1f3e00ab556e4f7ff555aae53/bert/dataset.py#L273-L303"
+      },
+      {
+        "id": "diversity",
+        "stage": "ensemble",
+        "method": "multi-representation-ensemble",
+        "label": "Combine branches trained on sequence, tabular and molecular encodings",
+        "requires": [
+          "extra-labels"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/jday96314/NeurIPS-polymer-prediction/blob/a7a2bc90e6f5e6f1f3e00ab556e4f7ff555aae53/README.md#L5-L20"
+      },
+      {
+        "id": "shift",
+        "stage": "postprocessing",
+        "method": "single-target-domain-calibration",
+        "label": "Adjust the ensemble prediction for one property based on the observed distribution mismatch",
+        "requires": [
+          "diversity"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/1st-place-solution",
+        "reported_comparison": "The author reports weighted MAE of 0.089 private before and 0.075 after postprocessing. The threshold selection relied in part on leaderboard feedback. Use independent labelled calibration in transfers."
+      }
+    ]
+  },
+  {
+    "case": "neurips-open-polymer-prediction-2025",
+    "slug": "neurips-open-polymer-prediction-2025",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Ezra",
+    "rank_evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-representation-ensemble",
+        "label": "Combine predictions from public notebooks",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/2nd-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "shift",
+        "stage": "postprocessing",
+        "method": "single-target-domain-calibration",
+        "label": "Adjust one property prediction after model ensembling",
+        "requires": [
+          "blend"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/2nd-place-solution",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author chose the submitted shift on public leaderboard feedback. A later analysis identified different shifts with stronger private results. These observations cannot select a transform for a new task without independent labelled calibration."
+      }
+    ]
+  },
+  {
+    "case": "neurips-open-polymer-prediction-2025",
+    "slug": "neurips-open-polymer-prediction-2025",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "Ghy HUST CS",
+    "rank_evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "graph",
+        "stage": "features",
+        "method": "periodic-graph-fingerprint",
+        "label": "Construct periodic molecular graphs and invariant fingerprints",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/fresnellll/kaggle-NeurIPS-polymer-prediction-solution/blob/f385d220d348283792c9f3dc8ed4ab0619e6f7c4/src/predict.py#L127-L139"
+      },
+      {
+        "id": "fusion",
+        "stage": "model",
+        "method": "graph-descriptor-fusion",
+        "label": "Feed pooled graph embeddings and target-specific fingerprint features to property heads",
+        "requires": [
+          "graph"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/fresnellll/kaggle-NeurIPS-polymer-prediction-solution/blob/f385d220d348283792c9f3dc8ed4ab0619e6f7c4/src/train.py#L75-L103"
+      },
+      {
+        "id": "mask",
+        "stage": "training",
+        "method": "observed-target-masked-loss",
+        "label": "Score only observed properties using target-specific weights",
+        "requires": [
+          "fusion"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/fresnellll/kaggle-NeurIPS-polymer-prediction-solution/blob/f385d220d348283792c9f3dc8ed4ab0619e6f7c4/src/train.py#L57-L68"
+      },
+      {
+        "id": "calibration",
+        "stage": "postprocessing",
+        "method": "targetwise-fold-calibration",
+        "label": "Apply each fold's stored property-specific prediction map before the fold mean",
+        "requires": [
+          "mask"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/fresnellll/kaggle-NeurIPS-polymer-prediction-solution/blob/f385d220d348283792c9f3dc8ed4ab0619e6f7c4/src/predict.py#L144-L171"
+      },
+      {
+        "id": "augmentation",
+        "stage": "inference",
+        "method": "invariant-view-averaging",
+        "label": "Group alternate encodings and average predictions by original example",
+        "requires": [
+          "calibration"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/fresnellll/kaggle-NeurIPS-polymer-prediction-solution/blob/f385d220d348283792c9f3dc8ed4ab0619e6f7c4/src/predict.py#L173-L180"
+      }
+    ]
+  },
+  {
+    "case": "neurips-open-polymer-prediction-2025",
+    "slug": "neurips-open-polymer-prediction-2025",
+    "role": "ranked_reference",
+    "rank": 4,
+    "team": "Felipe Ferreira",
+    "rank_evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "repr",
+        "stage": "features",
+        "method": "structure-and-geometry-descriptors",
+        "label": "Combine repeat-unit topology, ring features and conformer descriptors",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/4th-place-solution-lightgbm-with-smiles-derived-fe",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "model",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit separate boosted trees on tabular structure descriptors",
+        "requires": [
+          "repr"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/4th-place-solution-lightgbm-with-smiles-derived-fe",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "per-target-quantile-loss",
+        "label": "Set an asymmetric quantile objective on selected targets",
+        "requires": [
+          "model"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/4th-place-solution-lightgbm-with-smiles-derived-fe",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "neurips-open-polymer-prediction-2025",
+    "slug": "neurips-open-polymer-prediction-2025",
+    "role": "ranked_reference",
+    "rank": 5,
+    "team": "Suleyman Bilgin",
+    "rank_evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "groups",
+        "stage": "validation",
+        "method": "grouped-cv",
+        "label": "Use grouped cross-validation and OOF investigation",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/a-hybrid-physicsmachine-learning-framework-for-pol",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "chains",
+        "stage": "model",
+        "method": "cross-fitted-prediction-chain",
+        "label": "Feed predictions from better-observed properties into downstream property models",
+        "requires": [
+          "groups"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/a-hybrid-physicsmachine-learning-framework-for-pol",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "mechanistic-model-blend",
+        "label": "Combine an analytical estimate with the corresponding ML prediction",
+        "requires": [
+          "chains"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/a-hybrid-physicsmachine-learning-framework-for-pol",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The position is verified. Individual OOF effects and exact OOF construction of upstream features are not given in this report."
+      }
+    ]
+  },
+  {
+    "case": "neurips-open-polymer-prediction-2025",
+    "slug": "neurips-open-polymer-prediction-2025",
+    "role": "ranked_reference",
+    "rank": 8,
+    "team": "Dmitry Uarov",
+    "rank_evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/leaderboard",
+    "nodes": [
+      {
+        "id": "source",
+        "stage": "data",
+        "method": "overlap-based-label-harmonization",
+        "label": "Compare measurements on entities shared between external and primary sources",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/8th-place-solution-no-tg-post-processing",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "groups",
+        "stage": "validation",
+        "method": "similarity-purged-group-cv",
+        "label": "Split similarity clusters and purge highly similar fitting examples within each evaluation fold",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/8th-place-solution-no-tg-post-processing",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "repr",
+        "stage": "features",
+        "method": "structure-and-geometry-descriptors",
+        "label": "Use Mordred descriptors and select fingerprints separately by property",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/8th-place-solution-no-tg-post-processing",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "model",
+        "stage": "model",
+        "method": "tabular-neural-ensemble",
+        "label": "Train a property-specific TabM learner on the harmonized features and labels",
+        "requires": [
+          "source",
+          "groups",
+          "repr"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/writeups/8th-place-solution-no-tg-post-processing",
+        "evidence_kind": "author_report",
+        "reported_comparison": "The author excluded tree components due to high fold variability and small incremental ensemble signal. Matched numbers are unavailable."
+      }
+    ]
+  }
+]

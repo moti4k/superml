@@ -12,6 +12,8 @@ description: Research ML techniques and compare approaches using primary sources
 
 ## Use and extend the evidence catalog
 
-When SuperML's research modules are available, use `python -m ml_system.campaign.ideas --profile profile.json --source paper` for reviewed analyses. Combine these with the ranked-solution and code indexes. A paper and a competition writeup may point to the same experiment. Preserve the paper version, exact comparator, result locator and scope.
+When the research modules are available, search the bundled evidence index with `python -m ml_system.campaign.research_index search 'task and mechanism' --available capability`. Supply missing capabilities with `--unavailable`. Use `method ID` to inspect fit conditions, implementation, the control and source locations. Use `pipeline CONTEST RANK` for dependencies between stages. Exclude the evaluated competition with `--exclude CONTEST` when the experiment requires source blindness.
+
+Use `python -m ml_system.campaign.ideas --profile profile.json --source paper` for reviewed paper analyses. A paper and a competition writeup may point to the same experiment. Preserve the paper version, exact comparator, result locator and scope. Archive tags and static call hits are leads. Review the primary material and register a matched local test before turning them into a recipe.
 
 If coverage is sparse, search by task family, learning mechanism and deployment constraint. `python -m ml_system.campaign.literature 'public research keywords'` returns bibliographic metadata from Crossref. Read the original reports before recording findings. Record conflicting results and budget differences, and register separate local controls for the useful claims. For a solution-blind benchmark, avoid adding papers that contain a solution to the exact evaluation task.

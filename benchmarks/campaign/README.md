@@ -12,7 +12,7 @@ The [deadline-cohort status](cohort-status-20261210.json) keeps all ten cases, t
 
 ## Idea lookup by problem and data
 
-The [idea lookup](IDEA-LOOKUP.md) ranks experiments and surfaces missing or incompatible input requirements. For the evidence by stage and architecture, see the [M5 source audit](M5-NOTEBOOK-AUDIT.md) and [coverage snapshot](coverage-idea-catalog-20261210.json).
+The [research index](RESEARCH-INDEX.md) combines implementation guides, pipeline dependencies, papers and competition evidence. The [idea lookup](IDEA-LOOKUP.md) ranks experiments and surfaces missing or incompatible input requirements. For the evidence by stage and architecture, see the [M5 source audit](M5-NOTEBOOK-AUDIT.md) and [coverage snapshot](coverage-idea-catalog-20261210.json).
 
 ## Reproduce the catalogue and source index
 

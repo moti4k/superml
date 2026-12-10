@@ -1,0 +1,101 @@
+{
+  "portable": {
+    "sha256": "ac2ddb9b7aa7676177b29937495db71699ca47aa5a4fa16a8eae4295f44f2377",
+    "manifest": {
+      "archive": null,
+      "builder_sha256": "fa3067524b573b892c8793afc411584ef9060d0e2e8b64fdd9761fa6ccbb8c4c",
+      "catalog_sha256": "4100df000864fb1ee875a0e106ad850e2556aa49ef9f0f110f3afb5afbac98f7",
+      "guides_sha256": "1a45f90b1ed630bcccf901b30697f620ee396a88dfdbfc10727efa49f7976d5c",
+      "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
+      "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
+      "static_coverage": {
+        "contests": 1408,
+        "files": 1806
+      },
+      "version": 1
+    },
+    "method_guides": 176,
+    "curated_experiments": 54,
+    "evidence_by_kind": {
+      "independent_experiment": 7,
+      "paper_analysis": 29,
+      "primary_research": 8,
+      "ranked_author_report": 108,
+      "ranked_code": 95,
+      "static_code_call": 3388,
+      "static_code_heuristic": 3067
+    },
+    "pipeline_transitions": 177,
+    "hypothesis_links": 52,
+    "reviewed_ranked_solutions": 46,
+    "reviewed_ranked_contests": 10,
+    "registered_with_board": 162,
+    "registered_with_reviewed_graph": 8,
+    "unavailable_provider_boards": 3,
+    "official_reference_slots": 80,
+    "default_provider_slots": 1580,
+    "registered_competitions": 3271,
+    "archive_top10_slots": 0,
+    "archive_top10_contests": 0,
+    "archive_annotation_rows": 0,
+    "archive_distinct_labels": 0,
+    "archive_labels_with_guide": 0
+  },
+  "with_local_archive": {
+    "sha256": "d646df5c71a06cc130fd88c5ecf067c7d90b956fac494fb37d1dfa088e1671e6",
+    "manifest": {
+      "archive": {
+        "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
+        "revision": "5eed0d0ccb330a4b887c0e0f773f5938265c1458",
+        "url": "https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies",
+        "years": [
+          2016,
+          2026
+        ]
+      },
+      "builder_sha256": "fa3067524b573b892c8793afc411584ef9060d0e2e8b64fdd9761fa6ccbb8c4c",
+      "catalog_sha256": "4100df000864fb1ee875a0e106ad850e2556aa49ef9f0f110f3afb5afbac98f7",
+      "guides_sha256": "1a45f90b1ed630bcccf901b30697f620ee396a88dfdbfc10727efa49f7976d5c",
+      "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
+      "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
+      "static_coverage": {
+        "contests": 1408,
+        "files": 1806
+      },
+      "version": 1
+    },
+    "method_guides": 176,
+    "curated_experiments": 54,
+    "evidence_by_kind": {
+      "independent_experiment": 7,
+      "paper_analysis": 29,
+      "primary_research": 8,
+      "ranked_author_report": 108,
+      "ranked_code": 95,
+      "static_code_call": 3388,
+      "static_code_heuristic": 3067
+    },
+    "pipeline_transitions": 177,
+    "hypothesis_links": 52,
+    "reviewed_ranked_solutions": 46,
+    "reviewed_ranked_contests": 10,
+    "registered_with_board": 162,
+    "registered_with_reviewed_graph": 8,
+    "unavailable_provider_boards": 3,
+    "official_reference_slots": 80,
+    "default_provider_slots": 1580,
+    "registered_competitions": 3271,
+    "archive_top10_slots": 2374,
+    "archive_top10_contests": 428,
+    "archive_annotation_rows": 23876,
+    "archive_distinct_labels": 6356,
+    "archive_labels_with_guide": 25
+  },
+  "provider_collection": {
+    "attempted": 161,
+    "returned_prefixes": 158,
+    "no_board_response": 3,
+    "pause": "HTTP 429",
+    "resume_at": "happy-whale-and-dolphin"
+  }
+}

@@ -395,6 +395,34 @@
       "comparison": "Use cross-validated predictions to fit non-negative least-squares weights and compare stacking to model-selection controls.",
       "reported_finding": "The paper reports prediction gains in its regression and tree-size comparisons.",
       "limitations": "C42 uses binary logistic regression on logits and unrestricted coefficients. Its AUC and chronological transfer are separate empirical questions."
+    },
+    {
+      "id": "mast3r-sfm",
+      "title": "MASt3R-SfM: a Fully-Integrated Solution for Unconstrained Structure-from-Motion",
+      "authors": "Duisterhof et al.",
+      "year": 2024,
+      "venue": "arXiv",
+      "version": "Version 1",
+      "url": "https://arxiv.org/html/2409.19152v1",
+      "locator": "Section 5.3, Tables 4 and 5",
+      "comparison": "The authors compare complete, local-window, random and retrieval-built image pair graphs on the same scenes. Another comparison separates keyframe links from nearest-neighbor links.",
+      "reported_finding": "On the 200-view Tanks and Temples setting, retrieval used 2758 rather than 39800 pairs and averaged 14.3 minutes rather than 2.2 hours. RTA at five degrees was 70.9 versus 75.9. At a comparable component budget, the combined keyframe and nearest-neighbor graph improved over nearest neighbors alone.",
+      "limitations": "These are scene and hardware-dependent tradeoffs. The study does not isolate a union of different descriptor models. Test isolated views and low overlap before shrinking the graph.",
+      "doi": "10.48550/arXiv.2409.19152"
+    },
+    {
+      "id": "lightglue",
+      "title": "LightGlue: Local Feature Matching at Light Speed",
+      "authors": "Lindenberger, Sarlin, Pollefeys",
+      "year": 2023,
+      "venue": "ICCV",
+      "version": "arXiv Version 1",
+      "url": "https://arxiv.org/html/2306.13643v1",
+      "locator": "Section 5.4, Tables 4 and 5; appendix Table 11",
+      "comparison": "Compare confidence-adaptive depth and width with fixed inference layers on MegaDepth and ablate matchability on synthetic homographies.",
+      "reported_finding": "Adaptive depth and width gave 1.45x mean speedup in the reported overlap experiment. The benefit ranged from 1.86x on easy pairs to 1.16x on hard ones. Precision fell in the no-matchability ablation.",
+      "limitations": "Speed depends on hardware, keypoint count and overlap. Profile tail latency and check low-overlap pose quality rather than transferring thresholds.",
+      "doi": "10.48550/arXiv.2306.13643"
     }
   ]
 }

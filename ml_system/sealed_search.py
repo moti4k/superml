@@ -23,7 +23,7 @@ def implementation_sha256():
     root = Path(__file__).parent
     dependencies = (
         "sealed.py", "sealed_search.py", "fit_budget.py", "runner.py",
-        "recipes.py", "task.py", "planner.py", "stacking.py", "evidence.json", "campaign/ideas.py",
+        "recipes.py", "task.py", "planner.py", "stacking.py", "evidence.json", "campaign/ideas.py", "campaign/research_index.py",
     )
     return digest({name: sha(root / name) for name in dependencies})
 
