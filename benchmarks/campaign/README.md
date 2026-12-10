@@ -54,6 +54,8 @@ python -m ml_system.campaign.techniques inputs expanded.sqlite3 owner/notebook
 
 Kaggle harvesting uses the locally authenticated official Python SDK. The experiment ran with `kaggle==2.2.5`. The [DrivenData registration](source-repositories-drivendata-20261210.json) pins archive submodules to their recorded commits. Rows from the [Codabench public API](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/) carry public metadata and participant counts. They enter discovery without an inferred final rank, task score or claim that code was reviewed.
 
+The latest verified build indexes 1,353 files from 959 competitions and records 5,094 code observations. It has 151 ranked entries. The Kaggle harvest has visited 1,878 of 3,271 registered competitions, and 909 yielded an eligible notebook. [Coverage receipt](coverage-c26-20261210.json)
+
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
 ```bash
@@ -234,3 +236,28 @@ python -m ml_system.campaign.agent_trace_audit benchmarks/campaign/tasks/gemma-t
 ```
 
 The cache can start empty and fetch the pinned files. With a populated cache the replay can run offline. [C24 results](RESULTS.md#c24--independent-audit-of-the-gemma-paper-track-evidence)
+
+## Reproduce perception and camera transfer
+
+C25 generates synthetic camera sessions, fits with training and development data, writes held predictions and grades those predictions in a separate phase. Fit needs the training and development inputs and labels. Prediction needs the held inputs and the frozen model. Give the grader access to the held labels only after hashing the outputs. [Registered panels and thresholds](tasks/robotics-occupancy-c25.json)
+
+```bash
+synthetic=benchmarks/campaign/tasks/robotics-occupancy-c25.json
+python -m ml_system.campaign.clip_occupancy prepare "$synthetic" runs/occupancy
+python -m ml_system.campaign.clip_occupancy fit "$synthetic" runs/occupancy
+python -m ml_system.campaign.clip_occupancy predict "$synthetic" runs/occupancy
+python -m ml_system.campaign.clip_occupancy grade "$synthetic" runs/occupancy
+```
+
+C26 uses the committed frozen model. Download the three archive files named in the protocol, preserving their filenames. Preparation verifies their digests and separates features and targets. Prediction reads prepared frames only. Both branches use the same unlabeled camera prefix to build their references. [Frozen archive manifest](tasks/cdnet-occupancy-transfer-c26.json)
+
+```bash
+python -m pip install Pillow==12.2.0
+external=benchmarks/campaign/tasks/cdnet-occupancy-transfer-c26.json
+model=benchmarks/campaign/reports/robotics-occupancy-c25-model.json
+python -m ml_system.campaign.cdnet_transfer prepare "$external" "$synthetic" "$model" runs/cdnet --archives /path/to/archives
+python -m ml_system.campaign.cdnet_transfer predict "$external" "$synthetic" "$model" runs/cdnet
+python -m ml_system.campaign.cdnet_transfer grade "$external" "$synthetic" "$model" runs/cdnet
+```
+
+The verification runs denied network and hidden-label access during prediction and probed both denials. See the receipts for the exact hashes, per-session or per-camera outcomes, and the scoring scope. [C25–C26 results](RESULTS.md#c25-and-c26--from-rendered-occupancy-to-real-video-motion)

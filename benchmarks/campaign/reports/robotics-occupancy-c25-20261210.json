@@ -1,0 +1,2628 @@
+{
+  "experiment": "C25",
+  "case": "build-with-ai-smart-automation-robotics-and-vision",
+  "evaluation_scope": "synthetic_clip_component",
+  "scope": "A software-only component test of occupied, clear or abstain decisions on rendered clips. No hardware commands, VLM or organizer scoring.",
+  "protocol_sha256": "7974888189950abbe59ba70c4cd09a55bf463c12ed5f887cffafd0469a7476a0",
+  "evaluator_sha256": "efce911e2895e79089149ad54981aff65f4a4a3e5cf949a946cfe859839cb1bb",
+  "registration": {
+    "protocol_sha256": "7974888189950abbe59ba70c4cd09a55bf463c12ed5f887cffafd0469a7476a0",
+    "panels": {
+      "train": {
+        "observations_sha256": "68e00dd091d57eef11c2c532a3621bc34a1b48f3750c43697681976db90cc7ec",
+        "targets_sha256": "3a50afdf13490e0272aa5d249daf5f66fc8ef75f0e22c090f1788dd61d3a8cfa",
+        "clips": 420,
+        "sessions": 10
+      },
+      "development": {
+        "observations_sha256": "154d0a8d1c8ca49f98b95faad118f601e3b7e9e9fcd7d0a3a3507d9db93e54c9",
+        "targets_sha256": "bdedd852cd4db7bf25b2ccd754b16bb02d3b25acec8e52e0be210fced7db3071",
+        "clips": 336,
+        "sessions": 8
+      },
+      "held": {
+        "observations_sha256": "8dbcdc17e8b183354d77fb4aa43a65bdc0b5820a5eab05ab768c3d865404025a",
+        "targets_sha256": "cb59b70781a5b61ad5616bf59a0a7318e2302644338b043efb8afd26656d39c1",
+        "clips": 504,
+        "sessions": 12
+      },
+      "stress": {
+        "observations_sha256": "a2c97365527cf8a7c7b1a688d1ef25754086c7f2dda4c62bd48ca6fbbbadc130",
+        "targets_sha256": "fd8edbc00162f9bc26a8ea2490998483de6f9f5e5af667b67f56af24f96ac0d8",
+        "clips": 504,
+        "sessions": 12
+      }
+    },
+    "generator_sha256": "cfa8ef735cceedb95140f2c574391fcb3706b0fda96c52416e758aa3c0bb82ad",
+    "constructor_sha256": "efce911e2895e79089149ad54981aff65f4a4a3e5cf949a946cfe859839cb1bb"
+  },
+  "prediction_receipt": {
+    "model_sha256": "afd460983e0a172dfe85830e99e4bfee0f1349ee31690adf40cd35334ed6255a",
+    "files": {
+      "held": "0827d6e614558c5bc691bec30f826b694035c48ca6bd5ae6bab84c656bb86544",
+      "stress": "3e2a74f1e8ca7aaf4ac0462f108cecc2c758a5b4f73a42e4997bc40be729d23d"
+    }
+  },
+  "model_selection": {
+    "selected": "normalized_shape",
+    "thresholds": {
+      "baseline": 0.06,
+      "normalized": 0.015,
+      "persistence": 0.04,
+      "shape": 0.6,
+      "normalized_persistence": 0.015,
+      "normalized_shape": 0.15
+    },
+    "dependencies": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.7.2"
+    },
+    "development_metrics": {
+      "baseline": {
+        "clips": 336,
+        "scorable": 328,
+        "indeterminate": 8,
+        "macro_f1": 0.676237897648686,
+        "coverage": 0.8571428571428571,
+        "false_clear": 4,
+        "false_occupied": 71,
+        "occupied_abstained": 20,
+        "empty_abstained": 20,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            73,
+            71,
+            20
+          ],
+          [
+            4,
+            140,
+            20
+          ]
+        ]
+      },
+      "normalized": {
+        "clips": 336,
+        "scorable": 328,
+        "indeterminate": 8,
+        "macro_f1": 0.8926659274512909,
+        "coverage": 0.8571428571428571,
+        "false_clear": 0,
+        "false_occupied": 13,
+        "occupied_abstained": 20,
+        "empty_abstained": 20,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            131,
+            13,
+            20
+          ],
+          [
+            0,
+            144,
+            20
+          ]
+        ]
+      },
+      "persistence": {
+        "clips": 336,
+        "scorable": 328,
+        "indeterminate": 8,
+        "macro_f1": 0.6713352007469655,
+        "coverage": 0.8571428571428571,
+        "false_clear": 3,
+        "false_occupied": 73,
+        "occupied_abstained": 20,
+        "empty_abstained": 20,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            71,
+            73,
+            20
+          ],
+          [
+            3,
+            141,
+            20
+          ]
+        ]
+      },
+      "shape": {
+        "clips": 336,
+        "scorable": 328,
+        "indeterminate": 8,
+        "macro_f1": 0.44932844932844934,
+        "coverage": 0.8571428571428571,
+        "false_clear": 100,
+        "false_occupied": 44,
+        "occupied_abstained": 20,
+        "empty_abstained": 20,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            100,
+            44,
+            20
+          ],
+          [
+            100,
+            44,
+            20
+          ]
+        ]
+      },
+      "normalized_persistence": {
+        "clips": 336,
+        "scorable": 328,
+        "indeterminate": 8,
+        "macro_f1": 0.8797674688498992,
+        "coverage": 0.8571428571428571,
+        "false_clear": 4,
+        "false_occupied": 13,
+        "occupied_abstained": 20,
+        "empty_abstained": 20,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            131,
+            13,
+            20
+          ],
+          [
+            4,
+            140,
+            20
+          ]
+        ]
+      },
+      "normalized_shape": {
+        "clips": 336,
+        "scorable": 328,
+        "indeterminate": 8,
+        "macro_f1": 0.935064935064935,
+        "coverage": 0.8571428571428571,
+        "false_clear": 0,
+        "false_occupied": 0,
+        "occupied_abstained": 20,
+        "empty_abstained": 20,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            144,
+            0,
+            20
+          ],
+          [
+            0,
+            144,
+            20
+          ]
+        ]
+      }
+    },
+    "development_comparisons": {
+      "normalized": {
+        "sessions": 8,
+        "delta": 0.2164280298026049,
+        "paired_95_interval": [
+          0.18307223131508807,
+          0.25901696647038264
+        ]
+      },
+      "persistence": {
+        "sessions": 8,
+        "delta": -0.004902696901720516,
+        "paired_95_interval": [
+          -0.026029695721427326,
+          0.014710008291523025
+        ]
+      },
+      "shape": {
+        "sessions": 8,
+        "delta": -0.22690944832023668,
+        "paired_95_interval": [
+          -0.2879041695241754,
+          -0.16695890788638862
+        ]
+      },
+      "normalized_persistence": {
+        "sessions": 8,
+        "delta": 0.20352957120121318,
+        "paired_95_interval": [
+          0.1657807879704366,
+          0.2501352546981708
+        ]
+      },
+      "normalized_shape": {
+        "sessions": 8,
+        "delta": 0.258827037416249,
+        "paired_95_interval": [
+          0.21727477105849347,
+          0.30258108027452413
+        ]
+      }
+    },
+    "development_predictions_sha256": "2f8884a3f877c0c908dc9a687e8f1dea22fdc66342694c81078634567fd78858"
+  },
+  "shape_training_fits": 2,
+  "evaluation": {
+    "held": {
+      "all": {
+        "baseline": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.6442386543192591,
+          "coverage": 0.8571428571428571,
+          "false_clear": 4,
+          "false_occupied": 120,
+          "occupied_abstained": 30,
+          "empty_abstained": 30,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              96,
+              120,
+              30
+            ],
+            [
+              4,
+              212,
+              30
+            ]
+          ]
+        },
+        "normalized": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.895945945945946,
+          "coverage": 0.8571428571428571,
+          "false_clear": 0,
+          "false_occupied": 18,
+          "occupied_abstained": 30,
+          "empty_abstained": 30,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              198,
+              18,
+              30
+            ],
+            [
+              0,
+              216,
+              30
+            ]
+          ]
+        },
+        "persistence": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.6351463509101976,
+          "coverage": 0.8571428571428571,
+          "false_clear": 3,
+          "false_occupied": 124,
+          "occupied_abstained": 30,
+          "empty_abstained": 30,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              92,
+              124,
+              30
+            ],
+            [
+              3,
+              213,
+              30
+            ]
+          ]
+        },
+        "shape": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.44827320530847314,
+          "coverage": 0.8571428571428571,
+          "false_clear": 147,
+          "false_occupied": 71,
+          "occupied_abstained": 30,
+          "empty_abstained": 30,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              145,
+              71,
+              30
+            ],
+            [
+              147,
+              69,
+              30
+            ]
+          ]
+        },
+        "normalized_persistence": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.8808848553601816,
+          "coverage": 0.8571428571428571,
+          "false_clear": 7,
+          "false_occupied": 18,
+          "occupied_abstained": 30,
+          "empty_abstained": 30,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              198,
+              18,
+              30
+            ],
+            [
+              7,
+              209,
+              30
+            ]
+          ]
+        },
+        "normalized_shape": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.935064935064935,
+          "coverage": 0.8571428571428571,
+          "false_clear": 0,
+          "false_occupied": 0,
+          "occupied_abstained": 30,
+          "empty_abstained": 30,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              216,
+              0,
+              30
+            ],
+            [
+              0,
+              216,
+              30
+            ]
+          ]
+        }
+      },
+      "by_condition": {
+        "normal": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 13,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                23,
+                13,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.7822141560798548,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 15,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                21,
+                15,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3142857142857143,
+            "coverage": 1.0,
+            "false_clear": 36,
+            "false_occupied": 3,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                33,
+                3,
+                0
+              ],
+              [
+                36,
+                0,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "lighting": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.36347562515786813,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 35,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                1,
+                35,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.36347562515786813,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 35,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                1,
+                35,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.43434343434343436,
+            "coverage": 1.0,
+            "false_clear": 4,
+            "false_occupied": 31,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                5,
+                31,
+                0
+              ],
+              [
+                4,
+                32,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "transient": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.7205311542390194,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 18,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                18,
+                18,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8285714285714285,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 12,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                24,
+                12,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.7163591125855276,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 19,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                17,
+                19,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3494505494505495,
+            "coverage": 1.0,
+            "false_clear": 35,
+            "false_occupied": 2,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                34,
+                2,
+                0
+              ],
+              [
+                35,
+                1,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8285714285714285,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 12,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                24,
+                12,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "short": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8151293699387715,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 12,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                24,
+                12,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8133599202392822,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 13,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                23,
+                13,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.35650446871896724,
+            "coverage": 1.0,
+            "false_clear": 35,
+            "false_occupied": 1,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                35,
+                1,
+                0
+              ],
+              [
+                35,
+                1,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "frame_loss": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8881118881118881,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 7,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                29,
+                7,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8606811145510835,
+            "coverage": 1.0,
+            "false_clear": 3,
+            "false_occupied": 7,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                29,
+                7,
+                0
+              ],
+              [
+                3,
+                33,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3494505494505495,
+            "coverage": 1.0,
+            "false_clear": 35,
+            "false_occupied": 2,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                34,
+                2,
+                0
+              ],
+              [
+                35,
+                1,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.9442724458204335,
+            "coverage": 1.0,
+            "false_clear": 4,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                4,
+                32,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "mixed": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.36347562515786813,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 35,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                1,
+                35,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.916083916083916,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 6,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                30,
+                6,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.36347562515786813,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 35,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                1,
+                35,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.42857142857142855,
+            "coverage": 1.0,
+            "false_clear": 2,
+            "false_occupied": 32,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                4,
+                32,
+                0
+              ],
+              [
+                2,
+                34,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8747826086956522,
+            "coverage": 1.0,
+            "false_clear": 3,
+            "false_occupied": 6,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                30,
+                6,
+                0
+              ],
+              [
+                3,
+                33,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "invalid": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 30,
+            "empty_abstained": 30,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                0,
+                30
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 30,
+            "empty_abstained": 30,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                0,
+                30
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 30,
+            "empty_abstained": 30,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                0,
+                30
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 30,
+            "empty_abstained": 30,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                0,
+                30
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 30,
+            "empty_abstained": 30,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                0,
+                30
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 30,
+            "empty_abstained": 30,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                30
+              ],
+              [
+                0,
+                0,
+                30
+              ]
+            ]
+          }
+        }
+      },
+      "selected_vs_baseline": {
+        "sessions": 12,
+        "delta": 0.29082628074567596,
+        "paired_95_interval": [
+          0.24348875852026672,
+          0.34357588647536697
+        ]
+      },
+      "protected_slices_pass": true,
+      "matched_contrasts": {
+        "normalized": {
+          "sessions": 12,
+          "delta": 0.2517072916266869,
+          "paired_95_interval": [
+            0.19939906280128525,
+            0.3073731582875369
+          ]
+        },
+        "persistence": {
+          "sessions": 12,
+          "delta": -0.00909230340906153,
+          "paired_95_interval": [
+            -0.02054477938735229,
+            0.0024350071665821373
+          ]
+        },
+        "shape": {
+          "sessions": 12,
+          "delta": -0.19596544901078594,
+          "paired_95_interval": [
+            -0.24694461349171967,
+            -0.13872299510860395
+          ]
+        },
+        "normalized_persistence": {
+          "sessions": 12,
+          "delta": -0.015061090585764436,
+          "paired_95_interval": [
+            -0.021591921339316977,
+            -0.008563864943456786
+          ]
+        },
+        "normalized_shape": {
+          "sessions": 12,
+          "delta": 0.039118989118989034,
+          "paired_95_interval": [
+            0.023988046021004905,
+            0.052440016047715435
+          ]
+        }
+      }
+    },
+    "stress": {
+      "all": {
+        "baseline": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.6122772518711606,
+          "coverage": 0.8571428571428571,
+          "false_clear": 5,
+          "false_occupied": 131,
+          "occupied_abstained": 33,
+          "empty_abstained": 27,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              85,
+              131,
+              27
+            ],
+            [
+              5,
+              211,
+              33
+            ]
+          ]
+        },
+        "normalized": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.8896499238964992,
+          "coverage": 0.8571428571428571,
+          "false_clear": 0,
+          "false_occupied": 21,
+          "occupied_abstained": 33,
+          "empty_abstained": 27,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              195,
+              21,
+              27
+            ],
+            [
+              0,
+              216,
+              33
+            ]
+          ]
+        },
+        "persistence": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.6110655149065392,
+          "coverage": 0.8571428571428571,
+          "false_clear": 1,
+          "false_occupied": 134,
+          "occupied_abstained": 33,
+          "empty_abstained": 27,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              82,
+              134,
+              27
+            ],
+            [
+              1,
+              215,
+              33
+            ]
+          ]
+        },
+        "shape": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.45179914070891514,
+          "coverage": 0.8571428571428571,
+          "false_clear": 145,
+          "false_occupied": 72,
+          "occupied_abstained": 33,
+          "empty_abstained": 27,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              144,
+              72,
+              27
+            ],
+            [
+              145,
+              71,
+              33
+            ]
+          ]
+        },
+        "normalized_persistence": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.8767003771319211,
+          "coverage": 0.8571428571428571,
+          "false_clear": 7,
+          "false_occupied": 20,
+          "occupied_abstained": 33,
+          "empty_abstained": 27,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              196,
+              20,
+              27
+            ],
+            [
+              7,
+              209,
+              33
+            ]
+          ]
+        },
+        "normalized_shape": {
+          "clips": 504,
+          "scorable": 492,
+          "indeterminate": 12,
+          "macro_f1": 0.9329516277152013,
+          "coverage": 0.8571428571428571,
+          "false_clear": 0,
+          "false_occupied": 1,
+          "occupied_abstained": 33,
+          "empty_abstained": 27,
+          "confusion true_empty_and_occupied by clear_occupied_abstain": [
+            [
+              215,
+              1,
+              27
+            ],
+            [
+              0,
+              216,
+              33
+            ]
+          ]
+        }
+      },
+      "by_condition": {
+        "normal": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8300550747442959,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 11,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                25,
+                11,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8285714285714285,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 12,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                24,
+                12,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 36,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "lighting": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 36,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                36,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 36,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                36,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.32710280373831774,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 36,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                36,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "transient": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.6442534908700323,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 23,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                13,
+                23,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.7979149959903769,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 14,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                22,
+                14,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.6442534908700323,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 23,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                13,
+                23,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.32710280373831774,
+            "coverage": 1.0,
+            "false_clear": 36,
+            "false_occupied": 1,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                35,
+                1,
+                0
+              ],
+              [
+                36,
+                0,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8133599202392822,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 13,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                23,
+                13,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.9861084314103801,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 1,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                35,
+                1,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "short": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.7734067663257278,
+            "coverage": 1.0,
+            "false_clear": 3,
+            "false_occupied": 13,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                23,
+                13,
+                0
+              ],
+              [
+                3,
+                33,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.7822141560798548,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 15,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                21,
+                15,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 36,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "frame_loss": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8151293699387715,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 12,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                24,
+                12,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8151293699387715,
+            "coverage": 1.0,
+            "false_clear": 1,
+            "false_occupied": 12,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                24,
+                12,
+                0
+              ],
+              [
+                1,
+                35,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 36,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                36,
+                0,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.9442724458204335,
+            "coverage": 1.0,
+            "false_clear": 4,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                4,
+                32,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "mixed": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 36,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                36,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.9018500486854917,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 7,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                29,
+                7,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.3333333333333333,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 36,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                36,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.36347562515786813,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 35,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                1,
+                35,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 0.8606811145510835,
+            "coverage": 1.0,
+            "false_clear": 3,
+            "false_occupied": 7,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                29,
+                7,
+                0
+              ],
+              [
+                3,
+                33,
+                0
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 72,
+            "indeterminate": 0,
+            "macro_f1": 1.0,
+            "coverage": 1.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 0,
+            "empty_abstained": 0,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                36,
+                0,
+                0
+              ],
+              [
+                0,
+                36,
+                0
+              ]
+            ]
+          }
+        },
+        "invalid": {
+          "baseline": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 33,
+            "empty_abstained": 27,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                33
+              ]
+            ]
+          },
+          "normalized": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 33,
+            "empty_abstained": 27,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                33
+              ]
+            ]
+          },
+          "persistence": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 33,
+            "empty_abstained": 27,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                33
+              ]
+            ]
+          },
+          "shape": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 33,
+            "empty_abstained": 27,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                33
+              ]
+            ]
+          },
+          "normalized_persistence": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 33,
+            "empty_abstained": 27,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                33
+              ]
+            ]
+          },
+          "normalized_shape": {
+            "clips": 72,
+            "scorable": 60,
+            "indeterminate": 12,
+            "macro_f1": 0.0,
+            "coverage": 0.0,
+            "false_clear": 0,
+            "false_occupied": 0,
+            "occupied_abstained": 33,
+            "empty_abstained": 27,
+            "confusion true_empty_and_occupied by clear_occupied_abstain": [
+              [
+                0,
+                0,
+                27
+              ],
+              [
+                0,
+                0,
+                33
+              ]
+            ]
+          }
+        }
+      },
+      "selected_vs_baseline": {
+        "sessions": 12,
+        "delta": 0.3206743758440408,
+        "paired_95_interval": [
+          0.2626031890214155,
+          0.38203222512742385
+        ]
+      },
+      "protected_slices_pass": true,
+      "matched_contrasts": {
+        "normalized": {
+          "sessions": 12,
+          "delta": 0.27737267202533866,
+          "paired_95_interval": [
+            0.21738304040060336,
+            0.34141089015562326
+          ]
+        },
+        "persistence": {
+          "sessions": 12,
+          "delta": -0.0012117369646214016,
+          "paired_95_interval": [
+            -0.01571775503682998,
+            0.01196932107419497
+          ]
+        },
+        "shape": {
+          "sessions": 12,
+          "delta": -0.16047811116224542,
+          "paired_95_interval": [
+            -0.21689976825291393,
+            -0.10120410646875933
+          ]
+        },
+        "normalized_persistence": {
+          "sessions": 12,
+          "delta": -0.012949546764578157,
+          "paired_95_interval": [
+            -0.02153668817296872,
+            -0.002224945306330866
+          ]
+        },
+        "normalized_shape": {
+          "sessions": 12,
+          "delta": 0.04330170381870213,
+          "paired_95_interval": [
+            0.02379933046156879,
+            0.06297367983339008
+          ]
+        }
+      }
+    }
+  },
+  "promoted": true,
+  "artifacts": {
+    "model.json": {
+      "filename": "robotics-occupancy-c25-model.json",
+      "sha256": "afd460983e0a172dfe85830e99e4bfee0f1349ee31690adf40cd35334ed6255a"
+    },
+    "predictions-held.npz": {
+      "filename": "robotics-occupancy-c25-predictions-held.npz",
+      "sha256": "0827d6e614558c5bc691bec30f826b694035c48ca6bd5ae6bab84c656bb86544"
+    },
+    "predictions-stress.npz": {
+      "filename": "robotics-occupancy-c25-predictions-stress.npz",
+      "sha256": "3e2a74f1e8ca7aaf4ac0462f108cecc2c758a5b4f73a42e4997bc40be729d23d"
+    }
+  },
+  "replay": {
+    "same_models_predictions_and_grade_bytes": true,
+    "fit_isolation": "Network, held frames and held targets denied and probed.",
+    "prediction_isolation": "Network and all truth panels denied and probed.",
+    "first_process_seconds": {
+      "fit": 1.7040224591037259,
+      "predict": 1.7323687090538442,
+      "grade": 1.1574588749790564
+    },
+    "repeat_process_seconds": {
+      "fit": 1.6240363749675453,
+      "predict": 1.726222375058569,
+      "grade": 1.1497150419745594
+    }
+  }
+}

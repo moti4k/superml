@@ -54,13 +54,26 @@
       "blind_receipt": "receipts/case-05.json",
       "blind_plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "plan_only",
+      "measurement_scope": "synthetic_clip_component",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "The competition file list contains only NOTE.md. Official project and writeup judging is required.",
-      "artifacts": [],
+      "scope_note": "Sealed synthetic perception ablation and a separate external CDnet motion transfer on three videos. The competition evaluated complete projects via judging.",
+      "artifacts": [
+        "reports/robotics-occupancy-c25-20261210.json",
+        "reports/robotics-occupancy-c25-model.json",
+        "reports/robotics-occupancy-c25-predictions-held.npz",
+        "reports/robotics-occupancy-c25-predictions-stress.npz",
+        "reports/cdnet-occupancy-transfer-c26-20261210.json",
+        "reports/cdnet-occupancy-transfer-c26-predictions-office.npz",
+        "reports/cdnet-occupancy-transfer-c26-predictions-pedestrians.npz",
+        "reports/cdnet-occupancy-transfer-c26-predictions-backdoor.npz"
+      ],
       "official_source": "https://www.kaggle.com/competitions/build-with-ai-smart-automation-robotics-and-vision/overview",
-      "access_artifact": "reports/cohort-access-refresh-20261210.json"
+      "access_artifact": "reports/cohort-access-refresh-20261210.json",
+      "simulation_protocol": "tasks/robotics-occupancy-c25.json",
+      "simulation_report": "reports/robotics-occupancy-c25-20261210.json",
+      "transfer_protocol": "tasks/cdnet-occupancy-transfer-c26.json",
+      "transfer_report": "reports/cdnet-occupancy-transfer-c26-20261210.json"
     },
     {
       "slug": "gemma-4-developer-agent-paper",

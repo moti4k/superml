@@ -302,3 +302,11 @@ The authenticated Kaggle CLI listed files but denied direct requested files in f
 Verified the strict verdict definition, paired effects and a repository-held configuration policy. Lowering the thinking cap from 4,096 to 1,024 produced 48 passes in both arms, with nine gains and nine losses. The three-arm repository-held policy also tied fixed D69 and exchanged ten gains for ten losses. Neither policy was promoted after the two-arm, temperature-matched seed replication. The clock-notice comparison was sensitive to the reference seed and temperature. Repeated the audit byte for byte and associated this scope with the frozen paper-track case. [Report](../benchmarks/campaign/reports/gemma-trace-audit-c24-20261210.json) · [Access audit](../benchmarks/campaign/reports/cohort-access-refresh-20261210.json)
 
 The next verified index snapshot contains 1,295 files across 901 competitions and 4,949 static observations. [Coverage receipt](../benchmarks/campaign/coverage-c24-20261210.json)
+
+## C25 and C26 occupancy perception and camera transfer
+
+C25 executed the perception part of the frozen robotics plan. Normalization plus connected-region shape raised held and stress macro-F1 from 0.64424 and 0.61228 to 0.93506 and 0.93295. Abstentions counted against recall on labeled clips. Persistence alone and shape without normalization did not improve either panel.
+
+C26 kept the weights, thresholds and clip aggregation on 242 CDnet motion clips. Both arms initialized camera backgrounds from the same 128-frame unlabeled prefix. The combined method scored 0.93141 versus a 0.92773 raw control. The shape branch reduced false clears from four to zero and increased false occupancy from 13 to 16. One camera improved, one tied, and one got worse. The consistent transfer gate failed. Both experiments repeated with byte-identical predictions and grades. The idea catalog keeps this method as a scoped experiment suggestion. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c25-and-c26--from-rendered-occupancy-to-real-video-motion)
+
+The verified index now contains 1,353 files across 959 competitions, 5,094 static observations and 151 ranked entries. [Coverage receipt](../benchmarks/campaign/coverage-c26-20261210.json)

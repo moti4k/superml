@@ -1,0 +1,345 @@
+{
+  "experiment": "C26",
+  "case": "build-with-ai-smart-automation-robotics-and-vision",
+  "evaluation_scope": "external_cdnet_motion_component",
+  "scope": "External validation on annotated motion clips from CDnet 2014, with fixed synthetic-model thresholds and unsupervised camera initialization. This differs from official CDnet pixel scoring and requires no competition submissions or operation of hardware.",
+  "registration": {
+    "protocol_sha256": "d285f914f3697f003c1122765a29abc04b60934d6a2450d295ad5fd128401054",
+    "videos": {
+      "office": {
+        "input_sha256": "3bacc378aef4f84fbab9f09648a6c66d17b69129dca2379bbbc6314ec522c2b9",
+        "truth_sha256": "6ad1e2d2329e913c0ce3a34419ae54387fbfb9a4bffb21b367ff35ab7b8ffeb5",
+        "source_sha256": "5ef03b2d19ff6f070149ad812ed6963280771ab07028a2f47b07511089028f10",
+        "clips": 92
+      },
+      "pedestrians": {
+        "input_sha256": "ff38ed0d7cf64df52b8aa96a80147f04d2c504680a078bcb29b0119709ccafc1",
+        "truth_sha256": "93fc4987a9c04d74c08e116b1ec04254c3a1085294c95cd0db7660335737c05f",
+        "source_sha256": "4a8a3d86bbabe78c1dc89e8923dfbe89bb1f9f397d2b4ffbc7e321acee1ecff2",
+        "clips": 50
+      },
+      "backdoor": {
+        "input_sha256": "654d18b6369342182fae5b3e426b8f2994e2c86983f64ca667984dbccf99300c",
+        "truth_sha256": "0cbb04033dfce23f3a509af8c841482968a38e274b7ff16bc436bfbb20bc87b9",
+        "source_sha256": "9e222ff8cadb1833384ddc8f6be15a2a20aa56a602d372d9ea091aad90a29538",
+        "clips": 100
+      }
+    },
+    "preparation_source_sha256": "26e5df9ff5c1ae589f5d5210b70032a7c890fca9c0c73b86f629fe937c5ff8da",
+    "pillow": "12.2.0"
+  },
+  "predictions": {
+    "model_sha256": "afd460983e0a172dfe85830e99e4bfee0f1349ee31690adf40cd35334ed6255a",
+    "files": {
+      "office": "3c54c3a5f017158479689bb66ee561acccde1f1edfab013f6584a6ddd343b9c5",
+      "pedestrians": "9a48adf3b413da95c4534eeb01039c6a994ca5e6e47e94610b87bbbe5289954d",
+      "backdoor": "efa61334428a29f6abd7b45f72123574aeb8d645d110b762b1d3e2d7eab39155"
+    }
+  },
+  "evaluator_sha256": "26e5df9ff5c1ae589f5d5210b70032a7c890fca9c0c73b86f629fe937c5ff8da",
+  "videos": {
+    "office": {
+      "baseline": {
+        "clips": 92,
+        "scorable": 92,
+        "indeterminate": 0,
+        "macro_f1": 1.0,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 0,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            91,
+            0
+          ]
+        ]
+      },
+      "normalized": {
+        "clips": 92,
+        "scorable": 92,
+        "indeterminate": 0,
+        "macro_f1": 0.4972677595628415,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 1,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            91,
+            0
+          ]
+        ]
+      },
+      "normalized_shape": {
+        "clips": 92,
+        "scorable": 92,
+        "indeterminate": 0,
+        "macro_f1": 1.0,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 0,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            91,
+            0
+          ]
+        ]
+      }
+    },
+    "pedestrians": {
+      "baseline": {
+        "clips": 50,
+        "scorable": 49,
+        "indeterminate": 1,
+        "macro_f1": 0.9348692955250333,
+        "coverage": 1.0,
+        "false_clear": 3,
+        "false_occupied": 0,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            29,
+            0,
+            0
+          ],
+          [
+            3,
+            17,
+            0
+          ]
+        ]
+      },
+      "normalized": {
+        "clips": 50,
+        "scorable": 49,
+        "indeterminate": 1,
+        "macro_f1": 0.8770903010033444,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 6,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            23,
+            6,
+            0
+          ],
+          [
+            0,
+            20,
+            0
+          ]
+        ]
+      },
+      "normalized_shape": {
+        "clips": 50,
+        "scorable": 49,
+        "indeterminate": 1,
+        "macro_f1": 0.9175084175084175,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 4,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            25,
+            4,
+            0
+          ],
+          [
+            0,
+            20,
+            0
+          ]
+        ]
+      }
+    },
+    "backdoor": {
+      "baseline": {
+        "clips": 100,
+        "scorable": 98,
+        "indeterminate": 2,
+        "macro_f1": 0.8120547945205479,
+        "coverage": 1.0,
+        "false_clear": 1,
+        "false_occupied": 13,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            66,
+            13,
+            0
+          ],
+          [
+            1,
+            18,
+            0
+          ]
+        ]
+      },
+      "normalized": {
+        "clips": 100,
+        "scorable": 98,
+        "indeterminate": 2,
+        "macro_f1": 0.7076023391812865,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 25,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            54,
+            25,
+            0
+          ],
+          [
+            0,
+            19,
+            0
+          ]
+        ]
+      },
+      "normalized_shape": {
+        "clips": 100,
+        "scorable": 98,
+        "indeterminate": 2,
+        "macro_f1": 0.838904109589041,
+        "coverage": 1.0,
+        "false_clear": 0,
+        "false_occupied": 12,
+        "occupied_abstained": 0,
+        "empty_abstained": 0,
+        "confusion true_empty_and_occupied by clear_occupied_abstain": [
+          [
+            67,
+            12,
+            0
+          ],
+          [
+            0,
+            19,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "baseline": {
+      "clips": 242,
+      "scorable": 239,
+      "indeterminate": 3,
+      "macro_f1": 0.9277316305295175,
+      "coverage": 1.0,
+      "false_clear": 4,
+      "false_occupied": 13,
+      "occupied_abstained": 0,
+      "empty_abstained": 0,
+      "confusion true_empty_and_occupied by clear_occupied_abstain": [
+        [
+          96,
+          13,
+          0
+        ],
+        [
+          4,
+          126,
+          0
+        ]
+      ]
+    },
+    "normalized": {
+      "clips": 242,
+      "scorable": 239,
+      "indeterminate": 3,
+      "macro_f1": 0.8591839740757108,
+      "coverage": 1.0,
+      "false_clear": 0,
+      "false_occupied": 32,
+      "occupied_abstained": 0,
+      "empty_abstained": 0,
+      "confusion true_empty_and_occupied by clear_occupied_abstain": [
+        [
+          77,
+          32,
+          0
+        ],
+        [
+          0,
+          130,
+          0
+        ]
+      ]
+    },
+    "normalized_shape": {
+      "clips": 242,
+      "scorable": 239,
+      "indeterminate": 3,
+      "macro_f1": 0.9314105323575836,
+      "coverage": 1.0,
+      "false_clear": 0,
+      "false_occupied": 16,
+      "occupied_abstained": 0,
+      "empty_abstained": 0,
+      "confusion true_empty_and_occupied by clear_occupied_abstain": [
+        [
+          93,
+          16,
+          0
+        ],
+        [
+          0,
+          130,
+          0
+        ]
+      ]
+    }
+  },
+  "consistent_transfer": false,
+  "artifacts": {
+    "office": {
+      "filename": "cdnet-occupancy-transfer-c26-predictions-office.npz",
+      "sha256": "3c54c3a5f017158479689bb66ee561acccde1f1edfab013f6584a6ddd343b9c5"
+    },
+    "pedestrians": {
+      "filename": "cdnet-occupancy-transfer-c26-predictions-pedestrians.npz",
+      "sha256": "9a48adf3b413da95c4534eeb01039c6a994ca5e6e47e94610b87bbbe5289954d"
+    },
+    "backdoor": {
+      "filename": "cdnet-occupancy-transfer-c26-predictions-backdoor.npz",
+      "sha256": "efa61334428a29f6abd7b45f72123574aeb8d645d110b762b1d3e2d7eab39155"
+    }
+  },
+  "replay": {
+    "same_registration_predictions_and_grade_bytes": true,
+    "prediction_isolation": "Network, annotations and original video archives denied and probed."
+  }
+}

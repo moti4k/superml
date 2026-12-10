@@ -148,7 +148,7 @@ ARC Prize reports **83.61%** at fifth place on the actual private test. The open
 
 ## Status for the ten deadline-selected cases
 
-All ten frozen plans match their registered content digests and recorded zero tool calls. The [case ledger](cohort-status-20261210.json) joins each plan to its measured evidence and scoring access by competition slug. Six cases have numerical results on a local holdout, an open organizer panel, the organizer's simulator, an external source dataset or a replay of published calibration logs. Each uses a different evaluation scope from the respective final private competition. The full official held scores remain unavailable. In particular, RSNA lists the archive files but returned HTTP 403 on a direct request for `train.csv`. The available platform flag for closed submissions cannot by itself establish the population of any late-scored attempt.
+All ten frozen plans match their registered content digests and recorded zero tool calls. Seven cases have numerical results from local holdouts, organizer-open panels, a simulator, external datasets, or published calibration logs. Three remaining cases returned HTTP 403 for their requested data. Zero of the ten have comparable official SuperML rankings. The ledger records the access and score scope for every case. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
 
 ### Ranked ARC-AGI-2 approaches
 
@@ -196,3 +196,22 @@ Replayed **1,350 published calibration episodes** over **150 tasks in 11 reposit
 The strict-submit advantage associated with clock notices was **+8.67 points** with the alternate-seed reference and **+5.33 points** with the alternate-temperature reference. The latter interval included zero. Each reference differs on a recorded setting, so both contrasts remain descriptive. The selection comparison uses logged temperature metadata. For example, the paper glossary calls the low-scale arm greedy and the episodes record temperature 0.2. The two-arm experiment across seeds uses configurations with matching recorded temperatures. It gave 46/150 versus 46/150 in one direction and 46/150 versus 47/150 in the other, so neither selection rule met the registered gate. The logs have 774 entries above the nominal virtual-time cap. Those entries still contribute their published outcomes.
 
 This is a numerical result on public third-party calibration logs for the paper track. It supports conclusions about measurement and candidate selection on that panel. The separate authorized Kaggle file probe returned HTTP 403 for `tasks.jsonl` in the main Gemma contest, along with the requested training files for Airline, Tour and knee MRI. The robotics and paper competition listings show a placeholder `NOTE.md`. [Official starter data description](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent/input) · [Access receipt](reports/cohort-access-refresh-20261210.json)
+
+## C25 and C26 — From rendered occupancy to real video motion
+
+C25 executed the perception component from the frozen robotics plan. It compared a raw reference, brightness normalization, consecutive-frame persistence, and shape features based on the largest connected foreground region. It chose the normalized-shape branch and locked thresholds using eight development sessions. The two held panels had 12 separate sessions and 504 clips each. Each candidate made a decision on 432 clips per panel. Abstentions on labeled clips counted as missed labels, and 12 indeterminate clips per panel contributed to coverage only. [Frozen blind plan](receipts/case-05.json) · [C25 protocol](tasks/robotics-occupancy-c25.json) · [C25 receipt](reports/robotics-occupancy-c25-20261210.json)
+
+| Panel | Raw reference | Normalized reference | Normalization and shape |
+|---|---:|---:|---:|
+| C25 rendered held | 0.64424 | 0.89595 | 0.93506 |
+| C25 rendered stress | 0.61228 | 0.88965 | 0.93295 |
+| C26 CDnet office, 92 clips | 1.00000 | 0.49727 | 1.00000 |
+| C26 CDnet pedestrians, 50 clips | 0.93487 | 0.87709 | 0.91751 |
+| C26 CDnet backdoor, 100 clips | 0.81205 | 0.70760 | 0.83890 |
+| C26 all 242 clips, pooled macro-F1 | 0.92773 | 0.85918 | 0.93141 |
+
+On C25, the paired 95% session-bootstrap intervals for normalized shape versus the raw baseline were **+0.24349 to +0.34358** and **+0.26260 to +0.38203**. Persistence alone failed to improve either panel. Adding it to normalization lowered the point estimate in both panels. Shape without normalization also underperformed the raw baseline.
+
+C26 kept the fitted weights and thresholds and initialized the camera references from the first 128 unlabeled frames. It defined clip labels from motion in the center crop on three CDnet videos. The combined method eliminated four false-clear decisions in the pooled panel and increased false-occupied decisions from 13 to 16. The overall gain was **+0.00368 macro-F1**. The predeclared transfer gate did not pass because one scene tied and one regressed. The public dataset measures annotated motion. The original competition judged complete robotics projects. These experiments score the software perception component only. [C26 protocol](tasks/cdnet-occupancy-transfer-c26.json) · [C26 receipt](reports/cdnet-occupancy-transfer-c26-20261210.json) · [CDnet 2014, Wang et al.](https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2014/W12/papers/Wang_CDnet_2014_An_2014_CVPR_paper.pdf) · [Robotics contest](https://www.kaggle.com/competitions/build-with-ai-smart-automation-robotics-and-vision)
+
+Two executions in each campaign produced identical registered predictions and grades. During the verified executions, predictions ran with annotation and network access denied. [Reproduction commands](README.md#reproduce-perception-and-camera-transfer)

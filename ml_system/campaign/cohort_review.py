@@ -21,6 +21,13 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def verify_artifacts(report_path, report, paths):
+    for item in report["artifacts"].values():
+        path = relative(report_path.parent, item["filename"])
+        if path not in paths or sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+            raise ValueError(f"Unverified or unregistered artifact: {item['filename']}")
+
+
 def keyed(rows):
     by_slug = {row["slug"]: row for row in rows}
     if len(by_slug) != len(rows):
@@ -80,6 +87,28 @@ def audit(ledger_path, seal_path):
                 and report.get("episodes", 0) > 0 and report.get("tasks", 0) > 0 for report in reports
             ):
                 raise ValueError("A published trace replay needs its own matching cohort receipt")
+        if scope == "synthetic_clip_component":
+            protocol = relative(directory, entry["simulation_protocol"]).read_bytes()
+            primary_path = relative(directory, entry["simulation_report"])
+            primary = read(primary_path)
+            if (primary_path not in artifacts or json.loads(protocol)["case"] != slug
+                    or primary["case"] != slug or primary["evaluation_scope"] != scope
+                    or primary["protocol_sha256"] != sha256(protocol).hexdigest()
+                    or set(primary["evaluation"]) != {"held", "stress"}):
+                raise ValueError("A synthetic vision result needs its registered paired held panels")
+            verify_artifacts(primary_path, primary, artifacts)
+            transfer_path = relative(directory, entry["transfer_report"])
+            transfer = read(transfer_path)
+            transfer_protocol = relative(directory, entry["transfer_protocol"]).read_bytes()
+            specification = json.loads(transfer_protocol)
+            if (transfer_path not in artifacts or specification["case"] != slug or transfer["case"] != slug
+                    or transfer["evaluation_scope"] != specification["evaluation_scope"]
+                    or transfer["registration"]["protocol_sha256"] != sha256(transfer_protocol).hexdigest()
+                    or specification["synthetic_protocol_sha256"] != primary["protocol_sha256"]
+                    or transfer["predictions"]["model_sha256"] != primary["artifacts"]["model.json"]["sha256"]
+                    or set(transfer["videos"]) != set(specification["sources"])):
+                raise ValueError("The external transfer must match its protocol and the sealed synthetic model")
+            verify_artifacts(transfer_path, transfer, artifacts)
         if entry.get("access_artifact"):
             access = read(relative(directory, entry["access_artifact"]))
             if not any(row["slug"] == slug for row in access["cases"]):

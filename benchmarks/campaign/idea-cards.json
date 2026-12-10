@@ -486,6 +486,31 @@
         }
       ],
       "transfer_report": "reports/gemma-trace-audit-c24-20261210.json"
+    },
+    {
+      "id": "brightness-normalized-foreground-shape",
+      "stage": "features",
+      "title": "Compare brightness-normalized foreground shape with a raw camera reference",
+      "mechanism": "Remove a robust global brightness offset before differencing against a camera reference. Check whether a connected foreground region distinguishes motion from diffuse pixel changes.",
+      "keywords": "static camera video occupancy motion foreground background subtraction shadows lighting illumination connected component освещение камера движение",
+      "requires": [
+        "video-input",
+        "static-camera-view",
+        "reference-prefix-available"
+      ],
+      "conflicts": [
+        "moving-camera"
+      ],
+      "experiment": "On complete unseen camera sessions, compare raw pixel difference, brightness correction, and brightness correction with foreground shape. Report false-clear, false-occupied and abstention counts per camera.",
+      "scope": "C25 improved both rendered panels. With the same weights and thresholds on three CDnet scenes, normalization alone lowered pooled macro-F1. Shape recovered it to 0.93141 versus a 0.92773 control, with one scene worse, one tied, and one better. The CDnet labels measure annotated motion.",
+      "anchors": [],
+      "references": [
+        {
+          "url": "https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2014/W12/papers/Wang_CDnet_2014_An_2014_CVPR_paper.pdf",
+          "kind": "primary_research"
+        }
+      ],
+      "transfer_report": "reports/cdnet-occupancy-transfer-c26-20261210.json"
     }
   ]
 }

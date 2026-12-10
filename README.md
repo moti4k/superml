@@ -2,6 +2,17 @@
 
 SuperML gives coding agents workflows for researching, planning, verifying, debugging, and improving ML systems. It uses project evidence and primary sources available to the agent.
 
+Try the offline idea lookup from a checkout. It uses the data capabilities you declare to explain which experiments are ready to try and which need more evidence.
+
+```bash
+python -m ml_system.campaign.ideas \
+  --text 'Forecast store demand with promotion schedules and recent sales history' \
+  --available multi-step-forecast --available target-history \
+  --unavailable known-future-covariates --limit 3
+```
+
+Each suggestion links to its evidence and proposes a test. The benchmark records where those suggestions helped, tied or regressed under a fixed search budget. [Idea lookup](benchmarks/campaign/IDEA-LOOKUP.md) · [Measured search policies](benchmarks/system/RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)
+
 ## Install
 
 - **Codex** — [install the skills](.codex/INSTALL.md).
