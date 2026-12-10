@@ -437,6 +437,20 @@
       "comparison": "Tune shrunken centroids or SVMs in simulations. Compare the tuning CV error, nested CV error and error on an independent test sample.",
       "reported_finding": "Even with no class signal, the tuning estimate fell below 30 percent error in 18.5 percent of shrunken-centroid cases and 38 percent of SVM cases. Independent test performance stayed near chance. Nesting reduced the optimism.",
       "limitations": "These are simulation results for the tested algorithms and data. Nested validation does not guarantee transfer under temporal drift or eliminate variance in model selection. Validate the whole decision rule on a held partition."
+    },
+    {
+      "id": "stacked-regressions-shrinkage",
+      "title": "Error Reduction from Stacked Regressions",
+      "authors": "Chen, Klusowski, and Tan",
+      "year": 2024,
+      "venue": "arXiv",
+      "version": "Version 3",
+      "url": "https://arxiv.org/html/2309.09880v3",
+      "doi": "10.48550/arXiv.2309.09880",
+      "locator": "Theorem 4.1, Section 6, and Section 11",
+      "comparison": "Analyze a regularized nonnegative stack of nested linear least-squares projections. Compare population risk to the data-selected single projection and run controlled fixed-design simulations.",
+      "reported_finding": "The result attributes the theoretical risk reduction to adaptive shrinkage under its nested-subspace and noise assumptions. In the numerical examples the advantage over an AIC-selected single projection is larger at low signal strength.",
+      "limitations": "This theorem applies to a particular regularized estimator and squared-error risk. It does not imply gains for logistic aggregation of heterogeneous classifiers or robustness under distribution shift."
     }
   ]
 }

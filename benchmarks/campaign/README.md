@@ -381,3 +381,25 @@ python -m benchmarks.campaign.aggregation_transfer "$protocol" grade runs/aggreg
 ```
 
 All exported methods are reconstructed from the same three refits. Verification reloads trusted models without opening held outcomes. The final grader uses the frozen prediction file without loading the models. The Occupancy population uses the later provider test file with the provider training file and a chronological split within training. [C43 results](RESULTS.md#c43--select-aggregation-on-nested-development-splits)
+
+## Reproduce the nonnegative stacking comparison
+
+For a frozen binary OOF stack, set `search.stack_head` to `"signed"` or `"nonnegative"` to compare the same standardized logistic objective with unrestricted or nonnegative coefficients. Both use L2 regularization and an unrestricted intercept. Omitting the option uses the existing scikit-learn head. The choice is fixed in the plan and validated when assembling the inference bundle.
+
+Download the archives with the names and hashes in the [C44 protocol](tasks/nonnegative-stack-c44.json). The campaign uses the normal isolated workflow twice per panel and verifies the exact correspondence of the OOF streams, members, controls and held rows. The [C44 results](RESULTS.md#c44--constrain-the-sign-of-oof-logit-weights) record the scope and performance of each arm.
+
+```bash
+protocol=benchmarks/campaign/tasks/nonnegative-stack-c44.json
+python -m benchmarks.campaign.nonnegative_stack "$protocol" prepare /path/to/archives runs/sign-data
+python -m benchmarks.campaign.nonnegative_stack "$protocol" run /path/to/archives runs/sign-data runs/sign-arms --isolation macos
+python -m benchmarks.campaign.nonnegative_stack "$protocol" report runs/sign-data runs/sign-arms runs/sign-report.json
+```
+
+For the retrospective Occupancy diagnostic, supply a previously reproduced C43 run directory and the versioned report as inputs to `stress_replay`. Checkpoints and split membership are verified against that report.
+
+```bash
+python -m benchmarks.campaign.nonnegative_stack "$protocol" stress_replay /path/to/c43-run \
+  benchmarks/campaign/reports/aggregation-transfer-c43.json runs/occupancy-stress.json
+```
+
+To include the diagnostic in a fresh summary, pass `--stress runs/occupancy-stress.json` to `report`.

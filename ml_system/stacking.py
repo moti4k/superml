@@ -1,8 +1,10 @@
 """Split validation and probability aggregation for the binary logit stack."""
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 
 import numpy as np
+from scipy.optimize import minimize
 from scipy.special import expit, logit
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -13,6 +15,8 @@ from .task import digest_indices
 
 STACK_POLICY = "oof_stack"
 MEAN_CONTROL = "equal_probability_mean"
+HEAD_VARIANTS = ("legacy", "signed", "nonnegative")
+HEAD_C = .2
 
 
 def checked_splits(task, train, splits):
@@ -48,12 +52,50 @@ def member_logits(probabilities: Sequence[np.ndarray]):
     return logit(np.clip(values[:, :, 1].T, 1e-6, 1 - 1e-6))
 
 
-def fit_head(probabilities, target, classes, seed):
-    if not np.array_equal(np.unique(target), classes):
+@dataclass(frozen=True)
+class LogitHead:
+    classes_: np.ndarray
+    weights: np.ndarray
+    intercept: float
+
+    def predict_proba(self, logits):
+        positive = expit(logits @ self.weights + self.intercept)
+        return np.column_stack((1 - positive, positive))
+
+
+def fit_head(probabilities, target, classes, seed, *, variant="legacy"):
+    if variant not in HEAD_VARIANTS:
+        raise ValueError(f"Unknown OOF stacking head: {variant}")
+    target, classes = np.asarray(target), np.asarray(classes)
+    if target.ndim != 1 or classes.shape != (2,) or not np.array_equal(np.unique(target), classes):
         raise ValueError("The OOF stack must observe both target classes")
-    return make_pipeline(StandardScaler(), LogisticRegression(C=0.2, random_state=seed)).fit(
-        member_logits(probabilities), target,
-    )
+    logits = member_logits(probabilities)
+    if len(logits) != len(target):
+        raise ValueError("The OOF probabilities and target must contain the same rows")
+    if variant == "legacy":
+        return make_pipeline(StandardScaler(), LogisticRegression(C=HEAD_C, random_state=seed)).fit(logits, target)
+
+    scaler = StandardScaler()
+    x = scaler.fit_transform(logits)
+    y = (target == classes[1]).astype(float)
+    regularization = 1 / (HEAD_C * len(y))
+
+    def loss(params):
+        logits = x @ params[:-1] + params[-1]
+        weights = params[:-1]
+        residual = expit(logits) - y
+        value = (np.logaddexp(0, logits) - y * logits).mean() + regularization * (weights @ weights) / 2
+        gradient = np.r_[x.T @ residual / len(y) + regularization * weights, residual.mean()]
+        return value, gradient
+
+    lower = 0.0 if variant == "nonnegative" else None
+    optimum = minimize(loss, np.zeros(x.shape[1] + 1), jac=True, method="L-BFGS-B",
+                       bounds=[(lower, None)] * x.shape[1] + [(None, None)],
+                       options={"gtol": 1e-10, "ftol": 1e-13})
+    if not optimum.success or not np.isfinite(optimum.x).all():
+        raise ValueError(f"OOF logistic head failed to converge: {optimum.message}")
+    weights = optimum.x[:-1] / scaler.scale_
+    return LogitHead(np.asarray(classes), weights, float(optimum.x[-1] - scaler.mean_ @ weights))
 
 
 def ensemble_values(probabilities, head=None, *, aggregation=None):

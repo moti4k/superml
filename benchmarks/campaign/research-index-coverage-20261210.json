@@ -1,10 +1,10 @@
 {
   "portable": {
-    "sha256": "ed26867124ab37dbc28f438c3e44e9b70e860dfd54e090c0b80df08f8b5c0ca8",
+    "sha256": "25d8abb61a4b917725d61ed20ded98a40bcf8e2fe3d041563e8b7aa30dfc0bb6",
     "manifest": {
       "archive": null,
       "builder_sha256": "fa3067524b573b892c8793afc411584ef9060d0e2e8b64fdd9761fa6ccbb8c4c",
-      "catalog_sha256": "63aa78f6cd716a14ed3b6cc24f55a8c3f319db736400120728b265a13232b4c5",
+      "catalog_sha256": "074a00b63dd462f08e55bd25337c3475bb3b6a7c32fdf2e7c2c1639560c57343",
       "guides_sha256": "1a45f90b1ed630bcccf901b30697f620ee396a88dfdbfc10727efa49f7976d5c",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
@@ -15,10 +15,10 @@
       "version": 1
     },
     "method_guides": 176,
-    "curated_experiments": 55,
+    "curated_experiments": 56,
     "evidence_by_kind": {
-      "independent_experiment": 8,
-      "paper_analysis": 30,
+      "independent_experiment": 9,
+      "paper_analysis": 31,
       "primary_research": 8,
       "ranked_author_report": 108,
       "ranked_code": 95,
@@ -42,7 +42,7 @@
     "archive_labels_with_guide": 0
   },
   "with_local_archive": {
-    "sha256": "ca3684236437bd704406297c4bc1dd6076a263814edaf8ae2153af7ee6d15f12",
+    "sha256": "4d6912d752adc171aa9ec61516f984cda28413e2711e90a09d7d77c82f119147",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -54,7 +54,7 @@
         ]
       },
       "builder_sha256": "fa3067524b573b892c8793afc411584ef9060d0e2e8b64fdd9761fa6ccbb8c4c",
-      "catalog_sha256": "63aa78f6cd716a14ed3b6cc24f55a8c3f319db736400120728b265a13232b4c5",
+      "catalog_sha256": "074a00b63dd462f08e55bd25337c3475bb3b6a7c32fdf2e7c2c1639560c57343",
       "guides_sha256": "1a45f90b1ed630bcccf901b30697f620ee396a88dfdbfc10727efa49f7976d5c",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
@@ -65,10 +65,10 @@
       "version": 1
     },
     "method_guides": 176,
-    "curated_experiments": 55,
+    "curated_experiments": 56,
     "evidence_by_kind": {
-      "independent_experiment": 8,
-      "paper_analysis": 30,
+      "independent_experiment": 9,
+      "paper_analysis": 31,
       "primary_research": 8,
       "ranked_author_report": 108,
       "ranked_code": 95,

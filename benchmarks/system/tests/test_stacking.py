@@ -8,7 +8,7 @@ import pandas as pd
 
 from ml_system.sealed import fit, grade, prepare, verify_export
 from ml_system.sealed_search import manifest
-from ml_system.stacking import checked_splits, ensemble_values, fit_head
+from ml_system.stacking import checked_splits, ensemble_values, fit_head, member_logits
 from ml_system.task import Task
 
 
@@ -39,6 +39,27 @@ class StackingTests(unittest.TestCase):
         for values in (ensemble_values(p, head), ensemble_values(p, aggregation="logit_mean")):
             np.testing.assert_allclose(values.sum(axis=1), 1.0)
             self.assertTrue(np.isfinite(values).all())
+
+    def test_negative_member_is_removed_with_matched_objective(self):
+        y = np.tile([0, 1], 40)
+        rng = np.random.default_rng(42)
+        streams = np.array([.25 + .5 * y + rng.normal(0, .05, len(y)),
+                            .85 - .7 * y + rng.normal(0, .05, len(y))])
+        probabilities = np.stack((1 - streams, streams), axis=-1)
+        classes = np.array([0, 1])
+        signed = fit_head(probabilities, y, classes, 42, variant="signed")
+        nonnegative = fit_head(probabilities, y, classes, 42, variant="nonnegative")
+        old = fit_head(probabilities, y, classes, 42)
+        old.set_params(logisticregression__tol=1e-10).fit(member_logits(probabilities), y)
+        self.assertLess(signed.weights[1], 0)
+        self.assertGreater(nonnegative.weights[0], 0)
+        self.assertEqual(nonnegative.weights[1], 0)
+        np.testing.assert_allclose(ensemble_values(probabilities, signed), ensemble_values(probabilities, old),
+                                   rtol=0, atol=1e-6)
+        control = ensemble_values(probabilities, nonnegative)
+        perturbed = probabilities.copy()
+        perturbed[1] = perturbed[1][:, ::-1]
+        np.testing.assert_array_equal(control, ensemble_values(perturbed, nonnegative))
 
     def test_resume_and_verify_a_stacked_contract_with_matched_means(self):
         rng = np.random.default_rng(42)

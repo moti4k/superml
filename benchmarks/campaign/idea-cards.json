@@ -1401,6 +1401,28 @@
         "nested-selection-varma"
       ],
       "transfer_report": "reports/aggregation-transfer-c43.json"
+    },
+    {
+      "id": "nonnegative-logit-stacking",
+      "stage": "ensemble",
+      "title": "Constrain a logit stack against reversing an input model",
+      "mechanism": "Fit and score the same standardized binary L2 logistic combiner with and without a lower bound of zero on slopes.",
+      "keywords": "nonnegative weights stacking logistic logits inverse coefficient shift calibration clipping monotone ансамбль веса режим",
+      "requires": [
+        "matched-oof-predictions",
+        "independent-outer-holdout"
+      ],
+      "conflicts": [
+        "insufficient-calibration-support"
+      ],
+      "experiment": "Compare the constrained and signed heads on identical OOF probabilities and the same base refits. Keep the two fixed means and the best development single. Report when the constraint is active, per-regime AUC, paired uncertainty and log loss.",
+      "scope": "C44 reproduced a known Occupancy failure and raised its AUC from 0.07669 to 0.99238 under the bound. The equal probability mean scored 0.99739. On five fresh panels every unconstrained slope was positive, so no generalization advantage of the bound was established. The binary OOF workflow exposes a fixed contract option for matched tests.",
+      "anchors": [],
+      "papers": [
+        "stacked-regressions",
+        "stacked-regressions-shrinkage"
+      ],
+      "transfer_report": "reports/nonnegative-stack-c44.json"
     }
   ],
   "paper_catalog": "research-papers.json"

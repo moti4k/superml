@@ -287,6 +287,7 @@ def fit_registered(location, public, registration, code_index, archive_index, re
             if use_stack and role == "selected":
                 head = joblib.load(stack_head_path(search, choices))
                 if (head["members"] != selected or not np.array_equal(head["class_order"], labels)
+                        or head.get("variant", "legacy") != choices["stack"].get("head_variant", "legacy")
                         or digest_indices(head["oof_rows"]) != choices["stack"]["ordered_oof_ids_sha256"]):
                     raise ValueError("The stacking head does not match the ordered base members or OOF rows")
                 bundle["stacking_head"] = head["head"]

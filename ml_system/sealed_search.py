@@ -15,7 +15,7 @@ from .fit_budget import FitBudget, sha
 from .planner import plan
 from .recipes import base_model_features, build
 from .runner import RECIPES, predictions, select_policy, write_json
-from .stacking import MEAN_CONTROL, STACK_POLICY, checked_splits, fit_head
+from .stacking import HEAD_VARIANTS, MEAN_CONTROL, STACK_POLICY, checked_splits, fit_head
 from .task import audit, digest_indices, feature_frame, score
 
 
@@ -86,6 +86,8 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     if (options["policy"] not in {"guided", "diverse", "neutral", "evidence", "paired_evidence", STACK_POLICY}
             or not options["minimum_gain"] >= 0):
         raise ValueError("Invalid search policy or blend margin")
+    if "stack_head" in raw_options and options["policy"] != STACK_POLICY:
+        raise ValueError("A stack head requires the OOF stacking policy")
 
     x = feature_frame(train, task)
     y = train[task.target].to_numpy()
@@ -99,6 +101,9 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
                     include_diverse=options["policy"] == "diverse", include_paired=options["policy"] == "paired_evidence")
     rationale = None
     if options["policy"] == STACK_POLICY:
+        options.setdefault("stack_head", "legacy")
+        if options["stack_head"] not in HEAD_VARIANTS:
+            raise ValueError("Unknown OOF stacking head")
         names = options.get("members")
         if (not task.classification or len(np.unique(y)) != 2 or not isinstance(names, list)
                 or not 2 <= len(names) <= 3 or not all(isinstance(name, str) for name in names)
@@ -135,7 +140,7 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     }
 
 
-def stack_selection(search, members, run_fold, train, y, labels, inner, rows, budget, seed):
+def stack_selection(search, members, run_fold, train, y, labels, inner, rows, budget, seed, variant):
     oof = []
     for member in members:
         blocks = [run_fold(member, fold) for fold in range(len(inner))]
@@ -148,8 +153,8 @@ def stack_selection(search, members, run_fold, train, y, labels, inner, rows, bu
     probabilities = np.stack(oof)
 
     def save(path):
-        head = fit_head(probabilities, y[rows], labels, seed)
-        joblib.dump({"head": head, "members": members, "class_order": labels,
+        head = fit_head(probabilities, y[rows], labels, seed, variant=variant)
+        joblib.dump({"head": head, "variant": variant, "members": members, "class_order": labels,
                      "oof_rows": identities, "oof_folds": fold_ids, "oof_probabilities": probabilities},
                     path, compress=3)
 
@@ -157,7 +162,8 @@ def stack_selection(search, members, run_fold, train, y, labels, inner, rows, bu
     if local is None:
         raise RuntimeError("The OOF stacking head failed to fit")
     return {"frozen_holdout_recipes": members, "baseline": MEAN_CONTROL,
-            "stack": {"head_bundle": str(local.relative_to(search)), "head_bundle_sha256": sha(local),
+            "stack": {"head_variant": variant, "head_bundle": str(local.relative_to(search)),
+                      "head_bundle_sha256": sha(local),
                       "ordered_oof_ids_sha256": digest_indices(identities), "rows": len(rows),
                       "base_folds": [{"fit_ids_sha256": digest_indices(train.index.to_numpy()[a]),
                                       "evaluate_ids_sha256": digest_indices(train.index.to_numpy()[b]),
@@ -199,7 +205,7 @@ def select(search, task, train, splits, plan_record):
     with threadpool_limits(limits=1):
         if use_stack:
             payload = stack_selection(search, plan_record["candidates"], run_fold, train, y, labels, inner, oof_rows,
-                                      budget, seed)
+                                      budget, seed, options["stack_head"])
         else:
             chosen = select_policy(plan_record["candidates"], run_fold, inner, task, y, labels,
                                    options["finalists"], options["minimum_gain"])

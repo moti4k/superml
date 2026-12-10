@@ -359,3 +359,23 @@ One Occupancy development window had a single class and could not score AUC. The
 The measured procedure used a maximum of 25 fits per source and 18 for Occupancy. The experiment evaluates the selector and four controls on fixed shared refits. The learning costs include the extra calibration fits. Each source contributes one held population. The Electricity source was previously studied in C42. Occupancy uses the later published test from the same setting, with eight calendar dates as bootstrap units. [Occupancy data and original split](https://doi.org/10.24432/C5X01N)
 
 A fresh isolated replay reproduced all 24 prediction streams bit-for-bit, the frozen choices and every held metric. The serialized model bundles had different bytes. Both sets of bundles reproduced their predictions exactly on reload. The learned selector remains a benchmark procedure.
+
+## C44 — Constrain the sign of OOF logit weights
+
+C43 exposed a temporary Occupancy head that inverted two useful tree scores after a severe change in calibration support. C44 isolates the coefficient bound. Both arms use the same standardized binary log loss, L2 strength, initialization, free intercept and L-BFGS-B solver. The constrained arm keeps every coefficient nonnegative. Published regression results motivate the constraint. Claims about binary AUC or chronological transfer require their own comparisons. [Fixed protocol](tasks/nonnegative-stack-c44.json) · [Breiman](https://doi.org/10.1023/A:1018046112532)
+
+The fresh study checks three sources through the normal sealed workflow. Both heads see byte-matched OOF predictions and reproduce identical test probabilities for each of the three base refits. The temporal tasks use successive cutoffs and evaluate an exact future measurement against a preregistered binary threshold. The retail task groups identical features and removes PageValues. [Appliances source](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction) · [Beijing source](https://archive.ics.uci.edu/dataset/381/beijing+pm2+5+data) · [Shoppers source](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset)
+
+| Panel | Held rows | Development-selected single AUC | Probability mean | Logit mean | Signed head | Nonnegative head |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Appliances · 75% prefix | 3,744 | .83036 | .87012 | .86825 | .86943 | .86943 |
+| Appliances · full prefix | 4,855 | .81370 | .83378 | .83422 | .83179 | .83179 |
+| Beijing · 75% prefix | 7,950 | .89120 | .89301 | .89266 | .89307 | .89307 |
+| Beijing · full prefix | 10,575 | .89931 | .90024 | .90036 | .90108 | .90108 |
+| Shoppers | 3,078 | .77343 | .78367 | .78377 | .78381 | .78381 |
+
+The signed head assigned positive coefficients to every member on every fresh panel. The AUC gap from imposing the constraint was at most 0.00000004, from near-ties on the full Beijing prefix. Neither head demonstrated a reliable gain over the equal logit mean. No family passed the preregistered promotion gate. Each arm used 13 fit attempts. The household estimates had four and five weekly bootstrap units, and the two chronological prefixes within a source share training history. [Matched report](reports/nonnegative-stack-c44.json)
+
+The frozen C43 stress replay reproduced 0.07669 AUC for both the original and the matched unrestricted head. Restricting signs set the two negative tree coefficients to zero and raised AUC to 0.99238. The probability mean scored 0.99739 and the logit mean scored 0.99611 on that window. This supports sign constraints as a guard against inversions in the examined failure. Evidence for active constraints in fresh regimes is still missing.
+
+All 30 exported prediction files across ten arms reproduced exactly in a fresh fit that also denied previous labelled copies and results. The completed full-prefix Beijing arm resumed with its original 13 attempt receipts. The previously sealed C42 Electricity bundle also passed exact export reload under the updated implementation.

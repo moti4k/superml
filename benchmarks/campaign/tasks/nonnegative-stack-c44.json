@@ -1,0 +1,20 @@
+{
+  "experiment": "C44",
+  "members": ["linear_onehot", "hist_ordinal", "extra_trees_ordinal"],
+  "heads": ["signed", "nonnegative"],
+  "seed": 15253,
+  "folds": 3,
+  "max_fits_per_arm": 13,
+  "sources": [
+    {"name": "appliances", "family": "household-energy", "file": "374.zip", "member": "energydata_complete.csv", "url": "https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip", "sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a", "prefixes": [0.75, 1], "gap_days": 2, "horizon_rows": 6, "horizon_hours": 1, "threshold": 100},
+    {"name": "beijing", "family": "air-quality", "file": "381.zip", "member": "PRSA_data_2010.1.1-2014.12.31.csv", "url": "https://archive.ics.uci.edu/static/public/381/beijing+pm2+5+data.zip", "sha256": "40cdd29c24918e855133dce280ff59779bb0b5852898e05bafcf422a4cc0a175", "prefixes": [0.75, 1], "gap_days": 2, "horizon_rows": 6, "horizon_hours": 6, "threshold": 100},
+    {"name": "shoppers", "family": "online-retail", "file": "468.zip", "member": "online_shoppers_intention.csv", "url": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip", "sha256": "2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14", "prefixes": [1]}
+  ],
+  "stress_source": {"c43_report_sha256": "b6c7f1222ba9197cea64cf7f8831c2208b66511056fbd99af5890c86a24e1dda", "key": "occupancy", "fold": 0},
+  "primary_metric": "auc",
+  "supplemental_metric": "log_loss",
+  "method": "Both heads use the same fitting coordinates, observations, L2 strength, initialization, intercept, optimizer method and iterations. Constrain only the sign of the standardized logit coefficients. Ordinary OOF stacking fit count remains 13. Compare both heads, the probability and logit means, and the strongest single by mean fold-level development AUC.",
+  "splits": "Dated sources use the last quarter of observed days in each prefix, two omitted days, and expanding development folds. Outcomes are defined at an exact future timestamp. The household arm excludes weather interpolation, random features and timestamp from predictors. The air-quality arm uses historical observed readings at origin, excluding absolute year and row position. Shoppers holds feature-duplicate groups together, excludes PageValues and evaluates completed session records.",
+  "promotion_gate": "Require positive paired 95% lower bounds of candidate gains over both signed stacking and equal logit mean in all origins of at least two fresh families, and no credible regression to either or to the strongest development single in any fresh panel. Stress replay is diagnostic and excluded from promotion.",
+  "scope": "C43 Occupancy is an already examined failure. New populations are retrospective and locally graded. Two temporal origins of the same family overlap and are not independent studies. The numerical thresholds define experiment strata and are unrelated to health guidance or deployment alert thresholds."
+}
