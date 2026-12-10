@@ -1,0 +1,53 @@
+{
+  "experiment": "C31",
+  "case": "rsna-knee-abnormality-detection",
+  "evaluation_scope": "external_kneemri_single_series_acl_holdout",
+  "blind_plan_sha256": "f066ec9d792a19c2163ef834ff72ff757b47f0ebb4490d5a9c539bf9d38dd9",
+  "source": {
+    "dataset": "https://zenodo.org/records/14789903",
+    "citation": "Štajduhar, Mamula, Miletić, and Unal. Clinical Hospital Centre Rijeka, Croatia.",
+    "paper": "https://doi.org/10.1016/j.cmpb.2016.12.006",
+    "license": "CC-BY-NC-ND-4.0",
+    "archive_md5": "669d47b0f7771304bf2dcd97b152c9e6",
+    "archive_bytes": 3697782787,
+    "metadata_sha256": "f54946655fca2fb6a59d507022e95006f8d83368db1e314aae91f2220fe45c78",
+    "metadata_volumes": 917,
+    "metadata_exams": 909
+  },
+  "panel": "Use the lowest-numbered series for each exam, verifying that repeated exam IDs agree in diagnosis and side. Grade ACL injury as partial or complete tear versus healthy. The single released sagittal sequence tests slice pooling and adjacent context. Patient identities, multiple acquisition families, and the twelve official RSNA outcomes are unavailable in this archive.",
+  "input": {
+    "slices": 12,
+    "image_size": 48,
+    "crop_fraction_each_edge": 0.1,
+    "intensity_percentiles": [1, 99],
+    "normalization": "Robust volume-local intensity clipping estimated on a fixed sparse sample of the volume. Canonical center crop and bilinear resize. Use the same sampled centers and intensity transform across arms.",
+    "adjacent": "Previous, center and next native-order slices. At edges repeat the closest valid slice. The single-slice control repeats the center three times.",
+    "exclude_metadata": ["annotated ROI", "knee side", "exam ID", "series number"]
+  },
+  "folds": 3,
+  "split_seed": 42,
+  "seeds": [41, 79],
+  "arms": {
+    "center_mean": {"input": "center", "pool": "mean"},
+    "center_attention": {"input": "center", "pool": "attention"},
+    "adjacent_mean": {"input": "adjacent", "pool": "mean"},
+    "adjacent_attention": {"input": "adjacent", "pool": "attention"}
+  },
+  "fit": {
+    "epochs": 5,
+    "batch_size": 24,
+    "learning_rate": 0.002,
+    "weight_decay": 0.0001,
+    "max_fits_per_fold": 8,
+    "threads": 1,
+    "device": "cpu"
+  },
+  "contrasts": {
+    "attention_on_center": ["center_attention", "center_mean"],
+    "adjacent_on_mean": ["adjacent_mean", "center_mean"],
+    "attention_on_adjacent": ["adjacent_attention", "adjacent_mean"],
+    "adjacent_on_attention": ["adjacent_attention", "center_attention"]
+  },
+  "bootstrap": {"seed": 94, "draws": 1000},
+  "decision": "Report pooled outside-fit ACL ROC AUC, supported fold scores, incomplete versus complete tears against healthy controls, and paired exact-volume-group bootstrap intervals. A matched effect is supported on this panel only if the positive paired interval holds for both seeds. The single-label dataset is a component benchmark, with no official RSNA rank."
+}

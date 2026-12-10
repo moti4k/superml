@@ -277,3 +277,18 @@ python -m ml_system.campaign.expression_windows grade "$protocol" /tmp/superml-c
 ```
 
 In the verified macOS execution, `ml_system.workflow.sandbox_command` denied the original ZIP, the current fold's private directory, and the four other fold directories for each fit subprocess. The isolation probe explicitly checked the other folds' training inputs because they can contain the active fold's labels. Both replays followed the same registration. [C30 scores and evidence](RESULTS.md#c30--expression-windows-on-held-chromosomes)
+
+## Reproduce the KneeMRI slice-model comparison
+
+C31 registers a single-sequence ACL component test against the frozen RSNA plan. The four arms share a compact slice encoder, deterministic center positions, update counts and folds. The interventions are learned slice pooling and adjacent-slice input. The public dataset contains exam identifiers, which are kept together, and no separate patient linkage. It tests one label from retrospective KneeMRI volumes. [C31 protocol](tasks/rsna-acl-kneemri-c31.json)
+
+Use the Clinical Hospital Centre Rijeka data published by Štajduhar et al. The release is CC BY-NC-ND 4.0. Store the archive, metadata and private caches locally for research. The preparation streams the archive, checks the published digest and decodes each selected volume with a restricted numeric-array loader. It leaves out the annotated region of interest. [Dataset and release terms](https://zenodo.org/records/14789903) · [Study](https://doi.org/10.1016/j.cmpb.2016.12.006)
+
+With the ML requirements and PyTorch, Pillow and `py7zr==1.1.0` available, run the three phases through the Linux launcher. The host needs `bubblewrap` for the network namespace and per-fold data restrictions.
+
+```bash
+python -m benchmarks.campaign.run_kneemri_linux benchmarks/campaign/tasks/rsna-acl-kneemri-c31.json \
+  /path/to/volumetric_data.7z /path/to/metadata.csv /path/to/research-runs/kneemri-c31 --workers 2
+```
+
+The fitter receives only the current fold's cached pixels and fitting labels. The launcher probes access to the original archive, current held targets and other folds' training labels. The grader checks every export receipt and study alignment before scoring.
