@@ -61,7 +61,8 @@ def design(directory, name, pool_size, word_weight):
         raise ValueError(f"Duplicate document or query ID: {name}")
     word = TfidfVectorizer(ngram_range=(1, 2), min_df=2, dtype=np.float32)
     char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), min_df=3, dtype=np.float32)
-    word_docs, char_docs = (vectorizer.fit_transform(documents) for vectorizer in (word, char))
+    word_index, char_index = (vectorizer.fit_transform(documents).T.tocsr()
+                              for vectorizer in (word, char))
     tokenize = re.compile(r"\b\w+\b").findall
     doc_tokens = [set(tokenize(document.lower())) for document in documents]
     lengths = np.log1p([len(document) for document in documents])
@@ -73,8 +74,8 @@ def design(directory, name, pool_size, word_weight):
             positive = {position[doc] for doc, score in qrels[query_id].items() if score > 0}
             if not positive:
                 raise ValueError(f"No relevant judgments for query: {query_id}")
-            word_scores = (word_docs @ word.transform([text]).T).toarray().ravel()
-            char_scores = (char_docs @ char.transform([text]).T).toarray().ravel()
+            word_scores = (word.transform([text]) @ word_index).toarray().ravel()
+            char_scores = (char.transform([text]) @ char_index).toarray().ravel()
             base = word_weight * word_scores + (1 - word_weight) * char_scores
             # The frozen document order breaks exact lexical and learned ties.
             pool = np.argsort(-base, kind="stable")[:pool_size]
