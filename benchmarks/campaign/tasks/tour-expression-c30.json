@@ -1,0 +1,44 @@
+{
+  "experiment": "C30",
+  "case": "a-tour-of-machine-learning-2021",
+  "evaluation_scope": "external_e047_chromosome_holdout",
+  "blind_plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
+  "source": {
+    "dataset": "https://www.kaggle.com/datasets/mariamali12/deepchrome-e047-counts",
+    "uploader_license": "CC0-1.0",
+    "description": "Public mirror of five Roadmap E047 histone-mark count tables and the Roadmap expression matrix.",
+    "archive_sha256": "3790af1da54ba38baf21ec02e219edadded8b1f023b1703cbecf6ec2c2dc3465",
+    "expression_path": "57epigenomes.RPKM.pc/57epigenomes.RPKM.pc",
+    "cell": "E047",
+    "method_reference": "https://doi.org/10.1093/bioinformatics/btw427"
+  },
+  "marks": ["H3K4me3", "H3K4me1", "H3K36me3", "H3K9me3", "H3K27me3"],
+  "bins": 100,
+  "width_bp": 100,
+  "base_input": "All 100 bins of log1p counts for each of the five marks. Fit imputation and scaling within the training chromosome groups.",
+  "summary_input": "Append per-mark means over the central ten bins, the adjacent two ten-bin flanks jointly, and the remaining outer bins. Use zero-based half-open boundaries and verify available bins by source identifier. The appended statistics are invariant to reversing the given window.",
+  "windows": {"center": [45, 55], "inner": [[35, 45], [55, 65]], "outer": [[0, 35], [65, 100]]},
+  "population": "Autosomal genes with complete aligned count windows and a matched finite E047 RPKM value. Join by version-stripped Ensembl gene ID. Do not rank genes on other chromosomes or unjoined genes.",
+  "evaluation": "Five deterministic GroupKFold splits by whole chromosome. In each fold, positives are genes above the median RPKM computed on that fold's training chromosomes. Apply that threshold to both populations. Score mean held-chromosome ROC AUC, and report fold AUC and pooled OOF AUC separately.",
+  "fitting": {
+    "folds": 5,
+    "threads": 1,
+    "arms": {
+      "linear_raw": {"recipe": "linear", "features": "raw"},
+      "linear_summary": {"recipe": "linear", "features": "summary"},
+      "hist_raw": {"recipe": "hist", "features": "raw"},
+      "hist_summary": {"recipe": "hist", "features": "summary"}
+    },
+    "linear": {"C": 0.1, "max_iter": 400, "random_state": 42},
+    "hist": {"max_iter": 100, "learning_rate": 0.1, "max_leaf_nodes": 15, "min_samples_leaf": 40, "max_bins": 63, "l2_regularization": 1.0, "early_stopping": false, "random_state": 42},
+    "max_fits_per_fold": 4
+  },
+  "predeclared_contrasts": {
+    "summaries_on_linear": ["linear_summary", "linear_raw"],
+    "summaries_on_hist": ["hist_summary", "hist_raw"],
+    "boosting_on_raw": ["hist_raw", "linear_raw"],
+    "boosting_on_summaries": ["hist_summary", "linear_summary"]
+  },
+  "bootstrap": {"seed": 42, "draws": 5000},
+  "acceptance": "A mechanism passes this E047 check if its mean chromosome AUC gain is positive and the paired chromosome-bootstrap interval excludes zero on the positive side. Report both representations and both learners. Verify exact export predictions and all registered folds. This is an external research proxy with no official competition ranking."
+}
