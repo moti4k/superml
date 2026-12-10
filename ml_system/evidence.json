@@ -1,0 +1,129 @@
+[
+  {
+    "topic": "tabular-trees",
+    "stage": "modeling",
+    "context": ["tabular", "nonlinear interactions", "mixed features"],
+    "source": "https://arxiv.org/abs/2207.08815",
+    "evidence": "comparative research",
+    "finding": "Tree methods remained strong on the study's medium-sized typical tabular problems.",
+    "test": "Compare boosting and randomized trees with a regularized linear model on identical rows.",
+    "limit": "Population-level findings leave room for additive datasets and shifts."
+  },
+  {
+    "topic": "sparse-linear",
+    "stage": "modeling",
+    "context": ["tabular", "text", "high dimensional sparse inputs"],
+    "source": "https://arxiv.org/abs/2003.06505",
+    "evidence": "comparative research",
+    "finding": "Competitive tabular systems use multiple base learners and evaluate their combined contribution.",
+    "test": "Retain a cheap regularized model as a control and potential ensemble member.",
+    "limit": "The paper does not isolate this runner's sparse logistic or ridge specification."
+  },
+  {
+    "topic": "category-encoding",
+    "stage": "preprocessing",
+    "context": ["tabular", "high-cardinality categories", "unseen levels"],
+    "source": "https://arxiv.org/abs/1706.09516",
+    "evidence": "comparative research",
+    "finding": "Target statistics require special treatment to prevent prediction shift caused by label reuse.",
+    "test": "Start with label-free pooling or frequency fitted on train. Test ordered target statistics separately.",
+    "limit": "The study evaluates CatBoost, so it does not establish a benefit for frequency encoding."
+  },
+  {
+    "topic": "calendar",
+    "stage": "feature-engineering",
+    "context": ["time series", "known calendar", "multiple seasonalities"],
+    "source": "https://github.com/Mcompetitions/M5-methods",
+    "competition": "m5-forecasting-accuracy",
+    "evidence": "organizer archive with top-50 predictions",
+    "finding": "The official archive exposes multiple submissions and evaluation code for hierarchical retail forecasting.",
+    "test": "Check known calendar structure on future-only folds before considering cross-series pooling.",
+    "limit": "Retail hierarchy and M5 evaluation differ from bike rentals."
+  },
+  {
+    "topic": "domain-features",
+    "stage": "feature-engineering",
+    "context": ["tabular", "semantic public fields", "scientific data"],
+    "source": "https://github.com/drivendataorg/pump-it-up",
+    "competition": "drivendata-pump-it-up",
+    "evidence": "organizer links to authors; ranks 5 and 6 are January 2017 snapshots",
+    "finding": "Multiple authors publish independent raw-field cleaning and classification pipelines on the same task.",
+    "test": "Test row-local semantic groupings on a split that holds entities out.",
+    "limit": "Archived ranks are snapshots; bundled interventions do not prove a feature-level gain."
+  },
+  {
+    "topic": "text-representation",
+    "stage": "preprocessing",
+    "context": ["text", "sparse lexical features", "spelling variation"],
+    "source": "https://aclanthology.org/Q17-1010/",
+    "evidence": "comparative research",
+    "finding": "Subword information improves representation of rare forms in the studied word-embedding tasks.",
+    "test": "Compare word, character, stemmed and combined TF-IDF under the same linear classifier.",
+    "limit": "The paper does not test the TF-IDF recipes in this runner."
+  },
+  {
+    "topic": "ensemble",
+    "stage": "ensemble",
+    "context": ["tabular", "text", "complementary errors"],
+    "source": "https://arxiv.org/abs/2003.06505",
+    "evidence": "comparative research",
+    "finding": "The system evaluates repeated bagging and multilayer stacking for tabular learning.",
+    "test": "Start with equal weights and require gains across held development folds before a held-out test.",
+    "limit": "Equal weights and this promotion criterion are independent design choices."
+  },
+  {
+    "topic": "sequence-memory",
+    "stage": "modeling",
+    "context": ["streaming", "instrument series", "delayed labels"],
+    "source": "https://github.com/evgeniavolkova/kagglejanestreet/blob/master/solution.md",
+    "competition": "jane-street-real-time-market-data-forecasting",
+    "rank": 8,
+    "evidence": "author report",
+    "finding": "The author describes multiple time scales and auxiliary objectives in a competition setting.",
+    "test": "Use a matched causal model and separately test each memory scale or training-only auxiliary loss.",
+    "limit": "Live label availability must be checked before transfer."
+  },
+  {
+    "topic": "external-rules",
+    "stage": "task-contract",
+    "context": ["forecasting", "remote sensing", "Zindi"],
+    "source": "https://zindi.world/competitions/airqo-african-air-quality-prediction-challenge",
+    "competition": "zindi-airqo-african-air-quality",
+    "evidence": "organizer rules",
+    "finding": "This event specifies provenance restrictions and disallows AutoML for submissions.",
+    "test": "Record feature availability, data and tool permissions when constructing the task contract.",
+    "limit": "Rules apply to this event. Check each destination individually."
+  },
+  {
+    "topic": "offline-grade",
+    "stage": "validation",
+    "context": ["agent evaluation", "Kaggle", "contest archives"],
+    "source": "https://github.com/openai/mle-bench",
+    "evidence": "benchmark authors",
+    "finding": "An independent harness grades competition-specific submission artifacts using held labels.",
+    "test": "Freeze metrics and benchmark grades outside candidate selection; log grade, time and failure.",
+    "limit": "A local 25% holdout has no medal-equivalent interpretation."
+  },
+  {
+    "topic": "model-selection",
+    "stage": "confirmation",
+    "context": ["low sample size", "many hypotheses", "selection bias"],
+    "source": "https://jmlr.org/papers/v11/cawley10a.html",
+    "evidence": "comparative research",
+    "finding": "Optimization over a noisy model-selection criterion can bias reported performance.",
+    "test": "Screen on one development block, compare finalists on more blocks and evaluate on an untouched holdout.",
+    "limit": "Refreshing the index or task settings after seeing the final panel turns it into development evidence."
+  },
+  {
+    "topic": "optimization",
+    "stage": "inference",
+    "context": ["geometry", "discrete search", "hard feasibility constraints"],
+    "source": "https://www.kaggle.com/competitions/santa-2024/discussion/560540",
+    "competition": "santa-2024",
+    "rank": 2,
+    "evidence": "author report",
+    "finding": "Packing is evaluated through a constrained candidate object, which has to be scored and validated as a whole.",
+    "test": "Compare optimizer moves at equal budgets using independent feasibility and objective functions.",
+    "limit": "Requires a different adapter from prediction; metric code cannot share the tabular objective."
+  }
+]

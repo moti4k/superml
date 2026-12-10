@@ -1,0 +1,86 @@
+# SuperML system benchmark
+
+The executable system audits a CSV task, registers hypotheses, screens them on development data, selects a single model or fixed ensemble, and measures a frozen outer holdout. The artifacts include a prediction model, split manifests, an append-only event trace, and paired comparisons. The older [Kaggle review benchmark](../kaggle/README.md) evaluates a different capability, the accuracy of research analysis given source material.
+
+## Installation and single-task runs
+
+Use Python 3.12 and invoke these commands from the repository root.
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+pip install -r ml_system/requirements.txt
+```
+
+A task contract identifies the target, metric, split unit, and features available at prediction. This example holds each customer out as a unit and excludes any post-outcome field.
+
+```json
+{
+  "name": "retention",
+  "target": "retained",
+  "metric": "auc",
+  "split": "group",
+  "group": "customer_id",
+  "features": ["plan", "tenure", "support_requests"],
+  "categorical": ["plan"]
+}
+```
+
+```bash
+python -m ml_system fit task.json labeled.csv results/retention
+python -m ml_system predict results/retention/model.joblib incoming.csv predictions.csv
+```
+
+| Decision | Behavior |
+|---|---|
+| Task setup | Explicit target, fitting unit and evaluation metric. Prefer a feature allowlist after checking each input's availability. |
+| Profiling | Missingness, raw and base-model cardinality, constants, development target distribution and exact input overlap. Matching feature rows can represent duplicates or legitimate repeated observations. |
+| Splits | Stratified rows, groups, or ordered blocks. Time splits keep equal timestamps together and can leave a gap before predictions. Specify the forecast grain in the time column. |
+| Hypotheses | Models and preprocessing are named, with proposed mechanisms, suggested controls and a source record. A matched comparison supports a mechanism claim. A search-policy win can result from several changes. |
+| Screening | The default evaluates four candidates on the first development fold. The best three are evaluated on all three development folds. Fits are shared when policies evaluate the same recipe on the same fold. |
+| Selection | Score pooled development predictions. Use an equal blend of at most three finalists only if it improves the pooled metric by the margin and wins on a majority of development folds. |
+| Confirmation | Freeze the recipe IDs before refitting. Report the single model, policy choices, baseline, and compatible external comparison on the same outer rows. The paired bootstrap resamples people or groups when configured, and seven-time-unit blocks for chronological data. |
+| Export | Export neutral by default. Select `--policy guided` or `--policy diverse` to validate and export an experimental policy. Export selection is fixed before scoring the holdout. Load joblib artifacts from trusted sources. |
+
+Classification metrics are accuracy, binary F1, AUC, average precision and log loss. Regression metrics are RMSE, log RMSE and RMSLE. Classification predictions are probabilities with named classes, and the positive class for binary metrics is the sorted second label. Short text uses a single input column and word, character, stemmed or mixed TF-IDF. Calendar recipes use explicitly provided `hour`, `weekday`, `month` and `workingday` columns. Domain adapters may reserve fields for specific feature ablations.
+
+For a new project, use SuperML's [planning](../../skills/ml-plan/SKILL.md), [competition research](../../skills/ml-competition/SKILL.md) and [verification](../../skills/ml-verify/SKILL.md) workflows to review the resulting contract. Set a new outer split when earlier scores informed a change. The runner implements local model selection for tabular data, short text and tabular forecasting. Other modalities or special inference contracts need their own evaluator and model adapter.
+
+## Historical competition index
+
+The [2026 archive snapshot](https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies/tree/5eed0d0ccb330a4b887c0e0f773f5938265c1458) links public writeups to ranks and machine-extracted method tags. Its [CC BY-NC-SA 4.0 license](https://github.com/TaeyanG4/kaggle-top-solutions-and-strategies/blob/5eed0d0ccb330a4b887c0e0f773f5938265c1458/LICENSE) applies to that source. Competition rank provenance comes from [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle). Keep the source files and derived SQLite index in your own research directory. SuperML distributes the importer, coverage counts and independent evidence cards.
+
+```bash
+mkdir -p archive
+snapshot=5eed0d0ccb330a4b887c0e0f773f5938265c1458
+for table in competitions solutions strategies; do
+  curl -fsSL "https://raw.githubusercontent.com/TaeyanG4/kaggle-top-solutions-and-strategies/${snapshot}/data/${table}.csv" -o "archive/${table}.csv" || exit
+done
+python -m ml_system.archive build archive archive/index.sqlite3
+python -m ml_system.archive coverage archive/index.sqlite3 --since 2016 --until 2025
+python -m ml_system.archive survey archive/index.sqlite3 --modality tabular --stage preprocessing
+python -m ml_system.archive search archive/index.sqlite3 --modality tabular --stage validation --limit 15
+python -m ml_system.archive search archive/index.sqlite3 --competition otto-recommender-system --usage tested_rejected
+```
+
+[Measured coverage](archive-coverage.json) for the ten completed calendar years 2016–2025 is **477 contests**, **5,748 solution or partial-solution writeups**, **2,174 distinct officially linked top-10 positions** across 398 contests, and **37 complete top tens**. The numerator deduplicates entries for the same competition and rank; the denominator counts expected slots only among indexed competitions. The source's year governs assignments, which can differ from the title year when a competition ended later. An index hit is a lead to its author, not proof of causal benefit. The survey tracks final use and rejected experiments across rank bands. Differences in documentation and selection prohibit interpreting the counts as win rates. See [research notes](RESEARCH.md) for cross-source examples and transfer checks.
+
+`fit --index archive/index.sqlite3 --exclude-competition <slug>` adds related citations to the plan. Author reports and independent papers inform registered hypotheses. Archive annotations support review and do not execute code or change executable priorities. The comparison evaluates the hand-written task and profile routing, so it cannot estimate the causal value of database retrieval.
+
+## Reproduce the benchmark and promotion decision
+
+```bash
+pip install -r ml_system/requirements-benchmark.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m benchmarks.system.run --cache cache --out results/seed42 --seed 42 --profile-scope raw --index archive/index.sqlite3
+python -m benchmarks.system.run --cache cache --out results/seed137 --seed 137 --profile-scope raw --index archive/index.sqlite3
+python -m benchmarks.system.gate benchmarks/system/promotion.json results/seed42 results/seed137
+python -m benchmarks.system.collect results/seed42 results/seed137 > result-summary.json
+python -m unittest discover -s benchmarks/system/tests -v
+```
+
+The archive is optional for training. [Source specifications](data.json) pin the dataset digests and origins. Use each source according to its terms. The archives and original labeled rows stay outside the repository. The flags `--case` and `--flaml-seconds` allow capped repeat runs. On macOS, LightGBM requires libomp.
+
+The [benchmark report](RESULTS.md), [machine-readable runs](results.json), [promotion result](promotion-result.json) and [experiment journal](../../experiments/journal.md) document wins, regressions and reproduction limits.
+
+To reproduce the family reservation experiment, add `--diverse --profile-scope raw --flaml-seconds 0` for both seeds and use [the diversity promotion protocol](promotion-diverse.json). With `--diverse`, the default benchmark panel contains three previously evaluated tasks and two additional UCI archives. The CLI uses the corrected base-model profile. Benchmark `--profile-scope raw` preserves the old research setting.

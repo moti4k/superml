@@ -1,0 +1,136 @@
+{
+  "protocol": "diverse-vs-neutral-20261210",
+  "promote": false,
+  "checks": {
+    "credible_transfer_win": false,
+    "credible_regressions_within_limit": false,
+    "transfer_balance": false
+  },
+  "tasks": {
+    "amazon_access": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "e6d43355cffab8688adb1279d86a68c05b6201e59d8682a64811b218d93033cf",
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "df3b33db57c228294db876809337ef79867f2c4f91bb6f5983efd9be9c117ae9",
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "bike": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "452da71068a32094d6e8876fe1925895fe5c750c8e356208ad3788a2d87e21d6",
+          "gain": -0.0,
+          "paired_95_interval": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "452da71068a32094d6e8876fe1925895fe5c750c8e356208ad3788a2d87e21d6",
+          "gain": -0.0,
+          "paired_95_interval": [
+            0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    "spaceship": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "2e138a9dd4e6444440a0cf9e758e704544a5a62f74448f098371341f563b5086",
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "dd358b3adbcc9882fbafa15df97de1aa54991fdb23307a49a8503c6111a77d86",
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "seoul_bike": {
+      "credible_win": false,
+      "credible_loss": true,
+      "direction": -1,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "61c10a44fdf37684fd3f8258dac60ee4abb1d056a2b731790d09e8fd08c0cc91",
+          "gain": -0.02775435698625206,
+          "paired_95_interval": [
+            -0.04132345264645115,
+            -0.017727099471954996
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "61c10a44fdf37684fd3f8258dac60ee4abb1d056a2b731790d09e8fd08c0cc91",
+          "gain": -0.028974890613447712,
+          "paired_95_interval": [
+            -0.04194026308268079,
+            -0.01745526782705735
+          ]
+        }
+      ]
+    },
+    "metro_traffic": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "8030cc78088b9c63f249224faed208013de2debf3423e2121a0f7bedfa057cf4",
+          "gain": -0.0,
+          "paired_95_interval": [
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "8030cc78088b9c63f249224faed208013de2debf3423e2121a0f7bedfa057cf4",
+          "gain": -0.0,
+          "paired_95_interval": [
+            0.0,
+            -0.0
+          ]
+        }
+      ]
+    }
+  }
+}

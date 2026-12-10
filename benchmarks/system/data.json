@@ -1,0 +1,89 @@
+{
+  "titanic": {
+    "filename": "titanic.csv",
+    "url": "https://raw.githubusercontent.com/datasciencedojo/datasets/f0ccab6a7ceafdff780052166fb6fab3311398eb/titanic.csv",
+    "competition": "https://www.kaggle.com/competitions/titanic",
+    "sha256": "4a437fde05fe5264e1701a7387ac6fb75393772ba38bb2c9c566405af5af4bd7",
+    "rows": 891,
+    "exclude": [
+      "titanic"
+    ]
+  },
+  "house_prices": {
+    "filename": "openml-42165.arff",
+    "url": "https://openml.org/data/v1/download/21754539/house_prices.arff",
+    "competition": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques",
+    "sha256": "10db9fe72ed693212a222e39981133ec1b3ee5090d7f2caf2461190a4ad51279",
+    "rows": 1460,
+    "exclude": [
+      "house-prices-advanced-regression-techniques"
+    ]
+  },
+  "amazon_access": {
+    "filename": "openml-4135.arff",
+    "url": "https://openml.org/data/v1/download/1681098/Amazon_employee_access.arff",
+    "competition": "https://www.kaggle.com/competitions/amazon-employee-access-challenge",
+    "sha256": "4f33c09f3612b5de1294ca664eec7fd1bb56a94b05d0352219794a37e4acc8cc",
+    "rows": 32769,
+    "exclude": [
+      "amazon-employee-access-challenge"
+    ]
+  },
+  "bike": {
+    "filename": "bike.zip",
+    "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "source": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "rows": 17379,
+    "exclude": [
+      "bike-sharing-demand"
+    ]
+  },
+  "spam": {
+    "filename": "spam.zip",
+    "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+    "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+    "rows": 5574,
+    "exclude": [
+      "sms-spam-collection-dataset"
+    ]
+  },
+  "spaceship": {
+    "filename": "spaceship.csv",
+    "url": "https://raw.githubusercontent.com/imarranz/spaceship-titanic/fd6b1a2eef939c8e90bcb8cb5e1e520f5d4fbd4b/data/train.csv",
+    "competition": "https://www.kaggle.com/competitions/spaceship-titanic",
+    "sha256": "17336d553f49ebdf6ecb266d2b5d3746e5dd308445f7c7864141c4f28d2a88d0",
+    "rows": 8693,
+    "exclude": [
+      "spaceship-titanic"
+    ]
+  },
+  "disaster_tweets": {
+    "filename": "disaster.csv",
+    "url": "https://raw.githubusercontent.com/davinaliang/davinaliang.github.io/0bb92df05f07aaa8d3f9d6c3aa0305107b4a8d7e/files/disaster_tweets/train.csv",
+    "competition": "https://www.kaggle.com/competitions/nlp-getting-started",
+    "sha256": "61111c6dc31eaffa34d1e1fa62e2395325c9bc3b38bba1941a5f1ed9b3fa60df",
+    "rows": 7613,
+    "exclude": [
+      "nlp-getting-started",
+      "real-or-not-nlp-with-disaster-tweets"
+    ]
+  },
+  "seoul_bike": {
+    "filename": "seoul.zip",
+    "url": "https://archive.ics.uci.edu/static/public/560/seoul+bike+sharing+demand.zip",
+    "source": "https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand",
+    "sha256": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+    "rows": 8760,
+    "exclude": []
+  },
+  "metro_traffic": {
+    "filename": "metro.zip",
+    "url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+    "source": "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+    "sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+    "rows": 48204,
+    "exclude": []
+  }
+}

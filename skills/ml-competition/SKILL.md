@@ -13,3 +13,9 @@ description: Analyze a competition solution, audit its evidence, and turn promis
 6. **Prioritize transfer hypotheses.** Explain which data assumptions must hold and what cheap observation could falsify each one. Carry only the strongest mechanisms into the experiment journal using `ml-experiment`. Keep proposed experiments separate from reported or independently reproduced results.
 
 Deliver a concise analysis with source anchors, the strongest supported lessons, open questions, and ranked tests. When asked for structured output, use the requested schema.
+
+## Review an archive with several ranks
+
+When an archive is available, check coverage before generalizing. Review winners, mid-ranked top-10 teams, and ranks 6–10 when accessible. Count multiple writeups of the same entry once for rank-level conclusions. Preserve failed or discarded approaches and verify material claims against the authors' pages. Use a different competition or later period for transfer tests when possible.
+
+The [offline SuperML system](../../benchmarks/system/README.md) includes archive queries, registered recipes, and a holdout evaluator for supported tasks. Use its benchmark to test whether a change to the experiment policy transfers across problems.

@@ -1,0 +1,14 @@
+{
+  "id": "diverse-vs-neutral-20261210",
+  "policy": "diverse",
+  "control": "neutral",
+  "development_tasks": ["amazon_access", "bike", "spaceship"],
+  "transfer_tasks": ["seoul_bike", "metro_traffic"],
+  "seeds": [42, 137],
+  "requirements": {
+    "minimum_independent_credible_wins": 1,
+    "maximum_credible_regressions": 0,
+    "require_positive_transfer_balance": true
+  },
+  "note": "The two seeds retain the chronological holdout dates. Require one independent transfer dataset with a positive lower bound at both seeds. The older Amazon, Bike and Spaceship runs were used to motivate this policy."
+}

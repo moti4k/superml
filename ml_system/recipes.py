@@ -1,0 +1,210 @@
+"""Registered recipes. All learned transformations are fitted in the training fold."""
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
+from sklearn.ensemble import ExtraTreesClassifier, ExtraTreesRegressor
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression, Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+
+
+@dataclass(frozen=True)
+class Recipe:
+    name: str
+    model: str
+    encoding: str
+    engineering: str
+    hypothesis: str
+    control: str | None
+    evidence: tuple[str, ...]
+
+
+BANK = (
+    Recipe("linear_onehot", "linear", "onehot", "none",
+           "An additive sparse model is a competitive low-variance control.", None, ("sparse-linear",)),
+    Recipe("extra_trees_ordinal", "extra_trees", "ordinal", "none",
+           "Tree interactions add signal beyond additive effects.", "linear_onehot", ("tabular-trees",)),
+    Recipe("hist_ordinal", "hist", "ordinal", "none",
+           "Boosted partitions add interactions and handle missing values.", "extra_trees_ordinal", ("tabular-trees",)),
+    Recipe("hist_frequency", "hist", "frequency", "none",
+           "Frequency adds a stable rarity feature alongside category identity.", "hist_ordinal", ("category-encoding",)),
+    Recipe("linear_rare", "linear", "rare", "none",
+           "Pooling very rare categories lowers variance for an additive model.", "linear_onehot", ("category-encoding",)),
+    Recipe("hist_calendar", "hist", "ordinal", "calendar",
+           "Calendar phase and working-day interactions add causal history proxies.", "hist_ordinal", ("calendar",)),
+    Recipe("linear_calendar", "linear", "onehot", "calendar",
+           "Calendar features provide nonlinear basis functions for an additive model.", "linear_onehot", ("calendar",)),
+    Recipe("hist_titanic", "hist", "ordinal", "titanic",
+           "Row-local titles and household size add signal at prediction time.", "hist_ordinal", ("domain-features",)),
+    Recipe("linear_titanic", "linear", "onehot", "titanic",
+           "Row-local titles and household size help a sparse model generalize to new tickets.", "linear_onehot", ("domain-features",)),
+    Recipe("hist_spaceship", "hist", "ordinal", "spaceship",
+           "Cabin structure and total observed spend add signal within a passenger row.", "hist_ordinal",
+           ("domain-features",)),
+    Recipe("linear_spaceship", "linear", "onehot", "spaceship",
+           "Cabin structure and missing-aware spend summaries help a sparse model.", "linear_onehot",
+           ("domain-features",)),
+    Recipe("text_word", "linear", "word", "none",
+           "Word and phrase frequencies give a lexical baseline.", None, ("text-representation",)),
+    Recipe("text_word_only", "linear", "unigram", "none",
+           "Removing sparse bigrams improves estimation on small corpora.", "text_word", ("text-representation",)),
+    Recipe("text_char", "linear", "char", "none",
+           "Character n-grams retain spelling variants and punctuation.", "text_word", ("text-representation",)),
+    Recipe("text_stem", "linear", "stem", "none",
+           "Stemming merges morphological variants and changes lexical sparsity.", "text_word", ("text-representation",)),
+    Recipe("text_word_char", "linear", "word_char", "none",
+           "Character and word representations provide complementary signal.", "text_word", ("text-representation", "ensemble")),
+)
+
+
+class RowFeatures(BaseEstimator, TransformerMixin):
+    def __init__(self, kind, calendar=(), titanic=False, spaceship=False):
+        self.kind = kind
+        self.calendar = calendar
+        self.titanic = titanic
+        self.spaceship = spaceship
+
+    def fit(self, x, y=None):
+        return self
+
+    def transform(self, x):
+        out = x.copy()
+        if self.kind == "titanic":
+            out["person_title"] = x["Name"].str.extract(r",\s*([^.]*)\.", expand=False)
+            out["household_size"] = x["SibSp"] + x["Parch"] + 1
+            out["fare_per_person"] = x["Fare"] / out["household_size"]
+        if self.titanic:
+            out = out.drop(columns="Name")
+        if self.kind == "spaceship":
+            cabin = x["Cabin"].str.extract(r"([^/]+)/(\d+)/([^/]+)")
+            out["cabin_deck"], out["cabin_side"] = cabin[0], cabin[2]
+            out["cabin_number"] = pd.to_numeric(cabin[1], errors="coerce")
+            expenses = x[["RoomService", "FoodCourt", "ShoppingMall", "Spa", "VRDeck"]]
+            out["observed_spend"] = expenses.sum(axis=1, min_count=1)
+            out["known_spend_count"] = expenses.notna().sum(axis=1)
+        if self.spaceship:
+            out = out.drop(columns="Cabin")
+        if self.kind == "calendar":
+            periods = {"hour": 24, "weekday": 7, "month": 12}
+            for col in self.calendar:
+                if col not in periods:
+                    continue
+                angle = 2 * np.pi * pd.to_numeric(x[col]) / periods[col]
+                out[f"{col}_sin"] = np.sin(angle)
+                out[f"{col}_cos"] = np.cos(angle)
+            if {"hour", "workingday"} <= set(self.calendar):
+                hour = pd.to_numeric(x["hour"])
+                out["work_morning"] = pd.to_numeric(x["workingday"]) * hour.between(7, 9)
+                out["work_evening"] = pd.to_numeric(x["workingday"]) * hour.between(16, 19)
+        return out
+
+
+class FrequencyEncoder(BaseEstimator, TransformerMixin):
+    def fit(self, x, y=None):
+        self.frequencies_ = {col: x[col].value_counts(normalize=True) for col in x.columns}
+        return self
+
+    def transform(self, x):
+        return np.column_stack([x[col].map(freq).fillna(0.0) for col, freq in self.frequencies_.items()])
+
+
+def stem_tokens(text):
+    from nltk.stem.snowball import EnglishStemmer
+    return _stem_tokens(text, EnglishStemmer())
+
+
+def _stem_tokens(text, stemmer):
+    import re
+    return [stemmer.stem(token) for token in re.findall(r"(?u)\b\w\w+\b", text)]
+
+
+def vectorizer(encoding):
+    if encoding == "char":
+        return TfidfVectorizer(analyzer="char", ngram_range=(3, 5), min_df=2, max_features=40000)
+    settings = {"ngram_range": (1, 1) if encoding == "unigram" else (1, 2), "min_df": 2}
+    if encoding == "stem":
+        settings.update(tokenizer=stem_tokens, token_pattern=None)
+    return TfidfVectorizer(**settings)
+
+
+def numeric_columns(x):
+    return list(x.select_dtypes(include=np.number).columns)
+
+
+def categorical_columns(x):
+    return list(x.select_dtypes(exclude=np.number).columns)
+
+
+def base_model_features(x, task):
+    return RowFeatures("none", titanic=task.titanic, spaceship=task.spaceship).transform(x)
+
+
+def build(task, recipe, seed):
+    if task.text:
+        encodings = ("word", "char") if recipe.encoding == "word_char" else (recipe.encoding,)
+        return make_pipeline(
+            ColumnTransformer([(encoding, vectorizer(encoding), task.text) for encoding in encodings],
+                              sparse_threshold=1.0),
+            LogisticRegression(C=3, max_iter=500, random_state=seed),
+        )
+
+    engineering = RowFeatures(recipe.engineering, tuple(task.calendar), task.titanic, task.spaceship)
+    encoding = recipe.encoding
+    is_sparse = encoding in {"onehot", "rare"}
+    if is_sparse:
+        categoricals = make_pipeline(
+            SimpleImputer(strategy="constant", fill_value="__missing__", keep_empty_features=True),
+            OneHotEncoder(handle_unknown="ignore", min_frequency=5 if encoding == "rare" else None),
+        )
+        numerics = make_pipeline(SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
+                                 StandardScaler())
+    else:
+        categoricals = OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1,
+                                      encoded_missing_value=-2)
+        numerics = SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True)
+    branches = [("num", numerics, numeric_columns), ("cat", categoricals, categorical_columns)]
+    if encoding == "frequency":
+        branches.append(("frequency", FrequencyEncoder(), categorical_columns))
+    processors = ColumnTransformer(branches, sparse_threshold=1.0 if is_sparse else 0.0)
+
+    if recipe.model == "hist":
+        kind = HistGradientBoostingClassifier if task.classification else HistGradientBoostingRegressor
+        estimator = kind(max_iter=150, learning_rate=.07, max_leaf_nodes=31,
+                         early_stopping=False, random_state=seed)
+    elif recipe.model == "extra_trees":
+        kind = ExtraTreesClassifier if task.classification else ExtraTreesRegressor
+        estimator = kind(n_estimators=100, min_samples_leaf=2, max_features=.8, random_state=seed, n_jobs=1)
+    else:
+        estimator = (LogisticRegression(C=1, max_iter=1000, random_state=seed)
+                     if task.classification else Ridge(alpha=10, solver="lsqr"))
+    model = make_pipeline(engineering, processors, estimator)
+    if task.metric == "rmsle":
+        return TransformedTargetRegressor(regressor=model, func=np.log1p, inverse_func=np.expm1, check_inverse=False)
+    if task.metric == "log_rmse":
+        return TransformedTargetRegressor(regressor=model, func=np.log, inverse_func=np.exp, check_inverse=False)
+    return model
+
+
+def compatible(task, x):
+    categories = categorical_columns(base_model_features(x, task))
+    recipes = []
+    for recipe in BANK:
+        if (recipe.encoding in {"word", "unigram", "char", "stem", "word_char"}) != bool(task.text):
+            continue
+        if recipe.engineering == "calendar" and not task.calendar:
+            continue
+        if recipe.engineering == "titanic" and not task.titanic:
+            continue
+        if recipe.engineering == "spaceship" and not task.spaceship:
+            continue
+        if recipe.encoding in {"frequency", "rare"} and not categories:
+            continue
+        recipes.append(recipe)
+    return recipes

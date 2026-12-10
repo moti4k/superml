@@ -25,6 +25,12 @@ SuperML gives coding agents workflows for researching, planning, verifying, debu
 | [using-superml](skills/using-superml/SKILL.md) | Route ML research, planning, verification, debugging, iteration, and experiment logging to the appropriate SuperML skill. |
 <!-- END_SKILLS_TABLE -->
 
+## Run an ML experiment
+
+The [offline ML system](benchmarks/system/README.md) takes a task contract and CSV through profiling, hypothesis screening, fold-local preprocessing, model and ensemble selection, and held-out evaluation. It saves the selected model and an auditable record of how it was chosen.
+
+The [decade-wide index](benchmarks/system/README.md#historical-competition-index) searches competition solutions by modality, stage, rank and reported outcome. See the [numerical benchmark](benchmarks/system/RESULTS.md) and [research notes](benchmarks/system/RESEARCH.md) for measured results and comparisons with other systems.
+
 ## Competition research
 
 Ask SuperML to review a solution or ablation. The competition workflow extracts validation, data preparation, models, failed alternatives, and deployment assumptions. It turns transferable mechanisms into matched experiments with explicit decision criteria.

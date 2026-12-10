@@ -1,0 +1,136 @@
+{
+  "protocol": "guided-vs-neutral-20261208",
+  "promote": false,
+  "checks": {
+    "credible_transfer_win": false,
+    "credible_regressions_within_limit": false,
+    "transfer_balance": false
+  },
+  "tasks": {
+    "titanic": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "7dac61289c328b16ce847168efcb33dc6b2ffc6136ff264b974197a199ae66d7",
+          "gain": -0.02183406113537123,
+          "paired_95_interval": [
+            -0.0653835227272727,
+            0.020370804616451094
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "af93fc2f31c8afecd242d76ca3840e7b86c57dc932c99109d4446516bd9f76be",
+          "gain": 0.004566210045662045,
+          "paired_95_interval": [
+            -0.023364485981308417,
+            0.02851516656134333
+          ]
+        }
+      ]
+    },
+    "house_prices": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "71b9637d0d7389eb66f6758f1471f0403d18b0406d439e35958a4d53f863db58",
+          "gain": 5.578528490304824e-05,
+          "paired_95_interval": [
+            -0.002638325812538215,
+            0.003844941530831148
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "022772b8f7aeb45e87e23ce0d8c0e045b2f7739799d3e4321baefeab6550af9c",
+          "gain": -0.012201114146634051,
+          "paired_95_interval": [
+            -0.01582525858204369,
+            -0.008386879178811556
+          ]
+        }
+      ]
+    },
+    "amazon_access": {
+      "credible_win": false,
+      "credible_loss": true,
+      "direction": -1,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "e6d43355cffab8688adb1279d86a68c05b6201e59d8682a64811b218d93033cf",
+          "gain": -0.017057511128397818,
+          "paired_95_interval": [
+            -0.029461483021324345,
+            -0.006327023459601871
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "df3b33db57c228294db876809337ef79867f2c4f91bb6f5983efd9be9c117ae9",
+          "gain": -0.011686578426554739,
+          "paired_95_interval": [
+            -0.019309635326912093,
+            -0.005110568015602047
+          ]
+        }
+      ]
+    },
+    "bike": {
+      "credible_win": false,
+      "credible_loss": true,
+      "direction": -1,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "452da71068a32094d6e8876fe1925895fe5c750c8e356208ad3788a2d87e21d6",
+          "gain": -0.013630686944694936,
+          "paired_95_interval": [
+            -0.020928075904006128,
+            -0.005036883827117136
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "452da71068a32094d6e8876fe1925895fe5c750c8e356208ad3788a2d87e21d6",
+          "gain": -0.01284823115428596,
+          "paired_95_interval": [
+            -0.022576432944909665,
+            -0.004055412676204343
+          ]
+        }
+      ]
+    },
+    "spam": {
+      "credible_win": false,
+      "credible_loss": false,
+      "direction": 0,
+      "runs": [
+        {
+          "seed": 42,
+          "held_sha256": "798098e7e76f61605a5c6f804e263c2231c6d054d01836e76575ec0619cdd980",
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "seed": 137,
+          "held_sha256": "1f08108d53429af9f925cb5e066bf73f1ce0c04ad982174732dc1cc35d3bfd3d",
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  }
+}

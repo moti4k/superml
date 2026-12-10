@@ -1,0 +1,104 @@
+{
+  "years": {
+    "2016": {
+      "competitions": 33,
+      "solution_writeups": 173,
+      "official_top10_slots": 57,
+      "potential_top10_slots": 330,
+      "contests_with_top10": 17,
+      "complete_top10_contests": 0
+    },
+    "2017": {
+      "competitions": 37,
+      "solution_writeups": 218,
+      "official_top10_slots": 80,
+      "potential_top10_slots": 370,
+      "contests_with_top10": 26,
+      "complete_top10_contests": 0
+    },
+    "2018": {
+      "competitions": 46,
+      "solution_writeups": 375,
+      "official_top10_slots": 141,
+      "potential_top10_slots": 460,
+      "contests_with_top10": 32,
+      "complete_top10_contests": 0
+    },
+    "2019": {
+      "competitions": 54,
+      "solution_writeups": 626,
+      "official_top10_slots": 243,
+      "potential_top10_slots": 540,
+      "contests_with_top10": 47,
+      "complete_top10_contests": 4
+    },
+    "2020": {
+      "competitions": 51,
+      "solution_writeups": 645,
+      "official_top10_slots": 234,
+      "potential_top10_slots": 510,
+      "contests_with_top10": 41,
+      "complete_top10_contests": 7
+    },
+    "2021": {
+      "competitions": 54,
+      "solution_writeups": 716,
+      "official_top10_slots": 284,
+      "potential_top10_slots": 540,
+      "contests_with_top10": 50,
+      "complete_top10_contests": 4
+    },
+    "2022": {
+      "competitions": 51,
+      "solution_writeups": 657,
+      "official_top10_slots": 261,
+      "potential_top10_slots": 510,
+      "contests_with_top10": 48,
+      "complete_top10_contests": 3
+    },
+    "2023": {
+      "competitions": 62,
+      "solution_writeups": 1016,
+      "official_top10_slots": 352,
+      "potential_top10_slots": 620,
+      "contests_with_top10": 58,
+      "complete_top10_contests": 6
+    },
+    "2024": {
+      "competitions": 43,
+      "solution_writeups": 704,
+      "official_top10_slots": 249,
+      "potential_top10_slots": 430,
+      "contests_with_top10": 42,
+      "complete_top10_contests": 7
+    },
+    "2025": {
+      "competitions": 46,
+      "solution_writeups": 618,
+      "official_top10_slots": 273,
+      "potential_top10_slots": 460,
+      "contests_with_top10": 37,
+      "complete_top10_contests": 6
+    }
+  },
+  "sources": {
+    "competitions.csv": "bec445547d4b485f8894b80333ae15377f2395c01df69fc256cf320823f2276c",
+    "solutions.csv": "fec34a14b07d16062e584595500e07ba6ca9f29575a55157ad5ed975af1a4447",
+    "strategies.csv": "fefff9469ee6e1a6fd72b73c693396deeaa3990f9bc774d11a5bc3386732e384"
+  },
+  "total": {
+    "competitions": 477,
+    "solution_writeups": 5748,
+    "official_top10_slots": 2174,
+    "potential_top10_slots": 4770,
+    "contests_with_top10": 398,
+    "complete_top10_contests": 37
+  },
+  "official_top10_annotations_by_usage": {
+    "failed": 780,
+    "final_used": 19191,
+    "mentioned": 113,
+    "tested_rejected": 1348,
+    "unknown": 228
+  }
+}

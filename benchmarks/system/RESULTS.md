@@ -1,0 +1,64 @@
+# Numerical evaluation
+
+SuperML completed 14 runs, covering seven data sets and two seeds. Five tasks use public mirrors of Kaggle training data. Two use original UCI archives. The benchmark draws its own held rows from available labeled data. It measures generalization under the specified split and has no Kaggle public/private leaderboard grade.
+
+The plain control uses one regularized linear model. Neutral and guided each screen up to four candidates, take three to development CV, and use the same ensemble rule. Neutral uses stable registry order. Guided reorders candidates using task and development profile flags. Both use the same held rows and seeds. FLAML uses those rows and development fold memberships with a 30-second/40-iteration search cap, LightGBM, random forests and extremely randomized trees. The CPU allowance is shared in spirit, while the budget units differ.
+
+## Seed 42
+
+| Task and metric | Linear control | Neutral search | Guided search | FLAML |
+|---|---:|---:|---:|---:|
+| Titanic accuracy ↑ | .77729 | **.82533** | .80349 | .80786 |
+| House Prices log RMSE ↓ | .13312 | .12651 | **.12645** | .12833 |
+| Amazon Employee Access AUC ↑ | .84262 | **.85968** | .84262 | .84042 |
+| UCI Bike Sharing RMSLE ↓ | 1.02082 | .35973 | .37336 | **.33212** |
+| UCI SMS Spam AP ↑ | .97356 | **.98384** | **.98384** | — |
+| Spaceship Titanic accuracy ↑ | .79872 | .79508 | **.81011** | .80282 |
+| Disaster Tweets F1 ↑ | .74694 | .75096 | **.75128** | — |
+
+## Seed 137
+
+| Task and metric | Linear control | Neutral search | Guided search | FLAML |
+|---|---:|---:|---:|---:|
+| Titanic accuracy ↑ | .77626 | .79909 | .80365 | **.81279** |
+| House Prices log RMSE ↓ | .12787 | **.12566** | .13787 | .13262 |
+| Amazon Employee Access AUC ↑ | .85197 | **.86521** | .85352 | .85562 |
+| UCI Bike Sharing RMSLE ↓ | 1.02082 | .36051 | .37336 | **.35954** |
+| UCI SMS Spam AP ↑ | .97140 | **.98139** | **.98139** | — |
+| Spaceship Titanic accuracy ↑ | .78309 | .78936 | **.80903** | .79830 |
+| Disaster Tweets F1 ↑ | .75644 | .76152 | **.76171** | — |
+
+## Findings
+
+- **Default policy.** Neutral beat the one-model control in 13 of 14 runs and split the 10 FLAML comparisons 5–5. Guided split the 14 comparisons against neutral 6–6 with two ties. The [promotion gate](promotion-result.json) rejected the guided policy on its predefined panel. It showed repeat regressions on Amazon and Bike and no credible transfer win on the original gate panel. Neutral is the default export, and guided remains available for targeted experiments.
+- **A reproducible domain feature bundle.** On Spaceship Titanic, guided selected the same boosted cabin-and-expense recipe twice. Its paired accuracy gains over neutral were **+.0150 [+.0036, +.0271]** and **+.0197 [+.0077, +.0330]**. On the first seed, the held comparison uses the same boosting learner with and without the bundle. On the second seed, the held neutral comparator is a blend. Pooled OOF scores from the matched boosted recipes were .80699 vs .79344 and .80873 vs .78922. Individual feature contributions remain unmeasured.
+- **Representation depends on the text task.** Character TF-IDF was selected on both SMS Spam splits and improved AP over word features by about .010 on each. Disaster Tweets selected mixed representations. Guided versus neutral on held F1 showed only small differences, with both paired intervals spanning zero. Stemming was much weaker in SMS screening; it remains a plausible component for other corpora.
+- **A weaker individual candidate can improve an ensemble.** In Amazon, the neutral policy retained ExtraTrees. The neutral blend beat guided at both seeds by .01706 and .01169 AUC. In Bike, the raw ExtraTrees recipe ranked below the best booster alone in development, but its presence in neutral's blend coincided with lower held RMSLE at both seeds. The comparison also changes policy candidates, so it leaves the exact independent ExtraTrees contribution unisolated.
+- **Where the evidence weakens.** The seed-42 House Prices edge for guided was approximately .000056 log RMSE with a paired interval spanning zero. The other seed favored neutral. Bike's two seeds reuse the same chronological holdout, so its intervals characterize uncertainty across dates on one historical panel. The bootstrap does not account for every choice made while designing the benchmark.
+- **Execution.** All 14 runs completed with no failed model fit in the reproduced panel. The first development invocation stopped at an unsupported ARFF parser and omitted FLAML because its optional dependencies were absent. Both issues were corrected and the panel was rerun. [Machine-readable results and timing](results.json), [journal](../../experiments/journal.md)
+
+The [research comparison](RESEARCH.md#other-systems) records the OpenScience CLI probe and comparison scope for AIDE and MLAgentBench. OpenScience could not access its model without a connected provider.
+
+## 10 December — reserving model families
+
+The new policy keeps a linear model, a histogram booster and ExtraTrees in the four-candidate budget. A fourth slot is chosen by the profile. Seoul and Metro are new sources. Amazon, the first Bike archive and Spaceship were already evaluated when designing this policy.
+
+| Task and metric | Neutral, seeds 42 / 137 | Guided, seeds 42 / 137 | Family reservation, seeds 42 / 137 |
+|---|---:|---:|---:|
+| Amazon AUC ↑ | .85968 / .86521 | .84262 / .85352 | .85968 / .86521 |
+| Bike RMSLE ↓ | .35973 / .36051 | .37336 / .37336 | .35973 / .36051 |
+| Spaceship accuracy ↑ | .79508 / .78936 | .81011 / .80903 | .79508 / .78936 |
+| Seoul Bike Sharing RMSLE ↓ | .65191 / .65878 | .73479 / .73479 | .67966 / .68775 |
+| Metro Interstate Traffic RMSE ↓ | 481.616 / 481.669 | 481.915 / 481.915 | 481.616 / 481.669 |
+
+Family reservation matched neutral on Metro and had a repeat regression on Seoul. On Seoul, neutral kept frequency encoding in its blend, while reservation spent that slot on the calendar variant. On the first Bike archive, the roster included a valuable ExtraTrees alternative that guided had dropped. These outcomes reject a universal rule to prefer extra families or to prefer a particular kind of preprocessing. [Full results](results-diverse.json), [promotion decision](promotion-diverse-result.json)
+
+The two new tasks use chronological date blocks and weather at observation time. Their scores describe volume estimation with known weather. A deployment that predicts ahead needs its own evaluation with weather forecast inputs. [Seoul source](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand), [Metro source](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume)
+
+## 10 December — profile only fields available to the base model
+
+The raw input included reserved identifier-like fields used only by domain feature recipes. On the two Spaceship splits the largest raw categorical column had 4,888 and 4,896 values; the largest one used by the base model had 3. That difference had given generic frequency encoding the fourth slot ahead of cabin and expense engineering.
+
+The corrected profile puts the domain recipe in the experimental family reservation roster. It recovers Spaceship accuracy of **.81011 / .80903**, compared with **.79508 / .78936** under the same policy with the raw profile. On Titanic the corrected guided results rise to **.82096 / .81279**, up from **.80349 / .80365**. Corrected family reservation on Titanic scores **.81223 / .79452**, below neutral at both seeds. The correction aligns routing with the actual base inputs. These reused splits cannot independently confirm a general search policy.
+
+The CLI defaults to the corrected base profile. The historical benchmark rows above retain their original ordering for audit. [Corrected profile and matched reruns](results-profile.json)

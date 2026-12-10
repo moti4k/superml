@@ -1,0 +1,14 @@
+{
+  "id": "guided-vs-neutral-20261208",
+  "policy": "guided",
+  "control": "neutral",
+  "development_tasks": ["titanic", "house_prices", "amazon_access"],
+  "transfer_tasks": ["bike", "spam"],
+  "seeds": [42, 137],
+  "requirements": {
+    "minimum_independent_credible_wins": 1,
+    "maximum_credible_regressions": 0,
+    "require_positive_transfer_balance": true
+  },
+  "note": "The alternate seed checks split sensitivity, not new independent datasets. The chronological bike holdout is the same across seeds. Task-level support requires a positive lower bound at both seeds; a negative upper bound at both seeds constitutes a credible regression."
+}

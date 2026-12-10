@@ -1,0 +1,5 @@
+# Lessons from evaluated SuperML experiments
+
+- Use feature statistics from the inputs each candidate actually sees. A reserved identifier can displace an applicable feature hypothesis even when no fitted model receives the raw identifier. [S04](../benchmarks/system/RESULTS.md#10-december--profile-only-fields-available-to-the-base-model)
+- Search-budget decisions need their own control. One preprocessing family can crowd out a useful ensemble partner, and reserving extra families can crowd out a useful transformation. Check the roster and score contributions at equal budgets. [S01–S03](../benchmarks/system/RESULTS.md)
+- Treat repeated chronological seeds as sensitivity to fitting randomness. Independent time blocks or new sources carry evidence about transfer. [S03 promotion decision](../benchmarks/system/promotion-diverse-result.json)

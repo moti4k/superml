@@ -1,0 +1,137 @@
+"""Regression tests for the evaluation and artifact boundaries."""
+
+import csv
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+
+import numpy as np
+import pandas as pd
+
+from ml_system.archive import SCHEMA, build, coverage, search, survey
+from ml_system.planner import plan
+from ml_system.recipes import FrequencyEncoder, base_model_features
+from ml_system.runner import predict_file, run
+from ml_system.task import Task, feature_frame, make_splits, score
+
+
+class SplitTests(unittest.TestCase):
+    def test_time_excludes_gap_and_never_divides_a_date(self):
+        frame = pd.DataFrame({"day": np.repeat(np.arange(32), 3), "label": np.arange(96)})
+        task = Task("forecast", "label", "rmse", "time", time="day", gap=2)
+        task.validate(frame)
+        development, holdout, cv = make_splits(frame, task, 42)
+        for train, valid in [(development, holdout), *cv]:
+            last_train = frame.iloc[train]["day"].max()
+            first_valid = frame.iloc[valid]["day"].min()
+            self.assertGreater(first_valid - last_train, 2)
+            self.assertEqual(len(train) % 3, 0)
+            self.assertEqual(len(valid) % 3, 0)
+
+    def test_preprocessing_excludes_target_and_keys(self):
+        frame = pd.DataFrame({"person": [1, 2], "target": [0, 1], "feature": ["c", "a"]})
+        task = Task("example", "target", "accuracy", "group", group="person")
+        self.assertEqual(list(feature_frame(frame, task)), ["feature"])
+        invalid = Task("example", "target", "accuracy", "group", group="person",
+                       features=("target", "feature"))
+        with self.assertRaisesRegex(ValueError, "allowlist"):
+            feature_frame(frame, invalid)
+
+    def test_zero_frequency_for_unknown_category_without_refitting(self):
+        encoder = FrequencyEncoder().fit(pd.DataFrame({"item": ["a", "a", "b"]}))
+        encoded = encoder.transform(pd.DataFrame({"item": ["a", "missing", None]}))
+        np.testing.assert_allclose(encoded[:, 0], [2 / 3, 0, 0])
+
+    def test_f1_uses_returned_class_order(self):
+        task = Task("text", "target", "f1", "iid")
+        labels = np.array(["no", "yes"])
+        prediction = np.array([[.9, .1], [.2, .8], [.4, .6]])
+        self.assertAlmostEqual(score(task, np.array(["no", "yes", "no"]), prediction, labels), 2 / 3)
+
+
+    def test_diverse_search_keeps_three_families_under_a_four_slot_budget(self):
+        x = pd.DataFrame({"category": [str(i) for i in range(40)], "hour": np.arange(40) % 24})
+        task = Task("calendar", "value", "rmsle", "time", time="date", calendar=("hour",))
+        result = plan(task, x, {"base_categorical_max_cardinality": 40}, 4, include_diverse=True)
+        for screen in result["screen"].values():
+            self.assertEqual(len(screen), 4)
+        models = [result["recipes"][name]["model"] for name in result["screen"]["diverse"]]
+        self.assertEqual(models[:3], ["linear", "extra_trees", "hist"])
+
+
+    def test_reserved_identifiers_do_not_reorder_base_category_recipes(self):
+        x = pd.DataFrame({"Cabin": [str(i) for i in range(40)], "category": ["A", "B"] * 20})
+        task = Task("passengers", "label", "accuracy", "iid", spaceship=True)
+        self.assertEqual(list(base_model_features(x, task)), ["category"])
+        profile = {"categorical_max_cardinality": 40, "base_categorical_max_cardinality": 2}
+        corrected = plan(task, x, profile, 4, include_diverse=True)
+        historical = plan(task, x, profile, 4, include_diverse=True, profile_scope="raw")
+        self.assertIn("hist_spaceship", corrected["screen"]["diverse"])
+        self.assertNotIn("hist_spaceship", historical["screen"]["diverse"])
+
+
+class ArtifactTests(unittest.TestCase):
+    def test_frozen_selection_and_saved_prediction_model(self):
+        rng = np.random.default_rng(42)
+        frame = pd.DataFrame({"x": rng.normal(size=144), "group": np.repeat(np.arange(36), 4)})
+        frame["label"] = 2 * frame["x"] + rng.normal(size=144)
+        task = Task("small", "label", "rmse", "group", group="group")
+        with tempfile.TemporaryDirectory() as scratch:
+            output = Path(scratch) / "run"
+            report = run(frame, task, output, slots=2, finalists=1)
+            events = [json.loads(line) for line in (output / "events.jsonl").read_text().splitlines()]
+            self.assertEqual(events[0]["phase"], "registered")
+            frozen = next(i for i, event in enumerate(events) if event["phase"] == "frozen")
+            self.assertTrue(all(e["phase"] == "development" for e in events[1:frozen]))
+            self.assertEqual(report["export_policy"], "neutral")
+            rows = json.loads((output / "splits.json").read_text())[0]["evaluate"]
+            held = frame.iloc[rows]
+            output_features = held.drop(columns=["label", "group"])
+            result = predict_file(output_features, output / "model.joblib")["label"]
+            self.assertAlmostEqual(score(task, held["label"].to_numpy(), result),
+                                   report["scores"]["neutral"])
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_distinct_official_ranks_and_negative_results(self):
+        competitions = [dict(competition_slug="test", competition_title="Test", year=2025,
+                             total_teams=12, modalities='["tabular"]', task_type='["regression"]')]
+        solutions = []
+        strategies = []
+        for i, (rank, origin, kind, usage) in enumerate((
+            (1, "official_meta_kaggle", "solution_writeup", "final_used"),
+            (3, "official_meta_kaggle", "solution_writeup", "tested_rejected"),
+            (3, "official_meta_kaggle", "partial_solution", "tested_rejected"),
+            (8, "official_meta_kaggle", "solution_writeup", "final_used"),
+            (4, "reported_only", "solution_writeup", "final_used"),
+            (5, "official_meta_kaggle", "not_a_solution", "final_used"),
+        )):
+            solutions.append(dict(writeup_id=str(i), competition_slug="test", rank=rank,
+                                  rank_status=origin, writeup_kind=kind))
+            strategies.append(dict(strategy_id=str(i), writeup_id=str(i), technique_id="example",
+                                   pipeline_stage="preprocessing", usage_status=usage))
+        content = {"competitions": competitions, "solutions": solutions, "strategies": strategies}
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            for table, rows in content.items():
+                with (root / f"{table}.csv").open("w") as stream:
+                    writer = csv.DictWriter(stream, [field.split()[0] for field in SCHEMA[table]])
+                    writer.writeheader()
+                    writer.writerows(rows)
+            db_path = root / "index.sqlite"
+            build(root, db_path)
+            with self.assertRaises(FileExistsError):
+                build(root, db_path)
+            with sqlite3.connect(db_path) as db:
+                counts = coverage(db, 2025, 2025)["total"]
+                self.assertEqual(counts["official_top10_slots"], 3)
+                cards = search(db, "tabular", "regression", None, None, (), 10)
+                self.assertEqual([card["rank"] for card in cards], [1, 3, 8])
+                self.assertEqual(survey(db, 2025, 2025)[0]["rejected_or_failed"], 1)
+                self.assertEqual(search(db, None, None, None, None, ("test",), 5), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
