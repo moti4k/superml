@@ -1,0 +1,33 @@
+{
+  "task": "kaggle-s6e11",
+  "source": "https://www.kaggle.com/competitions/playground-series-s6e11/data",
+  "evidence": "official_train_holdout",
+  "metric": "roc_auc",
+  "seed": 42,
+  "holdout_rows": 174990,
+  "baseline_auc": 0.9414648729279259,
+  "selected_auc": 0.9433415027473419,
+  "selected_ap": 0.49794230608046214,
+  "holdout_gain_interval": [
+    0.0012833647042662267,
+    0.0024390908680661156
+  ],
+  "development_auc": {
+    "base": 0.941528099006906,
+    "logistic": 0.9416989738639603,
+    "frequency": 0.9414442104503096,
+    "row_features": 0.9411453580474739,
+    "grown": 0.9387966030884594,
+    "blend": 0.9434767195470385
+  },
+  "selected": {
+    "base": 0.75,
+    "logistic": 0.25
+  },
+  "best_development_tree_parent": "base",
+  "local_prediction_artifact": {
+    "rows": 299984,
+    "sha256": "c852b9bf4423795d1392a3cc44362324ded1516b7f52db1b320e7c00cbfafbe5",
+    "fit_rows": 524970
+  }
+}

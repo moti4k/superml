@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "sources": 219,
+    "code_observations": 489,
+    "contests": 28,
+    "ranked_entries": 49,
+    "distinct_techniques": 32
+  },
+  "errors": [
+    {
+      "source": "https://github.com/drivendataorg/box-plots-for-education/blob/90f2a1fae6e648dbd5f46704e9147621de703157/1st-place/code/Online.py",
+      "cell": null,
+      "kind": "parse_error"
+    },
+    {
+      "source": "https://github.com/drivendataorg/box-plots-for-education/blob/90f2a1fae6e648dbd5f46704e9147621de703157/1st-place/code/PredictOnly.py",
+      "cell": null,
+      "kind": "parse_error"
+    },
+    {
+      "source": "https://github.com/drivendataorg/box-plots-for-education/blob/90f2a1fae6e648dbd5f46704e9147621de703157/2nd-place/code/Part2.ipynb",
+      "kind": "ValueError"
+    },
+    {
+      "source": "https://github.com/drivendataorg/box-plots-for-education/blob/90f2a1fae6e648dbd5f46704e9147621de703157/2nd-place/code/Part3.ipynb",
+      "kind": "ValueError"
+    },
+    {
+      "source": "https://github.com/drivendataorg/box-plots-for-education/blob/90f2a1fae6e648dbd5f46704e9147621de703157/2nd-place/code/part1.py",
+      "cell": null,
+      "kind": "parse_error"
+    },
+    {
+      "source": "https://github.com/drivendataorg/kelp-wanted/blob/8a64163e1c9ede82bf69dbed0f9ee27a074fb7d5/3rd-place/code/ensemble-postprocess-submission.ipynb",
+      "cell": 21,
+      "kind": "parse_error"
+    },
+    {
+      "source": "https://github.com/TheoViel/nfl_impact_detection/blob/a023e9c28d83060d02cb9011a05723dda20a2de1/notebooks/Data%20preparation%20Cls%203D.ipynb",
+      "cell": 2,
+      "kind": "parse_error"
+    },
+    {
+      "source": "https://github.com/TheoViel/nfl_impact_detection/blob/a023e9c28d83060d02cb9011a05723dda20a2de1/notebooks/Data%20preparation.ipynb",
+      "cell": 2,
+      "kind": "parse_error"
+    },
+    {
+      "source": "https://github.com/TheoViel/nfl_impact_detection/blob/a023e9c28d83060d02cb9011a05723dda20a2de1/notebooks/Inference%20Cls.ipynb",
+      "cell": 2,
+      "kind": "parse_error"
+    }
+  ]
+}

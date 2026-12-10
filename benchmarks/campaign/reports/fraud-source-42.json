@@ -1,0 +1,27 @@
+{
+  "task": "credit-fraud-original",
+  "source": "https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026",
+  "evidence": "independent_source_holdout",
+  "metric": "roc_auc",
+  "seed": 42,
+  "holdout_rows": 5000,
+  "baseline_auc": 0.8497085751899947,
+  "selected_auc": 0.9110597809825863,
+  "selected_ap": 0.271271850305835,
+  "holdout_gain_interval": [
+    0.030473610019026494,
+    0.08850308157344383
+  ],
+  "development_auc": {
+    "base": 0.8573607576484107,
+    "logistic": 0.9083814001074361,
+    "frequency": 0.8596272204072959,
+    "row_features": 0.856754427465182,
+    "grown": 0.8610684226658023,
+    "blend": 0.9085485347154065
+  },
+  "selected": {
+    "logistic": 1.0
+  },
+  "best_development_tree_parent": "frequency"
+}

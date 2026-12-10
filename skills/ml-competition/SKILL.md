@@ -19,3 +19,5 @@ Deliver a concise analysis with source anchors, the strongest supported lessons,
 When an archive is available, check coverage before generalizing. Review winners, mid-ranked top-10 teams, and ranks 6–10 when accessible. Count multiple writeups of the same entry once for rank-level conclusions. Preserve failed or discarded approaches and verify material claims against the authors' pages. Use a different competition or later period for transfer tests when possible.
 
 The [offline SuperML system](../../benchmarks/system/README.md) includes archive queries, registered recipes, and a holdout evaluator for supported tasks. Use its benchmark to test whether a change to the experiment policy transfers across problems.
+
+For a prospective competition campaign, freeze the anonymous task contract and proposed tests before opening the target competition's solutions. After the freeze, use code observations as leads and isolate promising changes on fixed development folds. Promote a change only after confirmation on distinct task families. The [campaign runner](../../benchmarks/campaign/README.md) implements source receipts, staged tabular trials and assessment checks.

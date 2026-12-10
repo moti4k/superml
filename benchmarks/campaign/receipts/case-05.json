@@ -1,0 +1,66 @@
+{
+  "case": "case-05",
+  "brief_sha256": "d667afca7471fba6fac1abb5f34123ac8ceace8627268534d3ac93983d4e2e50",
+  "prompt_sha256": "8bfe054f97dfbfa71e99ab91990ea838e7ad3e395810fe94f9075613cf170a9c",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
+  "plan": {
+    "baseline": "Assuming the prototype flags whether a designated region in a prerecorded simulator clip is occupied, use a fixed region of interest and a threshold on the fraction of pixels that differ from an empty-region reference. Fit the reference on empty training clips and choose the threshold using development predictions. Use the same clip aggregation, input checks, and abstention policy for every candidate.",
+    "deployment_checks": [
+      "Require prerecorded simulator clips, a declared clip window, a known camera view, and a region definition available at inference. Return one occupied, empty, or abstain decision per clip.",
+      "Apply identical input-validity rules in training, validation, and deployment. Keep invalid clips in evaluation coverage counts, exclude them from model fitting, and abstain on unreadable clips, unknown views, or clips with too few usable frames.",
+      "Document the supported simulator conditions and report failures by condition, including lighting changes, occlusion, and frame loss where observed or deliberately simulated. Flag unsupported conditions and record the reason for abstention.",
+      "Publish the local evaluation rubric, label instructions, split manifest, baseline settings, and representative failure cases so the evaluation can be reproduced."
+    ],
+    "hypotheses": [
+      {
+        "budget": "Two passes over cached development frames.",
+        "controlled_change": "Add per-frame brightness normalization to the reference-difference baseline. Refit the decision threshold using the same development procedure.",
+        "falsifier": "Drop it if occupied and empty clips do not separate better on the lighting-shift slice or if it introduces more errors on the standard-condition slice.",
+        "mechanism": "Brightness normalization reduces false foreground detections caused by scene-wide illumination changes.",
+        "preprocessing": "Compute normalization statistics from each usable frame and construct the reference from training clips processed the same way.",
+        "prerequisite": "Labeled empty development clips show increased reference differences during lighting changes.",
+        "stage": "1. Test sensitivity to lighting."
+      },
+      {
+        "budget": "Two aggregation settings on cached frame scores.",
+        "controlled_change": "Replace the baseline's fraction of positive frames with the longest run of consecutive positive frames. Use the same frame scores and development threshold-selection procedure.",
+        "falsifier": "Drop it if false positives on transient disturbances do not decrease or if recall falls on valid short occupancy clips.",
+        "mechanism": "A persistence rule suppresses isolated foreground responses from brief occlusions or visual artifacts.",
+        "preprocessing": "Treat missing frames as breaks in consecutive runs. Use timestamps if the simulator exports them reliably.",
+        "prerequisite": "False positives on development clips are shorter than the occupancy events the label policy marks positive.",
+        "stage": "2. Test temporal persistence."
+      },
+      {
+        "budget": "One regularized logistic regression fit per development fold with fixed regularization.",
+        "controlled_change": "Replace the scalar frame threshold with logistic regression using the foreground fraction and the size of the largest connected foreground region. Keep clip aggregation fixed.",
+        "falsifier": "Drop it if clip macro-F1 fails to improve across development sessions at comparable coverage.",
+        "mechanism": "Connected foreground area may distinguish a coherent object from scattered pixel changes that have the same total area.",
+        "preprocessing": "Fit feature scaling, reference images, and model weights on training groups only. Select the classification threshold from development predictions.",
+        "prerequisite": "Training inspection shows coherent foreground regions on occupied frames and scattered changes in a recurring false-positive condition. Frame-level labels are available for fitting.",
+        "stage": "3. Test foreground shape."
+      }
+    ],
+    "initial_eda": [
+      "Inventory available recordings and record their run, scene, camera, and time metadata where available. Check for duplicate or overlapping clips.",
+      "Define the clip occupancy label and minimum usable frame count. Pilot the label instructions on ambiguous and partially observed clips.",
+      "Count labels, invalid clips, and simulator conditions by session. Inspect baseline scores by condition to identify recurring errors and assess which hypotheses have enough support to test."
+    ],
+    "metric_implementation_check": "Local primary metric is clip-level macro-F1 over the occupied and empty classes on scorable clips. An abstention on a scorable clip counts as a false negative for its true class. Report coverage over all eligible clips and the count excluded from scoring for indeterminate ground truth. Compute F1 per class from pooled clip counts and average the two scores equally. Require both classes for primary score comparisons. Hand-check perfect, all-empty, and all-abstain fixtures, verify one prediction per clip ID, and check row-order invariance. Frame separation and condition-specific error rates diagnose mechanisms. Organizer scoring is unknown.",
+    "selection_and_ensemble": "Rank recipes by development macro-F1 with coverage and condition-level errors alongside it. Prefer the simpler recipe if paired session-level uncertainty leaves the gain unclear. Freeze one recipe, its thresholds, and its reporting rules before opening the held evaluator. If refitting on all development groups, use the predeclared refit procedure and freeze the resulting artifact before evaluation. Use no ensemble within this budget.",
+    "task_summary": "Use a software-only simulator prototype that detects occupancy in a designated region from prerecorded clips. Each clip produces one decision and is one scoring unit. Occupancy detection is an assumed demonstration task, and the proposed score measures this local prototype.",
+    "unknowns": [
+      "Official judging rubric, eligible hardware and data, and organizer evaluation procedure.",
+      "Available recordings, labels, capture chronology, scene diversity, and evaluator access. The contract supplies no common labeled dataset or test set.",
+      "Numerical placement, which requires organizer outcomes."
+    ],
+    "validation": "Group clips by recording session and keep overlapping clips and repeated simulator scenarios together where identifiable. Hold out a later capture batch if chronology supports it. Otherwise hold out unseen scenes or sessions. Use grouped development folds for recipe selection and join labels and metadata by verified clip ID with fold membership enforced before any learned preprocessing or aggregation across clips. Retain naturally degraded clips, report known condition shifts by slice, and add a fixed missing-frame stress test. Report per-session scores and paired session-bootstrap intervals for candidate differences when enough independent sessions exist. With sparse sessions, report counts and session-level ranges and state the uncertainty limitation. If an independent holdout cannot be formed, report development results as preliminary."
+  },
+  "seconds": 35.44
+}

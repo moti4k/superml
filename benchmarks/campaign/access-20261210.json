@@ -1,0 +1,51 @@
+[
+  {
+    "case": "case-01",
+    "file_listing": "no_json_file_listing",
+    "listed_file_count": 0
+  },
+  {
+    "case": "case-02",
+    "file_listing": "available",
+    "listed_file_count": 3
+  },
+  {
+    "case": "case-03",
+    "file_listing": "available",
+    "listed_file_count": 3
+  },
+  {
+    "case": "case-04",
+    "file_listing": "no_json_file_listing",
+    "listed_file_count": 0
+  },
+  {
+    "case": "case-05",
+    "file_listing": "available",
+    "listed_file_count": 1
+  },
+  {
+    "case": "case-06",
+    "file_listing": "available",
+    "listed_file_count": 1
+  },
+  {
+    "case": "case-07",
+    "file_listing": "available",
+    "listed_file_count": 3
+  },
+  {
+    "case": "case-08",
+    "file_listing": "available",
+    "listed_file_count": 3
+  },
+  {
+    "case": "case-09",
+    "file_listing": "excluded_offensive_task"
+  },
+  {
+    "case": "case-10",
+    "file_listing": "available",
+    "listed_file_count": 1
+  }
+]

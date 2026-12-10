@@ -1,0 +1,5 @@
+{
+  "provider": "kaggle",
+  "contest": "playground-series-s6e11",
+  "traits": ["tabular-input", "repeated-categories", "target-labels", "paired-component-predictions"]
+}

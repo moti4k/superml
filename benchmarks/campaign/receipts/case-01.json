@@ -1,0 +1,66 @@
+{
+  "case": "case-01",
+  "brief_sha256": "4541a09f087e591959996c737fd1580d807a48b34ec4b1b061a6e2f7ddb50cd2",
+  "prompt_sha256": "1feabf4656d98a2b453b5c7917ac142e4b1dfb48ac4fc13351f1d965e93c7967",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
+  "plan": {
+    "baseline": "Use a permitted open model with fixed decoding and a fixed per-issue budget. Give it the issue description, repository tree, and files retrieved by lexical search. Let it produce one final patch after checking clean application and running available development-safe tests. Use the same model, initial checkout, and end-to-end budget for each comparison. The baseline works without code graphs or embeddings.",
+    "deployment_checks": [
+      "Run offline with pinned model weights, dependencies, and repository revisions. Verify that every input, index, and test used during patch generation is permitted and available offline.",
+      "Dry-run representative development issues end to end, including missing optional artifacts, unavailable tests, and timeouts. Record wall time, accelerator use, peak memory, and patch application failures.",
+      "Enforce the 12-hour global wall-clock cap with a run-level deadline and reserve time for patch export. Apply each final patch to a clean checkout before export and record application failures and timeouts by issue."
+    ],
+    "hypotheses": [
+      {
+        "budget": "Run two paired configurations on the same small development subset. Charge indexing and retrieval to the same end-to-end budget and hold the context token cap fixed.",
+        "controlled_change": "Replace lexical-only ranking with a fixed lexical and embedding rank fusion. Fall back to lexical ranking when embeddings are unavailable.",
+        "falsifier": "On issues with permitted reference edits, stop if fusion fails to improve edited-file recall at the fixed context budget. Treat recall as a localization proxy and confirm any gains with issue pass rate where available.",
+        "mechanism": "Embedding retrieval can recover relevant code when issue descriptions use different vocabulary from the implementation.",
+        "preprocessing": "Index only the current repository snapshot with a permitted offline encoder. Verify embedding provenance and fit any ranking settings on development training folds.",
+        "prerequisite": "Lexical retrieval misses relevant files on a measurable share of audited issues, and permitted embeddings cover those repositories.",
+        "stage": "1. Retrieval"
+      },
+      {
+        "budget": "Run one paired screen on issues with usable graphs, followed by a check across all issues if the screen passes. Charge graph access to the same time cap and hold context tokens fixed.",
+        "controlled_change": "Replace the lowest-ranked context snippets with one-hop graph neighbors of the top retrieved symbols. Keep the existing retrieval configuration.",
+        "falsifier": "Stop if graph expansion fails to improve edited-file coverage on audited cross-file issues at the same context budget.",
+        "mechanism": "Code graph neighbors can surface callers, definitions, and related files that file ranking misses.",
+        "preprocessing": "Verify that graph nodes resolve to the current checkout. Use existing retrieval context when a graph or symbol mapping is missing.",
+        "prerequisite": "A development audit finds cross-file edits where a usable graph connects retrieved symbols to omitted relevant files.",
+        "stage": "2. Context expansion"
+      },
+      {
+        "budget": "Run one paired comparison on issues with fast, runnable development-safe tests. Allow at most one feedback-driven revision within the baseline's total per-issue cap.",
+        "controlled_change": "Reserve part of the existing generation budget for one revision informed by targeted test output.",
+        "falsifier": "Stop if the revision fails to reduce observed failures in the targeted development-safe tests at equal cost. Confirm any candidate gain with independent development outcomes if accessible.",
+        "mechanism": "Targeted test output can identify a functional mistake in an otherwise applicable draft and guide a focused correction.",
+        "preprocessing": "Select tests from the current checkout using the retrieved or changed files. Treat missing tests, environment failures, and timeouts as distinct from patch-caused test failures.",
+        "prerequisite": "A measurable share of baseline drafts apply cleanly but fail fast, runnable development-safe tests with actionable diagnostics.",
+        "stage": "3. Patch revision"
+      }
+    ],
+    "initial_eda": [
+      "Count issues by repository and inspect repository sizes, issue lengths, and the mix of feature requests and functional bugs. Record how much of the taxonomy can be determined from the descriptions.",
+      "Audit repository and task-template overlap, usable timestamps, and the availability of graphs, embeddings, development-safe tests, reference edits, and independent development outcomes.",
+      "Profile baseline runtime and accelerator use. Break outcomes down by patch applicability, test availability, repository, and issue size."
+    ],
+    "metric_implementation_check": "The exact score is the number of issues with a valid patch that passes the independent validation tests divided by the total number of evaluated issues. An invalid patch contributes zero. Verify issue ID alignment, clean checkout reset, patch application, and issue-level aggregation with fixtures for passing tests, failing tests, and invalid patches. Development-safe test results, patch applicability, and edited-file recall are proxies. Exact development scoring requires access to independent development outcomes.",
+    "selection_and_ensemble": "Screen one change at a time against the baseline. Compare surviving changes and one combination on the same development issues at matched cost. Select by exact development issue pass rate if available. Otherwise predeclare a proxy ordering and label the selection as proxy-based. Use one recipe with no ensemble by default. Freeze the model, prompts, preprocessing, retrieval settings, revision policy, seeds, and time allocation before the held evaluator.",
+    "task_summary": "Produce one patch per hidden issue for an ordinary feature request or non-security functional bug in a Python repository. At inference, use the issue description and provided checkout offline with a permitted open model. Use optional artifacts only if they are available and permitted for that issue. Use development-safe tests for patch generation and leave independent validation tests to the evaluator. The scoring unit is the issue.",
+    "unknowns": [
+      "Issue taxonomy, issue and repository size distributions, overlap rates, and whether reliable timestamps are available.",
+      "Exact permitted model variants, accelerator inventory, patch submission format, and evaluator timeout and missing-submission handling.",
+      "Whether optional artifacts, reference edits, and independent development outcomes are available, and whether optional artifacts are supplied for hidden issues.",
+      "The magnitude and direction of development-to-evaluation shift. Participant scores were not supplied."
+    ],
+    "validation": "Group development issues by repository and link groups that share confirmed task templates before splitting. Prefer held-out repository groups. If reliable timestamps exist, also use a later-period check while keeping confirmed overlap out of its training partition. Select recipes on development data and reserve an untouched development confirmation split if group counts support it. Fit learned weights, ranking settings, and corpus-level preprocessing only on the training partition for each split. Join artifacts by verified repository revision and issue or file identifiers. At validation and inference, build any task-local index from that issue's permitted checkout. Retain development issues with missing optional data, exercise the same fallback in training and evaluation, and report results by artifact and test availability. Measure sensitivity to repository or time shift using slice scores and paired repository-group bootstrap intervals for score differences. Report issue and group counts and show per-group results if groups are too few for stable intervals."
+  },
+  "seconds": 36.75
+}

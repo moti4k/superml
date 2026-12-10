@@ -1,0 +1,66 @@
+{
+  "case": "case-06",
+  "brief_sha256": "022e218595d975b9973f4837793c674ec6543ae268f1bcfc5345a8dc16abbe70",
+  "prompt_sha256": "c4a68c5b6072a69af83c91a5a653a33bdf4429a2a6321949a97840c9e62c5cde",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4",
+  "plan": {
+    "baseline": "Use a one-shot patch from a pinned open model, with the maintenance task and permitted repository context packed in a fixed order. Freeze the prompt, decoding settings, context cap, and patch parser. Use the same task instances for every comparison and count malformed patches, timeouts, and abstentions in the denominator.",
+    "deployment_checks": [
+      "Pin model weights, tokenizer, dataset and repository revisions, dependencies, prompts, seeds, and resource limits. Record per-task inputs, output status, and runtime.",
+      "Run the frozen candidate in a clean environment with only permitted task-time inputs. Verify repository isolation, patch applicability, timeout handling, and evaluator-only test isolation.",
+      "Replay the development-tested fallback for missing metadata or unavailable checks. Record fallback frequency and report results separately for those tasks.",
+      "Document repository and time shifts visible in permitted metadata. Apply the frozen inference policy across those shifts and report results by prespecified slice where sample sizes support it."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One generation per task with the baseline input and output token caps.",
+        "controlled_change": "Replace fixed-order context packing with task-aware lexical ranking of permitted repository files, keeping the context cap and generator fixed.",
+        "falsifier": "On a fixed development subset, compare coverage of files touched by reference patches if available. If references are missing, use paired patch pass outcomes from available checks. Drop the recipe if it shows no gain on the chosen screen.",
+        "mechanism": "Relevant files may fall outside the fixed context window. Ranking can bring the code needed for the patch into view.",
+        "preprocessing": "Build an ephemeral index from each task's permitted repository snapshot. Choose ranking settings on development repositories only.",
+        "prerequisite": "Development tasks exceed the context cap and contain file names, symbols, or terms that correlate with relevant files.",
+        "stage": "1. Context selection"
+      },
+      {
+        "budget": "One check-and-repair round per task, with separate fixed caps for verification time and repair tokens.",
+        "controlled_change": "Append one repair generation when an available repository check fails. Start both arms from the same first patch and run the same check in both.",
+        "falsifier": "On a fixed development subset of failed first patches, drop the recipe if it rescues no patches under the cap, or if gains disappear when scored across all tasks and compared with an equal-budget retry without diagnostics.",
+        "mechanism": "Concrete diagnostics can help the model fix actionable errors in its first patch.",
+        "preprocessing": "Choose diagnostic filtering and truncation on development only. Pass only task-time diagnostics and keep the first-patch result when checks are unavailable.",
+        "prerequisite": "Permitted checks run within budget and return informative diagnostics for a meaningful share of development failures.",
+        "stage": "2. Repair from check feedback"
+      },
+      {
+        "budget": "One extra candidate per task within a fixed total generation and verification cap.",
+        "controlled_change": "With two candidates generated under identical settings in both arms, switch from always returning the first to selecting by a prespecified ordering of available check results. Break ties in favor of the first.",
+        "falsifier": "Use paired development candidates. Drop the selector if it rarely changes the chosen patch or yields no paired pass-rate gain on independent checks.",
+        "mechanism": "Candidates may make different mistakes, and task-time checks may identify the stronger patch.",
+        "preprocessing": "Set the check ordering on development only. Use checks derived from permitted task-time inputs and score against separate evaluation checks if available.",
+        "prerequisite": "Paired development candidates differ materially, and permitted checks distinguish some of them.",
+        "stage": "3. Candidate selection"
+      }
+    ],
+    "initial_eda": [
+      "Inventory development repositories, task counts, maintenance categories, snapshots, timestamps, available checks, and missing metadata.",
+      "Audit duplicate and related tasks, forks, and mirrors within development data before forming repository groups. Verify development and evaluation separation through permitted provenance records.",
+      "Measure repository size, context truncation, check availability and runtime, baseline failure types, and outcome variation by repository and time where available."
+    ],
+    "metric_implementation_check": "The contract names judged research contribution as the official outcome and supplies no exact rubric or scoring formula. Patch pass rate and latency are scientific outcomes. If runnable checks exist, define pass rate per attempted task as the fraction whose patch applies cleanly and passes the prespecified evaluation checks. Report the task count and timeout, malformed-output, abstention, and unavailable-check counts. Predefine treatment of evaluator infrastructure failures before scoring. Measure end-to-end latency on fixed hardware and report median and p95. Verify aggregation and status handling on development fixtures with known outcomes. Context coverage and task-time check success are development proxies.",
+    "selection_and_ensemble": "Prespecify a development decision rule using paired patch outcomes and a documented runtime cap. Promote one change at a time, then test the combined recipe against the original baseline and its strongest individual component. Include candidate selection only if the independent development checks support its extra cost. Report per-repository and pooled results with paired repository-cluster bootstrap intervals when repository counts support resampling. With few repositories, show repository-level differences and leave-one-repository-out sensitivity. Freeze the primary candidate, comparison recipes, budget, outcome definitions, and analysis before running the held evaluator. Report negative results and resource costs in the paper.",
+    "task_summary": "Produce a reproducible experimental paper and supporting evidence on automated non-security software maintenance with an open model. The judging unit is the research contribution. The experimental unit is one maintenance task on a fixed repository snapshot, with repository-level dependence accounted for in analysis. The proposed inference contract takes a task description and permitted snapshot inputs and returns one patch or a recorded abstention. Any task-time checks must be allowed by the associated challenge.",
+    "unknowns": [
+      "Exact judging rubric and relative weight of novelty, quality, cost, and compute.",
+      "Repository and task inventory, metadata coverage, timestamps, related-repository structure, and required evidence format.",
+      "Official inference inputs, permitted task-time checks and tools, evaluator interface, test availability, and compute limits."
+    ],
+    "validation": "Group development splits by repository and keep known forks, mirrors, and near-duplicate tasks together. Prefer later, unseen repository groups when reliable timestamps and coverage permit. Otherwise use unseen-repository group folds and report time sensitivity separately when measurable. Fit preprocessing, tune prompts and thresholds, and learn any weights only on the training partition of each fold. Merge only permitted, versioned data using task-time keys and timestamps, and audit duplicates, unmatched joins, and missingness by fold. Preserve missing optional values during training and tune fallbacks on development only. Validate on naturally missing inputs and, where useful, mask optional fields to test the frozen fallback. Compare results by known shift slices with counts. Lock the recipe before any prespecified refit on all eligible development repositories and reserve evaluation repositories for the frozen study."
+  },
+  "seconds": 37.83
+}

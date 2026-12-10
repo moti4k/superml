@@ -1,0 +1,65 @@
+{
+  "case": "case-10",
+  "brief_sha256": "1ff2b25b82e5c38974341c6dcc86e0d63f3c38cee436ec3620a99fddd55a21de",
+  "prompt_sha256": "670886752c157d4fd8ce6a0d7d3f1d46fd02686377f25d56ac7503ecff2a9b9b",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "1e5475a5ca9797c9f74716a9ec4779ec257d7fe2fe1cbe175361695b3f9f9a4d",
+  "plan": {
+    "baseline": "Use a regularized logistic regression on a small, prespecified set of image-quality measurements, such as sharpness, clipped-pixel fraction and intensity spread. Fit imputation, scaling, coefficients and any calibration on development fit partitions. Compare with a constant probability equal to the fit-partition artifact prevalence, averaged equally across sources.",
+    "deployment_checks": [
+      "Return one probability of a documented image-quality artifact per readable image. Record missing measurements and return an explicit unscorable status for unreadable images or images with no usable measurements. Report coverage by source.",
+      "Audit provenance, licenses and organizer terms for every dataset. Freeze the source manifest, annotation protocol, duplicate-group assignments, split IDs, code, environment and model.",
+      "Have an independent runner reproduce predictions and scores from the frozen package. Report coverage, score and calibration by source and by documented acquisition conditions. Flag shifts in image characteristics and missingness without updating the model on the evaluation set."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One additional logistic fit per frozen development split.",
+        "controlled_change": "Add the patch-level sharpness spread to the baseline feature set.",
+        "falsifier": "Drop it if paired source-averaged Brier loss fails to improve by the prespecified minimum or if the apparent gain depends on one source.",
+        "mechanism": "Patch-level sharpness variation can detect localized blur that a whole-image average hides.",
+        "preprocessing": "Compute patch statistics with a fixed normalized grid. Fit imputation and scaling within each fit partition.",
+        "prerequisite": "Fit-partition review shows labeled localized blur in multiple sources and images have enough usable pixels for patch statistics.",
+        "stage": "1. Development feature ablation"
+      },
+      {
+        "budget": "One additional logistic fit per frozen development split.",
+        "controlled_change": "Add missing-measurement indicators to the existing imputed feature set.",
+        "falsifier": "Drop the indicators if they fail the prespecified improvement threshold on unseen sources or if improvement is confined to one acquisition pipeline.",
+        "mechanism": "Measurement failures can carry artifact information that median imputation erases.",
+        "preprocessing": "Use fit-partition medians and a fixed indicator schema. Apply the same unscorable rule in training, validation and inference.",
+        "prerequisite": "Fit data show measurement failures among otherwise readable images in multiple sources, with an association with artifact labels within sources.",
+        "stage": "2. Development missingness ablation"
+      },
+      {
+        "budget": "One weighted logistic fit per frozen development split.",
+        "controlled_change": "Change the training loss to give each source equal total weight.",
+        "falsifier": "Drop weighting if paired source-averaged Brier loss fails to improve by the prespecified minimum or the smallest sources show unstable gains.",
+        "mechanism": "Equal source weighting limits the influence of a large acquisition source and aligns training with the planned source-averaged objective.",
+        "preprocessing": "Compute weights from source counts in each fit partition and reuse the recipe's existing preprocessing.",
+        "prerequisite": "Fit data show substantial source-size imbalance and source differences in label prevalence or feature distributions.",
+        "stage": "3. Development weighting ablation"
+      }
+    ],
+    "initial_eda": [
+      "Inventory source identifiers, documented acquisition dates and settings, license terms, image and label availability, and exact or near-duplicate clusters.",
+      "On development fit data, tabulate artifact prevalence, missing labels, unreadable files and missing measurements by source. Review a small labeled sample for artifact definitions and annotation agreement.",
+      "Check within-source and between-source feature distributions to identify documented shifts and determine whether each experiment's prerequisite holds."
+    ],
+    "metric_implementation_check": "Define the project objective as lower source-averaged Brier loss for the prespecified binary artifact label. Compute mean squared probability error over labeled, scorable images within each source, then average the source means equally. Report labeled and scorable coverage for all eligible images by source and use the same scorable labeled set for paired model comparisons. Hand-check perfect predictions, unequal source sizes and missing labels. Verify the formula with an independent implementation and flag sources with zero scored images. Calibration plots and thresholded error rates are diagnostic proxies. The organizer's numerical score is unknown.",
+    "selection_and_ensemble": "Register the split, primary metric, minimum improvement and coverage rule before development comparisons. Run the hypotheses in order, changing one factor at a time against the current control. Use paired development differences and per-source results to retain changes. Deploy a single interpretable model, refit the selected recipe on all development data, and freeze the model and inference rules before held evaluation.",
+    "task_summary": "Retrospectively classify whether an existing non-pathogenic in vitro observational image shows a prespecified image-quality artifact. The proposed prediction unit is one image, and the proposed scoring aggregation gives each acquisition source equal weight. Inference uses the image and outputs an artifact probability or an explicit unscorable status. Deliver an interpretable analysis and a reproducibility package.",
+    "unknowns": [
+      "Judging rubric, shared reference data, adjudication process and evaluator interface.",
+      "Available datasets, organizer terms, licenses, source definitions, date coverage, annotation availability and number of independent sources.",
+      "Artifact taxonomy, operating threshold and acceptable coverage floor. Finalize project choices on development data and register them before held evaluation."
+    ],
+    "validation": "Keep the held evaluation source-disjoint and use a later period among unseen sources when reliable dates and enough sources permit. Use frozen source-grouped folds within development, keeping duplicate groups intact and respecting time order when feasible. Apply fixed provenance joins by stable identifiers and keep any data-dependent merges, learned preprocessing, weights and calibration within their allowed fit partitions. Exclude missing labels from supervised fitting and score calculation, preserve missingness and coverage counts, and apply frozen imputation to scorable images with missing measurements. Report paired uncertainty by resampling sources when enough independent sources exist. With few sources, report individual source results and state the uncertainty limitation. Summarize performance across documented acquisition shifts."
+  },
+  "seconds": 33.46
+}

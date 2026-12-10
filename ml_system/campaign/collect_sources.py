@@ -1,0 +1,123 @@
+"""Download a bounded set of immutable GitHub source files for static indexing."""
+
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+from urllib.parse import quote
+from urllib.request import urlopen
+
+from .techniques import COMMIT, GITHUB_REPO, LIMIT
+
+RANK = re.compile(r"^(\d+)(?:st|nd|rd|th)?[ _-]+place\b", re.I)
+
+
+def github_api(endpoint):
+    result = subprocess.run(["gh", "api", endpoint], capture_output=True, check=True, timeout=30)
+    return json.loads(result.stdout)
+
+
+def select_files(tree, spec, max_files):
+    candidates = defaultdict(list)
+    prefix = PurePosixPath(spec["path_prefix"]) if spec.get("path_prefix") else None
+    if prefix and (prefix.is_absolute() or ".." in prefix.parts):
+        raise ValueError("A multi-contest repository must use a relative path prefix")
+    for item in tree:
+        if item.get("type") != "blob" or not 0 < item.get("size", 0) <= LIMIT:
+            continue
+        path = PurePosixPath(item["path"])
+        if prefix and not path.is_relative_to(prefix):
+            continue
+        if path.suffix not in {".py", ".ipynb"} or any(part.startswith(".") for part in path.parts):
+            continue
+        if any(part.lower() in {"test", "tests", "vendor", "vendored", "third_party", "external"} for part in path.parts):
+            continue
+        if item.get("path", "").endswith("__init__.py"):
+            continue
+        rank_match = RANK.match(path.parts[0])
+        rank = spec.get("rank")
+        if rank is None and rank_match and spec.get("directory_ranks"):
+            rank = int(rank_match[1])
+        if rank is not None and not 1 <= rank <= 10:
+            continue
+        candidates[rank].append(path)
+    chosen = []
+    for rank, paths in sorted(candidates.items(), key=lambda entry: (entry[0] is None, entry[0])):
+        selected = sorted(paths, key=lambda x: (len(x.parts), x.as_posix()))[:max_files]
+        chosen.extend((rank, path) for path in selected)
+    return chosen
+
+
+def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024):
+    cache = Path(cache)
+    cache.mkdir(parents=True, exist_ok=True)
+    records, failures = [], []
+    total_bytes = 0
+    for spec in specs:
+        repository, commit = spec["repository"], spec["commit"]
+        if not GITHUB_REPO.fullmatch(repository) or not COMMIT.fullmatch(commit):
+            raise ValueError(f"Pin a full GitHub commit in {repository}")
+        try:
+            snapshot = github_api(f"repos/{repository}/git/trees/{commit}?recursive=1")
+            if snapshot.get("truncated"):
+                raise ValueError("GitHub truncated the repository tree")
+        except (OSError, subprocess.SubprocessError, ValueError) as error:
+            failures.append({"contest": spec["contest"], "kind": type(error).__name__})
+            continue
+        blobs = {item["path"]: item["sha"] for item in snapshot["tree"] if item.get("type") == "blob"}
+        for rank, path in select_files(snapshot["tree"], spec, max_files):
+            url = f"https://raw.githubusercontent.com/{repository}/{commit}/{quote(path.as_posix())}"
+            name = hashlib.sha256(url.encode()).hexdigest() + path.suffix
+            destination = cache / name
+            try:
+                if destination.exists():
+                    with destination.open("rb") as stream:
+                        data = stream.read(LIMIT + 1)
+                else:
+                    with urlopen(url, timeout=12) as response:
+                        data = response.read(LIMIT + 1)
+                if len(data) > LIMIT:
+                    raise ValueError("Source exceeds the file cap")
+                if total_bytes + len(data) > max_bytes:
+                    failures.append({"kind": "byte_budget", "contest": spec["contest"]})
+                    return records, failures
+                git_digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
+                if git_digest != blobs[path.as_posix()]:
+                    raise ValueError("Git blob hash did not match the repository tree")
+                if not destination.exists():
+                    with destination.open("xb") as stream:
+                        stream.write(data)
+                total_bytes += len(data)
+                records.append({
+                    "provider": spec["provider"], "contest": spec["contest"],
+                    "repository": repository, "commit": commit, "path": path.as_posix(), "local": name,
+                    "sha256": hashlib.sha256(data).hexdigest(), "rank": rank,
+                    "rank_source": spec.get("rank_source") if rank is not None else None,
+                })
+            except (OSError, ValueError) as error:
+                failures.append({"contest": spec["contest"], "path": path.as_posix(),
+                                 "kind": type(error).__name__})
+    return records, failures
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("repositories", type=Path)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("--max-files-per-entry", type=int, default=4)
+    args = parser.parse_args()
+    if args.max_files_per_entry < 1:
+        parser.error("Provide a positive number of files per entry")
+    records, failures = fetch(json.loads(args.repositories.read_text()), args.cache, args.max_files_per_entry)
+    with args.manifest.open("x", encoding="utf-8") as file:
+        json.dump(records, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    print(json.dumps({"files": len(records), "failures": failures}, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

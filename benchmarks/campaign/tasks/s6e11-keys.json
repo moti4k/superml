@@ -1,0 +1,13 @@
+[
+  ["merchant_category"],
+  ["card_type"],
+  ["auth_method"],
+  ["channel"],
+  ["device_type"],
+  ["day_of_week"],
+  ["merchant_category", "auth_method"],
+  ["merchant_category", "card_type"],
+  ["auth_method", "used_vpn"],
+  ["channel", "device_type"],
+  ["merchant_category", "day_of_week"]
+]

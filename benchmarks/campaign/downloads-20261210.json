@@ -1,0 +1,12 @@
+[
+  {
+    "case": "case-02",
+    "status": "available",
+    "rules_message": false
+  },
+  {
+    "case": "case-07",
+    "status": "403",
+    "rules_message": true
+  }
+]

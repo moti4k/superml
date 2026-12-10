@@ -1,0 +1,243 @@
+[
+  {
+    "technique": "target-encoding",
+    "stage": "preprocessing",
+    "required_traits": [
+      "repeated-categories",
+      "target-labels"
+    ],
+    "prerequisite": "Repeated levels occur in training; held targets and duplicate entities stay out of fit.",
+    "matched_test": "Compare the same learner with and without inner-fold smoothed encodings.",
+    "observed_code": [],
+    "archive_leads": [
+      {
+        "competition_slug": "playground-series-s6e1",
+        "year": 2026,
+        "rank": 1,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671371",
+        "technique_id": "target-encoding",
+        "technique_name": "Target encoding",
+        "pipeline_stage": "feature-engineering",
+        "usage_status": "final_used",
+        "review_status": "assistant_reviewed"
+      },
+      {
+        "competition_slug": "playground-series-s6e2",
+        "year": 2026,
+        "rank": 2,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e2/discussion/679493",
+        "technique_id": "target-encoding",
+        "technique_name": "Target encoding",
+        "pipeline_stage": "feature-engineering",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "playground-series-s6e1",
+        "year": 2026,
+        "rank": 6,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671328",
+        "technique_id": "target-encoding",
+        "technique_name": "Target encoding",
+        "pipeline_stage": "feature-engineering",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "playground-series-s6e3",
+        "year": 2026,
+        "rank": 1,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e3/discussion/686686",
+        "technique_id": "target-encoding",
+        "technique_name": "Target encoding",
+        "pipeline_stage": "feature-engineering",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      }
+    ],
+    "status": "prospective_hypothesis"
+  },
+  {
+    "technique": "lightgbm",
+    "stage": "model",
+    "required_traits": [
+      "tabular-input"
+    ],
+    "prerequisite": "The held schema and categorical cold starts are specified.",
+    "matched_test": "Compare native categorical GBDT against an additive control under equal evaluation splits.",
+    "observed_code": [
+      {
+        "provider": "drivendata",
+        "contest": "nasa-airathon",
+        "rank": null,
+        "rank_source": null,
+        "url": "https://github.com/drivendataorg/nasa-airathon/blob/239f9755f4a99c9c05d39530555168682649a7e1/no2/1st%20Place/Train.py",
+        "source_sha256": "98919eb6b3d6824b4f82bb88d86f8338c1aa1a17f1e82c93e52e9013ecfbd1cc",
+        "technique": "lightgbm",
+        "stage": "model",
+        "call_name": "lightgbm.LGBMRegressor",
+        "cell": null,
+        "line": 1591,
+        "end_line": 1593,
+        "evidence": "code-call",
+        "settings": {},
+        "anchor": "https://github.com/drivendataorg/nasa-airathon/blob/239f9755f4a99c9c05d39530555168682649a7e1/no2/1st%20Place/Train.py#L1591-L1593"
+      },
+      {
+        "provider": "drivendata",
+        "contest": "poverty-prediction-challenge",
+        "rank": 1,
+        "rank_source": "https://github.com/drivendataorg/poverty-prediction-challenge/tree/e075e1f9f8473569627016ea84b67cd829be0651",
+        "url": "https://github.com/drivendataorg/poverty-prediction-challenge/blob/e075e1f9f8473569627016ea84b67cd829be0651/1st%20Place/src/run_training.py",
+        "source_sha256": "68506ccdaa4e1f78edab442eb8801339a4c6927a9f179d895007fe77011b44af",
+        "technique": "lightgbm",
+        "stage": "model",
+        "call_name": "lightgbm.train",
+        "cell": null,
+        "line": 91,
+        "end_line": 100,
+        "evidence": "code-call",
+        "settings": {},
+        "anchor": "https://github.com/drivendataorg/poverty-prediction-challenge/blob/e075e1f9f8473569627016ea84b67cd829be0651/1st%20Place/src/run_training.py#L91-L100"
+      },
+      {
+        "provider": "drivendata",
+        "contest": "poverty-prediction-challenge",
+        "rank": 2,
+        "rank_source": "https://github.com/drivendataorg/poverty-prediction-challenge/tree/e075e1f9f8473569627016ea84b67cd829be0651",
+        "url": "https://github.com/drivendataorg/poverty-prediction-challenge/blob/e075e1f9f8473569627016ea84b67cd829be0651/2nd%20Place/drivendata_poverty_prediction.py",
+        "source_sha256": "dc5190d677f8c1b5c3e764a8be1268921f3ec4c0070214c8b213ff1e46044497",
+        "technique": "lightgbm",
+        "stage": "model",
+        "call_name": "lightgbm.LGBMRegressor",
+        "cell": null,
+        "line": 353,
+        "end_line": 363,
+        "evidence": "code-call",
+        "settings": {},
+        "anchor": "https://github.com/drivendataorg/poverty-prediction-challenge/blob/e075e1f9f8473569627016ea84b67cd829be0651/2nd%20Place/drivendata_poverty_prediction.py#L353-L363"
+      },
+      {
+        "provider": "drivendata",
+        "contest": "poverty-prediction-challenge",
+        "rank": 3,
+        "rank_source": "https://github.com/drivendataorg/poverty-prediction-challenge/tree/e075e1f9f8473569627016ea84b67cd829be0651",
+        "url": "https://github.com/drivendataorg/poverty-prediction-challenge/blob/e075e1f9f8473569627016ea84b67cd829be0651/3rd%20Place/solution.py",
+        "source_sha256": "093bd4b21269f2a8bfcd805336adc9465294999cd674a8c7793930ccf855eabc",
+        "technique": "lightgbm",
+        "stage": "model",
+        "call_name": "lightgbm.LGBMRegressor",
+        "cell": null,
+        "line": 330,
+        "end_line": 334,
+        "evidence": "code-call",
+        "settings": {},
+        "anchor": "https://github.com/drivendataorg/poverty-prediction-challenge/blob/e075e1f9f8473569627016ea84b67cd829be0651/3rd%20Place/solution.py#L330-L334"
+      }
+    ],
+    "archive_leads": [
+      {
+        "competition_slug": "playground-series-s6e1",
+        "year": 2026,
+        "rank": 1,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671371",
+        "technique_id": "lightgbm",
+        "technique_name": "LightGBM",
+        "pipeline_stage": "modeling",
+        "usage_status": "final_used",
+        "review_status": "assistant_reviewed"
+      },
+      {
+        "competition_slug": "biohub-cell-tracking-during-development",
+        "year": 2026,
+        "rank": 2,
+        "writeup_url": "https://www.kaggle.com/competitions/biohub-cell-tracking-during-development/discussion/744723",
+        "technique_id": "lightgbm",
+        "technique_name": "LightGBM",
+        "pipeline_stage": "modeling",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "biohub-cell-tracking-during-development",
+        "year": 2026,
+        "rank": 6,
+        "writeup_url": "https://www.kaggle.com/competitions/biohub-cell-tracking-during-development/discussion/744582",
+        "technique_id": "lightgbm",
+        "technique_name": "LightGBM",
+        "pipeline_stage": "postprocessing",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "playground-series-s6e2",
+        "year": 2026,
+        "rank": 1,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e2/discussion/679376",
+        "technique_id": "lightgbm",
+        "technique_name": "LightGBM",
+        "pipeline_stage": "modeling",
+        "usage_status": "final_used",
+        "review_status": "assistant_reviewed"
+      }
+    ],
+    "status": "prospective_hypothesis"
+  },
+  {
+    "technique": "stacking",
+    "stage": "ensemble",
+    "required_traits": [
+      "paired-component-predictions"
+    ],
+    "prerequisite": "Components add stable signal on the same held units and satisfy serving cost.",
+    "matched_test": "Compare equal weights against a constrained OOF fit with matching fold membership.",
+    "observed_code": [],
+    "archive_leads": [
+      {
+        "competition_slug": "cafa-6-protein-function-prediction",
+        "year": 2026,
+        "rank": 1,
+        "writeup_url": "https://www.kaggle.com/competitions/cafa-6-protein-function-prediction/discussion/709383",
+        "technique_id": "stacking",
+        "technique_name": "Stacking",
+        "pipeline_stage": "ensemble",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "playground-series-s6e2",
+        "year": 2026,
+        "rank": 2,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e2/discussion/679493",
+        "technique_id": "stacking",
+        "technique_name": "Stacking",
+        "pipeline_stage": "ensemble",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "playground-series-s6e1",
+        "year": 2026,
+        "rank": 6,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e1/discussion/671328",
+        "technique_id": "stacking",
+        "technique_name": "Stacking",
+        "pipeline_stage": "ensemble",
+        "usage_status": "final_used",
+        "review_status": "llm_extracted_code_validated"
+      },
+      {
+        "competition_slug": "playground-series-s6e2",
+        "year": 2026,
+        "rank": 1,
+        "writeup_url": "https://www.kaggle.com/competitions/playground-series-s6e2/discussion/679376",
+        "technique_id": "stacking",
+        "technique_name": "Stacking",
+        "pipeline_stage": "ensemble",
+        "usage_status": "tested_rejected",
+        "review_status": "assistant_reviewed"
+      }
+    ],
+    "status": "prospective_hypothesis"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "case": "case-04",
+  "brief_sha256": "dfaa21f4935dd0e6d0cab52717fff066e5ab671d5f40a6558304cff15694b6e2",
+  "prompt_sha256": "0ccb2022611a04ced6f6c7a5e5d61bf0e95d9c9ab8d7f815b3909c10eafc494d",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "9f661beb80a0372838da8cc1af0b2998451dc058cbcb1f7db81981e39deb84e9",
+  "plan": {
+    "baseline": "Use a scale-aware 3D Laplacian-of-Gaussian blob detector with nonmaximum suppression, then link adjacent frames by gated one-to-one assignment on physical displacement. Predict no divisions. Tune the detection threshold, suppression radius and displacement gate on development folds using the contract score when available. Keep this tuned control for every ablation and report false positives explicitly.",
+    "deployment_checks": [
+      "Run the frozen notebook offline on complete stacks. Measure peak host and accelerator memory, runtime and output size on the largest available development stack. If tiling is needed, check tile-boundary detections against untiled inference on a smaller stack.",
+      "Validate node IDs, time indices, coordinate units and bounds, edge endpoints, forward chronology and schema-specific degree and division rules. Report track fragmentation, implausible jumps and duplicate detections.",
+      "Check axis order and scale metadata before inference. Use only a fallback verified on development data and permitted by the schema. Flag unusable inputs when physical coordinates cannot be recovered. Monitor detection and division counts by sequence alongside observed noise and scale shifts."
+    ],
+    "hypotheses": [
+      {
+        "budget": "Two normalization settings on the same development folds.",
+        "controlled_change": "Replace the baseline intensity normalization with robust per-volume background and scale normalization. Give both arms the same detection-threshold search.",
+        "falsifier": "Reject if false positives at matched recall fail to improve in noisy strata or if the contract score declines.",
+        "mechanism": "Robust normalization may stabilize blob responses across volumes with different backgrounds and noise levels, reducing excess detections.",
+        "preprocessing": "Compute only fixed, inference-available per-volume statistics on each input. Fit any clipping settings and thresholds within development training partitions.",
+        "prerequisite": "Development volumes show noise or background shifts associated with unstable detection precision at a common threshold.",
+        "stage": "1. Detection"
+      },
+      {
+        "budget": "One motion-model variant with the same gate search as the control.",
+        "controlled_change": "Replace last-position distance with distance to a constant-velocity extrapolation when a prior link exists. Keep detections and assignment constraints fixed.",
+        "falsifier": "On fixed development detections, reject if link errors in crowded regions or the denominator-weighted edge score fail to improve.",
+        "mechanism": "Short-term velocity can distinguish nearby candidates when centroid motion is locally persistent.",
+        "preprocessing": "Use physical coordinates and estimate velocity from earlier links in each stack. Tune the gate within development only.",
+        "prerequisite": "Annotated consecutive links show directional persistence, and ambiguous assignments account for a measurable share of edge errors.",
+        "stage": "2. Linking"
+      },
+      {
+        "budget": "One short-gap length, if permitted by the output schema, and two gate settings.",
+        "controlled_change": "Add a one-to-one stitching pass for unmatched track endpoints across the permitted gap. Keep detections and adjacent links fixed.",
+        "falsifier": "Audit a small labeled development subset first. Reject if eligible gaps are rare or if stitching fails to improve edge score because of false links.",
+        "mechanism": "Short-gap stitching may reconnect track fragments caused by temporary missed detections.",
+        "preprocessing": "Calculate endpoint distances in physical coordinates. Audit genuine detector misses only where annotation coverage is established.",
+        "prerequisite": "Verified detector misses split otherwise unambiguous tracks, and the schema and scorer support the proposed gap representation.",
+        "stage": "3. Track continuity"
+      },
+      {
+        "budget": "One deterministic split rule and three decision thresholds.",
+        "controlled_change": "Enable a conservative parent-to-two-daughter assignment among local candidates using proximity and observable size or intensity cues. Keep detector outputs and ordinary link costs fixed.",
+        "falsifier": "On a labeled development subset, reject if the rule confuses close encounters with divisions or if its pooled division gain is outweighed by edge losses in the combined score.",
+        "mechanism": "A joint split decision can recover lineage branches that one-to-one assignment cannot represent.",
+        "preprocessing": "Derive candidate features from the current input stack. Choose cutoffs on development training partitions and evaluate on held development groups.",
+        "prerequisite": "Verified divisions are sufficiently represented for evaluation, both daughters are often detected, and candidate features distinguish splits from nearby unrelated detections.",
+        "stage": "4. Division"
+      }
+    ],
+    "initial_eda": [
+      "Audit annotation coverage by sequence and timepoint, including whether unlabeled regions, nodes and divisions are unknown or confirmed negatives.",
+      "Inventory specimen and batch grouping, acquisition order, stack shape, axis order, voxel scales, missing metadata and per-volume noise. Check which fields will be available at inference.",
+      "Measure physical nearest-neighbor and displacement distributions on verified labels. Tabulate divisions, track lengths and annotation gaps by group to identify which ablations have enough evidence."
+    ],
+    "metric_implementation_check": "The scoring atoms are edges and divisions after detections are matched per timepoint in physical coordinates. Reproduce the verifier's matching rule, adjusted edge terms and extra-detection penalties once specified. Aggregate edge scores with their denominator weights, pool division intersection and union before computing division Jaccard, then add 0.1 times that Jaccard to the edge score. Verify parity on hand-built fixtures for anisotropic scale, duplicate detections, unmatched endpoints, unequal denominators, divisions and empty cases. Without verifier parity, label any reconstructed score as a proxy and report detection precision and recall, link errors and division precision and recall separately on verified annotation coverage.",
+    "selection_and_ensemble": "Run the four ablations against the tuned control on fixed development splits, then test one combination of supported changes. Select by the development contract score where verified, using memory and temporal consistency to break close ties. Use a single recipe unless a predeclared fusion improves the pooled score on development after duplicate and extra-detection penalties. Freeze preprocessing, settings, any learned weights and the notebook before the held evaluator. Refit on permitted development data under the frozen recipe if needed, and keep held results out of model selection.",
+    "task_summary": "Predict centroid nodes over 3D microscopy timepoints and connect them into a lineage graph with divisions. Run inference offline on each complete test stack in a code notebook. Physical-scale metadata determines the coordinates used for matching, and surplus detections affect the objective.",
+    "unknowns": [
+      "Exact verifier availability, matching tolerances and tie rules, adjusted edge and extra-detection terms, and empty-case conventions.",
+      "Annotation coverage semantics, division support, and whether specimen IDs, batch IDs and acquisition order are available.",
+      "Noise and shift magnitudes, missing-scale policy, permitted gap edges, output field conventions and notebook memory limits."
+    ],
+    "validation": "Keep complete sequences together and group by specimen where identifiers exist. Prefer later acquisitions with unseen specimens when acquisition order and support allow. Otherwise use unseen-specimen folds, or sequence-level folds if grouping is unavailable, and report residual overlap risk. Check batch, scale and noise shifts by fold. Fit preprocessing parameters and learned weights on the training partition only, and restrict metadata joins to records available in that partition and at inference. Treat unverified labels as unknown in training and in diagnostic validation. Apply the official coverage policy for exact scoring once established. Run validation inference on complete stacks with the same missing-input path as deployment. Report per-group results and paired confidence intervals from resampling independent groups and recomputing the full aggregate when group count permits. With few groups, report fold spread and group counts."
+  },
+  "seconds": 43.18
+}

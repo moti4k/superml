@@ -1,0 +1,21 @@
+{
+  "name": "airline-satisfaction-original",
+  "source": "https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k",
+  "evidence": "independent_source_holdout",
+  "train_file": "data.csv",
+  "target": "satisfaction",
+  "ratings": [
+    "Inflight wifi service",
+    "Ease of Online booking",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Cleanliness"
+  ],
+  "zip_sha256": "2a568636f91a6321ab41302627de5a3605cfab6ced0f4630185dbbf233753795"
+}

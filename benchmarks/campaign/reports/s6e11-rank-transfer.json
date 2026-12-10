@@ -1,0 +1,19 @@
+{
+  "retrieved_utc": "2026-12-10T09:45:10.875873+00:00",
+  "source": "https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard",
+  "retrieval": "official Kaggle CLI public download and paginated --show final results",
+  "public_rows": 3769,
+  "final_rows": 3769,
+  "matched_teams": 3769,
+  "public_unmatched": 0,
+  "final_unmatched": 0,
+  "spearman_scores": 0.8741453646162521,
+  "pearson_scores": 0.9930425600593858,
+  "spearman_team_ranks": 0.8727721118808238,
+  "top10_overlap": 0,
+  "top100_overlap": 6,
+  "official_final_top10_threshold": 0.94975,
+  "scope": "Cross-board team association. A team can appear with different selected submissions on the two boards.",
+  "public_sha256": "1ef15956b9cb9f2933a7ccf252fc93020f36955b47fa3d07437fac1780d528c7",
+  "final_sha256": "3a03b0bbc6e1cf698d6b83a12099d975b84103d5c994f4852f5fa7f2e22a0ad2"
+}

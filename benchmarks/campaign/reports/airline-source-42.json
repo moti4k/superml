@@ -1,0 +1,27 @@
+{
+  "task": "airline-satisfaction-original",
+  "source": "https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k",
+  "evidence": "independent_source_holdout",
+  "metric": "roc_auc",
+  "seed": 42,
+  "holdout_rows": 32470,
+  "baseline_auc": 0.9950199798035754,
+  "selected_auc": 0.9950199798035754,
+  "selected_ap": 0.9940703443653512,
+  "holdout_gain_interval": [
+    0.0,
+    0.0
+  ],
+  "development_auc": {
+    "base": 0.9946132592805226,
+    "logistic": 0.9259322156506995,
+    "frequency": 0.994621097631271,
+    "row_features": 0.9944317269031837,
+    "grown": 0.9947909266339982,
+    "blend": 0.9927567085144353
+  },
+  "selected": {
+    "base": 1.0
+  },
+  "best_development_tree_parent": "base"
+}

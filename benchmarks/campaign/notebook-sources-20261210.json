@@ -1,0 +1,31 @@
+[
+  {
+    "contest": "playground-series-s6e11",
+    "ref": "asteriospanoras/s6e11-lb-0-95799-will-the-top-survive-private",
+    "last_run": "2026-11-30T22:11:28.417000",
+    "discovery": "official public notebook list sorted by public score"
+  },
+  {
+    "contest": "playground-series-s6e11",
+    "ref": "areebbb/s6e11-fraud-by-a-hair-pairwise-ranks-0-95801",
+    "last_run": "2026-11-30T12:58:34.637000",
+    "discovery": "official public notebook list sorted by public score"
+  },
+  {
+    "contest": "playground-series-s6e11",
+    "ref": "kalidenaiarys/s6e11-independent-fold-check-0-95801-lb",
+    "last_run": "2026-11-30T15:32:14.403000",
+    "discovery": "official public notebook list sorted by public score"
+  },
+  {
+    "contest": "playground-series-s6e11",
+    "ref": "mzishran/credit-card-fraud-fine-tuning-rank-corrections",
+    "last_run": "2026-11-30T07:32:12.450000",
+    "discovery": "official public notebook list sorted by public score"
+  },
+  {
+    "contest": "playground-series-s6e11",
+    "ref": "areebbb/s6e11-two-families-one-blend-lb-0-95421/25",
+    "discovery": "public author notebook; version 25 shown on its source page"
+  }
+]

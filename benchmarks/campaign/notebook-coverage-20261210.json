@@ -1,0 +1,11 @@
+{
+  "files": 4,
+  "failures": [
+    {
+      "contest": "playground-series-s6e11",
+      "ref": "areebbb/s6e11-two-families-one-blend-lb-0-95421/25",
+      "kind": "ValueError",
+      "detail": "CLI did not return this notebook"
+    }
+  ]
+}

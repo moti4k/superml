@@ -1,0 +1,65 @@
+{
+  "case": "case-03",
+  "brief_sha256": "0b3bad4f05e803730260e11adfcbeb51a03fdb94d9fb4dbb8953e39c1fe0f132",
+  "prompt_sha256": "5e9d44bc9708afd2a955a61d071fc31ae83e220b34f97fa465f974fdc5e49719",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
+  "plan": {
+    "baseline": "Use regularized logistic regression on the supplied numeric measurements, preserving verified position and channel columns. Fit median imputation, missingness indicators, and scaling within each training fold. Choose regularization from a small grid on grouped development folds. This is the strongest simple control because it can use the full supplied window while keeping capacity and preprocessing explicit.",
+    "deployment_checks": [
+      "Verify that inference uses only supplied unlabeled measurements and permitted metadata. Match the sample file's required identifiers, row order, columns, and dimensions, with one finite score per required entry and higher scores oriented toward high expression.",
+      "Apply frozen feature mappings, join rules, imputation values, scaling, and weights. Check for duplicate or unmatched join keys, schema changes, and missingness patterns absent from development. Use the same frozen missing-data handling for validation and inference.",
+      "Compare unlabeled coverage, missingness, and feature ranges with development slices. Document observed shift and the relevant held-group results without fitting transforms or weights on the unlabeled tables."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One additional logistic fit per development fold.",
+        "controlled_change": "Append only the prespecified central and flanking summaries to the baseline feature set.",
+        "falsifier": "Drop the summaries if paired held-group AUC shows no consistent gain over the baseline.",
+        "mechanism": "Pooling nearby bins can reduce measurement noise while preserving differences between central and flanking signals.",
+        "preprocessing": "Compute summaries within each observation using verified bin coordinates. Carry coverage indicators and fit any imputation and scaling on training rows.",
+        "prerequisite": "Recoverable bin coordinates and enough within-window coverage to define central and flanking regions.",
+        "stage": "1. Window summaries"
+      },
+      {
+        "budget": "One additional logistic fit per development fold.",
+        "controlled_change": "Append only a small, prespecified set of paired flank differences to the strongest development control.",
+        "falsifier": "Drop the differences if held-group AUC shows no consistent gain over the paired control.",
+        "mechanism": "An oriented window can contain upstream and downstream differences that symmetric summaries discard.",
+        "preprocessing": "Align bins using verified orientation metadata available at inference. Mark a difference missing if either side is absent and fit its imputation on training rows.",
+        "prerequisite": "Verified upstream and downstream orientation and enough observed bin pairs across development groups.",
+        "stage": "2. Directional features"
+      },
+      {
+        "budget": "One shallow boosted-tree configuration per development fold with a fixed tree cap.",
+        "controlled_change": "Replace the linear learner with shallow boosted trees while holding the selected feature set, fold assignments, and missing-data inputs fixed.",
+        "falsifier": "Reject the model if paired AUC gains are inconsistent across held groups or disappear in the higher-missingness slices.",
+        "mechanism": "Threshold effects and interactions among measurements may improve ranking beyond a linear combination.",
+        "preprocessing": "Reuse the control's fold-fitted feature transforms and imputed inputs so the learner is the only change.",
+        "prerequisite": "Multiple measurement channels or bins have usable variation and enough independent development groups support model comparison.",
+        "stage": "3. Nonlinear learner"
+      }
+    ],
+    "initial_eda": [
+      "Identify the label, sample output keys, candidate position and orientation columns, measurement channels, and ordering. Verify row-to-window mapping and check for duplicate keys and merge fanout.",
+      "Audit shared loci, overlapping windows, block and replicate IDs, and any trustworthy timestamps. Measure label balance and count independent groups that contain both classes or can be paired into valid folds.",
+      "Profile missingness and numeric ranges by channel, position, and available group or period. Use unlabeled summaries to document coverage and shift, with all learned preprocessing and weights fit on labeled development training partitions."
+    ],
+    "metric_implementation_check": "Implement pooled binary ROC AUC with high expression as the positive class and half credit for tied positive-negative pairs. Check a tiny hand-computed example, all-tied scores giving 0.5, perfect and reversed rankings, key alignment after row shuffling, and undefined AUC for single-class slices. Local AUC computes the stated metric on local labeled observations and estimates held-evaluator performance. Fold means and group- or period-specific AUC are diagnostics, and any alternative aggregation remains a proxy until the organizer's scoring rules can be verified.",
+    "selection_and_ensemble": "Compare recipes with paired out-of-fold AUC on labeled development data and report per-fold and shift-slice results. Quantify uncertainty in AUC and in differences versus the control with a paired bootstrap over independent held groups or defensible blocks. If group structure is unavailable, state that dependence-aware uncertainty cannot be estimated. Prefer the simpler recipe for small or unstable gains. Freeze one recipe, including feature definitions, preprocessing, hyperparameters, and score direction, before the held evaluator. Refit its transforms and weights on all permitted labeled development rows. The budget assumes a single final model.",
+    "task_summary": "Retrospectively rank low versus high expression from supplied histone modification measurements around annotated transcription starts. The stated scoring unit is one organizer-held labeled observation. Use the sample file to establish the required output row mapping and emit one high-expression score per required entry. Verify whether an observation corresponds to a locus, replicate, or another window record.",
+    "unknowns": [
+      "Exact label encoding, output columns, observation keys, position column, measurement ordering, and orientation convention.",
+      "Window overlap, available locus, block, replicate or temporal identifiers, and whether scoring groups can be reconstructed.",
+      "Organizer weighting or aggregation beyond the stated observation-level ROC AUC, and the degree of shift in the held set."
+    ],
+    "validation": "Keep linked loci, overlapping windows, blocks, and replicates together wherever metadata establish dependence. Prefer a later-period development holdout if trustworthy timestamps define a relevant shift, excluding linked groups from its training set. Otherwise hold out unseen groups with grouped folds and check class support. If independence cannot be reconstructed, label row-wise validation as provisional and potentially optimistic. Within each fold, fit preprocessing, learned merge summaries, and all model weights on training rows only. Fixed key joins use inference-available metadata and preserve cardinality. Score held rows with their observed missingness and report performance by missingness and any known shift, subject to class support."
+  },
+  "seconds": 38.18
+}

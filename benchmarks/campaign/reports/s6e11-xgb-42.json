@@ -1,0 +1,43 @@
+{
+  "task": "kaggle-s6e11",
+  "evidence": "official_train_holdout",
+  "metric": "roc_auc",
+  "seed": 42,
+  "archive_sha256": "d07c8f46b7bba8b076682cf787bbb39e0c46a85ec4b6dd50fe186f322244a344",
+  "development": {
+    "xgb_raw": {
+      "pooled_auc": 0.9427619019482725,
+      "fold_auc": [
+        0.9435213289440654,
+        0.9425659191739566,
+        0.9422314819601187
+      ],
+      "seconds": 14.107
+    },
+    "xgb_crossfit": {
+      "pooled_auc": 0.942393680323574,
+      "fold_auc": [
+        0.9432600779084888,
+        0.9420664151098788,
+        0.9419019514037329
+      ],
+      "seconds": 18.597
+    }
+  },
+  "selected": "xgb_raw",
+  "holdout_auc": {
+    "xgb_raw": 0.9418635560997907,
+    "xgb_crossfit": 0.9422810306900459
+  },
+  "holdout_selected_ap": 0.4957847851286768,
+  "holdout_rows": 174990,
+  "paired_gain_interval": [
+    -0.00022514423083955237,
+    0.0010967947865218098
+  ],
+  "local_prediction_artifact": {
+    "rows": 299984,
+    "sha256": "caf24ef88e62b02a787efd8c544a88fccafcc033cb39470d5f58a94c2a21dad3",
+    "fit_rows": 524970
+  }
+}

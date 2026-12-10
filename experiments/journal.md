@@ -65,3 +65,63 @@ The two-seed run completed five tasks. Family reservation recovered the neutral 
 **Status**: COMPLETED
 
 The technical correction removed reserved names and cabin IDs from model-routing cardinality, while retaining raw diagnostics. With this fix the family reservation policy tested the cabin/expense recipe and recovered the prior Spaceship gain at both seeds. Guided Titanic also improved on both runs relative to its previous raw-profile version. Family reservation still fell below neutral on Titanic. The routing fix applies by default. Search-policy promotion remains rejected.
+
+## 2026-12-10 — C01: prospective competition selection and code evidence
+
+**Status**: PLANNED
+
+**Hypothesis**: A solver that commits hypotheses before viewing target-contest solutions can generate more testable, deployment-compatible plans when given general engineering checks. Static evidence from multiple author pipelines can later identify concrete transfer candidates with fewer attribution errors than leaderboard-only review.
+
+**Protocol**: Freeze the most recently closed Kaggle competitions with verified final leaderboards and at least ten teams using one Meta Kaggle snapshot. Freeze the task briefs using organizer material. During planning pass anonymous briefs only, disable browsing, reject observed tool calls, and pin the model configuration. Separate retrieval and unblinding. Use the independent grader and final leaderboard only when an appropriate evaluation path exists. Record access blockers and distinguish local out-of-sample scores, solution overlap and verified rank.
+
+**Promotion**: Compare one implementation change at a time against the same strong control and evaluation split. Freeze candidate policy before a new competition-family holdout. Require multiple independent supported transfer wins, with no credible harmful regressions, before changing defaults.
+
+## 2026-12-10 — C02: staged tabular search on official or open source data
+
+**Status**: PLANNED
+
+**Hypothesis**: Compare a native-category boosting baseline against fold-fitted frequency features, row-local aggregates and an additive family. Grow only the best development branch and test a fixed blend with the alternative family. Useful changes should persist when scores are pooled across folds and on an untouched held panel.
+
+**Protocol**: Pin the ZIP and supplied columns. Exclude submission IDs. Remove post-outcome or timing-ambiguous fields explicitly when using independent original sources. Group exactly repeated feature rows and otherwise use stratified folds. Register fitted transforms inside each fold. Compare variants on the same fit rows, use ROC AUC with average precision as an imbalance diagnostic, and freeze one selected recipe before scoring the local holdout. Label results by source: competition train holdout or independent source holdout. No test-score feedback in selection.
+
+**Planned trials**: 31-leaf boosting control, fold-local categorical frequencies, causal row-local calendar or service-rating aggregates when the corresponding inputs are present, and regularized one-hot logistic regression. Round 2 retests the best tree representation with a prespecified larger leaf budget. A fixed 75/25 probability blend is considered only when it improves pooled development AUC and a majority of folds. Use a minimum improvement of 0.0005 to change the incumbent.
+
+## 2026-12-10 — C03: compare XGBoost and label-safe category statistics
+
+**Status**: PLANNED
+
+**Hypothesis**: The blinded Credit Card Fraud plan proposed grouped category risk estimates. A public independent implementation later reported a benefit from fold-fitted target means in a wider pipeline. Test whether hierarchical category interactions help an otherwise unchanged XGBoost model. Separately compare the second model family against the C02 control on identical splits.
+
+**Protocol**: Use only official training labels. Preserve outer and development partitions from C02, the 180,000-row cap and seed 42. Add smoothed statistics for categories and declared pairs. Compute training encodings on disjoint inner folds and inference encodings using only the fitted rows. Keep model parameters equal between the two runs. Freeze the winning recipe using development AUC and majority-fold direction. The repeated local holdout is prior development exposure for the research program.
+
+**Source**: https://github.com/jamesaycheese/kaggle-credit-card-fraud. Its reported score changes are author observations, and some comparisons involve additional data. C03 isolates the encoding within our own XGBoost recipe.
+
+## 2026-12-10 — C04: scaling an unchanged recipe
+
+**Status**: PLANNED
+
+**Hypothesis**: More training rows improve the unchanged 75/25 native LightGBM and logistic blend. Test the scale effect independently of feature selection. Compare the earlier 180,000-row fit with the complete development partition on the same local holdout, then refit the unchanged blend on all labeled training rows solely to generate a submission file.
+
+**Protocol**: Pin the C02 recipe, seed, preprocessing, data source, holdout digest and fixed weights. Score the full-development fit before seeing any test result. The full-data export uses no contest test labels. Retain the prior CSV and record separate training row counts and SHA256 values.
+
+## 2026-12-10 — C05: nonlinear additive risk model
+
+**Status**: PLANNED
+
+**Hypothesis**: Linear raw-feature risk is useful on card transactions. A smooth additive extension can improve ranking without the variance of deeper tree interactions. Model missing values and categorical features as in the linear control.
+
+**Protocol**: Match C02 input and folds. Add fold-fitted cubic spline bases for eligible continuous columns with enough distinct quantiles. Keep raw linear features as a bypass. Compare the existing 75/25 blend to one with the same boosted member and the spline additive member. Select before the reused holdout, require +0.0005 pooled AUC and improvement on at least two folds. Export a full-data candidate only if the challenger clears the gate.
+
+## 2026-12-10 — C01 through C05 outcomes
+
+**C01 completed**: fixed the 10-case cohort from a complete public Meta Kaggle snapshot. Recorded nine source-blind plans and 219 source files indexed across 28 competitions. Access checks established that one authorized competition archive was available for training. The XGBoost target-statistics idea independently appeared in the blind plan and an open implementation, substantiating method overlap only.
+
+**C02 completed**: moved Credit Card Fraud local AUC from .94146 to .94334 with the 75/25 boosted and logistic blend. The independent fraud original favored the linear control over boosting; the original airline table kept LightGBM. The measured maximum on those two sources is unrelated to the competition rank.
+
+**C03 completed**: cross-fitted target means reduced pooled XGBoost development AUC from .94276 to .94239, losing all three folds. Its small local holdout improvement had a paired interval spanning zero. Kept raw XGBoost within the matched comparison.
+
+**C04 completed**: increasing fitting rows from 180,000 to 524,970 raised the frozen blend's local AUC from .94334 to .94523. Exported the reproducible full-data recipe with 699,960 training and 299,984 inference rows.
+
+**C05 completed**: nonlinear splines gave an exploratory .94543 on the reused holdout, with only +.00016 pooled development gain. The policy's threshold kept the existing recipe and its full-fit CSV.
+
+**Public versus final**: the two official boards matched 3,769 team IDs, with zero common top-ten entries. A direct score on the appropriate hidden split remains pending.

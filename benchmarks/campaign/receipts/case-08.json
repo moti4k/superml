@@ -1,0 +1,65 @@
+{
+  "case": "case-08",
+  "brief_sha256": "307cf048677955d2e1d34233a81b9cacdb82f381ccdc9010356e0418c26ecaea",
+  "prompt_sha256": "84e58390cfec141e4bcf7a35c6973cf6bd3b11dfe2947d59228573d07ae764bf",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "78650eceefe1784e9cc1ccbe2749269175be3d76332cb09c020918fe509cf929",
+  "plan": {
+    "baseline": "Use a deterministic, resource-aware scripted policy that ranks legal actions by estimated near-term resource gain, travel cost and exposure, using only quantities available from the kit. Use a fixed tie-breaker and a contract-valid fallback. Choose among a small set of preset weights on development matches, then lock the strongest variant as the control.",
+    "deployment_checks": [
+      "Replay the frozen policy in both modes. Check action structure, legality, decision latency and timeout behavior against the kit contract. Exercise missing optional observations and states with no preferred legal action.",
+      "Use the same observation parser and missing-value handling in training, validation and deployment. Represent only contract-permitted omissions explicitly, and exercise those cases during development when supported by the kit. Use the scripted fallback for unusable inputs only where the runtime contract permits it.",
+      "Check that the inference package contains only frozen development artifacts and uses the same policy for unseen seeds and opponents. Run it within the kit's runtime limit in both modes."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One fixed shortlist size and one rollout horizon. Screen on a small paired development batch and measure worst observed decision latency.",
+        "controlled_change": "Replace the scripted score used to choose among its top legal actions with short rollout scores under one fixed opponent policy. Keep candidate generation and fallback fixed.",
+        "falsifier": "Drop the rollout if it exceeds the runtime limit or fails to improve paired match performance in development scenarios where it frequently changes the chosen action.",
+        "mechanism": "Short lookahead can account for orbital motion that changes the cost or feasibility of a resource opportunity.",
+        "preprocessing": "Use the control's observation parser and derive forecasts from permitted information. Keep live simulator state isolated from rollout state.",
+        "prerequisite": "The kit supports forward simulation from information available at inference, and development traces show that near-term orbital motion can reverse action rankings.",
+        "stage": "1. Test short lookahead."
+      },
+      {
+        "budget": "One observable contest feature and a zero-versus-one-weight comparison on a paired development batch covering both modes.",
+        "controlled_change": "Add one penalty for resource opportunities that observed opponents appear able to contest before capture. Keep all other score terms fixed.",
+        "falsifier": "On development traces, drop the feature if its highest-scored opportunities are no more likely to be contested than comparable opportunities. If that check passes, require a paired match gain.",
+        "mechanism": "Anticipating competition can reduce wasted movement toward contested resources, especially when several opponents can reach the same opportunity.",
+        "preprocessing": "Compute the feature from the current permitted observation and any permitted history. Represent unavailable opponent state explicitly and use a fixed neutral penalty in that case.",
+        "prerequisite": "The observation exposes enough opponent state to estimate contest risk, and contested commitments recur in development matches.",
+        "stage": "2. Test a contest-risk penalty."
+      },
+      {
+        "budget": "One regularized linear model, a fixed development episode budget and one paired comparison against the same candidate generator with scripted weights.",
+        "controlled_change": "Replace the hand-set ranking weights with one frozen learned weight vector. Keep features, action candidates and fallback fixed.",
+        "falsifier": "Drop the learned weights if they fail to improve paired match performance on unseen development opponents or if gains in one mode come with a material regression in the other.",
+        "mechanism": "Learning weights from varied local play may capture resource, travel and exposure trade-offs that a fixed heuristic misprices.",
+        "preprocessing": "Split whole episodes before generating examples. Join actions and returns within each partition using episode and decision identifiers. Fit scaling, imputation if needed, and model weights on training episodes only. Use development validation to choose the recipe.",
+        "prerequisite": "Local play can generate enough varied episodes to observe comparable action choices with different downstream returns, and the kit provides a usable outcome signal.",
+        "stage": "3. Test learned ranking weights."
+      }
+    ],
+    "initial_eda": [
+      "Inventory observation fields, legal action representations, mode indicators, seat assignment and terminal outputs. Measure missing fields by mode and match phase and check which omissions the kit permits.",
+      "Generate a small scripted pilot across both modes, procedural seeds, seats and development opponents. Measure match length, resource acquisition, contest frequency, action failures and decision latency.",
+      "Replay fixed configurations to identify which randomness is reproducible and which factors need independent replication. Check whether seats or opponent lineups materially shift outcomes."
+    ],
+    "metric_implementation_check": "Treat the completed match as the scoring unit and extract the candidate's result for its seat. Reproduce the organizer's mode settings, tie rules, rank-to-score conversion and tournament aggregation when available, and check hand-worked two- and four-player cases against kit outputs. Until verified, report two-player win rate with draws shown separately and four-player placement frequencies with ties shown explicitly, all labeled as proxies. Resource gain and survival are diagnostic proxies.",
+    "selection_and_ensemble": "Compare each change with its locked control on paired development matches and combine changes only after a development comparison shows incremental value. Use organizer aggregation for selection when verified. Otherwise favor a recipe with consistent gains across the two mode-specific proxies and retain the simpler control when results are inconclusive. Use a single policy by default and consider mode-specific routing only if mode is available at inference and development evidence supports it. Freeze the final recipe, fitted artifacts, fallback and runtime settings before the held evaluator.",
+    "task_summary": "Optimize relative match performance in a procedural continuous 2D orbital resource strategy game with two- and four-player matches. At inference, use only observations and history permitted by the kit, and return a contract-valid action within the simulator's runtime limit.",
+    "unknowns": [
+      "Organizer opponent pools and lineup construction, stochastic seed semantics, and whether seat rotation is supported.",
+      "Multiplayer ranking, tie handling, mode mix and tournament score aggregation.",
+      "Observation fields, optional-field semantics, permitted history and lookahead access, action schema, fallback behavior and runtime limit."
+    ],
+    "validation": "Keep whole matches together. Train using local episodes from development training seeds and opponents, and select on disjoint development validation seeds and opponent identities. Keep the held evaluator's seeds and opponent pool separate from all development. Cover both modes and pair candidate and control on seed, seat and opponent lineup where supported, rotating seats where feasible. Preserve missingness in validation and report contract-permitted missing-data slices when sample counts support them. Represent the known shift to unseen seeds and opponents in development validation and report outcomes by mode and opponent pool. Report match counts, paired score differences and confidence intervals that resample independent blocks and preserve shared seeds or lineups within blocks. Keep evaluator results out of selection."
+  },
+  "seconds": 37.1
+}

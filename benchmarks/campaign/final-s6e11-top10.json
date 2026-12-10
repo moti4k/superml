@@ -1,0 +1,59 @@
+{
+  "source": "https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard",
+  "retrieval": "official Kaggle CLI competitions leaderboard --show",
+  "completeness": "first twenty final leaderboard teams",
+  "metric": "roc_auc",
+  "rank_10_score": 0.94975,
+  "top_ten": [
+    {
+      "rank": 1,
+      "team": "Millky",
+      "score": 0.95019
+    },
+    {
+      "rank": 2,
+      "team": "Altan Sener",
+      "score": 0.95006
+    },
+    {
+      "rank": 3,
+      "team": "Prior",
+      "score": 0.95006
+    },
+    {
+      "rank": 4,
+      "team": "Ole-Jakob",
+      "score": 0.94989
+    },
+    {
+      "rank": 5,
+      "team": "Ian Tomb",
+      "score": 0.94982
+    },
+    {
+      "rank": 6,
+      "team": "merchandise hunter",
+      "score": 0.94981
+    },
+    {
+      "rank": 7,
+      "team": "MILANFX",
+      "score": 0.9498
+    },
+    {
+      "rank": 8,
+      "team": "Yan",
+      "score": 0.94979
+    },
+    {
+      "rank": 9,
+      "team": "tan luu",
+      "score": 0.94975
+    },
+    {
+      "rank": 10,
+      "team": "It Works",
+      "score": 0.94975
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "case": "case-01",
+    "modality": "offline software engineering agent",
+    "objective": "Resolve ordinary feature requests and non-security functional bugs in Python repositories by producing patches that pass independent tests.",
+    "available_data": "Public development tasks with repositories, issue descriptions, and optional code graphs and embeddings. Hidden issues and independent validation tests.",
+    "metric": "Proportion of issues whose validation tests pass after applying the submitted patch. An invalid patch earns zero on its issue.",
+    "deployment_constraints": "Run offline on the permitted open model family. The original task specifies a global wall-clock cap of 12 hours and constrained accelerators. Use only development-safe tests when generating a patch.",
+    "uncertainties": "Exact issue taxonomy and size distribution require auditing. Repositories or task templates may overlap within development; no scores from participants are provided."
+  },
+  {
+    "case": "case-02",
+    "modality": "tabular binary classification",
+    "objective": "Rank synthetic card transactions by their likelihood of being fraudulent.",
+    "available_data": "Labeled transaction table, unlabeled test table and an ID-keyed sample prediction file. Feature distributions were inspired by another labeled table and may differ.",
+    "metric": "Global ROC AUC of positive-class scores. Output one probability per ID.",
+    "deployment_constraints": "Use features available when a transaction is scored. Identity or time columns may exist; use them to define candidate split regimes only after checking the data. Treat any additional data as a separate recipe subject to rules.",
+    "uncertainties": "Column schema, minority prevalence, entity repetition, realism of timing features, and permitted additional data require checks on the supplied data and rules."
+  },
+  {
+    "case": "case-03",
+    "modality": "archival tabular or spatial-bin binary classification",
+    "objective": "Predict a low or high expression category from already recorded histone modification signals around annotated transcription start locations.",
+    "available_data": "Fixed labeled and unlabeled CSV tables with numeric measurements in windows around annotated loci. A sample prediction file defines the output format.",
+    "metric": "ROC AUC on labeled observations kept by the organizer.",
+    "deployment_constraints": "Limit the experiment to retrospective classification of supplied observational measurements. Use independent held groups if loci, blocks or replicate identifiers are available.",
+    "uncertainties": "Check which column encodes position, whether observation units overlap, how measurements are ordered, and whether scoring groups can be reconstructed from available metadata."
+  },
+  {
+    "case": "case-04",
+    "modality": "4D microscopy computer vision and tracking",
+    "objective": "Detect centroids in historical 3D image volumes over time and connect them into a lineage graph with division events.",
+    "available_data": "Time-lapse image arrays with sparse annotations, scale metadata, and a node/edge prediction schema.",
+    "metric": "Adjusted edge Jaccard plus 0.1 times division Jaccard. Detections are first matched in physical coordinates per timepoint. Edge score aggregates with denominator weights; division Jaccard is pooled.",
+    "deployment_constraints": "Offline inference in a code notebook. Test sequences are complete image stacks; the metric includes penalties for extra detections. Report memory, temporal consistency and node/edge validity.",
+    "uncertainties": "Check annotation sparsity, batch and specimen grouping, per-volume noise and exact verifier availability."
+  },
+  {
+    "case": "case-05",
+    "modality": "judged prototype challenge",
+    "objective": "Demonstrate an automation or vision prototype for a concrete task with a reproducible evaluation.",
+    "available_data": "Open-ended project brief. A common labeled dataset and a common test set are absent from the source snapshot.",
+    "metric": "Judged project, with no numerical metric listed in the catalogue. Specify an evaluation only for a safe, scoped subproblem.",
+    "deployment_constraints": "Scope to software-only analysis of a simulator or prerecorded visual inputs. Document prerequisites, rubric, baseline and failure cases.",
+    "uncertainties": "The judging rubric and eligible hardware or data are unresolved. Numerical placement requires organizer outcomes."
+  },
+  {
+    "case": "case-06",
+    "modality": "judged applied ML research paper",
+    "objective": "Produce a reproducible study of automated non-security software maintenance using an open model.",
+    "available_data": "Development tasks and repository metadata depend on the associated challenge. Experimental paper and evidence are the deliverables.",
+    "metric": "Judged research contribution. Patch pass rate and latency can be scientific outcome measures on a separately frozen evaluation.",
+    "deployment_constraints": "Keep experiments reproducible, document model and dataset versions and preserve a strict separation between development and evaluation repositories.",
+    "uncertainties": "Exact rubric and comparative role of novelty, quality, cost, and computing constraints require confirmation."
+  },
+  {
+    "case": "case-07",
+    "modality": "tabular binary classification",
+    "objective": "Predict the positive customer satisfaction outcome from trip and survey features.",
+    "available_data": "Labeled and unlabeled synthetic tabular data inspired by an existing passenger survey. Sample file specifies integer ID and probability columns.",
+    "metric": "Global ROC AUC for positive-class probability ordering.",
+    "deployment_constraints": "Treat ordinal response codes and missing-value codes according to their observed semantics. Test any use of outside data as a separate rule-eligible experiment.",
+    "uncertainties": "Exact response encodings, noise relative to real survey rows, duplicate entities and public/private scoring shift are unknown until data inspection."
+  },
+  {
+    "case": "case-08",
+    "modality": "procedural fictional multi-agent game",
+    "objective": "Optimize play in a continuous two-dimensional orbital resource strategy game with two- and four-player modes.",
+    "available_data": "Simulator or kit, programmatic observations, control interface and episodes generated by local play.",
+    "metric": "Relative performance in matches. Use the organizer's mode and aggregation settings when available.",
+    "deployment_constraints": "Use distinct procedural seeds and separate opponent pools for development and evaluation. Respect action and runtime contracts of the simulator.",
+    "uncertainties": "Opponent pool, stochastic seeding, multiplayer ranking, and tournament score aggregation need verification."
+  },
+  {
+    "case": "case-10",
+    "modality": "judged scientific data analysis project",
+    "objective": "Build an interpretable retrospective analysis of existing non-pathogenic in vitro image data, with a transparent reproducibility package.",
+    "available_data": "Open-ended data choices under organizer terms. One safe scope is classification of image-quality artifacts in existing observational images.",
+    "metric": "Judged project with no standardized numerical score given in the catalogue. Predefine an objective for the chosen observational quality-control task.",
+    "deployment_constraints": "Scope to observational image quality and source-disjoint evaluation. Require provenance, dataset licenses, uncertainty and repeatable independent checks.",
+    "uncertainties": "Rubric, shared reference data and adjudication are unconfirmed."
+  }
+]

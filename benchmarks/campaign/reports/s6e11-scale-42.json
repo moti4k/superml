@@ -1,0 +1,23 @@
+{
+  "task": "kaggle-s6e11",
+  "evidence": "official_train_holdout",
+  "metric": "roc_auc",
+  "seed": 42,
+  "archive_sha256": "d07c8f46b7bba8b076682cf787bbb39e0c46a85ec4b6dd50fe186f322244a344",
+  "selected": {
+    "base": 0.75,
+    "logistic": 0.25
+  },
+  "holdout_rows": 174990,
+  "capped_auc": 0.9433415027473419,
+  "scaled_auc": 0.9452261400022406,
+  "scaled_ap": 0.50832608055492,
+  "capped_fit_rows": 180000,
+  "scaled_fit_rows": 524970,
+  "local_prediction_artifact": {
+    "rows": 299984,
+    "sha256": "70fafe11b78ecf637644c5d5dda8b3032ed61212f23e4c2939cd845bb90756ff",
+    "fit_rows": 699960
+  },
+  "seconds": 29.271
+}

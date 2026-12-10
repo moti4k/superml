@@ -31,6 +31,8 @@ The [offline ML system](benchmarks/system/README.md) takes a task contract and C
 
 The [decade-wide index](benchmarks/system/README.md#historical-competition-index) searches competition solutions by modality, stage, rank and reported outcome. See the [numerical benchmark](benchmarks/system/RESULTS.md) and [research notes](benchmarks/system/RESEARCH.md) for measured results and comparisons with other systems.
 
+The [competition campaign](benchmarks/campaign/README.md) freezes recent tasks before reviewing participant solutions, indexes notebook and repository evidence, runs staged model searches, and verifies that score and rank comparisons use compatible tests.
+
 ## Competition research
 
 Ask SuperML to review a solution or ablation. The competition workflow extracts validation, data preparation, models, failed alternatives, and deployment assumptions. It turns transferable mechanisms into matched experiments with explicit decision criteria.

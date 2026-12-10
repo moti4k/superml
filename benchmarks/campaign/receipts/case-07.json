@@ -1,0 +1,74 @@
+{
+  "case": "case-07",
+  "brief_sha256": "0e60900a70ec66a81504930acab187b117187aa634ae98bdeb0727076fee4211",
+  "prompt_sha256": "e2901124e79f2a4d2580e64fe4eb8bd59a7de9d0d83fd87327fdeeb246971698",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+  "plan": {
+    "baseline": "Use a shallow gradient-boosted tree model on the supplied trip and survey features, with native numeric missing handling and explicit missing and unknown categories where supported. Exclude ID from predictors. Fix the initial feature map, depth, and regularization, and choose the stopping iteration inside each training partition. Use a constant score as a metric sanity check.",
+    "deployment_checks": [
+      "Refit the frozen recipe on all labeled development rows using the selected training schedule. Persist its schema, code mappings, missing and unknown handling, and any fitted weights. Apply the same pipeline to unlabeled rows.",
+      "Check that the output matches the sample schema, contains one row per required integer ID in sample order, and has finite positive-class probabilities in [0,1]. Check ID alignment and feature availability after any permitted join.",
+      "Compare development and inference feature distributions, missingness, and unseen-code rates using unlabeled features. Report observed differences and relate them to development stress tests. Outcome and concept shift remain unverified without inference labels."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One paired fit per development fold.",
+        "controlled_change": "Change the representation of one preselected block of verified ordinal responses from ordered numeric to categorical. Hold the model settings, missing policy, and folds fixed.",
+        "falsifier": "Drop the change if the paired screen shows no AUC gain or the gain reverses on the primary validation split.",
+        "mechanism": "Categorical splits may recover nonmonotone response effects that shallow trees need multiple ordered splits to model.",
+        "preprocessing": "Build category vocabularies from training rows and reserve distinct values for missing and unseen codes.",
+        "prerequisite": "Verified ordinal fields have adequate support per level and training data suggest nonmonotone satisfaction rates.",
+        "stage": "1. Ordinal representation"
+      },
+      {
+        "budget": "One paired fit per development fold.",
+        "controlled_change": "Add missingness flags for one preselected survey block while keeping its native missing handling and all other settings fixed.",
+        "falsifier": "Drop the flags if paired AUC shows no gain or performance worsens on a deployment-relevant missingness slice.",
+        "mechanism": "Explicit flags may let shallow trees use questionnaire completion patterns in interactions with trip features.",
+        "preprocessing": "Recognize supported missing codes using training data or supplied semantics, and apply the frozen mapping to validation and inference.",
+        "prerequisite": "Missingness occurs often enough to assess, and training-only checks suggest a relationship with the outcome within broad trip strata.",
+        "stage": "2. Missingness features"
+      },
+      {
+        "budget": "One alternate fit per development fold.",
+        "controlled_change": "Replace the tree learner with L2-logistic regression using the same raw feature set and semantic code map.",
+        "falsifier": "Drop the standalone challenger if it loses consistently on paired AUC. Consider it for an ensemble only if out-of-fold predictions show complementary ranking errors.",
+        "mechanism": "An additive model with shrinkage may rank examples more reliably when most effects are smooth and tree interactions fit noise.",
+        "preprocessing": "Fit scaling, numeric imputation, and categorical encoding within the training partition. Use explicit missing and unknown categories and preserve verified ordinal order.",
+        "prerequisite": "Training-only summaries show broadly smooth or additive effects across several well-supported predictors.",
+        "stage": "3. Regularized additive challenger"
+      },
+      {
+        "budget": "One diagnostic domain classifier and one paired weighted fit per eligible development split.",
+        "controlled_change": "Change only training row weights using clipped domain odds estimated against an inner development sample that mimics the inference shift.",
+        "falsifier": "Drop weighting if shifted validation AUC fails to improve, representative validation degrades materially, or effective sample size collapses.",
+        "mechanism": "Under covariate shift with overlap and stable conditional outcomes, weighting can focus model capacity on feature profiles common at inference.",
+        "preprocessing": "Fit the domain model inside the recipe's training partition and cross-fit its scores for supervised training rows. Use a development-defined clipping rule. Apply no weights to the official validation metric.",
+        "prerequisite": "An observable train-to-inference feature shift has meaningful support overlap and can be recreated inside development data. Check conditional stability where labeled comparisons are available.",
+        "stage": "4. Conditional covariate-shift weighting"
+      }
+    ],
+    "initial_eda": [
+      "Inventory types, class balance, feature ranges, ordinal levels, candidate missing codes, and unknown or out-of-range values. Track ambiguous codes separately until their semantics are supported.",
+      "Check whether repeated entities, exact feature duplicates, reliable timestamps, or distinct batches exist. Inspect ID uniqueness and its relationship to row order before defining splits.",
+      "Compare labeled and unlabeled feature distributions, code support, and missingness patterns. Use training partitions for target-aware summaries and feature decisions."
+    ],
+    "metric_implementation_check": "Compute global ROC AUC over one prediction vector and positive-class labels, with tied positive-negative pairs receiving half credit. Cross-check a trusted implementation against a pairwise calculation on a tiny example with ties, perfect and reversed rankings, and constant predictions. Check class direction, ID alignment, finite scores, and both-class support. Whole-split AUC matches the stated metric on development data. Pooled out-of-fold AUC is a development estimate whose cross-fold comparisons can reflect model-specific score scales. Fold means and slice AUCs are diagnostics.",
+    "selection_and_ensemble": "Screen hypotheses in order on a fixed development split, then verify survivors with paired predictions across development splits. Report absolute AUC, paired differences, and intervals using a bootstrap at the independent row or entity level, or time blocks for chronological evaluation when enough blocks exist. Show split-to-split variation where intervals are unreliable. Try one equal-weight probability blend of the strongest complementary candidates. Keep the simpler recipe unless the gain is consistent on the primary split and relevant shift checks. Freeze features, preprocessing, model settings, training schedule, and any blend weights before the held evaluator.",
+    "task_summary": "Predict positive passenger satisfaction for each required integer ID using trip and survey features. Submit one positive-class probability per sample-file ID using the specified columns. The evaluator computes one global ROC AUC across scored rows.",
+    "unknowns": [
+      "Exact ordinal and missing-value encodings, relative noise versus real survey records, duplicate entities, and public/private scoring shift.",
+      "Dataset sizes, class prevalence, timestamp and entity-key availability, and exact submission column names.",
+      "Outside-data eligibility, provenance, coverage, and join keys. Evaluate outside data only as a separate experiment after confirming eligibility and inference-time availability. Fit any learned join logic and aggregates within training partitions."
+    ],
+    "validation": "Use a later-period development split if reliable chronology exists. When deployment calls for unseen entities, hold entities out and prevent duplicate groups from crossing the split. Combine chronological and entity constraints if both apply. In the absence of usable time or group structure, use fixed stratified folds. Fit preprocessing, merge-derived statistics, stopping rules, and weights within training partitions. Score validation rows with their observed missingness, then stress-test plausible deployment missingness and observed feature shifts using development data. Use shift slices with adequate positive and negative support and report their sizes. Reserve the held evaluator for the frozen candidate."
+  },
+  "seconds": 38.17
+}

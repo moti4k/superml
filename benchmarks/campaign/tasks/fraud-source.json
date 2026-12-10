@@ -1,0 +1,23 @@
+{
+  "name": "credit-fraud-original",
+  "source": "https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026",
+  "evidence": "independent_source_holdout",
+  "train_file": "credit_card_fraud_2026.csv",
+  "target": "is_fraud",
+  "drop": [
+    "transaction_id",
+    "is_ai_generated_scam_attempt",
+    "merchant_risk_score",
+    "velocity_score"
+  ],
+  "categorical": [
+    "day_of_week",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch"
+  ],
+  "hour": "time_of_day_hour",
+  "zip_sha256": "619d79fac5565a1e4f78c3826c3664b360a6beb97870e857ff193f10ecc75009"
+}

@@ -1,0 +1,27 @@
+{
+  "task": "kaggle-s6e11",
+  "evidence": "official_train_holdout",
+  "metric": "roc_auc",
+  "seed": 42,
+  "holdout_rows": 174990,
+  "holdout_fit_rows": 524970,
+  "spline_selected": false,
+  "development_control_auc": 0.9434767195470385,
+  "development_challenger_auc": 0.9436410378554196,
+  "development_spline_only_auc": 0.9434193135074735,
+  "development_winning_folds": 2,
+  "holdout_control_auc": 0.9452261400022406,
+  "holdout_challenger_auc": 0.9454277360412578,
+  "holdout_spline_only_auc": 0.9428742273182766,
+  "spline_columns": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "velocity_score",
+    "time_of_day_hour",
+    "merchant_risk_score"
+  ]
+}

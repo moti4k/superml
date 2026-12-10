@@ -1,0 +1,77 @@
+[
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e10",
+    "repository": "cdeotte/kaggle-playground-solutions",
+    "commit": "e5a03fffe08a8904feb40c66b85142abb1ec6cc7",
+    "path_prefix": "s6e10_airline_satisfaction",
+    "rank": 1,
+    "rank_source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/README.md"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e9",
+    "repository": "cdeotte/kaggle-playground-solutions",
+    "commit": "e5a03fffe08a8904feb40c66b85142abb1ec6cc7",
+    "path_prefix": "s6e9_ev_purchases",
+    "rank": 1,
+    "rank_source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/README.md"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e8",
+    "repository": "cdeotte/kaggle-playground-solutions",
+    "commit": "e5a03fffe08a8904feb40c66b85142abb1ec6cc7",
+    "path_prefix": "s6e8_smartphone_addiction",
+    "rank": 1,
+    "rank_source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/README.md"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e5",
+    "repository": "cdeotte/kaggle-playground-solutions",
+    "commit": "e5a03fffe08a8904feb40c66b85142abb1ec6cc7",
+    "path_prefix": "s6e5_f1_pit_stops",
+    "rank": 2,
+    "rank_source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/README.md"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e4",
+    "repository": "cdeotte/kaggle-playground-solutions",
+    "commit": "e5a03fffe08a8904feb40c66b85142abb1ec6cc7",
+    "path_prefix": "s6e4_irrigation_need",
+    "rank": 2,
+    "rank_source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/README.md"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e3",
+    "repository": "cdeotte/kaggle-playground-solutions",
+    "commit": "e5a03fffe08a8904feb40c66b85142abb1ec6cc7",
+    "path_prefix": "s6e3_customer_churn",
+    "rank": 1,
+    "rank_source": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/README.md"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e11",
+    "repository": "jamesaycheese/kaggle-credit-card-fraud",
+    "commit": "d8f2db42efbb3e5a4d640131b191a2f0ee2a2e65",
+    "rank": null
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e11",
+    "repository": "mrjohnsonsea/playground-series-s6e11",
+    "commit": "13adf8f4e8a88bafeab5d8a00d24a82f290634a4",
+    "rank": null
+  },
+  {
+    "provider": "kaggle",
+    "contest": "playground-series-s6e10",
+    "repository": "tdn2708/kaggle-airline-satisfaction",
+    "commit": "c8c6607510e827fbbdb7db73ab0ee0630d2f0e08",
+    "rank": null
+  }
+]

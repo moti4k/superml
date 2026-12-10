@@ -1,0 +1,74 @@
+{
+  "case": "case-02",
+  "brief_sha256": "aeb58e95b110ab4e4729216da2bc5822cba9797fa38b0ee2be7a2f51e176289f",
+  "prompt_sha256": "4b3581b354750872106eb818ade7f26e44eb123c5d0bbc7ee5f9dadb0723302a",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "2638100efa8e1b9d7353bf68bd084335d97c1df48855a82bbdff792d6ff31016",
+  "plan": {
+    "baseline": "Use a shallow gradient-boosted tree model with native numeric missing-value handling and fold-fitted categorical encoding with explicit missing and unseen levels. Use only scoring-time fields. Exclude the submission ID as a predictor unless its meaning and scoring-time usefulness are established. Fix the initial settings and choose the tree count on inner development data. Use the same folds and seeds for every comparison.",
+    "deployment_checks": [
+      "Verify that test IDs and sample IDs are unique and have identical coverage. Join scores by ID, preserve sample order, and emit one finite positive-class probability in [0, 1] per ID.",
+      "Apply frozen training transforms. For missing columns, values, or unseen categories, use the same fallbacks exercised in validation where the schema permits them. Flag required schema violations before scoring.",
+      "Compare deployment feature distributions, missing rates, and unseen-category rates with development and validated stress conditions. Record drift and apply the frozen recipe without learning from the deployment batch."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One paired run per development fold.",
+        "controlled_change": "Add binary missing-value indicators for the qualifying columns.",
+        "falsifier": "Keep the control if paired AUC gains are negligible or reverse on folds with different missingness patterns.",
+        "mechanism": "Explicit indicators may expose joint missingness patterns that the shallow control captures poorly.",
+        "preprocessing": "Choose columns using training-fold missing rates and apply the frozen column list to validation and scoring.",
+        "prerequisite": "Several scoring-time columns have meaningful missingness in training and validation.",
+        "stage": "1. Missingness"
+      },
+      {
+        "budget": "One paired run per development fold.",
+        "controlled_change": "Add one smoothed target-rate encoding for a single high-cardinality field.",
+        "falsifier": "Reject if gain vanishes under the primary split or depends on a few frequent levels.",
+        "mechanism": "Pooling past outcomes by category can expose persistent risk differences among recurring levels.",
+        "preprocessing": "Build training encodings out of fold using the applicable time or group boundaries. Fit validation and scoring mappings on permitted training labels only. Map missing and unseen levels to the training prior.",
+        "prerequisite": "A scoring-time category has enough repeated levels across the relevant split boundary and enough labeled examples per level for pooling.",
+        "stage": "2. Recurring categories"
+      },
+      {
+        "budget": "One paired run per development fold on one vetted entity and one lookback window.",
+        "controlled_change": "Add a count of that entity's transactions observed before the scoring timestamp.",
+        "falsifier": "Reject if a chronological replay with production-equivalent history provides no repeatable AUC gain.",
+        "mechanism": "Recent transaction frequency may capture bursts associated with fraud.",
+        "preprocessing": "Replay only history accessible at each scoring instant. Use strict past timestamps, define tie handling, and use zero for empty history while recording missing entity IDs separately.",
+        "prerequisite": "Entity repetition, realistic event times, and access to prior transactions at scoring are confirmed.",
+        "stage": "3. Past transaction activity"
+      },
+      {
+        "budget": "One domain classifier per development fold and one paired weighted model fit.",
+        "controlled_change": "Fit the same control with clipped covariate-shift weights estimated from earlier versus later development features.",
+        "falsifier": "Stop if the domain classifier has little out-of-sample discrimination or weights sharply reduce effective sample size. Reject weighting if it fails to improve AUC on untouched later folds.",
+        "mechanism": "Weighting may help the model prioritize training regions more common in a later period when feature distributions shift and label relationships remain sufficiently stable.",
+        "preprocessing": "Estimate weights with cross-fitted predictions inside the training partition using an internal earlier/later cut. Fit clipping and normalization there. Use unit weights for validation scoring.",
+        "prerequisite": "A credible temporal ordering, measurable shift between labeled development periods, and adequate feature overlap.",
+        "stage": "4. Period shift"
+      }
+    ],
+    "initial_eda": [
+      "Verify the positive label, row and ID counts, prevalence, duplicate patterns, and candidate timestamp and entity fields. Check candidate timestamps for plausible order, granularity, and ties.",
+      "Inspect feature types, cardinality, missingness, and train versus test distribution and category coverage. Compare labeled periods or entity groups where supported. Use test comparisons to characterize deployment shift.",
+      "Audit scoring-time availability, especially for IDs, derived fields, and joins. Treat any additional source as a separate recipe contingent on the rules and verified join keys, timestamps, and coverage."
+    ],
+    "metric_implementation_check": "Compute global ROC AUC with fraud as the positive class and one positive-class score per held-out ID. Verify against pairwise concordance with half credit for ties and fixtures for perfect, reversed, and constant rankings. AUC is undefined on a single-class fold. The exact evaluator metric pools all evaluator IDs. Pooled out-of-fold AUC applies the same formula to development predictions whose scales may differ across fitted models. Mean fold AUC and slice AUC are diagnostics.",
+    "selection_and_ensemble": "Predeclare the primary split, comparison budget, and minimum worthwhile gain before fitting variants. Rank recipes by paired development AUC gains and stability across relevant folds. Combine supported changes and revalidate the combined recipe. Consider one equal-weight probability blend only if development predictions show complementary errors and the blend clears the same bar. Freeze feature rules, hyperparameters, any blend weights, and the refit procedure before accessing the held evaluator. Refit on permitted labeled data and evaluate the frozen candidate once.",
+    "task_summary": "Rank synthetic card transactions by fraud likelihood. The scoring unit is one transaction ID, and the required output is one positive-class probability per sample ID. The evaluator computes global ROC AUC across those IDs. Inference uses only information available when each transaction is scored.",
+    "unknowns": [
+      "Column schema, minority prevalence, entity repetition, timing realism, scoring-time history access, and rules for additional data are unknown.",
+      "The magnitude and causes of shift between labeled and test tables, deployment overlap by entity, and held evaluator composition are unknown.",
+      "All checks and experiments are proposed. No data or evaluator results were supplied."
+    ],
+    "validation": "With credible time and later-period scoring, prefer forward-chaining development splits and reserve the latest feasible labeled block for a local holdout if class counts permit. If deployment is expected to involve unseen entities and reliable groups exist, prefer group-disjoint validation or enforce both boundaries when feasible. Otherwise use stratified folds, grouping verified duplicate clusters where appropriate. Ensure both classes in each scored fold. Fit transformations, merges that learn statistics, and weights inside each training partition, using inner folds for tuning. Preserve observed missingness in held-out data and report AUC for relevant missingness and shift slices with enough labels. Report paired deltas by fold or period and uncertainty using a paired resampling scheme that respects entity or time dependence where feasible. Treat the observed train–test shift as context for these stress checks, and keep the held evaluator outside development."
+  },
+  "seconds": 37.94
+}

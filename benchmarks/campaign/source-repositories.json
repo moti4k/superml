@@ -1,0 +1,170 @@
+[
+  {
+    "provider": "drivendata",
+    "contest": "box-plots-for-education",
+    "repository": "drivendataorg/box-plots-for-education",
+    "commit": "90f2a1fae6e648dbd5f46704e9147621de703157",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/box-plots-for-education/tree/90f2a1fae6e648dbd5f46704e9147621de703157"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "n-plus-one-fish",
+    "repository": "drivendataorg/n-plus-one-fish",
+    "commit": "918e1748b4f74a07ad19ebd91229ed54535ac5b7",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/n-plus-one-fish/tree/918e1748b4f74a07ad19ebd91229ed54535ac5b7"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "power-laws-forecasting",
+    "repository": "drivendataorg/power-laws-forecasting",
+    "commit": "cc4c30fb433eef98a0c83a834c8350dfa9e0462a",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/power-laws-forecasting/tree/cc4c30fb433eef98a0c83a834c8350dfa9e0462a"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "power-laws-cold-start",
+    "repository": "drivendataorg/power-laws-cold-start",
+    "commit": "a22192b86b31c9f9f9f55cf108f1c3aa9c9ce9b1",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/power-laws-cold-start/tree/a22192b86b31c9f9f9f55cf108f1c3aa9c9ce9b1"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "open-cities-ai-challenge",
+    "repository": "drivendataorg/open-cities-ai-challenge",
+    "commit": "3a3e5acb016f4814f78f463beaf0d5f47507e595",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/open-cities-ai-challenge/tree/3a3e5acb016f4814f78f463beaf0d5f47507e595"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "magnet-geomagnetic-field",
+    "repository": "drivendataorg/magnet-geomagnetic-field",
+    "commit": "06f99b80bd9cdd6ecea917b96d6dbb3bababbdcd",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/magnet-geomagnetic-field/tree/06f99b80bd9cdd6ecea917b96d6dbb3bababbdcd"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "stac-overflow",
+    "repository": "drivendataorg/stac-overflow",
+    "commit": "481c80ccb6dcb7c960a1d043e094e35fabadc58c",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/stac-overflow/tree/481c80ccb6dcb7c960a1d043e094e35fabadc58c"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "nasa-airathon",
+    "repository": "drivendataorg/nasa-airathon",
+    "commit": "239f9755f4a99c9c05d39530555168682649a7e1",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/nasa-airathon/tree/239f9755f4a99c9c05d39530555168682649a7e1"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "nasa-airport-config",
+    "repository": "drivendataorg/nasa-airport-config",
+    "commit": "96a741f382a9970b624fc83bde8e5f2448202d27",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/nasa-airport-config/tree/96a741f382a9970b624fc83bde8e5f2448202d27"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "snowcast-showdown",
+    "repository": "drivendataorg/snowcast-showdown",
+    "commit": "d1e74945b8001d582a4f9a2b95a4d3e1236cdbb2",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/snowcast-showdown/tree/d1e74945b8001d582a4f9a2b95a4d3e1236cdbb2"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "the-biomassters",
+    "repository": "drivendataorg/the-biomassters",
+    "commit": "d4915b23971deb7ef6f717a4e8ac11210fb9bd9c",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/the-biomassters/tree/d4915b23971deb7ef6f717a4e8ac11210fb9bd9c"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "unsupervised-wisdom",
+    "repository": "drivendataorg/unsupervised-wisdom",
+    "commit": "ba3548d47758efa46de32d466564023e19e0bb3d",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/unsupervised-wisdom/tree/ba3548d47758efa46de32d466564023e19e0bb3d"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "kelp-wanted",
+    "repository": "drivendataorg/kelp-wanted",
+    "commit": "8a64163e1c9ede82bf69dbed0f9ee27a074fb7d5",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/kelp-wanted/tree/8a64163e1c9ede82bf69dbed0f9ee27a074fb7d5"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "water-supply-forecast-rodeo",
+    "repository": "drivendataorg/water-supply-forecast-rodeo",
+    "commit": "7f152a028a764cdc06b18a14568fabde298ade3e",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/water-supply-forecast-rodeo/tree/7f152a028a764cdc06b18a14568fabde298ade3e"
+  },
+  {
+    "provider": "drivendata",
+    "contest": "poverty-prediction-challenge",
+    "repository": "drivendataorg/poverty-prediction-challenge",
+    "commit": "e075e1f9f8473569627016ea84b67cd829be0651",
+    "directory_ranks": true,
+    "rank_source": "https://github.com/drivendataorg/poverty-prediction-challenge/tree/e075e1f9f8473569627016ea84b67cd829be0651"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "santa-2024",
+    "repository": "Lgeu/santa2024",
+    "commit": "9cdebc2c360e1f977343f9e1deb16fc4d952bc9e",
+    "rank": 1,
+    "rank_source": "https://github.com/Lgeu/santa2024/tree/9cdebc2c360e1f977343f9e1deb16fc4d952bc9e"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "monsaraida/kaggle-m5-forecasting-accuracy-4th-place",
+    "commit": "33f868401b8f9b85a579b39b0acd2277075676fa",
+    "rank": 4,
+    "rank_source": "https://github.com/monsaraida/kaggle-m5-forecasting-accuracy-4th-place/tree/33f868401b8f9b85a579b39b0acd2277075676fa"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "jane-street-real-time-market-data-forecasting",
+    "repository": "evgeniavolkova/kagglejanestreet",
+    "commit": "8598feb3ae28e470d1ed65661261f6f035a6e002",
+    "rank": 8,
+    "rank_source": "https://github.com/evgeniavolkova/kagglejanestreet/tree/8598feb3ae28e470d1ed65661261f6f035a6e002"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "commonlitreadabilityprize",
+    "repository": "mathislucka/kaggle_clrp_1st_place_solution",
+    "commit": "6145325986b46ae5b125029ea49ac72e62568a69",
+    "rank": 1,
+    "rank_source": "https://github.com/mathislucka/kaggle_clrp_1st_place_solution/tree/6145325986b46ae5b125029ea49ac72e62568a69"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "otto-recommender-system",
+    "repository": "nicolaivicol/otto-recommender",
+    "commit": "75ba6b49808b91d0ffa18d31d6449056a2450111",
+    "rank": null,
+    "rank_source": null
+  },
+  {
+    "provider": "kaggle",
+    "contest": "nfl-impact-detection",
+    "repository": "TheoViel/nfl_impact_detection",
+    "commit": "a023e9c28d83060d02cb9011a05723dda20a2de1",
+    "rank": null,
+    "rank_source": null
+  }
+]

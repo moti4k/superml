@@ -1,0 +1,23 @@
+{
+  "name": "kaggle-s6e11",
+  "source": "https://www.kaggle.com/competitions/playground-series-s6e11/data",
+  "evidence": "official_train_holdout",
+  "train_file": "train.csv",
+  "test_file": "test.csv",
+  "sample_file": "sample_submission.csv",
+  "submission_id": "id",
+  "target": "is_fraud",
+  "drop": [
+    "id"
+  ],
+  "categorical": [
+    "day_of_week",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch"
+  ],
+  "hour": "time_of_day_hour",
+  "zip_sha256": "d07c8f46b7bba8b076682cf787bbb39e0c46a85ec4b6dd50fe186f322244a344"
+}

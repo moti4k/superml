@@ -1,0 +1,41 @@
+# Campaign results, 10 December 2026
+
+## Coverage and task access
+
+- The official Meta Kaggle catalogue yielded **13,095 competition records**. **3,272** met the snapshot's criteria of a verified final leaderboard, closure by the cutoff and at least ten teams. The latest ten form one frozen benchmark cohort.
+- **Nine anonymous plans** were committed by Codex. The event audit found zero tool calls. The tenth case was an offensive agent-security challenge and was kept in the cohort as an excluded execution case. No competition's author code appeared in the corresponding blind prompt.
+- Static analysis indexed **219 code files** across **28 contests**, including **49 distinct attributed placements**, **489 code observations** and **32 identified technique IDs**. Four source snapshots came directly from public Kaggle notebooks. The collector attempted one more pinned notebook version; Kaggle CLI did not return it. Seven Python units could not be parsed and two source receipts lacked a supported notebook structure. [Catalogue](cohort-20261210.json), [code counts](code-coverage-20261210.json), [notebook receipts](notebook-coverage-20261210.json), [blind plans](receipts/)
+- Authentication and user acceptance unlocked the Credit Card Fraud archive. The Airline Satisfaction training archive still returned 403 after rechecking. The original airline data was available separately and was used for a source-only experiment. Two other small competition downloads also returned 403. The two large code and microscopy competitions need dedicated compute and verifiers. Judged tracks require organizer evaluation rather than AUC. [Access](access-20261210.json), [download receipt](downloads-20261210.json)
+
+## Credit Card Fraud
+
+The official training file contains **699,960 rows**. A fixed local holdout contains **174,990 rows**, with no role in the first recipe selection. This is a holdout drawn from official training data. The official Kaggle test labels remained with Kaggle.
+
+| Experiment | ROC AUC | Evaluation |
+|---|---:|---|
+| LightGBM control, fit capped at 180,000 | 0.94146 | Fixed local holdout |
+| LightGBM 75% + logistic regression 25%, same cap | 0.94334 | Same local holdout. Paired gain interval +0.00128 to +0.00244 |
+| XGBoost raw / XGBoost with cross-fitted target means | 0.94186 / 0.94228 | Same local holdout. The encoded variant lost on all three development folds; the local paired interval spans zero |
+| Frozen 75/25 blend, development fit on 524,970 rows | **0.94523** | Same local holdout, change in fit size only |
+| Replace the linear component with a spline additive model | 0.94543 | Exploratory local holdout. Development gain +0.00016 fell short of the registered +0.00050 gate |
+
+The two-generation first search promoted the blend after it won on all development folds. Increasing the histogram leaf budget weakened pooled development AUC. Subsequent target-statistics and spline experiments retained the incumbent because their measured development results fell short. The figure in bold is the accepted model's measured local score. The full-data export refit the same recipe on all 699,960 labeled rows and produced **299,984** test probabilities aligned to the official sample file. Its score requires the platform's held evaluator. [First search](reports/s6e11-42.json), [target-encoding ablation](reports/s6e11-xgb-42.json), [scaling and export](reports/s6e11-scale-42.json), [additive ablation](reports/s6e11-additive-42.json)
+
+On the original synthetic fraud source the independent local holdout favored the additive baseline, moving from 0.84971 to 0.91106 AUC after the selection. This source experiment removed fields with ambiguous availability, including the provided external scam-attempt indicator. On the original airline source the neutral boosted model stayed selected at 0.99502 AUC. The official synthetic airline competition has a different population and its own score. [Fraud-source receipt](reports/fraud-source-42.json), [airline-source receipt](reports/airline-source-42.json)
+
+## What the public and final leaderboards measured
+
+Matched **3,769 teams** across the official leaderboard exports by team ID, with complete overlap. Spearman correlation of scores was **0.8741** across all teams. The top tens shared **zero** teams and the top hundreds shared **six** teams. Team records can use different submissions on the two boards. This shows disagreement between the two selection outcomes at the top and leaves paired same-submission correlation unmeasured.
+
+The official final top-10 cutoff was **0.94975 AUC**. A local score on train-derived holdout rows cannot be placed against that cutoff. Kaggle staff say late scoring can exist without modifying final rankings. Require confirmation of the scored subset before reporting a hypothetical rank. No Kaggle submission occurred in this campaign. [Final top ten](final-s6e11-top10.json), [matched-board analysis](reports/s6e11-rank-transfer.json), [Kaggle late-scoring explanation](https://www.kaggle.com/competition-hosting/403715)
+
+## What reviewing participant code added
+
+| Source | Evidence and consequence |
+|---|---|
+| Blinded S6E11 plan | Independently proposed shallow category-aware boosting, nested smoothed encodings and an initial check of actual timestamp availability. The source review later found a direct implementation of the encoding idea. This is mechanism overlap, without evidence of matching the top-ten score. [Frozen plan](receipts/case-02.json) |
+| S6E11 open implementation | Public code uses several tree families and cross-fitted categorical label summaries; the author also reports experiments using original-data lookups. SuperML tested the encoding separately with XGBoost and no additional labeled source. It did not clear the development gate. The author's leaderboard result and score changes retain their original scope. [Author repository](https://github.com/jamesaycheese/kaggle-credit-card-fraud), [pinned code](https://github.com/jamesaycheese/kaggle-credit-card-fraud/blob/d8f2db42efbb3e5a4d640131b191a2f0ee2a2e65/fraud_blend.py) |
+| S6E11 high-public notebooks | One archived notebook contains separate logistic and boosted families. Other files focus on rank combination or a second validation split. Their public notebook scores are used for discovery; the index leaves final team ranks unspecified unless verified. [Notebook example](https://www.kaggle.com/code/asteriospanoras/s6e11-lb-0-95799-will-the-top-survive-private), [notebook snapshot receipts](notebook-coverage-20261210.json) |
+| S6E10 winner and comparison author | The winner's source shows stratified fold construction, tabular foundation model paths and stacking. It reports private AUC 0.96318 for the combined result and 0.96314 for the team's 27-component bundle. Another author reports a matched local gain from route summaries. Test those mechanisms separately, including a split that puts entire route IDs outside fit and a baseline without external labels. They remain untested on official S6E10 data in this campaign. [Rank-one author repository](https://github.com/cdeotte/kaggle-playground-solutions/tree/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction), [comparison author](https://github.com/tdn2708/kaggle-airline-satisfaction) |
+
+The benchmark has nine prospective plans, one trained task from the ten closed contests, two separate source evaluations, and zero verified top-ten replay results. Further promotion requires repeat wins on independent task families with compatible evaluators.
