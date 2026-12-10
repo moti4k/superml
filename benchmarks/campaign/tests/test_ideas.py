@@ -56,6 +56,17 @@ class IdeaTests(unittest.TestCase):
         result = search(self.cards, "forecast using calendar", constraints, exclude=("m5-forecasting-accuracy",))
         self.assertNotIn("calendar-release-join", [card["id"] for card in result["ready"]])
 
+    def test_paper_view_cannot_reintroduce_a_target_contest_idea(self):
+        desc = "shortlist nearest neighbors candidate matching image matches retrieval"
+        traits = ["candidate-retrieval", "candidate-budget"]
+        key = "complementary-retrieval-fixed-budget"
+        visible = search(self.cards, desc, traits, limit=40, source="paper")
+        self.assertIn(key, {card["id"] for card in visible["ready"]})
+        for origin in ("all", "paper", "competition"):
+            result = search(self.cards, desc, traits, limit=40, source=origin,
+                            exclude=("image-matching-challenge-2025",))
+            self.assertNotIn(key, {card["id"] for cards in result.values() for card in cards})
+
     def test_evidence_slot_preserves_control_and_abstains_when_data_unavailable(self):
         proposal = {"screen": {"guided": ["linear_onehot", "hist_calendar"]},
                     "recipes": dict.fromkeys(["linear_onehot", "hist_calendar", "linear_calendar"])}

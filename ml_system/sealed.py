@@ -13,7 +13,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from .campaign.blind import digest
-from .campaign.ideas import load_catalog, search as search_ideas
+from .campaign.ideas import runtime_catalog, search as search_ideas
 from .campaign.research_index import profile_lookup
 from .campaign.transfer import recommend
 from .fit_budget import FitBudget, sha as checksum
@@ -147,7 +147,7 @@ def link_profile(profile, name, traits, code_index, archive_index, reports):
                 "code_index_sha256": checksum(code_index) if code_index else None,
                 "archive_index_sha256": checksum(archive_index) if archive_index else None,
                 "transfer_report_sha256": [checksum(path) for path in reports]}
-    ideas, receipt = load_catalog()
+    ideas, receipt = runtime_catalog()
     description = profile.get("description", "")
     unavailable = profile.get("unavailable", [])
     if "description" in profile:

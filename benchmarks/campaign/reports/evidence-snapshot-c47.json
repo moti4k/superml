@@ -1,0 +1,154 @@
+{
+  "experiment": "C47",
+  "protocol_sha256": "9eca89d6ba702e50a9a8ff9a48c27fd1740df420a3018cab5c2f85f605889ee2",
+  "trial_sha256": "ea099091d9f7b36628a66ec8a287e829c40bcdc65279a0ec5620004a96c93fa7",
+  "results": {
+    "seoul_bike": {
+      "metric": "rmsle",
+      "held_rows": 2184,
+      "population_sha256": "5a6162445aec9ff374130b7cec43fd104237e5682b4c28ad16cb138ebdce60d5",
+      "metric_value": 2.2128738776729993,
+      "baseline_metric_value": 2.2559378142226234,
+      "paired_screen": {
+        "recipe": "linear_hour_profile",
+        "control": "linear_onehot",
+        "recipe_score": 1.1874272154370964,
+        "control_score": 1.3043721579270153
+      },
+      "matched_files": {
+        "search/research.json": "c0f581ecffd4d54e26f1ceb27b4024a288207f95c0f36f8793817cf1c301c058",
+        "search/plan.json": "3f7295b2dacb9cdbbdcb8175d09884032aaf9659ab5186503a07b8fb8a222232",
+        "search/selection.json": "fa659459ed5148722db2ffe0f41d9c631188b1aac0ef5db5a78eec129738caf2",
+        "public/development-splits.json": "ea9011067b96996a2287be20ae8999eb8db4eab85ca216b6b0fb877aa3b5073c",
+        "sealed/predictions.parquet": "c0329835614fa10cae9c303889459816126d5fede8ed0c905bf8e3312617f300",
+        "sealed/predictions-baseline.parquet": "6e5c1d2b613d550e8181b870cab994e48acceb01162b8c2efe39ae2d54ecec58"
+      },
+      "research_index_sha256": "fcdf798390e8a7e10ea8a977319892ed1403e55d9d4cf78696a958f8c9112a5a",
+      "idea_snapshot_sha256": "16f1b39794dd0e92cf3f60182570cec6c3d8159b3971193dbbe733540e2a2947",
+      "recipe_binding": {
+        "catalog_sha256": "9082ff247de0a2bd9653da24afe20e2e18e6a5cb4cd6a2d123f254dc5c65ce30",
+        "protected": [
+          "linear_onehot",
+          "hist_calendar"
+        ],
+        "status": "changed",
+        "idea": "hour-by-workingday-profile",
+        "recipe": "linear_hour_profile",
+        "matched_control": "linear_onehot",
+        "replaced": "linear_calendar",
+        "adaptation": "Add the hour-by-working-day feature while retaining the same Ridge settings and the guided tree challenger."
+      },
+      "fit_attempts": 9,
+      "resumed_isolation": {
+        "mode": "macos",
+        "filesystem_and_network_denials_probed": true,
+        "additional_held_denials_probed": 13
+      }
+    },
+    "sentiment": {
+      "metric": "f1",
+      "held_rows": 749,
+      "population_sha256": "2c62c786cbf71149482f36c170882fea233746b4d6cc8ae1a25b2a3523524bce",
+      "metric_value": 0.8183118741058655,
+      "baseline_metric_value": 0.792022792022792,
+      "paired_screen": {
+        "recipe": "text_char_word_downweighted",
+        "control": "text_char",
+        "recipe_score": 0.8345864661654135,
+        "control_score": 0.8287153652392947
+      },
+      "matched_files": {
+        "search/research.json": "f7441675926c2e99c61429529620c0b606e75bea90bcdcfe9a767d02895785b4",
+        "search/plan.json": "2d7e06f94f391a38179f15251a9629bed5bcce47f368564eb6b3879a89e47735",
+        "search/selection.json": "821be5e4bb7613d99668c4a40b5f4f7e681688da4f2e23058a679294a62c8fb1",
+        "public/development-splits.json": "62f1d36c730839b8f1f640405772a313f44b353f69a1c112fc574c0c52d6e4ad",
+        "sealed/predictions.parquet": "ae2cddd0341169fb1a5bb8aba33dbbac3e9a8d0e07320aa8ad9c94d93ce2a8b1",
+        "sealed/predictions-baseline.parquet": "9d9eb74d2e1fb0ba354c225f055adecbff6029db111a4b8e62c2a714a4c12224"
+      },
+      "research_index_sha256": "fcdf798390e8a7e10ea8a977319892ed1403e55d9d4cf78696a958f8c9112a5a",
+      "idea_snapshot_sha256": "16f1b39794dd0e92cf3f60182570cec6c3d8159b3971193dbbe733540e2a2947",
+      "recipe_binding": {
+        "catalog_sha256": "9082ff247de0a2bd9653da24afe20e2e18e6a5cb4cd6a2d123f254dc5c65ce30",
+        "protected": [
+          "text_word",
+          "text_char"
+        ],
+        "status": "changed",
+        "idea": "mixed-word-character-features",
+        "recipe": "text_char_word_downweighted",
+        "matched_control": "text_char",
+        "replaced": "text_word_char",
+        "adaptation": "Use the character TF-IDF view at its original scale and add word TF-IDF at half its usual scale. Keep the character-only classifier for comparison."
+      },
+      "fit_attempts": 9,
+      "resumed_isolation": {
+        "mode": "macos",
+        "filesystem_and_network_denials_probed": true,
+        "additional_held_denials_probed": 13
+      }
+    }
+  },
+  "scope": "Replay verification on existing grouped text and chronological forecasting panels. It measures the invariance of evidence resolution and sealed predictions under replacement of the external index, not a new held performance gain.",
+  "workflow_sha256": "0d25752dd6bdafa160acc3147d370fb74abf20b21bcc69011e81b422e4282962",
+  "catalogue_scope_checks": {
+    "catalog_sha256": "9082ff247de0a2bd9653da24afe20e2e18e6a5cb4cd6a2d123f254dc5c65ce30",
+    "reference_implementation": "e340625",
+    "test_count": 6,
+    "results": [
+      {
+        "competition": "image-matching-challenge-2025",
+        "card": "complementary-retrieval-fixed-budget",
+        "prior_paper_view_visible": true,
+        "open_profile_visible": true,
+        "blind_paper_view_visible": false,
+        "blind_index_view_visible": false,
+        "blind_general_view_visible": false
+      },
+      {
+        "competition": "eedi-mining-misconceptions-in-mathematics",
+        "card": "retrieved-hard-negatives",
+        "prior_paper_view_visible": true,
+        "open_profile_visible": true,
+        "blind_paper_view_visible": false,
+        "blind_index_view_visible": false,
+        "blind_general_view_visible": false
+      },
+      {
+        "competition": "m5-forecasting-accuracy",
+        "card": "direct-horizon",
+        "prior_paper_view_visible": true,
+        "open_profile_visible": true,
+        "blind_paper_view_visible": false,
+        "blind_index_view_visible": false,
+        "blind_general_view_visible": false
+      },
+      {
+        "competition": "playground-series-s6e10",
+        "card": "aligned-oof-logit-stacking",
+        "prior_paper_view_visible": true,
+        "open_profile_visible": true,
+        "blind_paper_view_visible": false,
+        "blind_index_view_visible": false,
+        "blind_general_view_visible": false
+      },
+      {
+        "competition": "nomad2018-predict-transparent-conductors",
+        "card": "periodic-rich-descriptor-ablation",
+        "prior_paper_view_visible": true,
+        "open_profile_visible": true,
+        "blind_paper_view_visible": false,
+        "blind_index_view_visible": false,
+        "blind_general_view_visible": false
+      },
+      {
+        "competition": "nomad2018-predict-transparent-conductors",
+        "card": "shared-vs-independent-forest-partitions",
+        "prior_paper_view_visible": true,
+        "open_profile_visible": true,
+        "blind_paper_view_visible": false,
+        "blind_index_view_visible": false,
+        "blind_general_view_visible": false
+      }
+    ]
+  }
+}

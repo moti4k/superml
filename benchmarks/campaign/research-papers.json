@@ -466,7 +466,10 @@
       "reported_finding": "On the held Ia3 symmetry the SOAP neural model reached MAE 132 meV/cation and 527 meV for the two targets; 4-gram KRR had 53 and 179. Table 4 shows that the 3/4-gram ensemble selected by CV had private RMSLE 0.0510 while the retrospectively scored 4-gram model alone had 0.0506.",
       "limitations": "These are three oxides and six symmetry groups. Larger errors on held symmetry depend on both descriptors and regressors. Relaxed geometry is permitted only when equally available at inference. The 600 released outcomes combine public and private Kaggle test subsets.",
       "snapshot_url": "https://pure.mpg.de/rest/items/item_3027538_11/component/file_3178791/content",
-      "source_sha256": "ff4756e00859741c59526437d9cbb42cafc66846841179db46a7ed0861097af4"
+      "source_sha256": "ff4756e00859741c59526437d9cbb42cafc66846841179db46a7ed0861097af4",
+      "competitions": [
+        "nomad2018-predict-transparent-conductors"
+      ]
     },
     {
       "id": "shared-forest-partitions",

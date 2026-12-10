@@ -202,6 +202,18 @@ python -m benchmarks.system.run_retrieval_candidates_linux \
 
 A second run uses a fresh directory. Pass `--hide /path/to/c36-run/private` when the first run's held targets are present on the same host. Compare the prediction SHA256 and per-collection scores. The grader reports recall@50, nDCG@10, query hit rate, oracle nDCG within the returned pool, paired intervals and each stage's wall time.
 
+### Reproduce a run after the index changes
+
+New sealed runs store `idea-catalog.json` and, when a research index is configured for the brief, `research-index.sqlite3` in the run directory before fit. Keep them with `workflow-inputs.json`. A resume uses the two stored files. Use the same frozen files for a fresh replay under a different directory. To run C47 on the C29 outputs from the previous section, use a fresh destination and the index hash recorded in its report.
+
+```bash
+python -m benchmarks.campaign.evidence_snapshot_trial \
+  benchmarks/campaign/tasks/evidence-snapshot-c47.json /path/to/c29-output \
+  benchmarks/campaign/research-index.sqlite3 /path/to/c47-replay
+```
+
+The trial stops between preparation and fitting, removes the original index, resumes and verifies identical plans and held predictions against an uninterrupted run. Pass `--hide-held-copy` for additional data copies on the machine. [C47 replay and blind-scope checks](../campaign/reports/evidence-snapshot-c47.json)
+
 ### Use a pinned candidate snapshot
 
 An optional `data.candidates` record supplies `file`, `sha256` and an optional `provider` label. The file maps every query ID in the query table to its ordered shortlist of distinct corpus document IDs. Supply exactly `search.pool_size` documents per query, or the available corpus size when smaller. Exclude self-matches. Prepare appends known positives for training examples when needed. Development scores and held predictions use the registered shortlist. Selection can keep the candidate order or use a reranker. The export can reproduce the rankings from prepared inputs. Generating new shortlists requires the upstream retriever.

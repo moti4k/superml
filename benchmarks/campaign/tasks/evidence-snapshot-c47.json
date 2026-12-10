@@ -1,0 +1,17 @@
+{
+  "experiment": "C47",
+  "original_experiment": "C29, seed 42",
+  "scope": "Replay verification on existing grouped text and chronological forecasting panels. It measures the invariance of evidence resolution and sealed predictions under replacement of the external index, not a new held performance gain.",
+  "cases": {
+    "seoul_bike": {
+      "source_sha256": "a3be17ccf6056f3d827560a465b8f27a3c44c98b840125279507f1ce0ba3f6ee",
+      "recipe": "linear_hour_profile",
+      "parent": "linear_onehot"
+    },
+    "sentiment": {
+      "source_sha256": "5cccfdab409763f50d8561b42b28475e65edf9719a8c42345584cdac7ee46d07",
+      "recipe": "text_char_word_downweighted",
+      "parent": "text_char"
+    }
+  }
+}

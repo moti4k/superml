@@ -219,3 +219,9 @@ C37 replaced the candidate source while keeping the C35 split, feature represent
 | FiQA | BM25 + BGE fusion | 0.6082 | 0.3372 | 0.3372 | +0.1307 to +0.1730 |
 
 Fusion passed the predeclared promotion gate for an independent evaluation. BGE was stronger on the FiQA first page, while its SciFact interval included zero relative to the selected TF-IDF workflow. For all four dense and fused panels, development retained the source order. The current rerankers use lexical similarity, token coverage and document length. The results locate the gain in retrieval and motivate testing a scorer that can use semantic or candidate-source features. They do not measure other reranker families. Candidate generation took 90.8 seconds on one RTX 4080 SUPER across both collections, including both index builds. These BEIR splits informed earlier work, and the released BGE checkpoint's training overlap is unverified.
+
+## C47 — Freeze the research inputs before fitting
+
+C47 ran the paired-evidence workflow on frozen Seoul Bike forecasting and UCI Sentiment panels. The interrupted trial stopped after registration, discarded its external index and resumed with the stored catalogue and SQLite snapshot. On both tasks, it reproduced the complete research receipt, selected recipes, development splits and both held prediction tables. Each arm used nine fits out of ten. The registered comparison is about repeatability on previously studied panels.
+
+The scope audit compared six cards linked to five competitions through ranked writeups, papers or prior experiments. The previous paper-only lookup exposed all six after excluding the competition links. The current general, paper and SQLite searches withhold the affected entries from the blind profile. The same cards remain visible under an open profile. [Protocol](../campaign/tasks/evidence-snapshot-c47.json) · [Measured receipt](../campaign/reports/evidence-snapshot-c47.json)

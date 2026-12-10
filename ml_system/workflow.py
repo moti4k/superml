@@ -13,12 +13,17 @@ import tempfile
 from time import perf_counter
 
 from .campaign.blind import digest
+from .campaign.ideas import IDEA_SNAPSHOT_ENV, load_catalog
+from .campaign.research_index import profile_index
 from .fit_budget import sha
 from .runner import write_json
 from .sealed import prepared, read
 
 
 MACOS_SANDBOX = Path("/usr/bin/sandbox-exec")
+RESEARCH_INDEX = "research-index.sqlite3"
+IDEA_CATALOG = "idea-catalog.json"
+INDEX_ENV = "SUPERML_RESEARCH_INDEX_PATH"
 ISOLATION_PROBE = """
 from pathlib import Path
 import socket
@@ -83,12 +88,21 @@ def linux_command(source, private, location, mask, held_copies=()):
             *source_mask, *copy_masks, "--tmpfs", str(private), "--setenv", "TMPDIR", str(location), "--"]
 
 
-def command(arguments, *, prefix=(), capture=False):
-    env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+def command(arguments, *, prefix=(), capture=False, environment=None):
+    env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", **(environment or {})}
     start = perf_counter()
     subprocess.run([*prefix, sys.executable, *map(str, arguments)], env=env, check=True,
                    stdout=subprocess.PIPE if capture else None)
     return perf_counter() - start
+
+
+def snapshot_checksum(path):
+    if path is None:
+        return None
+    wal = path.with_name(path.name + "-wal")
+    if wal.exists() and wal.stat().st_size:
+        raise ValueError("Close or checkpoint the research index before taking a snapshot")
+    return sha(path)
 
 
 def run(contract, csv, location, *, isolation="auto", code_index=None, archive_index=None, reports=(), held_copies=()):
@@ -145,7 +159,11 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
     with closing(sqlite3.connect(lock_path, timeout=0)) as lock, ExitStack() as cleanup:
         lock.execute("begin immediate")
         seconds = {}
+        input_path = location / "workflow-inputs.json"
         if not location.exists():
+            index = profile_index(payload.get("research", {}))
+            inputs["research_index_sha256"] = snapshot_checksum(index)
+            cards, catalogue_sha = load_catalog()
             with tempfile.TemporaryDirectory(prefix=f".{location.name}-prepare-", dir=location.parent) as temp:
                 staging = Path(temp) / "prepared"
                 seconds["prepare"] = command(("-m", module, "prepare", staging,
@@ -154,10 +172,35 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
                 if (registration["source_sha256"] != inputs["source_sha256"]
                         or registration["contract_sha256"] != inputs["contract_sha256"]):
                     raise ValueError("The input changed during preparation")
+                if index is not None:
+                    copy = staging / RESEARCH_INDEX
+                    shutil.copyfile(index, copy)
+                    if snapshot_checksum(copy) != inputs["research_index_sha256"]:
+                        raise ValueError("The research index changed while taking a snapshot")
+                catalogue = staging / IDEA_CATALOG
+                write_json(catalogue, {"cards": cards, "catalog_sha256": catalogue_sha})
+                inputs["idea_snapshot_sha256"] = sha(catalogue)
                 write_json(staging / "workflow-inputs.json", inputs)
                 staging.rename(location)
 
-        if read(location / "workflow-inputs.json") != inputs:
+        recorded = read(input_path)
+        fit_environment = {}
+        if "research_index_sha256" in recorded:
+            expected = recorded["research_index_sha256"]
+            snapshot = location / RESEARCH_INDEX
+            actual = snapshot_checksum(snapshot) if snapshot.is_file() else None
+            if actual != expected:
+                raise ValueError("The frozen research index is missing or changed")
+            inputs["research_index_sha256"] = expected
+            fit_environment[INDEX_ENV] = str(snapshot) if expected is not None else ""
+        if "idea_snapshot_sha256" in recorded:
+            catalogue = location / IDEA_CATALOG
+            expected = recorded["idea_snapshot_sha256"]
+            if not catalogue.is_file() or sha(catalogue) != expected:
+                raise ValueError("The frozen idea catalogue is missing or changed")
+            inputs["idea_snapshot_sha256"] = expected
+            fit_environment[IDEA_SNAPSHOT_ENV] = str(catalogue)
+        if recorded != inputs:
             raise ValueError("Resume requires the original contract, data, evidence and isolation mode")
         _, registration = check_prepared(location)
         if (registration["source_sha256"] != inputs["source_sha256"]
@@ -186,10 +229,18 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
 
         if held_copies:
             isolation_check["additional_held_denials_probed"] = len(held_copies)
-        seconds["fit"] = command(("-m", module, "fit", location, *arguments), prefix=prefix)
+        seconds["fit"] = command(("-m", module, "fit", location, *arguments), prefix=prefix, environment=fit_environment)
         used_evidence = read(location / "search" / "research.json")
         if any(used_evidence[key] != value for key, value in evidence.items()):
             raise ValueError("The search used a different evidence snapshot")
+        if INDEX_ENV in fit_environment and (
+            used_evidence.get("research_index", {}).get("sha256") != inputs["research_index_sha256"]
+        ):
+            raise ValueError("The search used a different research index")
+        if IDEA_SNAPSHOT_ENV in fit_environment and (
+            used_evidence["paper_lookup"]["catalog_sha256"] != read(catalogue)["catalog_sha256"]
+        ):
+            raise ValueError("The search used a different idea catalogue")
         with tempfile.TemporaryDirectory(prefix=".evaluation-", dir=location) as temp:
             verification = Path(temp) / "export.json"
             grade = Path(temp) / "grade.json"

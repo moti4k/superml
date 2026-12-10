@@ -6,7 +6,7 @@ import unittest
 from contextlib import closing
 from unittest.mock import patch
 
-from ml_system.campaign.ideas import CATALOG, load_catalog
+from ml_system.campaign.ideas import load_catalog
 from ml_system.campaign import research_index as index
 from ml_system.sealed import link_profile
 
@@ -60,6 +60,17 @@ class ResearchIndexTests(unittest.TestCase):
                                   ["multiple-targets", "partially-observed-targets"], None, None, ())
         self.assertEqual(source["research_index"]["sha256"], index.sha(self.db))
         self.assertTrue(source["research_index"]["references"])
+
+    def test_derived_report_scope_can_exclude_a_card_without_rank_links(self):
+        desc = "multi-target regression shared extra trees independent forest partitions"
+        key = "idea:shared-vs-independent-forest-partitions"
+        traits = ["tabular-input", "supervised-regression", "multiple-targets", "fully-observed-targets"]
+        with closing(index.connect(self.db)) as db:
+            normal = index.lookup(db, desc, available=traits, limit=20)
+            self.assertIn(key, {item["id"] for item in normal})
+            excluded = index.lookup(db, desc, available=traits, limit=20,
+                                    exclude=("nomad2018-predict-transparent-conductors",))
+            self.assertNotIn(key, {item["id"] for item in excluded})
 
     def test_builder_never_overwrites_an_existing_snapshot(self):
         with self.assertRaises(FileExistsError):

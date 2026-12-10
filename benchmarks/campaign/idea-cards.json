@@ -1542,7 +1542,10 @@
         "input_contract": "Tabular regression with two or more fully observed labels in a declared order.",
         "reproduction": "python -m ml_system.workflow contract.json data.csv run-directory",
         "routing": "The two arms occupy the first two neutral screening slots for ordered multi-target contracts."
-      }
+      },
+      "competitions": [
+        "nomad2018-predict-transparent-conductors"
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"

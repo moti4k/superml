@@ -332,6 +332,7 @@ def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=N
     available, unavailable = tags(available), tags(unavailable)
     if available & unavailable:
         raise ValueError("A capability cannot be both available and unavailable")
+    excluded = set(exclude)
     db.row_factory = sqlite3.Row
     words = terms(description) - PAPER_STOP_WORDS
     matched = []
@@ -339,6 +340,8 @@ def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=N
         if stage and row["stage"] != stage:
             continue
         info = json.loads(row["body"])
+        if not excluded.isdisjoint(info.get("competitions", ())):
+            continue
         title = terms(row["title"] + " " + row["id"] + " " + info.get("keywords", ""))
         narrative = terms(" ".join(info[key] for key in ("usage", "when", "benefit")))
         score = 4 * len(title & words) + len(narrative & words)
@@ -353,7 +356,7 @@ def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=N
             missing, blocked = [], []
         matched.append((score, row, info, blocked, missing))
     excluded_cards = set()
-    for contest in sorted(exclude):
+    for contest in sorted(excluded):
         excluded_cards.update(row[0] for row in db.execute(
             """select m.method from method_evidence m join evidence e on e.id=m.evidence
                where e.contest=? and m.method like 'idea:%'""", (contest,)))
@@ -362,13 +365,13 @@ def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=N
         key = row["id"]
         if key in excluded_cards:
             continue
-        evidence = evidence_for(db, key, exclude, 6)
+        evidence = evidence_for(db, key, excluded, 6)
         if not evidence:
             continue
         transitions = [dict(edge) for edge in db.execute(
             """select source,destination,pipeline,relation from transition t join evidence e on t.evidence=e.id
                 where (source=? or destination=?) and e.contest is not null order by pipeline,source,destination""",
-            (key, key)) if edge["pipeline"].split("/")[0] not in exclude]
+            (key, key)) if edge["pipeline"].split("/")[0] not in excluded]
         status = "blocked" if blocked else ("needs_data" if missing else
                  ("experimental_candidate" if row["maturity"] == "curated_experiment" else "review_source"))
         results.append({"id": key, "stage": row["stage"], "title": row["title"], "status": status,
@@ -461,13 +464,22 @@ def pipeline(db, slug, rank):
             "select * from transition where pipeline=? order by source,destination", (f"{slug}/{rank}",))]}
 
 
-def profile_lookup(profile, traits, contest):
-    """Offer source-grounded reference guides alongside the existing executable idea lookup."""
+def profile_index(profile):
+    """Resolve the index used by a profile with a research brief."""
     if not profile.get("description"):
         return None
     configured = environ.get("SUPERML_RESEARCH_INDEX_PATH")
-    path = Path(configured).expanduser() if configured else DEFAULT
-    if not configured and not path.is_file():
+    if configured == "":
+        return None
+    if configured is None:
+        return DEFAULT.resolve() if DEFAULT.is_file() else None
+    return Path(configured).expanduser().resolve(strict=True)
+
+
+def profile_lookup(profile, traits, contest):
+    """Offer source-grounded references alongside the executable idea lookup."""
+    path = profile_index(profile)
+    if path is None:
         return None
     with closing(connect(path)) as db:
         manifest = json.loads(db.execute("select body from metadata where name='manifest'").fetchone()[0])

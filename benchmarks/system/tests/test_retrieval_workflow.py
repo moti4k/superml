@@ -47,8 +47,13 @@ class RetrievalWorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             contract, raw = bundle(root)
+            spec = read(contract)
+            spec["research"] = {"description": "Rank corpus candidates using relevance and hard negatives"}
+            contract.write_text(json.dumps(spec))
             destination = root / "retrieval"
             result = run(contract, raw, destination, isolation="phases")
+            self.assertEqual(result["inputs"]["research_index_sha256"], sha(destination / "research-index.sqlite3"))
+            self.assertEqual(result["inputs"]["idea_snapshot_sha256"], sha(destination / "idea-catalog.json"))
             self.assertEqual(result["export"]["checks"], {"selected": "exact", "baseline": "exact"})
             self.assertEqual(result["evaluation"]["held_rows"], 2)
             self.assertEqual(result["evaluation"]["sealed"]["recipe"], "lexical")

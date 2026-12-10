@@ -5,6 +5,7 @@ from collections import Counter
 import json
 from hashlib import sha256
 from math import log, sqrt
+from os import environ
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -13,6 +14,7 @@ from .literature import load_papers
 from .method_graph import IDENTIFIER, STAGES, verify_graph
 
 CATALOG = Path(__file__).resolve().parents[2] / "benchmarks" / "campaign" / "idea-cards.json"
+IDEA_SNAPSHOT_ENV = "SUPERML_IDEA_SNAPSHOT_PATH"
 WORDS = re.compile(r"[^\W_]+", re.UNICODE)
 PAPER_STOP_WORDS = set("a an and as at by for from in is of on or the to use using with и в на с для по как из мы".split())
 
@@ -23,6 +25,15 @@ def tags(values):
     ):
         raise ValueError("Capabilities must be a list of lowercase hyphenated identifiers")
     return set(values)
+
+
+def source_contests(card):
+    competitions = tags(card.get("competitions", ()))
+    for source in card["evidence"]:
+        competitions.update(tags(source.get("competitions", ())))
+        if "competition" in source:
+            competitions.add(source["competition"])
+    return competitions
 
 
 def load_catalog(path=CATALOG):
@@ -70,11 +81,20 @@ def load_catalog(path=CATALOG):
         used_papers.update(paper_ids)
         card["evidence"] = [*(graphs[tuple(anchor)] for anchor in anchors),
                             *(papers[paper_id] for paper_id in paper_ids), *references]
+        card["competitions"] = sorted(source_contests(card))
     if used_papers != papers.keys():
         raise ValueError("Every paper analysis needs an idea with a transfer experiment")
     # Include the resolved source nodes so a change to an evidence anchor changes the receipt.
     receipt = sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest()
     return catalog["cards"], receipt
+
+
+def runtime_catalog():
+    frozen = environ.get(IDEA_SNAPSHOT_ENV)
+    if frozen:
+        snapshot = json.loads(Path(frozen).read_bytes())
+        return snapshot["cards"], snapshot["catalog_sha256"]
+    return load_catalog()
 
 
 def terms(value):
@@ -90,9 +110,12 @@ def search(cards, description, available=(), unavailable=(), *, mode="context", 
     available, unavailable = tags(available), tags(unavailable)
     if available & unavailable:
         raise ValueError("A capability cannot be both available and unavailable")
+    excluded = set(exclude)
     eligible = []
     for card in cards:
-        evidence = [item for item in card["evidence"] if item.get("competition") not in exclude]
+        if not excluded.isdisjoint(source_contests(card)):
+            continue
+        evidence = card["evidence"]
         if source == "paper":
             evidence = [item for item in evidence if item.get("kind") == "paper_analysis"]
         elif source == "competition":
