@@ -280,7 +280,9 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, archive=No
 
 
 def coverage(db):
-    scalar = lambda sql: db.execute(sql).fetchone()[0]
+    def scalar(sql):
+        return db.execute(sql).fetchone()[0]
+
     return {
         "manifest": json.loads(db.execute("select body from metadata where name='manifest'").fetchone()[0]),
         "method_guides": scalar("select count(*) from method where maturity='method_guide'"),
@@ -441,6 +443,49 @@ def review_queue(db, limit):
     """, (limit,))]
 
 
+def graph_backlog(db, *, batch, size):
+    """Batch rank slots without counting alternative writeups as extra solutions."""
+    if batch < 1 or size < 1:
+        raise ValueError("Batch and size must be positive")
+    db.row_factory = sqlite3.Row
+    rows = db.execute("""
+        with ranked as (
+            select contest,rank,count(*) as evidence_nodes
+            from evidence where kind like 'ranked_%' group by contest,rank
+        ), slots as (
+            select contest,rank from lead union
+            select contest,rank from placement union
+            select contest,rank from ranked
+        ), backlog as (
+            select s.contest,s.rank,coalesce(r.evidence_nodes,0) as evidence_nodes,
+                   exists(select 1 from lead l where l.contest=s.contest and l.rank=s.rank) as has_lead,
+                   exists(select 1 from placement p where p.contest=s.contest and p.rank=s.rank
+                          and p.scope='verified_final_reference') as has_final_reference
+            from slots s left join ranked r using(contest,rank)
+        )
+        select * from backlog order by has_lead desc,has_final_reference desc,rank,contest
+    """).fetchall()
+    queue = [r for r in rows if not r["evidence_nodes"]]
+    result = []
+    for row in queue[(batch - 1) * size:batch * size]:
+        key = (row["contest"], row["rank"])
+        writeups = [dict(item) for item in db.execute("""
+            select writeup,count(*) as annotations from lead where contest=? and rank=?
+            group by writeup order by writeup
+        """, key)]
+        placements = [dict(item) for item in db.execute("""
+            select team,score,source,scope from placement where contest=? and rank=?
+            order by scope,team
+        """, key)]
+        result.append({"contest": key[0], "rank": key[1],
+                       "needs": "review_primary_solution" if row["has_final_reference"] else "verify_final_placement",
+                       "writeup_leads": writeups, "placements": placements})
+    return {"batch": batch, "batch_size": size, "rank_slots": len(rows),
+            "contests": len({row["contest"] for row in rows}),
+            "reviewed_graphs": len(rows) - len(queue), "queued": len(queue),
+            "batches": (len(queue) + size - 1) // size, "items": result}
+
+
 def details(db, key):
     db.row_factory = sqlite3.Row
     row = db.execute("select * from method where id=?", (key,)).fetchone()
@@ -516,6 +561,9 @@ def main():
     graph.add_argument("rank", type=int, choices=range(1, 11))
     backlog = commands.add_parser("queue")
     backlog.add_argument("--limit", type=int, default=20)
+    bulk = commands.add_parser("graph-backlog")
+    bulk.add_argument("--batch", type=int, default=1)
+    bulk.add_argument("--size", type=int, default=50)
     missing = commands.add_parser("gaps")
     missing.add_argument("contest")
     args = parser.parse_args()
@@ -532,6 +580,8 @@ def main():
             value = leads(db, args.text, contest=args.contest, limit=args.limit)
         elif args.action == "queue":
             value = review_queue(db, args.limit)
+        elif args.action == "graph-backlog":
+            value = {"snapshot_sha256": sha(args.db), **graph_backlog(db, batch=args.batch, size=args.size)}
         elif args.action == "method":
             value = details(db, args.id)
         elif args.action == "pipeline":

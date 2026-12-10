@@ -54,15 +54,26 @@ python -m ml_system.campaign.research_index method idea:dihedral-augmentation-fo
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 192 method guides and 64 experimental hypotheses | An implementable comparison or a research starting point |
-| Ranked solution graphs | 50 solutions in 12 contests, with 195 pipeline dependencies | Documented pipeline steps, including 103 code anchors and 119 author-reported observations |
-| Scientific research | 36 paper analyses | Comparators, reported results and limits of each claim |
+| Applicability and implementation | 244 method guides and 70 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 72 solutions in 19 ranked evaluation scopes, with 266 pipeline dependencies | Documented pipeline steps, including 123 code anchors and 188 author-reported observations |
+| Scientific research | 39 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
-| Ranked slots | 1,580 API placements plus 80 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
+| Ranked slots | 1,580 API placements plus 95 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
 | Frozen catalogue | 3,271 contests, 162 with a captured board in scope | Queryable coverage and known gaps |
 | Local historical archive | 23,876 annotations for 2,374 attributed top-ten slots in 428 contests | Third-party writeups and tags awaiting primary-source review |
 
 The placement cohorts can overlap. Use `gaps` to inspect coverage for each rank from 1 through 10. Kaggle paused the new fetches with HTTP 429. The client has a saved receipt for each completed request and can resume after the provider's limit clears. [Coverage receipt](research-index-coverage-20261210.json)
+
+The expanded graph batch covers speech recognition, raster segmentation and polygon packing. Several separately scored tracks share a contest parent. Each graph counts once per final rank and track. Compare the role of code anchors and author-reported technique notes before turning a graph into an experiment. [C50 graph walkthrough](RANKED-GRAPH-BATCH-C50.md)
+
+### Review thousands of placements in batches
+
+Run the following command using the private index built with the historical archive. The current snapshot has **3,613 distinct rank slots in 526 ranked scopes**, including **3,541 pending slots**. Those pending slots include unverified historical leads and placements without accessible implementations. A result includes all candidate writeups for one slot, observed placements and the next verification step. The snapshot digest pins batch numbering while the queue is being worked. Publishing a reviewed graph removes its slot on the next snapshot. Retain the snapshot digest and contest/rank key for any work in progress. [Coverage receipt](research-index-coverage-20261210.json)
+
+```bash
+python -m ml_system.campaign.research_index \
+  --db /path/to/research-index-with-archive.sqlite3 graph-backlog --batch 1 --size 50
+```
 
 ## Build or extend the snapshot
 
@@ -81,7 +92,8 @@ python -m ml_system.campaign.research_index --db research-index-new.sqlite3 buil
   --board "${campaign}/final-arc-agi-3-top10.json" \
   --board "${campaign}/final-s6e11-top10.json" \
   --board "${campaign}/airline-c40-final-top10.json" \
-  --board "${campaign}/reports/gemma-final-references-20261210.json"
+  --board "${campaign}/reports/gemma-final-references-20261210.json" \
+  --board "${campaign}/organizer-ranked-speech-and-flood.json"
 ```
 
 Build the [historical archive](../system/README.md#historical-competition-index) in a private research directory under its existing license. Add `--archive /path/to/archive/index.sqlite3` to the build for the joined local view. This enables `leads 'cross validation'` and `queue` with that snapshot. To use it in the normal sealed workflow, export `SUPERML_RESEARCH_INDEX_PATH` with its absolute path.

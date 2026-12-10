@@ -1,0 +1,561 @@
+{
+  "experiment": "C50",
+  "scope": "Paired transfer on two distinct Kaggle Playground contest training populations. This is post-source-review development with no official test score. The two contests share a synthetic-generation setting.",
+  "protocol_sha256": "60c635ae72d097b429e59535c145234c51e8261788a50d02f7e1957e479e2b7e",
+  "implementation": "2470294083026595acf551c6d9ef6c7715c353e5af6318f5bd66f14f9bba8475",
+  "environment": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "lightgbm": "4.6.0",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "pyarrow": "22.0.0"
+  },
+  "isolation": "macos fit denied raw archives, held labels, previous fit on replay and network",
+  "cases": {
+    "fraud-s6e11-425": {
+      "panel": {
+        "family": "fraud-s6e11",
+        "seed": 425,
+        "panels": {
+          "fit": {
+            "rows": 180000,
+            "sha256": "cc4f50dcf5814cb6aefc14709ed285396db58aafd8b8faff2f450f2607de6c59",
+            "ids_sha256": "eeab7946a29e10891755f39067ae204be8f315b3614c5dd2183b6c03a2c8b647"
+          },
+          "held": {
+            "rows": 174990,
+            "sha256": "d8491f1508e6c831ca029d621882171a2472786fbd818afd6e3821fb379d3a64",
+            "ids_sha256": "e1c91107366f5425a52e83e1315eed898bd27f4af50bb118213761fe4963cbba"
+          }
+        },
+        "truth_sha256": "eeeb6f1d4e23a75a10b4debddac12480c3828bb6718a2c232bc46d08085a16c8",
+        "external": {
+          "rows": 20000,
+          "sha256": "fbe0eb2c904023869fb44b69b8649b99ffeb218380525d819c3ef614680c5957",
+          "ids_sha256": "b49ed4334fe4a57fe3fdec8fe84b7b708cdd3022f6a6e8a3d1ce5e7476c4304e"
+        },
+        "external_overlap_rows_removed": 0,
+        "external_positive": 339,
+        "training_duplicates": 0,
+        "population_rows": 699960
+      },
+      "receipt": {
+        "registration": "01a690f2ff414eef1259bcc01858cc6bf711a0969b4fab48a914ec2c23aeb1f5",
+        "budget": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 16.43966562615242
+          }
+        },
+        "predictions_sha256": "047433cc6bf219986f77df47e0fee9dc7187a097f8c0567bf911d0c7835f3c2e",
+        "models": {
+          "raw": {
+            "file": "attempts/00000001.joblib",
+            "sha256": "8236e1ce25fd63ef80e0f21762814854259fcbc8bba9e50b4aaed2238945a6bc"
+          },
+          "counts": {
+            "file": "attempts/00000002.joblib",
+            "sha256": "086ca034769d0fa0cd12f986d5a890d7d67a89d82e32fba3f0633f49d872862f"
+          },
+          "rates": {
+            "file": "attempts/00000003.joblib",
+            "sha256": "841c56cd1b99d50573170bdfef86b4c42e59e107bb00a400e9175c60b060e5ac"
+          },
+          "permuted": {
+            "file": "attempts/00000004.joblib",
+            "sha256": "4ea1557c9965f43822dae41e66f4df1d7bf61b703eac3f25ef99be71102f60de"
+          }
+        }
+      },
+      "held_positives": 2922,
+      "auc": {
+        "raw": 0.9446860736830132,
+        "counts": 0.9453056117110284,
+        "rates": 0.9440716193621745,
+        "permuted": 0.9442121930146935
+      },
+      "average_precision": {
+        "raw": 0.49101607058132984,
+        "counts": 0.49108249389050296,
+        "rates": 0.49306583014450234,
+        "permuted": 0.4912688934349964
+      },
+      "source_value_coverage": {
+        "amount_usd": 0.9740899479970284,
+        "hours_since_last_txn": 0.995656894679696,
+        "txn_count_last_24h": 1.0,
+        "distance_from_home_km": 0.9953654494542545,
+        "card_age_months": 1.0,
+        "customer_age": 1.0,
+        "account_balance_usd": 0.8487170695468312,
+        "cvv_retry_count": 1.0,
+        "velocity_score": 0.9997599862849306,
+        "time_of_day_hour": 1.0,
+        "day_of_week": 1.0,
+        "merchant_risk_score": 0.9998628493056746,
+        "prior_disputes": 1.0,
+        "merchant_category": 1.0,
+        "card_type": 1.0,
+        "auth_method": 1.0,
+        "channel": 1.0,
+        "device_type": 1.0,
+        "is_foreign_transaction": 1.0,
+        "is_new_merchant": 1.0,
+        "used_vpn": 1.0,
+        "ip_country_mismatch": 1.0,
+        "billing_shipping_mismatch": 1.0,
+        "is_ai_generated_scam_attempt": 1.0
+      },
+      "paired": {
+        "counts_vs_raw": {
+          "auc_difference": 0.0006195380280151879,
+          "ci_95": [
+            -0.0004960884251276227,
+            0.0017351644811579984
+          ]
+        },
+        "rates_vs_raw": {
+          "auc_difference": -0.0006144543208384399,
+          "ci_95": [
+            -0.0017968781241471318,
+            0.000567969482470252
+          ]
+        },
+        "rates_vs_counts": {
+          "auc_difference": -0.0012339923488536278,
+          "ci_95": [
+            -0.002266479735365136,
+            -0.00020150496234211932
+          ]
+        },
+        "rates_vs_permuted": {
+          "auc_difference": -0.00014057365251886081,
+          "ci_95": [
+            -0.0012283024767431813,
+            0.0009471551717054597
+          ]
+        }
+      },
+      "reload_exact": true
+    },
+    "fraud-s6e11-731": {
+      "panel": {
+        "family": "fraud-s6e11",
+        "seed": 731,
+        "panels": {
+          "fit": {
+            "rows": 180000,
+            "sha256": "47044727936ad0362c3926d772bc93c4d649b2678f56ff5d25f710360794b29d",
+            "ids_sha256": "4a8399568aab637896ec2655d41291b6453e94be8423b11fb25bd7a98345c47f"
+          },
+          "held": {
+            "rows": 174990,
+            "sha256": "6b45757dae49ef7b6b52bb74f596fc4a1c3a2d4726fc82dac109bd076658f919",
+            "ids_sha256": "8e0c1388a499be3cc645a417afc98155a9466a1f0c3a52d2b13505152ec10721"
+          }
+        },
+        "truth_sha256": "7915a18954e569d7eb7c1cccb93fca55c5163fcfb5f33815583b97859e41efde",
+        "external": {
+          "rows": 20000,
+          "sha256": "fbe0eb2c904023869fb44b69b8649b99ffeb218380525d819c3ef614680c5957",
+          "ids_sha256": "b49ed4334fe4a57fe3fdec8fe84b7b708cdd3022f6a6e8a3d1ce5e7476c4304e"
+        },
+        "external_overlap_rows_removed": 0,
+        "external_positive": 339,
+        "training_duplicates": 0,
+        "population_rows": 699960
+      },
+      "receipt": {
+        "registration": "ccbf9520abc828f3ccec954676cebd4ac8bea2df682db780a07e16dd969e5ed8",
+        "budget": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 16.933417125954293
+          }
+        },
+        "predictions_sha256": "3d838f5cde78e76a7aa4c69b44eb8e36bcc3ef11a7ad663aa124a686f9e75189",
+        "models": {
+          "raw": {
+            "file": "attempts/00000001.joblib",
+            "sha256": "ac4ff4727b1cd8e072a575ec0719289bfb589bf9b0fab94d3ad55bb3a4187d27"
+          },
+          "counts": {
+            "file": "attempts/00000002.joblib",
+            "sha256": "c1e7bbb15d7d15b572fc9a02b221acedd5f7d14293ee765c4b039d0aef3cefa8"
+          },
+          "rates": {
+            "file": "attempts/00000003.joblib",
+            "sha256": "486c4d93269f66274260e2dd99ea36858b9a762b15e8548a9babd99ead8907d1"
+          },
+          "permuted": {
+            "file": "attempts/00000004.joblib",
+            "sha256": "798066bcb3fb9f3c21d4161a6413eb547df8a97ca4bb2f55381f6f8c504b5f25"
+          }
+        }
+      },
+      "held_positives": 2922,
+      "auc": {
+        "raw": 0.9412328422694961,
+        "counts": 0.9419016023574527,
+        "rates": 0.9411793280968443,
+        "permuted": 0.9415262811670034
+      },
+      "average_precision": {
+        "raw": 0.48602432298091297,
+        "counts": 0.4839794573934939,
+        "rates": 0.4834344958380659,
+        "permuted": 0.4801453085501142
+      },
+      "source_value_coverage": {
+        "amount_usd": 0.9733413337905024,
+        "hours_since_last_txn": 0.9955883193325333,
+        "txn_count_last_24h": 1.0,
+        "distance_from_home_km": 0.9952797302703011,
+        "card_age_months": 1.0,
+        "customer_age": 1.0,
+        "account_balance_usd": 0.8487685010572033,
+        "cvv_retry_count": 1.0,
+        "velocity_score": 0.9998171324075662,
+        "time_of_day_hour": 1.0,
+        "day_of_week": 1.0,
+        "merchant_risk_score": 0.9998742785302017,
+        "prior_disputes": 1.0,
+        "merchant_category": 1.0,
+        "card_type": 1.0,
+        "auth_method": 1.0,
+        "channel": 1.0,
+        "device_type": 1.0,
+        "is_foreign_transaction": 1.0,
+        "is_new_merchant": 1.0,
+        "used_vpn": 1.0,
+        "ip_country_mismatch": 1.0,
+        "billing_shipping_mismatch": 1.0,
+        "is_ai_generated_scam_attempt": 1.0
+      },
+      "paired": {
+        "counts_vs_raw": {
+          "auc_difference": 0.0006687600879565676,
+          "ci_95": [
+            -0.00034314737200003714,
+            0.0016806675479131724
+          ]
+        },
+        "rates_vs_raw": {
+          "auc_difference": -5.351417265163671e-05,
+          "ci_95": [
+            -0.0011117772819902122,
+            0.001004748936686939
+          ]
+        },
+        "rates_vs_counts": {
+          "auc_difference": -0.0007222742606082043,
+          "ci_95": [
+            -0.0016984557241358673,
+            0.00025390720291945874
+          ]
+        },
+        "rates_vs_permuted": {
+          "auc_difference": -0.0003469530701589603,
+          "ci_95": [
+            -0.001429722826357049,
+            0.0007358166860391283
+          ]
+        }
+      },
+      "reload_exact": true
+    },
+    "airline-s6e10-425": {
+      "panel": {
+        "family": "airline-s6e10",
+        "seed": 425,
+        "panels": {
+          "fit": {
+            "rows": 180000,
+            "sha256": "3d421a120fa494568a974a952e48f15b1bf0e86d553161edf2ffb137614aecf5",
+            "ids_sha256": "2cd64efba816db822b18668546ddb3e6ad55d7ce475ec25e266cdd382967b775"
+          },
+          "held": {
+            "rows": 174909,
+            "sha256": "a78f3bf4e8d27db2ec0bf9af10a1cbbaf0f19e8d274d8e492f98b44435997f82",
+            "ids_sha256": "9515b7155eefe590d3b7c2b7e42c1d2dd9847292e04dfa5e8d180b1a9774f8dc"
+          }
+        },
+        "truth_sha256": "9d9fed879cb7ff2a00c7cc37b27407ca23123c246ac73848089f3dc3d8d2df0d",
+        "external": {
+          "rows": 129863,
+          "sha256": "d98888c0707e6f1b2cd76e4c2f6a8978a731d98325931ed71db19b6546d25175",
+          "ids_sha256": "2c4ab048af92183ba4bf4a926931ac9e1aece0b348d6513aebf30db86be1780b"
+        },
+        "external_overlap_rows_removed": 17,
+        "external_positive": 56411,
+        "training_duplicates": 0,
+        "population_rows": 699635
+      },
+      "receipt": {
+        "registration": "e6ad4381378f60be7846fad8b9be84988a3f72dde993466e154a7ce021d19343",
+        "budget": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 18.61342575098388
+          }
+        },
+        "predictions_sha256": "db8451aa3b31984803f2e2c9e6d1814a0ea44f3d74276ff4e3e570f3e97b9942",
+        "models": {
+          "raw": {
+            "file": "attempts/00000001.joblib",
+            "sha256": "ba5dfec92aa943ff0fb8c56f139c5aa5f846882d60aa7ce12c2f3bea0a9bd9aa"
+          },
+          "counts": {
+            "file": "attempts/00000002.joblib",
+            "sha256": "2ed9d077d605b14453cab60a234022227b2f2cf237ec7fd992cbba03d415900b"
+          },
+          "rates": {
+            "file": "attempts/00000003.joblib",
+            "sha256": "1de212dc9c1e032a46160ee65d390277927726c09b6ba319acc205d2a054160e"
+          },
+          "permuted": {
+            "file": "attempts/00000004.joblib",
+            "sha256": "8117f67d899b07472ee29f667f1cd54d362a20658e5bb617e33bd0328e0a2f9c"
+          }
+        }
+      },
+      "held_positives": 77585,
+      "auc": {
+        "raw": 0.9574706920285374,
+        "counts": 0.9576743081610696,
+        "rates": 0.9582219379881919,
+        "permuted": 0.9576706897098679
+      },
+      "average_precision": {
+        "raw": 0.9408114259485768,
+        "counts": 0.94116966502329,
+        "rates": 0.9440995137834577,
+        "permuted": 0.9417230749773127
+      },
+      "source_value_coverage": {
+        "Age": 1.0,
+        "Flight Distance": 0.9999942827413112,
+        "Inflight wifi service": 1.0,
+        "Departure/Arrival time convenient": 1.0,
+        "Ease of Online booking": 1.0,
+        "Gate location": 1.0,
+        "Food and drink": 1.0,
+        "Online boarding": 1.0,
+        "Seat comfort": 1.0,
+        "Inflight entertainment": 1.0,
+        "On-board service": 1.0,
+        "Leg room service": 1.0,
+        "Baggage handling": 1.0,
+        "Checkin service": 1.0,
+        "Cleanliness": 1.0,
+        "Departure Delay in Minutes": 1.0,
+        "Arrival Delay in Minutes": 0.9996340954439166,
+        "Gender": 1.0,
+        "Customer Type": 1.0,
+        "Type of Travel": 1.0,
+        "Class": 1.0
+      },
+      "paired": {
+        "counts_vs_raw": {
+          "auc_difference": 0.00020361613253223703,
+          "ci_95": [
+            -3.245612473287506e-05,
+            0.0004396883897973491
+          ]
+        },
+        "rates_vs_raw": {
+          "auc_difference": 0.0007512459596544057,
+          "ci_95": [
+            0.0004510975311523563,
+            0.001051394388156455
+          ]
+        },
+        "rates_vs_counts": {
+          "auc_difference": 0.0005476298271221687,
+          "ci_95": [
+            0.0002805056412191437,
+            0.0008147540130251938
+          ]
+        },
+        "rates_vs_permuted": {
+          "auc_difference": 0.0005512482783237685,
+          "ci_95": [
+            0.00027625565412156165,
+            0.0008262409025259754
+          ]
+        }
+      },
+      "reload_exact": true
+    },
+    "airline-s6e10-731": {
+      "panel": {
+        "family": "airline-s6e10",
+        "seed": 731,
+        "panels": {
+          "fit": {
+            "rows": 180000,
+            "sha256": "c0a811e13c611aff490e81914fe3d1b1b48759ceee987a3a6839a155187d85bd",
+            "ids_sha256": "4f505f799fd03684b19baa8d0f64c8a1d257945c4ed3866415627308657bb6d7"
+          },
+          "held": {
+            "rows": 174909,
+            "sha256": "78a93348fc9b60cd474547bdecd045e4deff41342b98f6b3ab2c62a7c9a70e5b",
+            "ids_sha256": "00ae367c5f429d76f614f143e34ffd34009b4f531cc840a9d9f1c9143233e318"
+          }
+        },
+        "truth_sha256": "b2af3de5aa44c4383ea2f6730ce6d7d259daebf16d1203e66c4866642804a5f0",
+        "external": {
+          "rows": 129863,
+          "sha256": "d98888c0707e6f1b2cd76e4c2f6a8978a731d98325931ed71db19b6546d25175",
+          "ids_sha256": "2c4ab048af92183ba4bf4a926931ac9e1aece0b348d6513aebf30db86be1780b"
+        },
+        "external_overlap_rows_removed": 17,
+        "external_positive": 56411,
+        "training_duplicates": 0,
+        "population_rows": 699635
+      },
+      "receipt": {
+        "registration": "64c2af7a8b5989d517e1e1a293d7e45795ef42beb0a28145d9966c38ecd0fbc8",
+        "budget": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 18.297437874833122
+          }
+        },
+        "predictions_sha256": "1831b6d4def283c4bc64a1b92c89e50563d77781808a87f2158d0b8760699fed",
+        "models": {
+          "raw": {
+            "file": "attempts/00000001.joblib",
+            "sha256": "9d65fec825896da8f3aeafa5ee96198e14c7682b9d1f3cbaeaad7cfca1d95c88"
+          },
+          "counts": {
+            "file": "attempts/00000002.joblib",
+            "sha256": "4410f336825182a93a62177dde0ed37f8eb277a133b9d87a5ab08a92bef6316e"
+          },
+          "rates": {
+            "file": "attempts/00000003.joblib",
+            "sha256": "85547852b12729a19ca649b2bbf07a449b62e381db05bda52bf31031bedf2dab"
+          },
+          "permuted": {
+            "file": "attempts/00000004.joblib",
+            "sha256": "539603024b94f7118c3da1d7cc33e929b9c2d379f1b6852782b023d15cd4cef6"
+          }
+        }
+      },
+      "held_positives": 77585,
+      "auc": {
+        "raw": 0.9570545150474558,
+        "counts": 0.9574880201354583,
+        "rates": 0.9581446820519604,
+        "permuted": 0.9574417358106592
+      },
+      "average_precision": {
+        "raw": 0.9408457931019379,
+        "counts": 0.9418815569783905,
+        "rates": 0.9439914180325325,
+        "permuted": 0.9424065764958869
+      },
+      "source_value_coverage": {
+        "Age": 1.0,
+        "Flight Distance": 1.0,
+        "Inflight wifi service": 1.0,
+        "Departure/Arrival time convenient": 1.0,
+        "Ease of Online booking": 1.0,
+        "Gate location": 1.0,
+        "Food and drink": 1.0,
+        "Online boarding": 1.0,
+        "Seat comfort": 1.0,
+        "Inflight entertainment": 1.0,
+        "On-board service": 1.0,
+        "Leg room service": 1.0,
+        "Baggage handling": 1.0,
+        "Checkin service": 1.0,
+        "Cleanliness": 1.0,
+        "Departure Delay in Minutes": 1.0,
+        "Arrival Delay in Minutes": 0.9995540538222732,
+        "Gender": 1.0,
+        "Customer Type": 1.0,
+        "Type of Travel": 1.0,
+        "Class": 1.0
+      },
+      "paired": {
+        "counts_vs_raw": {
+          "auc_difference": 0.00043350508800260183,
+          "ci_95": [
+            0.00019705052785775698,
+            0.0006699596481474467
+          ]
+        },
+        "rates_vs_raw": {
+          "auc_difference": 0.001090167004504881,
+          "ci_95": [
+            0.0007893516641046941,
+            0.0013909823449050679
+          ]
+        },
+        "rates_vs_counts": {
+          "auc_difference": 0.0006566619165022795,
+          "ci_95": [
+            0.00039121151144530666,
+            0.0009221123215592522
+          ]
+        },
+        "rates_vs_permuted": {
+          "auc_difference": 0.0007029462413012194,
+          "ci_95": [
+            0.00042289796400175585,
+            0.000982994518600683
+          ]
+        }
+      },
+      "reload_exact": true
+    }
+  },
+  "byte_exact_replay": {
+    "fraud-s6e11-425": true,
+    "airline-s6e10-425": true
+  },
+  "promotion_gate_met": false,
+  "official_rank": null
+}

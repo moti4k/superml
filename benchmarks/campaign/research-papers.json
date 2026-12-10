@@ -538,6 +538,47 @@
       "competitions": [
         "aerial-cactus-identification"
       ]
+    },
+    {
+      "id": "vime-reconstruction-and-mask-estimation",
+      "title": "VIME: Extending the Success of Self- and Semi-supervised Learning to Tabular Domain",
+      "authors": "Jinsung Yoon, Yao Zhang, James Jordon and Mihaela van der Schaar",
+      "year": 2020,
+      "venue": "NeurIPS 33",
+      "version": "Proceedings and supplement",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/7d97667a3e056acab9aaf653807b4a03-Abstract.html",
+      "locator": "Main paper §4.1 and Supplement Table 4",
+      "comparison": "Compare supervised-only, self-supervised reconstruction, combined reconstruction and mask estimation, and semi-supervised variants at sparse labeled fractions.",
+      "reported_finding": "Without the semi-supervised stage, adding mask prediction to reconstruction changed accuracy from 0.8582 to 0.8599 on Income and from 0.8121 to 0.8147 on Blog in the supplement.",
+      "limitations": "The authors use MLPs and their own corruption, task selection and accuracy metric. The Airline author reports a Transformer and a large transductive stage. Small accuracy differences on the paper tasks do not establish lift for this Transformer or the final stack.",
+      "snapshot_url": "https://proceedings.neurips.cc/paper/2020/file/7d97667a3e056acab9aaf653807b4a03-Supplemental.pdf",
+      "source_sha256": "acaff9560c5e40f156f7ddb78d348c753f5f2053cced08bb897e05fe887f5cfe"
+    },
+    {
+      "id": "fiscus-rover",
+      "title": "A Post-Processing System to Yield Reduced Word Error Rates: Recognizer Output Voting Error Reduction (ROVER)",
+      "authors": "Jonathan G. Fiscus",
+      "year": 1997,
+      "venue": "IEEE ASRU",
+      "version": "NIST record of conference paper",
+      "url": "https://www.nist.gov/publications/post-processing-system-yield-reduced-word-error-rates-recognizer-output-voting-error",
+      "locator": "Abstract and system evaluation on 1997 LVCSR Hub-5E",
+      "comparison": "Align independently decoded words to a transition network, then compare voted sequences against the individual systems on the recognition evaluation.",
+      "reported_finding": "The composite attained lower word error than the individual recognizers in many evaluated combinations.",
+      "limitations": "The paper evaluates an earlier ASR generation. Member error dependence, dialect, score normalization and test-time cost vary across the current competitions."
+    },
+    {
+      "id": "sparrow-feasibility-search",
+      "title": "An Open-Source Heuristic to Reboot 2D Nesting Research",
+      "authors": "Jeroen Gardeyn, Greet Vanden Berghe and Tony Wauters",
+      "year": 2025,
+      "venue": "arXiv",
+      "version": "arXiv:2509.13329",
+      "url": "https://arxiv.org/abs/2509.13329",
+      "locator": "Abstract, separation algorithm and compression phase",
+      "comparison": "Treat compression as repeated feasibility subproblems and use an explicit weighted collision-separation procedure. Benchmark on existing and new strip-packing instances.",
+      "reported_finding": "The authors report improved results over prior strip-packing procedures on their tested instances.",
+      "limitations": "Strip width and square bounding objective differ. Specialized angle tables and reusable motifs in the Santa entries are not isolated in the paper. Verify exact feasibility under the target scorer."
     }
   ]
 }

@@ -79,5 +79,94 @@
         "snapshot_sha256": "098a38213c9f46bbe35d5fcac9961f6b373323310df16de7fbad2ff1a63043d5"
       }
     ]
+  },
+  {
+    "case": "case-07",
+    "slug": "playground-series-s6e10",
+    "role": "ranked_reference",
+    "rank": 9,
+    "team": "Fritz Cremer",
+    "rank_evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard",
+    "nodes": [
+      {
+        "id": "tokens",
+        "stage": "model",
+        "method": "column-token-transformer",
+        "label": "One token per column",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "Core Transformer setup, first bullet"
+      },
+      {
+        "id": "pretrain",
+        "stage": "training",
+        "method": "masked-value-and-replacement-objectives",
+        "label": "Feature reconstruction and replaced-token detection on unlabeled train and test rows",
+        "requires": [
+          "tokens"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "Core Transformer setup, second bullet"
+      },
+      {
+        "id": "finetune",
+        "stage": "training",
+        "method": "fold-finetuning-from-shared-encoder",
+        "label": "Short supervised fold fine-tunes of the pretrained encoder",
+        "requires": [
+          "pretrain"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "Core Transformer setup, third bullet"
+      },
+      {
+        "id": "route",
+        "stage": "features",
+        "method": "distance-route-proxy",
+        "label": "Route signal from flight distance for LightGBM",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "LightGBM branch"
+      },
+      {
+        "id": "source",
+        "stage": "model",
+        "method": "source-trained-tabular-classifier",
+        "label": "Separate original-survey classifier",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "Original dataset branch"
+      },
+      {
+        "id": "public",
+        "stage": "inference",
+        "method": "aligned-oof-test-pairs",
+        "label": "Four external TabPFN OOF and test pairs",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "Public predictions paragraph"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "nested-oof-stack",
+        "label": "Nested-CV ensemble of transformer, source, route, kNN, MLP/DCN and TabPFN branches",
+        "requires": [
+          "finetune",
+          "route",
+          "source",
+          "public"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/writeups/9th-place-solution-pre-trained-transformer-and-tr",
+        "evidence_kind": "author_report",
+        "locator": "Final ensemble description and Transformer numbers table"
+      }
+    ]
   }
 ]

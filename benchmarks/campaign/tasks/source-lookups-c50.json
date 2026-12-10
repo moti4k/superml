@@ -1,0 +1,33 @@
+{
+  "experiment": "C50",
+  "scope": "Paired transfer on two distinct Kaggle Playground contest training populations. This is post-source-review development with no official test score. The two contests share a synthetic-generation setting.",
+  "sources": [
+    {
+      "name": "fraud-s6e11",
+      "contest": "playground-series-s6e11",
+      "target": "is_fraud",
+      "positive": 1,
+      "contest_train": {"file": "fraud-contest.zip", "entry": "train.csv", "sha256": "d07c8f46b7bba8b076682cf787bbb39e0c46a85ec4b6dd50fe186f322244a344", "id": "id", "rows": 699960},
+      "external": {"file": "fraud-source.zip", "entry": "credit_card_fraud_2026.csv", "sha256": "619d79fac5565a1e4f78c3826c3664b360a6beb97870e857ff193f10ecc75009", "id": "transaction_id", "rows": 20000, "url": "https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026"}
+    },
+    {
+      "name": "airline-s6e10",
+      "contest": "playground-series-s6e10",
+      "target": "satisfaction",
+      "positive": true,
+      "contest_train": {"file": "airline-contest.csv", "sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36", "id": "id", "rows": 699635},
+      "external": {"file": "airline-source.zip", "entry": "data.csv", "sha256": "2a568636f91a6321ab41302627de5a3605cfab6ced0f4630185dbbf233753795", "rows": 129880, "url": "https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k"}
+    }
+  ],
+  "seeds": [425, 731],
+  "replay_seeds": [425],
+  "arms": ["raw", "counts", "rates", "permuted"],
+  "max_fit_rows": 180000,
+  "max_fits_per_panel": 4,
+  "smoothing": 30,
+  "min_support": 2,
+  "learner": {"n_estimators": 250, "learning_rate": 0.06, "num_leaves": 31, "min_child_samples": 75, "n_jobs": 3},
+  "bootstrap_trials_if_grouped": 250,
+  "hypothesis": "Smoothed source rates add held discrimination beyond source counts and a label-permutation control, with the same target rows and learner.",
+  "decision": "Require positive lower paired 95% bounds for rates versus raw, counts and permuted on both seeds in both families before recommending a default candidate. Report all four arms and support. This protocol cannot establish Kaggle rank."
+}

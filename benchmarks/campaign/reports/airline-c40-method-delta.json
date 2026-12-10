@@ -68,6 +68,75 @@
         ]
       ],
       "code_anchored_methods": 6
+    },
+    {
+      "case": "case-07",
+      "rank": 9,
+      "team": "Fritz Cremer",
+      "shared": [],
+      "planned_only": [
+        [
+          "ensemble",
+          "equal-weight-blend"
+        ],
+        [
+          "features",
+          "explicit-missingness"
+        ],
+        [
+          "model",
+          "linear-challenger"
+        ],
+        [
+          "model",
+          "raw-tree-control"
+        ],
+        [
+          "preprocessing",
+          "ordinal-versus-categorical"
+        ],
+        [
+          "training",
+          "fit-only-domain-weighting"
+        ],
+        [
+          "validation",
+          "stratified-development-folds"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "nested-oof-stack"
+        ],
+        [
+          "features",
+          "distance-route-proxy"
+        ],
+        [
+          "inference",
+          "aligned-oof-test-pairs"
+        ],
+        [
+          "model",
+          "column-token-transformer"
+        ],
+        [
+          "model",
+          "source-trained-tabular-classifier"
+        ],
+        [
+          "training",
+          "fold-finetuning-from-shared-encoder"
+        ],
+        [
+          "training",
+          "masked-value-and-replacement-objectives"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 0
     }
   ],
   "reference_gaps": [
@@ -76,7 +145,8 @@
       "stage": "inference",
       "method": "aligned-oof-test-pairs",
       "ranks": [
-        1
+        1,
+        9
       ],
       "code_anchored_ranks": [
         1
@@ -114,6 +184,60 @@
       "code_anchored_ranks": [
         1
       ]
+    },
+    {
+      "case": "case-07",
+      "stage": "model",
+      "method": "column-token-transformer",
+      "ranks": [
+        9
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-07",
+      "stage": "features",
+      "method": "distance-route-proxy",
+      "ranks": [
+        9
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-07",
+      "stage": "training",
+      "method": "fold-finetuning-from-shared-encoder",
+      "ranks": [
+        9
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-07",
+      "stage": "training",
+      "method": "masked-value-and-replacement-objectives",
+      "ranks": [
+        9
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-07",
+      "stage": "ensemble",
+      "method": "nested-oof-stack",
+      "ranks": [
+        9
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-07",
+      "stage": "model",
+      "method": "source-trained-tabular-classifier",
+      "ranks": [
+        9
+      ],
+      "code_anchored_ranks": []
     }
   ],
   "score_evidence": "separate_evaluation_required",

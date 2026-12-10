@@ -89,6 +89,9 @@ class ResearchIndexTests(unittest.TestCase):
                 insert into solutions values('independent-case',4,1,'https://www.kaggle.com/discussion/123',
                                               'official_meta_kaggle','solution_writeup');
                 insert into strategies values(1,'lstm','LSTM','modeling','used','unreviewed');
+                insert into solutions values('independent-case',4,2,'https://www.kaggle.com/discussion/234',
+                                              'official_meta_kaggle','solution_writeup');
+                insert into strategies values(2,'lstm','LSTM','modeling','used','unreviewed');
             """)
         board = self.root / "placement.json"
         board.write_text(json.dumps({"slug": "independent-case", "scope": "provider_default_after_catalogue_close",
@@ -101,5 +104,12 @@ class ResearchIndexTests(unittest.TestCase):
             self.assertEqual(index.gaps(db, "independent-case")[3]["status"], "archive_writeup_lead")
             self.assertEqual(index.leads(db, "lstm")[0]["method"], "architecture:lstm")
             self.assertEqual(index.review_queue(db, 3)[0]["archive_annotations"], 1)
+            first = index.graph_backlog(db, batch=1, size=1)
+            second = index.graph_backlog(db, batch=2, size=1)
+            self.assertEqual(first["queued"], 2)
+            self.assertEqual(first["items"][0]["rank"], 4)
+            self.assertEqual(len(first["items"][0]["writeup_leads"]), 2)
+            self.assertEqual(second["items"][0]["placements"][0]["scope"], "provider_default_after_catalogue_close")
+            self.assertEqual(second["items"][0]["needs"], "verify_final_placement")
             self.assertTrue(all(source["contest"] != "independent-case"
                                 for item in index.lookup(db, "LSTM") for source in item["sources"]))

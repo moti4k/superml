@@ -1,0 +1,1175 @@
+[
+  {
+    "case": "pasketti-word",
+    "slug": "pasketti-word",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Kotaro Watanabe",
+    "rank_evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners",
+    "nodes": [
+      {
+        "id": "filter",
+        "stage": "data",
+        "method": "asr-quality-thresholds",
+        "label": "Separate training pools by reference WER of a fine-tuned recognizer",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#kotaro-watanabe",
+        "evidence_kind": "author_report",
+        "locator": "Separate training pools by reference WER of a fine-tuned recognizer"
+      },
+      {
+        "id": "lora",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "LoRA fine-tuning on each filtered pool",
+        "requires": [
+          "filter"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#kotaro-watanabe",
+        "evidence_kind": "author_report",
+        "locator": "LoRA fine-tuning on each filtered pool"
+      },
+      {
+        "id": "weights",
+        "stage": "ensemble",
+        "method": "parameter-averaging",
+        "label": "Average compatible checkpoint weights for the Qwen model",
+        "requires": [
+          "lora"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#kotaro-watanabe",
+        "evidence_kind": "author_report",
+        "locator": "Average compatible checkpoint weights for the Qwen model"
+      }
+    ]
+  },
+  {
+    "case": "pasketti-word",
+    "slug": "pasketti-word",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Sunday",
+    "rank_evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners",
+    "nodes": [
+      {
+        "id": "lora",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Fine-tune 18 LoRA variants of Qwen3-ASR",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#sunday",
+        "evidence_kind": "author_report",
+        "locator": "Fine-tune 18 LoRA variants of Qwen3-ASR"
+      },
+      {
+        "id": "weights",
+        "stage": "ensemble",
+        "method": "parameter-averaging",
+        "label": "Average fine-tuned model weights",
+        "requires": [
+          "lora"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#sunday",
+        "evidence_kind": "author_report",
+        "locator": "Average fine-tuned model weights"
+      }
+    ]
+  },
+  {
+    "case": "pasketti-word",
+    "slug": "pasketti-word",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "Tang Yongqwei",
+    "rank_evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners",
+    "nodes": [
+      {
+        "id": "lora",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Fine-tune Qwen3-ASR on task audio",
+        "requires": [],
+        "evidence": "https://github.com/drivendataorg/on-top-of-pasketti/blob/932b3876f15889a69c11a2ff4f1f9d50105317a1/word-track/3rd%20Place/README.md#L24-L38",
+        "evidence_kind": "author_report",
+        "locator": "Fine-tune Qwen3-ASR on task audio"
+      },
+      {
+        "id": "runtime",
+        "stage": "inference",
+        "method": "batched-asr-runtime",
+        "label": "Run vLLM decoding in batches for throughput",
+        "requires": [
+          "lora"
+        ],
+        "evidence": "https://github.com/drivendataorg/on-top-of-pasketti/blob/932b3876f15889a69c11a2ff4f1f9d50105317a1/word-track/3rd%20Place/README.md#L40-L48",
+        "evidence_kind": "author_report",
+        "locator": "Run vLLM decoding in batches for throughput"
+      }
+    ]
+  },
+  {
+    "case": "pasketti-phonetic",
+    "slug": "pasketti-phonetic",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Cheng Huige",
+    "rank_evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners",
+    "nodes": [
+      {
+        "id": "concat",
+        "stage": "data",
+        "method": "paired-audio-concatenation",
+        "label": "Concatenate audio and matching label sequences",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#cheng-huige",
+        "evidence_kind": "author_report",
+        "locator": "Concatenate audio and matching label sequences"
+      },
+      {
+        "id": "dual",
+        "stage": "training",
+        "method": "word-phoneme-dual-head",
+        "label": "Train phonetic and word outputs jointly where labels exist",
+        "requires": [
+          "concat"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#cheng-huige",
+        "evidence_kind": "author_report",
+        "locator": "Train phonetic and word outputs jointly where labels exist"
+      },
+      {
+        "id": "models",
+        "stage": "model",
+        "method": "ctc-tdt-asr-pool",
+        "label": "Use NeMo TDT and WavLM members with complementary errors",
+        "requires": [
+          "dual"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#cheng-huige",
+        "evidence_kind": "author_report",
+        "locator": "Use NeMo TDT and WavLM members with complementary errors"
+      },
+      {
+        "id": "rank",
+        "stage": "ranking",
+        "method": "nbest-catboost-reranker",
+        "label": "Rank grouped ensemble N-best candidates with the fitted tree ranker",
+        "requires": [
+          "models"
+        ],
+        "evidence": "https://github.com/drivendataorg/on-top-of-pasketti/blob/932b3876f15889a69c11a2ff4f1f9d50105317a1/phonetic-track/1st%20Place/src/submit.py#L3435-L3457",
+        "evidence_kind": "code",
+        "locator": "Rank grouped ensemble N-best candidates with the fitted tree ranker",
+        "snapshot_sha256": "c5e7a35ee05d176a0f1010d346cfb6d6796cca76502762a61e1acd9166548bb5"
+      }
+    ]
+  },
+  {
+    "case": "pasketti-phonetic",
+    "slug": "pasketti-phonetic",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Epoch VI",
+    "rank_evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners",
+    "nodes": [
+      {
+        "id": "rate",
+        "stage": "preprocessing",
+        "method": "audio-resampling-mono",
+        "label": "Resample audio to 16 kHz mono",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#rein-viegers-maxim-cardenas-cruz-and-willem-dieleman",
+        "evidence_kind": "author_report",
+        "locator": "Resample audio to 16 kHz mono"
+      },
+      {
+        "id": "ctc",
+        "stage": "training",
+        "method": "ctc-waveform-augmentation",
+        "label": "Train CTC encoders with waveform transforms and EMA",
+        "requires": [
+          "rate"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#rein-viegers-maxim-cardenas-cruz-and-willem-dieleman",
+        "evidence_kind": "author_report",
+        "locator": "Train CTC encoders with waveform transforms and EMA"
+      },
+      {
+        "id": "mbr",
+        "stage": "inference",
+        "method": "minimum-bayes-risk-transcript",
+        "label": "Use MBR beam decoding for each model",
+        "requires": [
+          "ctc"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#rein-viegers-maxim-cardenas-cruz-and-willem-dieleman",
+        "evidence_kind": "author_report",
+        "locator": "Use MBR beam decoding for each model"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-aligned-voting",
+        "label": "Align and vote across 13 models",
+        "requires": [
+          "mbr"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#rein-viegers-maxim-cardenas-cruz-and-willem-dieleman",
+        "evidence_kind": "author_report",
+        "locator": "Align and vote across 13 models"
+      }
+    ]
+  },
+  {
+    "case": "pasketti-phonetic",
+    "slug": "pasketti-phonetic",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "Tuan Dung Le",
+    "rank_evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners",
+    "nodes": [
+      {
+        "id": "hybrid",
+        "stage": "model",
+        "method": "hybrid-ctc-backbone",
+        "label": "Combine W2v-BERT and WavLM with stochastic backbone dropout",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#tuan-dung-le",
+        "evidence_kind": "author_report",
+        "locator": "Combine W2v-BERT and WavLM with stochastic backbone dropout"
+      },
+      {
+        "id": "consistency",
+        "stage": "training",
+        "method": "asr-perturbation-consistency",
+        "label": "Use four-way consistency across input and model perturbations",
+        "requires": [
+          "hybrid"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#tuan-dung-le",
+        "evidence_kind": "author_report",
+        "locator": "Use four-way consistency across input and model perturbations"
+      },
+      {
+        "id": "dual",
+        "stage": "training",
+        "method": "word-phoneme-dual-head",
+        "label": "Use word and IPA labels through two CTC heads",
+        "requires": [
+          "hybrid"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#tuan-dung-le",
+        "evidence_kind": "author_report",
+        "locator": "Use word and IPA labels through two CTC heads"
+      },
+      {
+        "id": "pseudo",
+        "stage": "training",
+        "method": "speech-confidence-pseudolabels",
+        "label": "Retrain using high-confidence phonetic pseudo-labels from the Word Track",
+        "requires": [
+          "consistency",
+          "dual"
+        ],
+        "evidence": "https://drivendata.co/blog/on-top-of-pasketti-winners#tuan-dung-le",
+        "evidence_kind": "author_report",
+        "locator": "Retrain using high-confidence phonetic pseudo-labels from the Word Track"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-whole-transcript-vote",
+        "label": "Vote on complete IPA strings and break ties by best individual score",
+        "requires": [
+          "pseudo"
+        ],
+        "evidence": "https://github.com/drivendataorg/on-top-of-pasketti/blob/932b3876f15889a69c11a2ff4f1f9d50105317a1/phonetic-track/3rd%20Place/submission/main.py#L102-L123",
+        "evidence_kind": "code",
+        "locator": "Combine the four ASR models at prediction time",
+        "snapshot_sha256": "52dad44fa1b45b859736bbb0e1a5415097e7f84c09d2f008f0ff6efdc2f80a12"
+      }
+    ]
+  },
+  {
+    "case": "lost-in-transcription-sp-en",
+    "slug": "lost-in-transcription-sp-en",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Khafidin",
+    "rank_evidence": "https://drivendata.co/blog/lost-in-transcription-winners",
+    "nodes": [
+      {
+        "id": "valid",
+        "stage": "validation",
+        "method": "speaker-disjoint-asr",
+        "label": "Hold out speakers and test long concatenated clips separately",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-english",
+        "evidence_kind": "author_report",
+        "locator": "Hold out speakers and test long concatenated clips separately"
+      },
+      {
+        "id": "tts",
+        "stage": "data",
+        "method": "register-matched-synthetic-speech",
+        "label": "Synthesize code-switch text and voice-note-style audio",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-english",
+        "evidence_kind": "author_report",
+        "locator": "Synthesize code-switch text and voice-note-style audio"
+      },
+      {
+        "id": "ft",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Fine-tune five families alongside a zero-shot member",
+        "requires": [
+          "tts",
+          "valid"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-english",
+        "evidence_kind": "author_report",
+        "locator": "Fine-tune five families alongside a zero-shot member"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-aligned-voting",
+        "label": "Weight word-level alignment votes by model family",
+        "requires": [
+          "ft"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-english",
+        "evidence_kind": "author_report",
+        "locator": "Weight word-level alignment votes by model family"
+      }
+    ]
+  },
+  {
+    "case": "lost-in-transcription-sp-en",
+    "slug": "lost-in-transcription-sp-en",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Victor Callejas Fuentes",
+    "rank_evidence": "https://drivendata.co/blog/lost-in-transcription-winners",
+    "nodes": [
+      {
+        "id": "valid",
+        "stage": "validation",
+        "method": "speaker-disjoint-asr",
+        "label": "Keep four conversations outside weight selection",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#victor-callejas-fuentes",
+        "evidence_kind": "author_report",
+        "locator": "Keep four conversations outside weight selection"
+      },
+      {
+        "id": "ft",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Combine five adapted and two pretrained members",
+        "requires": [
+          "valid"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#victor-callejas-fuentes",
+        "evidence_kind": "author_report",
+        "locator": "Combine five adapted and two pretrained members"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-aligned-voting",
+        "label": "Choose a medoid alignment and vote on the transcript",
+        "requires": [
+          "ft"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/sp-en/2nd%20Place/submission/rover.py#L59-L85",
+        "evidence_kind": "code",
+        "locator": "Choose a medoid alignment and vote on the transcript",
+        "snapshot_sha256": "d47ed8994c64f75886e7e978bf1cf3fa346b03ff9ce689c222ea1802a6be6ffa"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "asr-confusion-network",
+        "label": "Project member words to a confusion network around the pivot",
+        "requires": [
+          "vote"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/sp-en/2nd%20Place/submission/main.py#L86-L135",
+        "evidence_kind": "code",
+        "locator": "Project member words to a confusion network around the pivot",
+        "snapshot_sha256": "9c5effa2dfac7ba35a2e4e9f7b3b2a5e4bc79b8cbc2d1364fe4002eaec921dbf"
+      },
+      {
+        "id": "post",
+        "stage": "postprocessing",
+        "method": "scorer-compatible-orthography",
+        "label": "Apply ordered capitalization and apostrophe normalization",
+        "requires": [
+          "fuse"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#victor-callejas-fuentes",
+        "evidence_kind": "author_report",
+        "locator": "Apply ordered capitalization and apostrophe normalization"
+      }
+    ]
+  },
+  {
+    "case": "lost-in-transcription-sp-nh",
+    "slug": "lost-in-transcription-sp-nh",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Khafidin",
+    "rank_evidence": "https://drivendata.co/blog/lost-in-transcription-winners",
+    "nodes": [
+      {
+        "id": "data",
+        "stage": "data",
+        "method": "asr-variety-specific-source-mixture",
+        "label": "Build fine-tuning pools from task data and different Nahuatl corpora",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-nahuatl",
+        "evidence_kind": "author_report",
+        "locator": "Build fine-tuning pools from task data and different Nahuatl corpora"
+      },
+      {
+        "id": "ft",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Train four Omnilingual models with LLM and CTC decoding",
+        "requires": [
+          "data"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-nahuatl",
+        "evidence_kind": "author_report",
+        "locator": "Train four Omnilingual models with LLM and CTC decoding"
+      },
+      {
+        "id": "route",
+        "stage": "inference",
+        "method": "dialect-conditioned-decoding",
+        "label": "Classify variety from encoder features and choose its language code",
+        "requires": [
+          "ft"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-nahuatl",
+        "evidence_kind": "author_report",
+        "locator": "Classify variety from encoder features and choose its language code"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-aligned-voting",
+        "label": "Align hypotheses and vote on words",
+        "requires": [
+          "route"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-nahuatl",
+        "evidence_kind": "author_report",
+        "locator": "Align hypotheses and vote on words"
+      },
+      {
+        "id": "post",
+        "stage": "postprocessing",
+        "method": "scorer-compatible-orthography",
+        "label": "Map spellings and remove looping repetitions",
+        "requires": [
+          "vote"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#spanish-nahuatl",
+        "evidence_kind": "author_report",
+        "locator": "Map spellings and remove looping repetitions"
+      }
+    ]
+  },
+  {
+    "case": "lost-in-transcription-sp-nh",
+    "slug": "lost-in-transcription-sp-nh",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Siddhant Chaudhary",
+    "rank_evidence": "https://drivendata.co/blog/lost-in-transcription-winners",
+    "nodes": [
+      {
+        "id": "valid",
+        "stage": "validation",
+        "method": "asr-variety-weighted-selection",
+        "label": "Use paired variety-stratified tests to choose changes",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#siddhant-chaudhary",
+        "evidence_kind": "author_report",
+        "locator": "Use paired variety-stratified tests to choose changes"
+      },
+      {
+        "id": "data",
+        "stage": "data",
+        "method": "asr-variety-specific-source-mixture",
+        "label": "Align long transcripts and add approved Western Huasteca speech",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#siddhant-chaudhary",
+        "evidence_kind": "author_report",
+        "locator": "Align long transcripts and add approved Western Huasteca speech"
+      },
+      {
+        "id": "norm",
+        "stage": "preprocessing",
+        "method": "training-orthography-alignment",
+        "label": "Map external text into the scoring orthography before training",
+        "requires": [
+          "data"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#siddhant-chaudhary",
+        "evidence_kind": "author_report",
+        "locator": "Map external text into the scoring orthography before training"
+      },
+      {
+        "id": "ft",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Use seven CTC acoustic models and four Whisper adapters",
+        "requires": [
+          "norm",
+          "valid"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#siddhant-chaudhary",
+        "evidence_kind": "author_report",
+        "locator": "Use seven CTC acoustic models and four Whisper adapters"
+      },
+      {
+        "id": "route",
+        "stage": "inference",
+        "method": "dialect-conditioned-decoding",
+        "label": "Predict a clip variety from first-pass text and re-decode with its LM",
+        "requires": [
+          "ft"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#siddhant-chaudhary",
+        "evidence_kind": "author_report",
+        "locator": "Predict a clip variety from first-pass text and re-decode with its LM"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-aligned-voting",
+        "label": "Use CTC and Whisper predictions as word voters",
+        "requires": [
+          "route"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/sp-nh/2nd%20Place/submission/asr.py#L125-L159",
+        "evidence_kind": "code",
+        "locator": "Use CTC and Whisper predictions as word voters",
+        "snapshot_sha256": "f445978dbf930db5395c7690753fd53ab3dde4b58ca08123359eedd05b941c60"
+      },
+      {
+        "id": "mbr",
+        "stage": "inference",
+        "method": "minimum-bayes-risk-transcript",
+        "label": "Choose a candidate under a word-edit loss",
+        "requires": [
+          "vote"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/sp-nh/2nd%20Place/submission/asr.py#L198-L215",
+        "evidence_kind": "code",
+        "locator": "Choose a candidate under a word-edit loss",
+        "snapshot_sha256": "f445978dbf930db5395c7690753fd53ab3dde4b58ca08123359eedd05b941c60"
+      }
+    ]
+  },
+  {
+    "case": "lost-in-transcription-in-jv",
+    "slug": "lost-in-transcription-in-jv",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Khafidin",
+    "rank_evidence": "https://drivendata.co/blog/lost-in-transcription-winners",
+    "nodes": [
+      {
+        "id": "tts",
+        "stage": "data",
+        "method": "register-matched-synthetic-speech",
+        "label": "Generate conversational code-mixed audio and check sample voices",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#indonesian-javanese",
+        "evidence_kind": "author_report",
+        "locator": "Generate conversational code-mixed audio and check sample voices"
+      },
+      {
+        "id": "ft",
+        "stage": "training",
+        "method": "asr-checkpoint-finetuning",
+        "label": "Prepare complementary Qwen, Omnilingual and Whisper recognizers",
+        "requires": [
+          "tts"
+        ],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#indonesian-javanese",
+        "evidence_kind": "author_report",
+        "locator": "Prepare complementary Qwen, Omnilingual and Whisper recognizers"
+      },
+      {
+        "id": "mbr",
+        "stage": "inference",
+        "method": "minimum-bayes-risk-transcript",
+        "label": "Choose the pivot minimizing weighted distance to candidates",
+        "requires": [
+          "ft"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/in-jv/1st%20Place/submission/inference_impl.py#L362-L380",
+        "evidence_kind": "code",
+        "locator": "Choose the pivot minimizing weighted distance to candidates",
+        "snapshot_sha256": "034183088a3bed807f23a9f32250330d959db588495281e448fe02ce67c2cc50"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "asr-aligned-voting",
+        "label": "Apply weighted edits and inserted words around the pivot",
+        "requires": [
+          "mbr"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/in-jv/1st%20Place/submission/inference_impl.py#L380-L393",
+        "evidence_kind": "code",
+        "locator": "Apply weighted edits and inserted words around the pivot",
+        "snapshot_sha256": "034183088a3bed807f23a9f32250330d959db588495281e448fe02ce67c2cc50"
+      }
+    ]
+  },
+  {
+    "case": "lost-in-transcription-in-jv",
+    "slug": "lost-in-transcription-in-jv",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "University of Hawaii at Manoa",
+    "rank_evidence": "https://drivendata.co/blog/lost-in-transcription-winners",
+    "nodes": [
+      {
+        "id": "stage",
+        "stage": "training",
+        "method": "broad-to-target-curriculum",
+        "label": "Train broadly, add late-arriving corpora, then focus on in-register speech",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/lost-in-transcription-winners#samuel-watson",
+        "evidence_kind": "author_report",
+        "locator": "Train broadly, add late-arriving corpora, then focus on in-register speech"
+      },
+      {
+        "id": "weights",
+        "stage": "ensemble",
+        "method": "parameter-averaging",
+        "label": "Average matching Whisper tensors from three seeds in FP32",
+        "requires": [
+          "stage"
+        ],
+        "evidence": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/in-jv/2nd%20Place/scripts/weight_soup.py#L65-L96",
+        "evidence_kind": "code",
+        "locator": "Average matching Whisper tensors from three seeds in FP32",
+        "snapshot_sha256": "d49f9183c8c44f391d6a6c47940cecec260e7c6b465305e5e9e6a3efad21a54e"
+      }
+    ]
+  },
+  {
+    "case": "stac-overflow",
+    "slug": "stac-overflow",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Moscow Hares",
+    "rank_evidence": "https://drivendata.co/blog/stac-overflow-winners",
+    "nodes": [
+      {
+        "id": "bands",
+        "stage": "data",
+        "method": "sar-elevation-band-alignment",
+        "label": "Align VV and VH radar with elevation and surface-water rasters",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/stac-overflow-winners#daniil-stepanov-and-anna-belyaeva",
+        "evidence_kind": "author_report",
+        "locator": "Align VV and VH radar with elevation and surface-water rasters"
+      },
+      {
+        "id": "pixel",
+        "stage": "model",
+        "method": "pixel-tabular-booster",
+        "label": "Flatten aligned channels and score pixels with CatBoost",
+        "requires": [
+          "bands"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/1st_Place/main.py#L77-L92",
+        "evidence_kind": "code",
+        "locator": "Flatten aligned channels and score pixels with CatBoost",
+        "snapshot_sha256": "f9c3e4077ae83a89b7ea0d3b59937457cce0b26d97ef1ed17d120f90592edd3d"
+      },
+      {
+        "id": "net",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Apply U-Net models to standardized VV, VH and elevation chips",
+        "requires": [
+          "bands"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/1st_Place/main.py#L128-L143",
+        "evidence_kind": "code",
+        "locator": "Apply U-Net models to standardized VV, VH and elevation chips",
+        "snapshot_sha256": "f9c3e4077ae83a89b7ea0d3b59937457cce0b26d97ef1ed17d120f90592edd3d"
+      },
+      {
+        "id": "merge",
+        "stage": "ensemble",
+        "method": "pixelwise-max-fusion",
+        "label": "Take the maximum across family means before hard thresholding",
+        "requires": [
+          "pixel",
+          "net"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/1st_Place/main.py#L95-L109",
+        "evidence_kind": "code",
+        "locator": "Take the maximum across family means before hard thresholding",
+        "snapshot_sha256": "f9c3e4077ae83a89b7ea0d3b59937457cce0b26d97ef1ed17d120f90592edd3d"
+      }
+    ]
+  },
+  {
+    "case": "stac-overflow",
+    "slug": "stac-overflow",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Max_Lutz",
+    "rank_evidence": "https://drivendata.co/blog/stac-overflow-winners",
+    "nodes": [
+      {
+        "id": "bands",
+        "stage": "data",
+        "method": "sar-elevation-band-alignment",
+        "label": "Stack nine aligned radar, elevation and water bands",
+        "requires": [],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/2nd_Place/src/models/main.py#L45-L70",
+        "evidence_kind": "code",
+        "locator": "Stack nine aligned radar, elevation and water bands",
+        "snapshot_sha256": "764afb8c370e072f46cd61d17b7cbeb6584fab56866d79d3c03a699115cefd9a"
+      },
+      {
+        "id": "aug",
+        "stage": "preprocessing",
+        "method": "synchronized-raster-d4",
+        "label": "Apply the same rotation or flip to every input channel and label mask",
+        "requires": [
+          "bands"
+        ],
+        "evidence": "https://drivendata.co/blog/stac-overflow-winners#max-lutz",
+        "evidence_kind": "author_report",
+        "locator": "Apply the same rotation or flip to every input channel and label mask"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "squared-denominator-dice",
+        "label": "Fit U-Net under the squared-denominator Dice objective",
+        "requires": [
+          "aug"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/2nd_Place/src/models/main.py#L28-L32",
+        "evidence_kind": "code",
+        "locator": "Fit U-Net under the squared-denominator Dice objective",
+        "snapshot_sha256": "764afb8c370e072f46cd61d17b7cbeb6584fab56866d79d3c03a699115cefd9a"
+      },
+      {
+        "id": "jury",
+        "stage": "ensemble",
+        "method": "fold-model-mean",
+        "label": "Average three U-Net split models at prediction time",
+        "requires": [
+          "loss"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/2nd_Place/src/models/main.py#L71-L81",
+        "evidence_kind": "code",
+        "locator": "Average three U-Net split models at prediction time",
+        "snapshot_sha256": "764afb8c370e072f46cd61d17b7cbeb6584fab56866d79d3c03a699115cefd9a"
+      }
+    ]
+  },
+  {
+    "case": "stac-overflow",
+    "slug": "stac-overflow",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "loweew",
+    "rank_evidence": "https://drivendata.co/blog/stac-overflow-winners",
+    "nodes": [
+      {
+        "id": "bands",
+        "stage": "data",
+        "method": "sar-elevation-band-alignment",
+        "label": "Standardize radar and auxiliary bands to nine-channel inputs",
+        "requires": [],
+        "evidence": "https://drivendata.co/blog/stac-overflow-winners#will-l",
+        "evidence_kind": "author_report",
+        "locator": "Standardize radar and auxiliary bands to nine-channel inputs"
+      },
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "always-fit-hard-groups",
+        "label": "Assign difficult flood chips to the training side for all jury models",
+        "requires": [
+          "bands"
+        ],
+        "evidence": "https://drivendata.co/blog/stac-overflow-winners#will-l",
+        "evidence_kind": "author_report",
+        "locator": "Assign difficult flood chips to the training side for all jury models"
+      },
+      {
+        "id": "net",
+        "stage": "model",
+        "method": "unet-raster-segmentation",
+        "label": "Use a nine-channel U-Net++ with EfficientNet-L2 encoder and scSE decoder blocks",
+        "requires": [
+          "bands",
+          "split"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/3rd_Place/flood_model.py#L10-L24",
+        "evidence_kind": "code",
+        "locator": "Fine-tune U-Net++ with EfficientNet-L2 initialization",
+        "snapshot_sha256": "7e393ac89e2cbe3602a6943a5ac8f865d919ceb7d25d5f74da808fb458f5422c"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "focal-tversky-for-masks",
+        "label": "Weight the overlap loss toward hard imbalanced masks",
+        "requires": [
+          "net"
+        ],
+        "evidence": "https://drivendata.co/blog/stac-overflow-winners#will-l",
+        "evidence_kind": "author_report",
+        "locator": "Weight the overlap loss toward hard imbalanced masks"
+      },
+      {
+        "id": "jury",
+        "stage": "ensemble",
+        "method": "fold-model-mean",
+        "label": "Average saved fold model maps before thresholding",
+        "requires": [
+          "loss"
+        ],
+        "evidence": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/3rd_Place/main.py#L43-L62",
+        "evidence_kind": "code",
+        "locator": "Average saved fold model maps before thresholding",
+        "snapshot_sha256": "45955eb789379a5f94cfea323ed50ade1ebad4af0e84d8b40d3d15d9e0bbb6a6"
+      }
+    ]
+  },
+  {
+    "case": "santa-2025",
+    "slug": "santa-2025",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Jeroen Cottaar",
+    "rank_evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/1st-place-genetic-algorithm-and-gpu-relaxation",
+    "nodes": [
+      {
+        "id": "init",
+        "stage": "data",
+        "method": "periodic-geometry-seeds",
+        "label": "Generate symmetry and periodic starting geometries",
+        "requires": [],
+        "evidence": "https://github.com/jcottaar/packing/blob/3067f59304b6dfb931970232b3bb32289e6d01c7/core/pack_ga3.py#L1730-L1768",
+        "evidence_kind": "code",
+        "locator": "Generate symmetry and periodic starting geometries",
+        "snapshot_sha256": "20d0c51ef921c65285339fbaccf2c6bfd4d967cde31f052b92f4123a597be4a3"
+      },
+      {
+        "id": "ga",
+        "stage": "model",
+        "method": "diversity-preserving-genetic-search",
+        "label": "Exchange spatial pieces across populations and limit dominant mates",
+        "requires": [
+          "init"
+        ],
+        "evidence": "https://github.com/jcottaar/packing/blob/3067f59304b6dfb931970232b3bb32289e6d01c7/core/pack_ga3.py#L491-L536",
+        "evidence_kind": "code",
+        "locator": "Exchange spatial pieces across populations and limit dominant mates",
+        "snapshot_sha256": "20d0c51ef921c65285339fbaccf2c6bfd4d967cde31f052b92f4123a597be4a3"
+      },
+      {
+        "id": "repair",
+        "stage": "inference",
+        "method": "batched-geometry-relaxation",
+        "label": "Relax candidate layouts on GPU with costly geometric interactions",
+        "requires": [
+          "ga"
+        ],
+        "evidence": "https://github.com/jcottaar/packing/blob/3067f59304b6dfb931970232b3bb32289e6d01c7/core/pack_dynamics.py#L54-L105",
+        "evidence_kind": "code",
+        "locator": "Relax candidate layouts on GPU with costly geometric interactions",
+        "snapshot_sha256": "bd55326a3577ca89519080dac53bd23de91df26dd095ddb2f176372e38168c56"
+      }
+    ]
+  },
+  {
+    "case": "santa-2025",
+    "slug": "santa-2025",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Kirare",
+    "rank_evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/2nd-place-simulated-annealing-iterated-local-sea",
+    "nodes": [
+      {
+        "id": "init",
+        "stage": "data",
+        "method": "periodic-geometry-seeds",
+        "label": "Use regular layouts as initialization",
+        "requires": [],
+        "evidence": "https://speakerdeck.com/terryu16/santakonpe2025wan-quan-gong-lue-oqian-ranoshao-kinamasihachi-sugiru",
+        "evidence_kind": "author_report",
+        "locator": "Use regular layouts as initialization"
+      },
+      {
+        "id": "destroy",
+        "stage": "model",
+        "method": "geometric-destroy-repair",
+        "label": "Create free space, remove trees and reinsert them before recompression",
+        "requires": [
+          "init"
+        ],
+        "evidence": "https://speakerdeck.com/terryu16/santakonpe2025wan-quan-gong-lue-oqian-ranoshao-kinamasihachi-sugiru",
+        "evidence_kind": "author_report",
+        "locator": "Create free space, remove trees and reinsert them before recompression"
+      },
+      {
+        "id": "sa",
+        "stage": "inference",
+        "method": "geometry-annealing-refinement",
+        "label": "Anneal to shrink repaired layouts",
+        "requires": [
+          "destroy"
+        ],
+        "evidence": "https://speakerdeck.com/terryu16/santakonpe2025wan-quan-gong-lue-oqian-ranoshao-kinamasihachi-sugiru",
+        "evidence_kind": "author_report",
+        "locator": "Anneal to shrink repaired layouts"
+      },
+      {
+        "id": "beam",
+        "stage": "inference",
+        "method": "restart-and-beam-local-search",
+        "label": "Use repaired neighbors in beam and iterated local search",
+        "requires": [
+          "sa"
+        ],
+        "evidence": "https://speakerdeck.com/terryu16/santakonpe2025wan-quan-gong-lue-oqian-ranoshao-kinamasihachi-sugiru",
+        "evidence_kind": "author_report",
+        "locator": "Use repaired neighbors in beam and iterated local search"
+      }
+    ]
+  },
+  {
+    "case": "santa-2025",
+    "slug": "santa-2025",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "Jingle Bins",
+    "rank_evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/third-place-solution-a-customized-sparrow-algorit",
+    "nodes": [
+      {
+        "id": "init",
+        "stage": "data",
+        "method": "recursive-rectangle-composition",
+        "label": "Compose and reuse packed rectangular substructures",
+        "requires": [],
+        "evidence": "https://khavo.ai/kaggle/2026/02/04/santa25.html",
+        "evidence_kind": "author_report",
+        "locator": "Compose and reuse packed rectangular substructures"
+      },
+      {
+        "id": "sweep",
+        "stage": "model",
+        "method": "collision-guided-strip-packing",
+        "label": "Generate candidate placements using the adapted Sparrow solver",
+        "requires": [
+          "init"
+        ],
+        "evidence": "https://khavo.ai/kaggle/2026/02/04/santa25.html",
+        "evidence_kind": "author_report",
+        "locator": "Generate candidate placements using the adapted Sparrow solver"
+      },
+      {
+        "id": "sa",
+        "stage": "inference",
+        "method": "geometry-annealing-refinement",
+        "label": "Refine promising candidates with simulated annealing and push compression",
+        "requires": [
+          "sweep"
+        ],
+        "evidence": "https://khavo.ai/kaggle/2026/02/04/santa25.html",
+        "evidence_kind": "author_report",
+        "locator": "Refine promising candidates with simulated annealing and push compression"
+      }
+    ]
+  },
+  {
+    "case": "santa-2025",
+    "slug": "santa-2025",
+    "role": "ranked_reference",
+    "rank": 4,
+    "team": "montplusa and bowwowforeach",
+    "rank_evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/4th-place-hybrid-packing-with-sparrow-manual-str",
+    "nodes": [
+      {
+        "id": "sweep",
+        "stage": "model",
+        "method": "collision-guided-strip-packing",
+        "label": "Generate seed layouts with orientation restrictions",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/4th-place-hybrid-packing-with-sparrow-manual-str",
+        "evidence_kind": "author_report",
+        "locator": "Generate seed layouts with orientation restrictions"
+      },
+      {
+        "id": "compose",
+        "stage": "data",
+        "method": "recursive-rectangle-composition",
+        "label": "Compose stored rectangular motifs and manually structured candidates",
+        "requires": [
+          "sweep"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/4th-place-hybrid-packing-with-sparrow-manual-str",
+        "evidence_kind": "author_report",
+        "locator": "Compose stored rectangular motifs and manually structured candidates"
+      },
+      {
+        "id": "destroy",
+        "stage": "model",
+        "method": "geometric-destroy-repair",
+        "label": "Exchange partial corners across different problem sizes and screen by overlap",
+        "requires": [
+          "compose"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/4th-place-hybrid-packing-with-sparrow-manual-str",
+        "evidence_kind": "author_report",
+        "locator": "Exchange partial corners across different problem sizes and screen by overlap"
+      },
+      {
+        "id": "sa",
+        "stage": "inference",
+        "method": "geometry-annealing-refinement",
+        "label": "Resolve overlaps and refine survivors with annealing",
+        "requires": [
+          "destroy"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/4th-place-hybrid-packing-with-sparrow-manual-str",
+        "evidence_kind": "author_report",
+        "locator": "Resolve overlaps and refine survivors with annealing"
+      }
+    ]
+  },
+  {
+    "case": "santa-2025",
+    "slug": "santa-2025",
+    "role": "ranked_reference",
+    "rank": 8,
+    "team": "Eighth-place team (name not verified)",
+    "rank_evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/santa25-8th-place",
+    "nodes": [
+      {
+        "id": "init",
+        "stage": "data",
+        "method": "periodic-geometry-seeds",
+        "label": "Design tile patterns for larger instances",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/santa25-8th-place",
+        "evidence_kind": "author_report",
+        "locator": "Design tile patterns for larger instances"
+      },
+      {
+        "id": "region",
+        "stage": "features",
+        "method": "exact-polygon-union-boundary",
+        "label": "Calculate precise profiles of residual placement regions",
+        "requires": [
+          "init"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/santa25-8th-place",
+        "evidence_kind": "author_report",
+        "locator": "Calculate precise profiles of residual placement regions"
+      },
+      {
+        "id": "sweep",
+        "stage": "model",
+        "method": "collision-guided-strip-packing",
+        "label": "Pack small instances and fill gaps with spyrrow",
+        "requires": [
+          "region"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/santa25-8th-place",
+        "evidence_kind": "author_report",
+        "locator": "Pack small instances and fill gaps with spyrrow"
+      },
+      {
+        "id": "sa",
+        "stage": "inference",
+        "method": "geometry-annealing-refinement",
+        "label": "Improve completed layouts with simulated annealing",
+        "requires": [
+          "sweep"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/santa25-8th-place",
+        "evidence_kind": "author_report",
+        "locator": "Improve completed layouts with simulated annealing"
+      }
+    ]
+  },
+  {
+    "case": "santa-2025",
+    "slug": "santa-2025",
+    "role": "ranked_reference",
+    "rank": 9,
+    "team": "redblackbst",
+    "rank_evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/exploiting-homogeneity-in-feasibility-driven-polyg",
+    "nodes": [
+      {
+        "id": "seed",
+        "stage": "data",
+        "method": "space-filling-packing-seeds",
+        "label": "Use scrambled Sobol centers with a minimum-distance filter",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/exploiting-homogeneity-in-feasibility-driven-polyg",
+        "evidence_kind": "author_report",
+        "locator": "Section 2"
+      },
+      {
+        "id": "sat",
+        "stage": "model",
+        "method": "precomputed-polygon-projections",
+        "label": "Estimate collision severity from a lookup of convex-part projections",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/exploiting-homogeneity-in-feasibility-driven-polyg",
+        "evidence_kind": "author_report",
+        "locator": "Section 1"
+      },
+      {
+        "id": "motifs",
+        "stage": "features",
+        "method": "anchor-local-layout-motifs",
+        "label": "Mine repeated relative transformations in candidate layouts",
+        "requires": [
+          "seed"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/exploiting-homogeneity-in-feasibility-driven-polyg",
+        "evidence_kind": "author_report",
+        "locator": "Section 3"
+      },
+      {
+        "id": "search",
+        "stage": "model",
+        "method": "collision-guided-strip-packing",
+        "label": "Use motif candidates and the fast severity kernel within separation search",
+        "requires": [
+          "seed",
+          "sat",
+          "motifs"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/santa-2025/writeups/exploiting-homogeneity-in-feasibility-driven-polyg",
+        "evidence_kind": "author_report",
+        "locator": "Solver loop"
+      }
+    ]
+  }
+]

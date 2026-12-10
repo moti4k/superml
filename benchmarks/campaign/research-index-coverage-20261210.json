@@ -1,11 +1,11 @@
 {
   "portable": {
-    "sha256": "d347acfea7356e99546401a1d5fa61050470b6ee9a263cb742993ccd269fdd5b",
+    "sha256": "6b7856b40bbfbb3071978b3d6ed1070400dbcf321a9a7297e61f780418616c67",
     "manifest": {
       "archive": null,
-      "builder_sha256": "eba20559e01161c530ea1312369c05d8c1cfb9745524e66ba58058b8cd648c0d",
-      "catalog_sha256": "f249df84a8ab1366020c562180ab53b800ab26b47a7452f0a5007587e9e82602",
-      "guides_sha256": "399044506262da126d6730b7beef8be2d4a75056bb63ab4cdf2eddc282ad29ac",
+      "builder_sha256": "d05f555ec26040168d56d98e085f1c16510a7eb0e691a657a6b45a618f60d8dc",
+      "catalog_sha256": "4501e223b9bf0e71a71764f8201991af8cb11e7c1c3472e4170ae1f8f14169b0",
+      "guides_sha256": "593a094442102892ce9cdf1385b51f2d0cea11d8f572afe893ce0ab4b45c09b8",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -14,35 +14,44 @@
       },
       "version": 1
     },
-    "method_guides": 192,
-    "curated_experiments": 64,
+    "method_guides": 244,
+    "curated_experiments": 70,
     "evidence_by_kind": {
-      "independent_experiment": 14,
-      "paper_analysis": 36,
-      "primary_research": 8,
-      "ranked_author_report": 119,
-      "ranked_code": 103,
+      "independent_experiment": 15,
+      "paper_analysis": 39,
+      "primary_research": 9,
+      "ranked_author_report": 188,
+      "ranked_code": 123,
       "static_code_call": 3388,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 195,
-    "hypothesis_links": 62,
-    "reviewed_ranked_solutions": 50,
-    "reviewed_ranked_contests": 12,
+    "pipeline_transitions": 266,
+    "hypothesis_links": 74,
+    "reviewed_ranked_solutions": 72,
+    "reviewed_ranked_contests": 19,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 10,
+    "registered_with_reviewed_graph": 11,
     "unavailable_provider_boards": 3,
-    "official_reference_slots": 80,
+    "official_reference_slots": 95,
     "default_provider_slots": 1580,
     "registered_competitions": 3271,
     "archive_top10_slots": 0,
     "archive_top10_contests": 0,
     "archive_annotation_rows": 0,
     "archive_distinct_labels": 0,
-    "archive_labels_with_guide": 0
+    "archive_labels_with_guide": 0,
+    "graph_review_backlog": {
+      "rank_slots": 1672,
+      "ranked_scopes": 173,
+      "reviewed": 72,
+      "pending": 1600,
+      "pending_with_writeup_leads": 0,
+      "pending_with_confirmed_placement_and_writeup": 0,
+      "pending_needing_placement_verification": 1542
+    }
   },
   "with_local_archive": {
-    "sha256": "07330e8bfb0641f94a8b5f6afca652738a163bc4a1b697f22c1a8957435643ee",
+    "sha256": "d4d2afe38a32fecf43e73e7827893fa49bfe781f329446f199492a3435840d50",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -53,9 +62,9 @@
           2026
         ]
       },
-      "builder_sha256": "eba20559e01161c530ea1312369c05d8c1cfb9745524e66ba58058b8cd648c0d",
-      "catalog_sha256": "f249df84a8ab1366020c562180ab53b800ab26b47a7452f0a5007587e9e82602",
-      "guides_sha256": "399044506262da126d6730b7beef8be2d4a75056bb63ab4cdf2eddc282ad29ac",
+      "builder_sha256": "d05f555ec26040168d56d98e085f1c16510a7eb0e691a657a6b45a618f60d8dc",
+      "catalog_sha256": "4501e223b9bf0e71a71764f8201991af8cb11e7c1c3472e4170ae1f8f14169b0",
+      "guides_sha256": "593a094442102892ce9cdf1385b51f2d0cea11d8f572afe893ce0ab4b45c09b8",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -64,32 +73,41 @@
       },
       "version": 1
     },
-    "method_guides": 192,
-    "curated_experiments": 64,
+    "method_guides": 244,
+    "curated_experiments": 70,
     "evidence_by_kind": {
-      "independent_experiment": 14,
-      "paper_analysis": 36,
-      "primary_research": 8,
-      "ranked_author_report": 119,
-      "ranked_code": 103,
+      "independent_experiment": 15,
+      "paper_analysis": 39,
+      "primary_research": 9,
+      "ranked_author_report": 188,
+      "ranked_code": 123,
       "static_code_call": 3388,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 195,
-    "hypothesis_links": 62,
-    "reviewed_ranked_solutions": 50,
-    "reviewed_ranked_contests": 12,
+    "pipeline_transitions": 266,
+    "hypothesis_links": 74,
+    "reviewed_ranked_solutions": 72,
+    "reviewed_ranked_contests": 19,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 10,
+    "registered_with_reviewed_graph": 11,
     "unavailable_provider_boards": 3,
-    "official_reference_slots": 80,
+    "official_reference_slots": 95,
     "default_provider_slots": 1580,
     "registered_competitions": 3271,
     "archive_top10_slots": 2374,
     "archive_top10_contests": 428,
     "archive_annotation_rows": 23876,
     "archive_distinct_labels": 6356,
-    "archive_labels_with_guide": 25
+    "archive_labels_with_guide": 25,
+    "graph_review_backlog": {
+      "rank_slots": 3613,
+      "ranked_scopes": 526,
+      "reviewed": 72,
+      "pending": 3541,
+      "pending_with_writeup_leads": 2333,
+      "pending_with_confirmed_placement_and_writeup": 5,
+      "pending_needing_placement_verification": 3483
+    }
   },
   "provider_collection": {
     "attempted": 161,

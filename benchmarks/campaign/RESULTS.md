@@ -395,3 +395,25 @@ The signed head assigned positive coefficients to every member on every fresh pa
 The frozen C43 stress replay reproduced 0.07669 AUC for both the original and the matched unrestricted head. Restricting signs set the two negative tree coefficients to zero and raised AUC to 0.99238. The probability mean scored 0.99739 and the logit mean scored 0.99611 on that window. This supports sign constraints as a guard against inversions in the examined failure. Evidence for active constraints in fresh regimes is still missing.
 
 All 30 exported prediction files across ten arms reproduced exactly in a fresh fit that also denied previous labelled copies and results. The completed full-prefix Beijing arm resumed with its original 13 attempt receipts. The previously sealed C42 Electricity bundle also passed exact export reload under the updated implementation.
+
+## C50 — Separate external source density from supervised rates
+
+Forecasts from related source data can improve a target-domain model. Exact-value counts can carry useful information even when the source's labels do not transfer. C50 compares four fixed LightGBM recipes on the synthetic populations from two recent Playground contests, Fraud S6E11 and Airline S6E10. All four arms use identical stratified holdout assignments, 180,000 fit rows, 250 boosting rounds and the same category mappings. Both fit repetitions are reported. Preprocessing aligns the schemas and discards IDs. It removes 17 exact source rows whose feature fingerprints appeared in Airline's contest training data and finds zero exact overlaps in Fraud. The original source tables contribute counts and labels to the relevant arms. The held labels stay outside the fit process. [Frozen protocol](tasks/source-lookups-c50.json) · [Code hypothesis](https://github.com/jamesaycheese/kaggle-credit-card-fraud/blob/d8f2db42efbb3e5a4d640131b191a2f0ee2a2e65/fraud_blend.py#L116-L128)
+
+| Dataset | Seed | Raw AUC | Source counts | Counts and rates | Counts and permuted rates | Rates minus counts, paired 95% |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Fraud | 425 | 0.944686 | 0.945306 | 0.944072 | 0.944212 | −0.001234 [−0.002266, −0.000202] |
+| Fraud | 731 | 0.941233 | 0.941902 | 0.941179 | 0.941526 | −0.000722 [−0.001698, +0.000254] |
+| Airline | 425 | 0.957471 | 0.957674 | 0.958222 | 0.957671 | +0.000548 [+0.000281, +0.000815] |
+| Airline | 731 | 0.957055 | 0.957488 | 0.958145 | 0.957442 | +0.000657 [+0.000391, +0.000922] |
+
+Fraud has 174,990 held rows with 2,922 positives in each repeat. Airline has 174,909 with 77,585 positives. The real source rates improve all three matched contrasts in both Airline repeats. Fraud's label-free counts top the AUC comparisons twice, with intervals overlapping zero against raw. Its average precision changes direction across repetitions. The transfer gate across both families failed. The fit phase spent about 16–19 seconds per four-arm comparison on the Mac. The isolated seed-425 repeat recreated all eight model digests and both prediction tables byte for byte. The inferred mechanism is contingent on two labeled sources, two synthetic target datasets and one booster. This comparison uses contest training data, after the solution-source review. It does not update either official ranking. [Reports with coverage, metrics, SHA256 and fit budgets](reports/source-lookups-c50.json)
+
+The frozen rows are regenerated from the file digests in the protocol, the Kaggle source archives, and the same Airline mirror pinned in C40. Use the protocol's local filenames. The trial uses macOS isolation for fit and replay. [Airline mirror receipt](tasks/airline-s6e10-c40.json)
+
+```bash
+pip install -r ml_system/requirements-benchmark.txt
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  python -m benchmarks.campaign.source_lookup_transfer \
+  benchmarks/campaign/tasks/source-lookups-c50.json /path/to/inputs /path/to/output
+```

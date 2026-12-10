@@ -35,9 +35,11 @@
       "scope_note": "Test predictions frozen. Equivalent final-grade population for a late score remains unverified.",
       "artifacts": [
         "reports/s6e11-scale-42.json",
-        "final-s6e11-top10.json"
+        "final-s6e11-top10.json",
+        "reports/source-lookups-c50.json"
       ],
-      "official_source": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md"
+      "official_source": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md",
+      "post_source_review_ablation": "tasks/source-lookups-c50.json"
     },
     {
       "slug": "a-tour-of-machine-learning-2021",
@@ -155,12 +157,14 @@
         "reports/airline-source-42.json",
         "reports/airline-c40-20261210.json",
         "airline-c40-final-top10.json",
-        "reports/airline-c40-method-delta.json"
+        "reports/airline-c40-method-delta.json",
+        "reports/source-lookups-c50.json"
       ],
       "official_source": "https://www.kaggle.com/competitions/playground-series-s6e10/data",
       "access_artifact": "reports/cohort-access-refresh-20261210.json",
       "mirror_protocol": "tasks/airline-s6e10-c40.json",
-      "mirror_report": "reports/airline-c40-20261210.json"
+      "mirror_report": "reports/airline-c40-20261210.json",
+      "post_source_review_ablation": "tasks/source-lookups-c50.json"
     },
     {
       "slug": "rsna-knee-abnormality-detection",

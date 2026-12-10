@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "pasketti-word",
+    "metric": "wer",
+    "source": "https://github.com/drivendataorg/on-top-of-pasketti/blob/932b3876f15889a69c11a2ff4f1f9d50105317a1/README.md#L27-L35",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Kotaro Watanabe",
+        "score": "0.1937"
+      },
+      {
+        "rank": 2,
+        "team": "Sunday",
+        "score": "0.1953"
+      },
+      {
+        "rank": 3,
+        "team": "Tang Yongqwei",
+        "score": "0.1984"
+      }
+    ]
+  },
+  {
+    "slug": "pasketti-phonetic",
+    "metric": "ipa-cer",
+    "source": "https://github.com/drivendataorg/on-top-of-pasketti/blob/932b3876f15889a69c11a2ff4f1f9d50105317a1/README.md#L37-L44",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Cheng Huige",
+        "score": "0.2559"
+      },
+      {
+        "rank": 2,
+        "team": "Epoch VI",
+        "score": "0.260728"
+      },
+      {
+        "rank": 3,
+        "team": "Tuan Dung Le",
+        "score": "0.2629"
+      }
+    ]
+  },
+  {
+    "slug": "lost-in-transcription-sp-en",
+    "metric": "wer",
+    "source": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/README.md#L28-L33",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Khafidin",
+        "score": "0.0996"
+      },
+      {
+        "rank": 2,
+        "team": "Victor Callejas Fuentes",
+        "score": "0.1016"
+      }
+    ]
+  },
+  {
+    "slug": "lost-in-transcription-sp-nh",
+    "metric": "wer",
+    "source": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/README.md#L35-L40",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Khafidin",
+        "score": "0.2984"
+      },
+      {
+        "rank": 2,
+        "team": "Siddhant Chaudhary",
+        "score": "0.3161"
+      }
+    ]
+  },
+  {
+    "slug": "lost-in-transcription-in-jv",
+    "metric": "wer",
+    "source": "https://github.com/drivendataorg/lost-in-transcription-winners/blob/ea79c4cbd6cfa575d6cb45057a2db1126355ffec/README.md#L42-L47",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Khafidin",
+        "score": "0.2093"
+      },
+      {
+        "rank": 2,
+        "team": "University of Hawaii at Manoa",
+        "score": "0.2164"
+      }
+    ]
+  },
+  {
+    "slug": "stac-overflow",
+    "metric": "iou",
+    "source": "https://github.com/drivendataorg/stac-overflow/blob/481c80ccb6dcb7c960a1d043e094e35fabadc58c/README.md#L26-L33",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Moscow Hares",
+        "score": "0.809"
+      },
+      {
+        "rank": 2,
+        "team": "Max_Lutz",
+        "score": "0.807"
+      },
+      {
+        "rank": 3,
+        "team": "loweew",
+        "score": "0.804"
+      }
+    ]
+  }
+]

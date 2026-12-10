@@ -9,7 +9,8 @@
     "airline-c40-ranked-graphs.json",
     "vision-materials-ranked-graphs-20261210.json",
     "nomad-c45-ranked-graphs.json",
-    "insults-c48-ranked-graphs.json"
+    "insults-c48-ranked-graphs.json",
+    "speech-segmentation-packing-ranked-graphs.json"
   ],
   "cards": [
     {
@@ -1709,6 +1710,204 @@
       "anchors": [],
       "papers": [
         "group-equivariant-convolutions"
+      ]
+    },
+    {
+      "id": "test-tabular-reconstruction-plus-replacement-prediction",
+      "stage": "training",
+      "title": "Test reconstruction and detection of randomly replaced table values",
+      "mechanism": "Fit an encoder by reconstructing original values and identifying corrupted cells. Use separate heads so either objective can be removed while holding the encoder, corruption stream and labeled stage fixed.",
+      "keywords": "self supervised tabular column token transformer mask reconstruction replacement detection VIME pretraining finetune",
+      "requires": [
+        "tabular-input",
+        "unlabeled-fit-pool",
+        "allowed-self-supervision"
+      ],
+      "conflicts": [],
+      "experiment": "Register fixed labels, seed, encoder and balanced corruption. Compare scratch against reconstruction and reconstruction plus replacement detection at equal pretraining updates for the two pretrained arms. Use only fit-side unlabeled rows in the inductive experiment. Preregister a separate comparison when the rules allow unlabeled evaluation features.",
+      "scope": "Rank 9 reports 0.96187 private AUC for the best single pretrained Transformer and 0.96259 for the full selection. This is a pipeline comparison. VIME Table 4 gives a matched two-head ablation for an MLP under its own low-label protocol.",
+      "anchors": [
+        [
+          "playground-series-s6e10",
+          9,
+          "pretrain"
+        ],
+        [
+          "playground-series-s6e10",
+          9,
+          "finetune"
+        ]
+      ],
+      "papers": [
+        "vime-reconstruction-and-mask-estimation"
+      ]
+    },
+    {
+      "id": "isolate-transductive-pretraining-gain",
+      "stage": "validation",
+      "title": "Measure unlabeled evaluation-feature access as its own intervention",
+      "mechanism": "Pretraining on permitted target inputs can adapt an encoder to the live feature distribution. An inductive arm reveals how much gain depends on seeing that pool in advance.",
+      "keywords": "transductive tabular self supervised pretraining audit held feature access masked reconstruction unlabeled destination",
+      "requires": [
+        "tabular-input",
+        "unlabeled-fit-pool",
+        "allowed-self-supervision",
+        "allowed-held-feature-access"
+      ],
+      "conflicts": [
+        "holdout-features-forbidden-for-transductive-pretraining",
+        "online-single-example-inference"
+      ],
+      "experiment": "Compare pretraining on permitted fit rows with the same encoder pretrained on the union of fit and target features. Equalize processed examples by resampling fit rows for the inductive arm. Freeze both before fitting outcomes and evaluate on the same roster. Add a subsequent stream or new-source test if transduction changes deployment assumptions.",
+      "scope": "The ninth-place Airline report uses both unlabeled partitions and describes a strong pipeline. It does not publish an isolated estimate for access to the target pool. The benchmark must grant this access explicitly.",
+      "anchors": [
+        [
+          "playground-series-s6e10",
+          9,
+          "pretrain"
+        ]
+      ]
+    },
+    {
+      "id": "source-counts-vs-label-rates",
+      "stage": "features",
+      "title": "Separate external value support from external supervised rates",
+      "mechanism": "Map each raw feature value into independent source counts and smoothed label rates. Counts encode the original sample support. Rates can preserve conditional signal the destination model does not resolve.",
+      "keywords": "source domain lookup target encoding density support labelled source fraud airline prior rate exact values marginal statistics",
+      "requires": [
+        "tabular-input",
+        "supervised-classification",
+        "allowed-external-labels",
+        "aligned-source-schema"
+      ],
+      "conflicts": [
+        "shared-entities-across-source-and-held"
+      ],
+      "experiment": "Run the same learner on raw features, label-free source counts, counts plus rates, and counts plus rates from permuted source labels. Filter feature-row and entity overlaps, fix output semantics and fallback priors, and test out-of-source generalization before expecting deployment gains.",
+      "scope": "C50 rates beat raw by 0.00075 and 0.00109 AUC on Airline, with positive held comparisons against counts and permutation. On Fraud, rates lost to counts twice and no global promotion gate passed. Both tasks are synthetic Playground contests.",
+      "anchors": [],
+      "competitions": [
+        "playground-series-s6e10",
+        "playground-series-s6e11"
+      ],
+      "references": [
+        {
+          "url": "https://github.com/jamesaycheese/kaggle-credit-card-fraud/blob/d8f2db42efbb3e5a4d640131b191a2f0ee2a2e65/fraud_blend.py#L116-L128",
+          "kind": "primary_research",
+          "locator": "Original value rate and support mapping",
+          "source_sha256": "77548651b75deb172b57ea1eb34fd89008f22b4cf2be46610a64a2cb6bce9482"
+        }
+      ],
+      "transfer_report": "reports/source-lookups-c50.json",
+      "implementation": {
+        "module": "ml_system.source_lookups",
+        "entry_points": [
+          "SourceLookups.fit",
+          "SourceLookups.transform"
+        ],
+        "reproduction": "python -m benchmarks.campaign.source_lookup_transfer benchmarks/campaign/tasks/source-lookups-c50.json raw-directory run-directory"
+      }
+    },
+    {
+      "id": "compare-mbr-and-voted-transcripts",
+      "stage": "ensemble",
+      "title": "Compare edit-risk selection and transcript fusion on the same ASR outputs",
+      "mechanism": "Use a minimum expected edit-distance candidate as the reference for weighted alignment. Word-level voting can introduce a new sequence using parts where the recognizers agree.",
+      "keywords": "speech ASR WER CER ROVER edit distance minimum bayes risk confusion network voting ensemble",
+      "requires": [
+        "speech-input",
+        "multiple-asr-hypotheses",
+        "same-utterance-roster"
+      ],
+      "conflicts": [],
+      "experiment": "Freeze the recognizer outputs and scorer. Compare best standalone, edit-distance medoid, equal vote and development-weighted vote. Preserve the word versus phoneme scoring unit and report inference time and speaker-group bootstrap.",
+      "scope": "Organizer and author sources show complementary errors on several language pairs. One Indonesian-Javanese runner-up preferred one weight-averaged Whisper model. The relative performance needs a matched replay on the proposed speaker population.",
+      "anchors": [
+        [
+          "lost-in-transcription-in-jv",
+          1,
+          "vote"
+        ],
+        [
+          "lost-in-transcription-sp-nh",
+          2,
+          "mbr"
+        ],
+        [
+          "pasketti-phonetic",
+          2,
+          "vote"
+        ]
+      ],
+      "papers": [
+        "fiscus-rover"
+      ]
+    },
+    {
+      "id": "compare-packing-seeds-and-repair",
+      "stage": "inference",
+      "title": "Cross packing warm starts with a fixed local repair budget",
+      "mechanism": "Reuse feasible sublayouts, spaced seeds or learned local motifs. Resolve temporary collisions during compression and independently validate the final arrangement.",
+      "keywords": "geometric packing placement sparrow feasibility collision repair simulated annealing motifs rectangle composition cutting optimization",
+      "requires": [
+        "irregular-polygon-layout",
+        "exact-feasibility-checker",
+        "bounded-optimization-budget"
+      ],
+      "conflicts": [],
+      "experiment": "Compare random feasible, periodic and motif-based seeds under the same repair, tolerances and wall time. Then hold initial layouts fixed and compare single-piece and region-level moves. Use held polygon sets so identical-shape effects can be distinguished.",
+      "scope": "Kaggle Santa writeups put structure reuse before local refinement. Competition placements identify complete pipelines. Approximate collision surrogates must be checked independently and shape homogeneity can limit transfer.",
+      "anchors": [
+        [
+          "santa-2025",
+          2,
+          "destroy"
+        ],
+        [
+          "santa-2025",
+          3,
+          "init"
+        ],
+        [
+          "santa-2025",
+          9,
+          "motifs"
+        ]
+      ],
+      "papers": [
+        "sparrow-feasibility-search"
+      ]
+    },
+    {
+      "id": "compare-pixelwise-fusion-on-held-events",
+      "stage": "ensemble",
+      "title": "Compare max and mean fusion when segmenters miss different pixels",
+      "mechanism": "Pixelwise max can recover foreground confidently detected by one branch. It can also increase false positives where either model overpredicts.",
+      "keywords": "SAR RGB earth observation semantic segmentation water flood pixelwise maximum ensemble CatBoost Unet sensors",
+      "requires": [
+        "raster-segmentation",
+        "aligned-probability-maps",
+        "group-split"
+      ],
+      "conflicts": [],
+      "experiment": "Use the same two maps and tune thresholds with the same held-event exclusion. Compare max, mean and standalone models. Report full-mask IoU, precision and recall by event and successful auxiliary band availability.",
+      "scope": "Moscow Hares used a max of three branch means. Other STAC winners used mean-fused CNNs and changed multiple additional parts. These leaderboard results cannot isolate the fusion effect.",
+      "anchors": [
+        [
+          "stac-overflow",
+          1,
+          "merge"
+        ],
+        [
+          "stac-overflow",
+          2,
+          "jury"
+        ],
+        [
+          "stac-overflow",
+          3,
+          "jury"
+        ]
       ]
     }
   ],
