@@ -185,3 +185,17 @@ python -m benchmarks.system.stable_char_trial grade \
 ```
 
 Run fit with the three private directories masked and network access disabled when verifying the isolation used in the published comparison. Repeat on the second host with identical inputs and compare each `fit.json` ordered vocabulary digest. [C22 preparation](#replay-the-budgeted-sealed-workflow) · [C29 outputs](#compare-a-protected-evidence-slot) · [C34 report](RESULTS.md#c34--break-character-vocabulary-ties-deterministically)
+
+## Compare sparse and dense retrieval candidate pools
+
+C36 compares the TF-IDF control, BM25, BGE-small and fixed reciprocal-rank fusion on the same held queries and corpus for each task. All arms return 50 distinct candidates where the corpus permits. An identical document ID is excluded before applying the cap. The protocol pins the three data releases and the six files in the local BGE checkpoint. [C36 protocol](retrieval-candidates-c36.json) · [BGE release](https://huggingface.co/BAAI/bge-small-en-v1.5)
+
+Install the existing ML environment with PyTorch CUDA support and Transformers 4.57.3. Put the registered source files and model files in separate directories. The Linux runner requires Bubblewrap, a CUDA device, and a separate output directory. It verifies that the ranking process cannot read the held labels or share the host network namespace.
+
+```bash
+python -m benchmarks.system.run_retrieval_candidates_linux \
+  benchmarks/system/retrieval-candidates-c36.json \
+  /path/to/data /path/to/bge-small /path/to/c36-run
+```
+
+A second run uses a fresh directory. Pass `--hide /path/to/c36-run/private` when the first run's held targets are present on the same host. Compare the prediction SHA256 and per-collection scores. The grader reports recall@50, nDCG@10, query hit rate, oracle nDCG within the returned pool, paired intervals and each stage's wall time.
