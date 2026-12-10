@@ -1,0 +1,154 @@
+{
+  "cohort": "cohort-submission-deadline-20261210.json",
+  "frozen_case_count": 10,
+  "blind_plans_verified": 10,
+  "platform_flags_observed_utc": "2026-12-10T10:45:30.135948+00:00",
+  "cases": [
+    {
+      "slug": "gemma-4-developer-agent",
+      "case": "case-01",
+      "blind_receipt": "receipts/case-01.json",
+      "blind_plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "plan_only",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Official issue-test runner and hidden task roster required.",
+      "artifacts": [],
+      "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/evaluation"
+    },
+    {
+      "slug": "playground-series-s6e11",
+      "case": "case-02",
+      "blind_receipt": "receipts/case-02.json",
+      "blind_plan_sha256": "2638100efa8e1b9d7353bf68bd084335d97c1df48855a82bbdff792d6ff31016",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "train_holdout",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Test predictions frozen. Equivalent final-grade population for a late score remains unverified.",
+      "artifacts": [
+        "reports/s6e11-scale-42.json",
+        "final-s6e11-top10.json"
+      ],
+      "official_source": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md"
+    },
+    {
+      "slug": "a-tour-of-machine-learning-2021",
+      "case": "case-03",
+      "blind_receipt": "receipts/case-03.json",
+      "blind_plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "data_403",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Official labeled archive inaccessible for this account.",
+      "artifacts": [],
+      "official_source": "https://www.kaggle.com/competitions/a-tour-of-machine-learning-2021/data"
+    },
+    {
+      "slug": "build-with-ai-smart-automation-robotics-and-vision",
+      "case": "case-04",
+      "blind_receipt": "receipts/case-05.json",
+      "blind_plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "plan_only",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Official project and writeup judging required.",
+      "artifacts": [],
+      "official_source": "https://www.kaggle.com/competitions/build-with-ai-smart-automation-robotics-and-vision/overview"
+    },
+    {
+      "slug": "gemma-4-developer-agent-paper",
+      "case": "case-05",
+      "blind_receipt": "receipts/case-06.json",
+      "blind_plan_sha256": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "plan_only",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Official jury rubric scores are undisclosed.",
+      "artifacts": [],
+      "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/overview/evaluation"
+    },
+    {
+      "slug": "arc-prize-2026-arc-agi-2",
+      "case": "case-06",
+      "blind_receipt": "receipts/case-101.json",
+      "blind_plan_sha256": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128",
+      "latest_platform_flag_submissions_disabled": true,
+      "measurement_scope": "organizer_open_replay",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Platform reports submissions disabled. The organizer-public evaluations omit the final private tasks.",
+      "artifacts": [
+        "reports/arc-agi-2-c17-20261210.json",
+        "reports/arc-agi-2-c18-20261210.json",
+        "final-arc-agi-2-top10-20261210.json",
+        "reports/arc-method-audit-20261210.json"
+      ],
+      "official_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+    },
+    {
+      "slug": "arc-prize-2026-arc-agi-3",
+      "case": "case-07",
+      "blind_receipt": "receipts/case-102.json",
+      "blind_plan_sha256": "bbe288447c4bff3c49d2299c207369fc8dfbd852129477d772c0f21971cbeb81",
+      "latest_platform_flag_submissions_disabled": true,
+      "measurement_scope": "organizer_open_replay",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Platform reports submissions disabled. The organizer-public game panels omit the private environments.",
+      "artifacts": [
+        "reports/arc-agi-3-c12-20261210.json",
+        "reports/arc-agi-3-c13-20261210.json",
+        "final-arc-agi-3-top10.json"
+      ],
+      "official_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+    },
+    {
+      "slug": "playground-series-s6e10",
+      "case": "case-08",
+      "blind_receipt": "receipts/case-07.json",
+      "blind_plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "source_only",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Official training archive returned HTTP 403. The original airline data experiment used a different population.",
+      "artifacts": [
+        "reports/airline-source-42.json"
+      ],
+      "official_source": "https://www.kaggle.com/competitions/playground-series-s6e10/data"
+    },
+    {
+      "slug": "rsna-knee-abnormality-detection",
+      "case": "case-09",
+      "blind_receipt": "receipts/case-103.json",
+      "blind_plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
+      "latest_platform_flag_submissions_disabled": false,
+      "measurement_scope": "data_403",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Public file list available. A direct download of train.csv returned HTTP 403 on 2026-12-10; no DICOM bundles fetched.",
+      "artifacts": [],
+      "official_source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data"
+    },
+    {
+      "slug": "kaggriculture",
+      "case": "case-10",
+      "blind_receipt": "receipts/case-104.json",
+      "blind_plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+      "latest_platform_flag_submissions_disabled": true,
+      "measurement_scope": "organizer_simulator",
+      "official_superml_score": null,
+      "official_top_five": null,
+      "scope_note": "Platform reports submissions disabled. Official interpreter replay used a fixed local opponent pool instead of the competition rating population.",
+      "artifacts": [
+        "reports/kaggriculture-c15-20261210.json"
+      ],
+      "official_source": "https://www.kaggle.com/competitions/kaggriculture/overview"
+    }
+  ]
+}

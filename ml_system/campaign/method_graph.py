@@ -60,13 +60,15 @@ def verify_graph(graph):
                 resolved = urlsplit(evidence)
                 git_lines = resolved.hostname == "github.com" and re.search(
                     r"/blob/[a-f0-9]{40}/[^#]+#L\d+(?:-L\d+)?$", evidence)
-                notebook = (
+                digit_line = type(node.get("line")) is int and node["line"] > 0
+                cell = node.get("cell")
+                kaggle_snapshot = (
                     resolved.hostname == "www.kaggle.com" and resolved.path.startswith("/code/")
                     and re.fullmatch(r"[a-f0-9]{64}", node.get("snapshot_sha256", ""))
-                    and all(type(node.get(field)) is int and node[field] > 0 for field in ("cell", "line"))
+                    and digit_line and (type(cell) is int and cell > 0 or node.get("source_format") == "python")
                 )
-                if not (git_lines or notebook):
-                    raise ValueError("Pin code to a commit and lines or to a notebook snapshot and cell")
+                if not (git_lines or kaggle_snapshot):
+                    raise ValueError("Pin code to commit lines or a Kaggle snapshot with a code anchor")
         remaining[node["id"]] = set(dependencies)
     while remaining:
         ready = {node for node, parents in remaining.items() if not parents}
@@ -171,9 +173,15 @@ def render(graph):
         for parent in node["requires"]:
             lines.append(f'    {ids[parent]} --> {ids[node["id"]]}')
     lines.extend(["```", ""])
-    refs = ", ".join(f'[{i}]({node["evidence"]})'
-                     + (f' (ячейка {node["cell"]}, строка {node["line"]})' if "cell" in node else "")
-                     for i, node in enumerate(graph["nodes"], 1))
+    refs = []
+    for index, node in enumerate(graph["nodes"], 1):
+        anchor = f'[{index}]({node["evidence"]})'
+        if "cell" in node:
+            anchor += f' (ячейка {node["cell"]}, строка {node["line"]})'
+        elif node.get("source_format") == "python":
+            anchor += f' (строка {node["line"]})'
+        refs.append(anchor)
+    refs = ", ".join(refs)
     lines.extend([f"Источники по порядку узлов. {refs}", ""])
     return "\n".join(lines)
 

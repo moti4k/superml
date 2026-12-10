@@ -8,6 +8,8 @@ The [SuperML operating and self-improvement protocol](SUPERML-RESEARCH.md) descr
 
 The [Eedi and NFL audit](FAST-AUDIT.md) includes the anonymized plans, top-five graphs from both competitions, source anchors, final standings and controlled follow-up recipes. See the [diagram gallery](FAST-AUDIT-GRAPHS.md) and [machine-readable comparison](reports/fast-audit-20261210.json).
 
+The [deadline-cohort status](cohort-status-20261210.json) keeps all ten cases, their frozen blind plans, exact scopes of numerical evidence and status of official score access.
+
 ## Reproduce the catalogue and source index
 
 Install Python 3.12. Download the public [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) competition CSV. The file is roughly 195 MB for the snapshot used here. Store it outside the repository. The fixed cohort records its SHA-256 digest and selection date.
@@ -95,6 +97,40 @@ A candidate policy can be promoted only through a preregistered confirmation rec
 
 [Measured results and remaining coverage](RESULTS.md), [journal](../../experiments/journal.md)
 
+## Sealed execution from one contract
+
+The [Electricity contract](tasks/sealed-electricity.json) specifies the task fields, time split, selection policy and research context. The same interface supports the tabular and text contracts used by the core runner, including group and time splits. The prepare stage reads the label source and commits hashes for the fit features, held features and held targets. The fit stage reads the public inputs, connects registered task traits to an optional techniques index and prior reports, and freezes the recipe. It refits the chosen recipe on the complete allowed training partition. Predictions come from loading the exported model.
+
+```bash
+pip install -r ml_system/requirements-benchmark.txt
+python -m ml_system.sealed prepare runs/electricity \
+  --contract benchmarks/campaign/tasks/sealed-electricity.json --csv /path/to/electricity.csv
+python -m ml_system.sealed fit runs/electricity --code-index /path/to/techniques.sqlite3
+python -m ml_system.sealed grade runs/electricity --out runs/electricity/grade.json
+```
+
+The OpenML ARFF URL and checksum are in the [sealed evaluation report](reports/sealed-electricity-20261210.json). For the reference conversion, read the ARFF with `liac-arff`, create a DataFrame from the named attributes and write a CSV with `index=False`. Run fit under a label-denied, offline sandbox when independent isolation is required. The report records whether that boundary was tested. The fit command can resume export after a completed search checkpoint. It rejects modified panels, selection receipts and changed explicit evidence sources. The grader independently verifies target and prediction hashes and the exact row order before scoring.
+
+The cohort validator checks that the status ledger accounts for every registered case, that each anonymous plan matches its content hash, and that any reported official rank has comparable score and leaderboard receipts.
+
+```bash
+python -m ml_system.campaign.cohort_review \
+  benchmarks/campaign/cohort-status-20261210.json \
+  benchmarks/campaign/cohort-submission-deadline-receipts.json
+```
+
+### Compare search allocations
+
+Follow the OpenML file URLs and digests in the [racing registration](tasks/search-racing-c19.json) and save each input as `<id>.arff`. All training settings and both iteration allocations are fixed there.
+
+```bash
+python -m ml_system.campaign.search_racing prepare benchmarks/campaign/tasks/search-racing-c19.json \
+  runs/racing --data /path/to/openml
+python -m ml_system.campaign.search_racing fit benchmarks/campaign/tasks/search-racing-c19.json runs/racing
+python -m ml_system.campaign.search_racing grade benchmarks/campaign/tasks/search-racing-c19.json \
+  runs/racing --out runs/racing/report.json
+```
+
 ## MLE-bench replay
 
 The [Spaceship Titanic recipe](tasks/mle-spaceship.json) fixes the dataset source, official benchmark commit, published prepared checksums and model selection settings. The official preparation and grading Python modules require `py7zr` and `PyYAML` in the benchmark environment. The isolated fitting step receives the public directory and writes the prediction hashes before scoring.
@@ -148,3 +184,29 @@ For BEIR, obtain the four Hugging Face repositories at the revisions in the [C16
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m ml_system.campaign.retrieval_trial \
   /path/to/beir benchmarks/campaign/tasks/beir-hard-negatives-c16.json runs/beir.json
 ```
+
+### Sealed ARC-AGI-2 reference comparison
+
+Prepare the exact official public checkout and task specification used in the [C17 receipt](reports/arc-agi-2-c17-20261210.json). Fit reads demo pairs and test inputs. Select and grade read the reference checkout separately. For the verified replay, fit ran without network access and without permission to open the checkout's raw targets.
+
+```bash
+protocol=benchmarks/campaign/tasks/arc-agi-2-objects-c17.json
+python -m ml_system.campaign.arc_objects prepare "$protocol" runs/arc-c17 --reference /path/to/arc-agi-2
+python -m ml_system.campaign.arc_objects fit "$protocol" runs/arc-c17 --panel development
+python -m ml_system.campaign.arc_objects select "$protocol" runs/arc-c17 --reference /path/to/arc-agi-2
+python -m ml_system.campaign.arc_objects fit "$protocol" runs/arc-c17 --panel confirmation
+python -m ml_system.campaign.arc_objects fit "$protocol" runs/arc-c17 --panel public_evaluation
+python -m ml_system.campaign.arc_objects grade "$protocol" runs/arc-c17 --reference /path/to/arc-agi-2
+```
+
+For the independent reference, check out AlexNot at the [C18 revision](tasks/arc-agi-2-alexnot-c18.json) and install its pinned `func_timeout` dependency in a separate directory. Deny fit-time access to both ARC labels and AlexNot's shipped `arc/levels` data. The reference wrapper records runtime and task failures. It does not evaluate with the original authors' task-average metric.
+
+```bash
+reference=benchmarks/campaign/tasks/arc-agi-2-alexnot-c18.json
+python -m ml_system.campaign.arc_reference fit "$reference" runs/arc-c17 runs/alexnot-predictions.json \
+  --alexnot /path/to/alexnot --dependencies /path/to/alexnot-dependencies
+python -m ml_system.campaign.arc_reference grade "$reference" runs/arc-c17 runs/alexnot-report.json \
+  --reference /path/to/arc-agi-2 --c17-protocol "$protocol" --predictions runs/alexnot-predictions.json
+```
+
+The [ranked ARC approach diagrams](ARC-SOLUTION-GRAPHS.md) connect the anonymous plan to the available author code and reports. The independent AlexNot comparison used the released public ARC-AGI-2 population. [Comparison](reports/arc-agi-2-c18-20261210.json), [official private leaderboard](final-arc-agi-2-top10-20261210.json)

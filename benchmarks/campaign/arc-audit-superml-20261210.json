@@ -1,0 +1,58 @@
+[
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "role": "superml_plan",
+    "frozen_plan_sha256": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128",
+    "nodes": [
+      {
+        "id": "objects",
+        "stage": "features",
+        "method": "component-parsing",
+        "label": "Компоненты и относительные признаки",
+        "requires": [],
+        "evidence": "receipts/case-101.json#/plan/hypotheses/0"
+      },
+      {
+        "id": "synth",
+        "stage": "model",
+        "method": "bounded-rule-search",
+        "label": "Поиск в конечном словаре правил",
+        "requires": [
+          "objects"
+        ],
+        "evidence": "receipts/case-101.json#/plan/baseline"
+      },
+      {
+        "id": "check",
+        "stage": "validation",
+        "method": "demo-fit",
+        "label": "Сравнение с каждым показанным примером",
+        "requires": [
+          "synth"
+        ],
+        "evidence": "receipts/case-101.json#/plan/baseline"
+      },
+      {
+        "id": "choose",
+        "stage": "postprocessing",
+        "method": "distinct-two-attempts",
+        "label": "Два различных выходных массива",
+        "requires": [
+          "check"
+        ],
+        "evidence": "receipts/case-101.json#/plan/hypotheses/2"
+      },
+      {
+        "id": "score",
+        "stage": "evaluation",
+        "method": "exact-two-attempts",
+        "label": "Точное совпадение хотя бы одной попытки",
+        "requires": [
+          "choose"
+        ],
+        "evidence": "receipts/case-101.json#/plan/metric_implementation_check"
+      }
+    ]
+  }
+]

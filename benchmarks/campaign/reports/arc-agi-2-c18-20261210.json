@@ -1,0 +1,43 @@
+{
+  "registration_sha256": "7eede984e122750d6e22bde73495344586a7b1ac1fcd2dd579ed8e2c218e4638",
+  "reference_revision": "1dbeaf46a882b031f54f1c93ab7e24e07d47ba98",
+  "data_sha256": "8b776894aad194e78c8dc5a10d1c3b0f6d6f405c1ab3ce453a8233bb1e001b0d",
+  "control_prediction_sha256": "3e26701892b1eb862d8e441f200549bd8966c0d2eb1f51c0c5a8fe4f50d9ac27",
+  "reference_prediction_sha256": "922b5b4b8883445f7d111946d462b49ee396e65162a4d8dbb359eaaa2364d2c8",
+  "reference_failures": {
+    "65b59efc": "TimeoutExpired",
+    "67e490f4": "TimeoutExpired",
+    "6e4f6532": "TimeoutExpired",
+    "6ffbe589": "TimeoutExpired"
+  },
+  "reference_wall_seconds": 859.4581184999552,
+  "comparison": {
+    "control": {
+      "tasks": 120,
+      "queries": 167,
+      "correct": 0,
+      "pass_at_2": 0.0,
+      "task_mean_pass_at_2": 0.0,
+      "seconds": 2.763,
+      "oracle_hits": 0,
+      "timeouts": 0
+    },
+    "variant": {
+      "tasks": 120,
+      "queries": 167,
+      "correct": 21,
+      "pass_at_2": 0.12574850299401197,
+      "task_mean_pass_at_2": 0.1125,
+      "seconds": 3358.9,
+      "oracle_hits": 21,
+      "timeouts": 4
+    },
+    "hit_gain": 21,
+    "paired_95_interval": [
+      0.06817480359147025,
+      0.19655676871476496
+    ]
+  },
+  "evidence": "independent_organizer_public_evaluation_same_inputs_more_search_time",
+  "tested_artifact": "ncase/alexnot"
+}

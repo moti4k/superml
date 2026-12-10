@@ -1,0 +1,92 @@
+[
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "ycchen-tw/ARC-Forge-2026",
+    "commit": "307a50ac9112dbdac0c7ac1e27d3d26df4f4f388",
+    "path_prefix": "agi2/work/arc_code/arc2/run_arc2_seq.py",
+    "rank": 1,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "ycchen-tw/ARC-Forge-2026",
+    "commit": "307a50ac9112dbdac0c7ac1e27d3d26df4f4f388",
+    "path_prefix": "agi2/src/arcforge/tir/submission.py",
+    "rank": 1,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "Tufalabs/arc-prize-2026",
+    "commit": "19a186b0b2cb285e653ab7c8167aa7ec2a993644",
+    "path_prefix": "arc2/packages/duck/src/duck/presets.py",
+    "rank": 2,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "itsuitsuki/arc-prize-2026-arc-agi-2",
+    "commit": "b2c59947a17d5ade262018153a75016242d2c09d",
+    "path_prefix": "submission.ipynb",
+    "rank": 3,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "itsuitsuki/arc-prize-2026-arc-agi-2",
+    "commit": "b2c59947a17d5ade262018153a75016242d2c09d",
+    "path_prefix": "scripts/src/qwen/sglang_eval.py",
+    "rank": 3,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "notnitsuj/arcagi2_flashnext_dots3",
+    "commit": "630eaa42c78e9dec1bafa1ec39a14b9ecc86ceab",
+    "path_prefix": "flashnext/kaggle/code_dataset/repl_prompt.py",
+    "rank": 4,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "notnitsuj/arcagi2_flashnext_dots3",
+    "commit": "630eaa42c78e9dec1bafa1ec39a14b9ecc86ceab",
+    "path_prefix": "flashnext/kaggle/notebook/rc9/flash-next-arc-eval.ipynb",
+    "rank": 4,
+    "rank_source": "https://arcprize.org/blog/arc-prize-2026-results-analysis"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "ncase/alexnot",
+    "commit": "1dbeaf46a882b031f54f1c93ab7e24e07d47ba98",
+    "path_prefix": "arc/alexnot/main_solver.py",
+    "rank": null,
+    "rank_source": null
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "ncase/alexnot",
+    "commit": "1dbeaf46a882b031f54f1c93ab7e24e07d47ba98",
+    "path_prefix": "arc/alexnot/transform/search_transform.py",
+    "rank": null,
+    "rank_source": null
+  },
+  {
+    "provider": "kaggle",
+    "contest": "arc-prize-2026-arc-agi-2",
+    "repository": "ncase/alexnot",
+    "commit": "1dbeaf46a882b031f54f1c93ab7e24e07d47ba98",
+    "path_prefix": "arc/alexnot/bayes_posterior.py",
+    "rank": null,
+    "rank_source": null
+  }
+]

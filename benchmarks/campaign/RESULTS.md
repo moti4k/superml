@@ -115,3 +115,54 @@ All four paired 95% intervals for the hard-versus-random change are negative. Th
 ## Source collection during the blind audit
 
 A read-only snapshot of the continuing Kaggle catalogue pass recorded 704 inspected contests out of 3,271. Of these, 534 had an eligible notebook snapshot. The merged Kaggle and DrivenData static index contains **959 sources from 584 competitions** and 3,715 method observations. This measures indexed code coverage. The ranked mechanism audit above is a separate manual analysis. The rebuilt SQLite database passed its integrity check. [Coverage receipt](coverage-harvest-704-20261210.json)
+
+## ARC-AGI-2 object-relative synthesis
+
+A frozen grammar added component selection, extraction, object arrangement, region fill and separator operations to the earlier array transformations. An experimental rule that searched for a different operation family for the second output made no change to the development candidates chosen for submission. Object-relative synthesis met the selection threshold of two additional development hits. It tied the control on both confirmation panels.
+
+| Panel | Exact outputs | Whole-grid control | Object-relative grammar |
+|---|---:|---:|---:|
+| 160 newly assigned development tasks | 170 | 5 | 7 |
+| 160 separate training-release tasks | 167 | 5 | 5 |
+| Organizer's 120 public evaluation tasks, reused | 167 | 0 | 0 |
+
+There were no timeouts. The candidate-pool oracle also had zero hits on the organizer-public panel. This indicates missing hypotheses in this implementation rather than a need to reorder its two attempts. A separate fitting process received only demonstrations and test inputs. The verified replay denied reference data and network access. All seven prediction receipts matched the earlier run and grading read the targets only after the outputs had been hashed.
+
+ARC Prize reports **83.61%** at fifth place on the actual private test. The open results above use its output-level exact two-attempt metric on a separate population. The ARC-AGI-2 platform status reports disabled submissions. [Protocol](tasks/arc-agi-2-objects-c17.json), [measurements](reports/arc-agi-2-c17-20261210.json), [organizer's final scores](https://arcprize.org/blog/arc-prize-2026-results-analysis)
+
+## Status for the ten deadline-selected cases
+
+All ten frozen plans match their registered content digests and recorded zero tool calls. The [case ledger](cohort-status-20261210.json) joins each plan to its measured evidence and scoring access by competition slug. Five cases have numerical results on a local holdout, an open organizer panel, the organizer's simulator, or an external source dataset. Each uses a different evaluation scope from the respective final private competition. The full official held scores remain unavailable. In particular, RSNA lists the archive files but returned HTTP 403 on a direct request for `train.csv`. The available platform flag for closed submissions cannot by itself establish the population of any late-scored attempt.
+
+### Ranked ARC-AGI-2 approaches
+
+The [five solution graphs](ARC-SOLUTION-GRAPHS.md) compare published mechanisms with the earlier sealed plan. The exact final standings came from Kaggle's final leaderboard API. The graph extracts the strongest available evidence per node. The fifth-place source is the accessible snapshot of the organizer-linked notebook. The CLI did not retrieve the exact numeric script ID linked by the organizer.
+
+The top-ranked pipelines use different sources of hypotheses and schedule inference adaptively. The winner ranks separately generated programs by demonstration checks, supplies competing candidates to a refiner, and allocates extra work to uncertain tasks. Tufa Labs balances progress across games under the total deadline. The third-place approach checks generated programs against demonstrations before reporting their grids. The fourth-place source uses independent Python tool calls with ready-made image operations. The fifth-place notebook shows additional sessions after processing every task. These are engineering differences visible in code or reports. Their scores combine multiple interacting changes. [Comparison](reports/arc-method-audit-20261210.json), [final top ten](final-arc-agi-2-top10-20261210.json), [winner's experiment report](https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf)
+
+### Independent AlexNot comparison
+
+On the exact same **167 evaluated outputs from 120 organizer-public ARC-AGI-2 tasks**, the unchanged AlexNot default solver hit **21 outputs (12.57%)**. The C17 object grammar hit **0**. The paired interval for the difference was **+6.82 to +19.66 percentage points**. AlexNot used about 859 seconds of elapsed time with four workers and accumulated 3,359 task-seconds. Four tasks exceeded the outer 55-second cap and received the registered fallback. The simpler solver used 2.76 seconds total. The comparison measures the systems with their registered budgets. It does not isolate a particular operator, establish the value of more compute by itself, or estimate private Kaggle rank. [Result receipt](reports/arc-agi-2-c18-20261210.json), [reference code and release](https://github.com/ncase/alexnot/tree/1dbeaf46a882b031f54f1c93ab7e24e07d47ba98)
+
+## Sealed workflow from a single contract
+
+The Electricity demonstration started from the pinned OpenML data and a chronological contract with a two-date gap. The fitting process used the prepared public partitions. A sandbox denied access to the original source file, held targets and network. The fitted pipeline connected four research mechanisms to 15 code observations in a locally rebuilt index, froze recipe selection, refit on 33,840 permitted rows, and exported a model and held probabilities. The independent grader measured **0.83731 AUC on 11,376 rows**. This is a local retrospective benchmark and an end-to-end execution check. [Contract](tasks/sealed-electricity.json), [evaluation and artifact hashes](reports/sealed-electricity-20261210.json), [OpenML source](https://www.openml.org/d/151)
+
+## Source snapshot for the sealed workflow
+
+The index used in the sealed run contains **1,139 source files from 754 competitions** and **4,381 source observations**, with 148 attributed placements. At that snapshot the resumable Kaggle collector had inspected 975 of 3,271 registered competitions. The snapshot includes pinned author code from ARC and preserves the earlier sources and rankings. [Coverage receipt](coverage-harvest-975-20261210.json), [pinned author repositories](source-repositories-arc-ranked-20261210.json)
+
+## C19 — Transfer of budgeted search
+
+The reference screened all eight LightGBM configurations for 96 rounds. Racing started all eight at 48 rounds and advanced four, then two. Both used exactly **768 screening iterations** and a fresh 192-round fit per finalist, with identical data and features. Separate held-label grading and a replay confirmed all six prediction files.
+
+| Family | Repeat | Uniform AUC | Racing AUC | Paired 95% interval for racing gain |
+|---|---:|---:|---:|---:|
+| Electricity | 173 | 0.77435 | 0.76910 | −0.01183 to +0.00169 |
+| Electricity | 491 | 0.86785 | 0.87646 | +0.00346 to +0.01461 |
+| Bank Marketing | 173 | 0.81118 | 0.81088 | −0.00434 to +0.00435 |
+| Bank Marketing | 491 | 0.80288 | 0.80149 | −0.00602 to +0.00354 |
+| MagicTelescope | 173 | 0.93112 | 0.93125 | −0.00269 to +0.00301 |
+| MagicTelescope | 491 | 0.93097 | 0.92847 | −0.00527 to −0.00007 |
+
+No family met the requirement of a positive interval on both repeats. One MagicTelescope trial showed a credible regression. Screening wall time was about 16.6 seconds for racing and 13.8 seconds for uniform allocation in total. The tested schedule therefore stays experimental. This comparison covers a fixed grid and allocation policy on three datasets. [Registered experiment](tasks/search-racing-c19.json), [held scores, runtime and prediction receipts](reports/search-racing-c19-20261210.json), [successive halving background](https://jmlr.org/papers/v18/16-558.html)

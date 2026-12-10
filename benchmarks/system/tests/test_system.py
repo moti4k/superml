@@ -6,6 +6,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -14,6 +15,7 @@ from ml_system.archive import SCHEMA, build, coverage, search, survey
 from ml_system.planner import plan
 from ml_system.recipes import FrequencyEncoder, base_model_features
 from ml_system.runner import predict_file, run
+from ml_system.sealed import fit as sealed_fit, grade as sealed_grade, prepare as sealed_prepare
 from ml_system.task import Task, feature_frame, make_splits, score
 
 
@@ -92,6 +94,40 @@ class ArtifactTests(unittest.TestCase):
             result = predict_file(output_features, output / "model.joblib")["label"]
             self.assertAlmostEqual(score(task, held["label"].to_numpy(), result),
                                    report["scores"]["neutral"])
+
+
+class SealedWorkflowTests(unittest.TestCase):
+    def test_artifact_resume_and_grade_with_independent_targets(self):
+        rng = np.random.default_rng(42)
+        samples = pd.DataFrame({"measurement": rng.normal(size=216), "person": np.repeat(np.arange(54), 4)})
+        samples["label"] = 2 * samples["measurement"] + rng.normal(size=len(samples))
+        contract = {"task": {"name": "assay", "target": "label", "metric": "rmse", "split": "group",
+                             "group": "person"},
+                    "search": {"slots": 2, "finalists": 1}}
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            source, work = root / "data.csv", root / "run"
+            samples.to_csv(source, index=False)
+            sealed_prepare(contract, source, work)
+            self.assertNotIn("label", pd.read_parquet(work / "public" / "holdout.parquet"))
+            private = root / "private"
+            (work / "private").rename(private)
+            sealed_fit(work)
+            first = (work / "sealed" / "predictions.parquet").read_bytes()
+            (work / "sealed").rename(root / "first")
+            with patch("ml_system.sealed.run", side_effect=AssertionError("search repeated")):
+                sealed_fit(work)
+            self.assertEqual(first, (work / "sealed" / "predictions.parquet").read_bytes())
+            with self.assertRaises(FileNotFoundError):
+                sealed_grade(work, root / "grade.json")
+            private.rename(work / "private")
+            self.assertGreater(sealed_grade(work, root / "grade.json"), 0)
+            report = json.loads((root / "grade.json").read_text())
+            self.assertEqual(report["held_rows"] + report["sealed"]["refit_rows"], len(samples))
+            with (work / "private" / "targets.parquet").open("ab") as stream:
+                stream.write(b"altered")
+            with self.assertRaisesRegex(ValueError, "Held targets were altered"):
+                sealed_grade(work, root / "corrupt.json")
 
 
 class ArchiveTests(unittest.TestCase):

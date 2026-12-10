@@ -1,0 +1,345 @@
+{
+  "comparisons": [
+    {
+      "case": "case-101",
+      "rank": 1,
+      "team": "Yi-Chia Chen @ Fields Model",
+      "shared": [
+        [
+          "postprocessing",
+          "distinct-two-attempts"
+        ],
+        [
+          "validation",
+          "demo-fit"
+        ]
+      ],
+      "planned_only": [
+        [
+          "evaluation",
+          "exact-two-attempts"
+        ],
+        [
+          "features",
+          "component-parsing"
+        ],
+        [
+          "model",
+          "bounded-rule-search"
+        ]
+      ],
+      "reference_only": [
+        [
+          "inference",
+          "uncertainty-compute-routing"
+        ],
+        [
+          "model",
+          "independent-program-generators"
+        ],
+        [
+          "ranking",
+          "candidate-refinement"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 4
+    },
+    {
+      "case": "case-101",
+      "rank": 2,
+      "team": "Tufa Labs",
+      "shared": [],
+      "planned_only": [
+        [
+          "evaluation",
+          "exact-two-attempts"
+        ],
+        [
+          "features",
+          "component-parsing"
+        ],
+        [
+          "model",
+          "bounded-rule-search"
+        ],
+        [
+          "postprocessing",
+          "distinct-two-attempts"
+        ],
+        [
+          "validation",
+          "demo-fit"
+        ]
+      ],
+      "reference_only": [
+        [
+          "inference",
+          "budget-aware-scheduling"
+        ],
+        [
+          "inference",
+          "persistent-python-environment"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 1
+    },
+    {
+      "case": "case-101",
+      "rank": 3,
+      "team": "I have an overfitting problem",
+      "shared": [
+        [
+          "validation",
+          "demo-fit"
+        ]
+      ],
+      "planned_only": [
+        [
+          "evaluation",
+          "exact-two-attempts"
+        ],
+        [
+          "features",
+          "component-parsing"
+        ],
+        [
+          "model",
+          "bounded-rule-search"
+        ],
+        [
+          "postprocessing",
+          "distinct-two-attempts"
+        ]
+      ],
+      "reference_only": [
+        [
+          "inference",
+          "validated-submission-tool"
+        ],
+        [
+          "model",
+          "llm-program-synthesis"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 2
+    },
+    {
+      "case": "case-101",
+      "rank": 4,
+      "team": "okiek",
+      "shared": [],
+      "planned_only": [
+        [
+          "evaluation",
+          "exact-two-attempts"
+        ],
+        [
+          "features",
+          "component-parsing"
+        ],
+        [
+          "model",
+          "bounded-rule-search"
+        ],
+        [
+          "postprocessing",
+          "distinct-two-attempts"
+        ],
+        [
+          "validation",
+          "demo-fit"
+        ]
+      ],
+      "reference_only": [
+        [
+          "inference",
+          "offline-quantized-serving"
+        ],
+        [
+          "inference",
+          "stateless-python-execution"
+        ],
+        [
+          "model",
+          "llm-program-synthesis"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 2
+    },
+    {
+      "case": "case-101",
+      "rank": 5,
+      "team": "Majkel1337",
+      "shared": [],
+      "planned_only": [
+        [
+          "evaluation",
+          "exact-two-attempts"
+        ],
+        [
+          "features",
+          "component-parsing"
+        ],
+        [
+          "model",
+          "bounded-rule-search"
+        ],
+        [
+          "postprocessing",
+          "distinct-two-attempts"
+        ],
+        [
+          "validation",
+          "demo-fit"
+        ]
+      ],
+      "reference_only": [
+        [
+          "inference",
+          "budget-aware-scheduling"
+        ],
+        [
+          "inference",
+          "offline-quantized-serving"
+        ],
+        [
+          "inference",
+          "spare-capacity-repeat"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [],
+      "code_anchored_methods": 3
+    }
+  ],
+  "reference_gaps": [
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "budget-aware-scheduling",
+      "ranks": [
+        2,
+        5
+      ],
+      "code_anchored_ranks": [
+        2,
+        5
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "model",
+      "method": "llm-program-synthesis",
+      "ranks": [
+        3,
+        4
+      ],
+      "code_anchored_ranks": [
+        4
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "offline-quantized-serving",
+      "ranks": [
+        4,
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "ranking",
+      "method": "candidate-refinement",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "spare-capacity-repeat",
+      "ranks": [
+        5
+      ],
+      "code_anchored_ranks": [
+        5
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "stateless-python-execution",
+      "ranks": [
+        4
+      ],
+      "code_anchored_ranks": [
+        4
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "uncertainty-compute-routing",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "validated-submission-tool",
+      "ranks": [
+        3
+      ],
+      "code_anchored_ranks": [
+        3
+      ]
+    },
+    {
+      "case": "case-101",
+      "stage": "model",
+      "method": "independent-program-generators",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": []
+    },
+    {
+      "case": "case-101",
+      "stage": "inference",
+      "method": "persistent-python-environment",
+      "ranks": [
+        2
+      ],
+      "code_anchored_ranks": []
+    }
+  ],
+  "score_evidence": "separate_evaluation_required",
+  "final_standings": {
+    "case-101": {
+      "reference_only": true,
+      "metric": "exact-two-attempts-score-percent",
+      "source": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+      "fifth_score": "83.61",
+      "tenth_score": "82.36"
+    }
+  }
+}

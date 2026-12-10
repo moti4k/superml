@@ -1,0 +1,230 @@
+[
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Yi-Chia Chen @ Fields Model",
+    "rank_evidence": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+    "nodes": [
+      {
+        "id": "solvers",
+        "stage": "model",
+        "method": "independent-program-generators",
+        "label": "Две независимые сессии и дополнительные решатели",
+        "requires": [],
+        "evidence": "https://preprints.friederrrr.org/ARC_Prize_2026_Chen_Frieder.pdf#page=13",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "check",
+        "stage": "validation",
+        "method": "demo-fit",
+        "label": "Проверка решателя на показанных примерах",
+        "requires": [
+          "solvers"
+        ],
+        "evidence": "https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi2/work/arc_code/arc2/run_arc2_seq.py#L820-L827",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "refine",
+        "stage": "ranking",
+        "method": "candidate-refinement",
+        "label": "Отдельный разбор предложенных программ",
+        "requires": [
+          "check"
+        ],
+        "evidence": "https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi2/work/arc_code/arc2/run_arc2_seq.py#L830-L836",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "gate",
+        "stage": "inference",
+        "method": "uncertainty-compute-routing",
+        "label": "Дополнительная попытка при разногласии проверенных решений",
+        "requires": [
+          "check",
+          "refine"
+        ],
+        "evidence": "https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi2/work/arc_code/arc2/run_arc2_seq.py#L2450-L2467",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "submit",
+        "stage": "postprocessing",
+        "method": "distinct-two-attempts",
+        "label": "Два разных валидных выхода",
+        "requires": [
+          "gate",
+          "refine"
+        ],
+        "evidence": "https://github.com/ycchen-tw/ARC-Forge-2026/blob/307a50ac9112dbdac0c7ac1e27d3d26df4f4f388/agi2/work/arc_code/arc2/run_arc2_seq.py#L795-L814",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Tufa Labs",
+    "rank_evidence": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+    "nodes": [
+      {
+        "id": "runtime",
+        "stage": "inference",
+        "method": "persistent-python-environment",
+        "label": "Долгоживущий Python REPL на задачу",
+        "requires": [],
+        "evidence": "https://github.com/Tufalabs/arc-prize-2026/blob/19a186b0b2cb285e653ab7c8167aa7ec2a993644/arc2/README.md#L1-L13",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "allocation",
+        "stage": "inference",
+        "method": "budget-aware-scheduling",
+        "label": "Приоритет задач, потративших меньше токенов",
+        "requires": [
+          "runtime"
+        ],
+        "evidence": "https://github.com/Tufalabs/arc-prize-2026/blob/19a186b0b2cb285e653ab7c8167aa7ec2a993644/arc2/packages/duck/src/duck/presets.py#L250-L269",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "I have an overfitting problem",
+    "rank_evidence": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+    "nodes": [
+      {
+        "id": "program",
+        "stage": "model",
+        "method": "llm-program-synthesis",
+        "label": "Генерация правила с инструментом Python",
+        "requires": [],
+        "evidence": "https://github.com/itsuitsuki/arc-prize-2026-arc-agi-2/blob/b2c59947a17d5ade262018153a75016242d2c09d/WRITEUP.md",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "check",
+        "stage": "validation",
+        "method": "demo-fit",
+        "label": "Исполнение программы на train-парах и проверка ответов",
+        "requires": [
+          "program"
+        ],
+        "evidence": "https://github.com/itsuitsuki/arc-prize-2026-arc-agi-2/blob/b2c59947a17d5ade262018153a75016242d2c09d/submission.ipynb#L764-L780",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "accept",
+        "stage": "inference",
+        "method": "validated-submission-tool",
+        "label": "Инструмент принимает программу или выходные сетки",
+        "requires": [
+          "check"
+        ],
+        "evidence": "https://github.com/itsuitsuki/arc-prize-2026-arc-agi-2/blob/b2c59947a17d5ade262018153a75016242d2c09d/submission.ipynb#L783-L808",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "role": "ranked_reference",
+    "rank": 4,
+    "team": "okiek",
+    "rank_evidence": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+    "nodes": [
+      {
+        "id": "runtime",
+        "stage": "inference",
+        "method": "stateless-python-execution",
+        "label": "Новый Python sandbox при каждом вызове",
+        "requires": [],
+        "evidence": "https://github.com/notnitsuj/arcagi2_flashnext_dots3/blob/630eaa42c78e9dec1bafa1ec39a14b9ecc86ceab/flashnext/kaggle/code_dataset/repl_prompt.py#L3-L10",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "program",
+        "stage": "model",
+        "method": "llm-program-synthesis",
+        "label": "Вывод правила с проверкой на демонстрациях",
+        "requires": [
+          "runtime"
+        ],
+        "evidence": "https://github.com/notnitsuj/arcagi2_flashnext_dots3/blob/630eaa42c78e9dec1bafa1ec39a14b9ecc86ceab/flashnext/kaggle/code_dataset/repl_prompt.py#L3-L10",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "serve",
+        "stage": "inference",
+        "method": "offline-quantized-serving",
+        "label": "Офлайн-инференс в вычислительном лимите Kaggle",
+        "requires": [
+          "runtime"
+        ],
+        "evidence": "https://github.com/notnitsuj/arcagi2_flashnext_dots3/tree/630eaa42c78e9dec1bafa1ec39a14b9ecc86ceab/flashnext",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "role": "ranked_reference",
+    "rank": 5,
+    "team": "Majkel1337",
+    "rank_evidence": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+    "nodes": [
+      {
+        "id": "serve",
+        "stage": "inference",
+        "method": "offline-quantized-serving",
+        "label": "Параллельное исполнение, кэширование и speculative decoding",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/code/majkel1337/arc-flashnext-submission",
+        "evidence_kind": "code",
+        "line": 876,
+        "source_format": "python",
+        "snapshot_sha256": "5d928617cf220fed4999bf6db9ac763343c8c6a632ba6f2963dd5cdfec2c8c4a"
+      },
+      {
+        "id": "slots",
+        "stage": "inference",
+        "method": "budget-aware-scheduling",
+        "label": "Единый дедлайн, ограничение токенов и очередь сессий",
+        "requires": [
+          "serve"
+        ],
+        "evidence": "https://www.kaggle.com/code/majkel1337/arc-flashnext-submission",
+        "evidence_kind": "code",
+        "line": 1135,
+        "source_format": "python",
+        "snapshot_sha256": "5d928617cf220fed4999bf6db9ac763343c8c6a632ba6f2963dd5cdfec2c8c4a"
+      },
+      {
+        "id": "repeat",
+        "stage": "inference",
+        "method": "spare-capacity-repeat",
+        "label": "Повторные сессии после основного прохода",
+        "requires": [
+          "slots"
+        ],
+        "evidence": "https://www.kaggle.com/code/majkel1337/arc-flashnext-submission",
+        "evidence_kind": "code",
+        "line": 1140,
+        "source_format": "python",
+        "snapshot_sha256": "5d928617cf220fed4999bf6db9ac763343c8c6a632ba6f2963dd5cdfec2c8c4a"
+      }
+    ],
+    "snapshot_relation": "latest_public_source_for_ranked_notebook; contest-linked numeric scriptVersionId not resolved by the CLI"
+  }
+]

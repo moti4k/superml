@@ -1,0 +1,89 @@
+"""Verify cohort membership, sealed plans, and the provenance of final ranks."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+from .assessment import rank_evidence
+from .blind import digest
+
+
+def relative(directory, name):
+    path = (directory / name).resolve()
+    if not path.is_relative_to(directory.resolve()) or not path.is_file():
+        raise ValueError(f"Unknown cohort artifact: {name}")
+    return path
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def keyed(rows):
+    by_slug = {row["slug"]: row for row in rows}
+    if len(by_slug) != len(rows):
+        raise ValueError("A competition occurs more than once")
+    return by_slug
+
+
+def audit(ledger_path, seal_path):
+    directory = ledger_path.parent
+    ledger = read(ledger_path)
+    cohort = keyed(read(relative(directory, ledger["cohort"]))["selected"])
+    entries = keyed(ledger["cases"])
+    seals = keyed(read(seal_path))
+    if (set(cohort) != set(entries) or set(cohort) != set(seals)
+            or len(cohort) != ledger["frozen_case_count"]):
+        raise ValueError("The audit must account for the entire frozen cohort")
+    if len({receipt["receipt"] for receipt in seals.values()}) != len(cohort):
+        raise ValueError("Different competitions must have distinct sealed plans")
+    proofs = []
+    observed_scopes = Counter()
+    for slug, entry in entries.items():
+        competition = cohort[slug]
+        sealed = seals[slug]
+        if competition["case"] != entry["case"] or sealed["receipt"] != entry["blind_receipt"]:
+            raise ValueError(f"Incorrect plan or cohort mapping for {slug}")
+        plan = read(relative(directory, sealed["receipt"]))
+        if (plan["plan_sha256"] != digest(plan["plan"]) or plan["plan_sha256"] != entry["blind_plan_sha256"]
+                or sealed["plan_sha256"] != plan["plan_sha256"] or sealed["brief_sha256"] != plan["brief_sha256"]
+                or plan["status"] != "committed" or not plan["tool_audit"]["turn_completed"]
+                or plan["tool_audit"]["unexpected_item_types"]):
+            raise ValueError(f"Plan did not pass the blind freeze for {slug}")
+        artifacts = [relative(directory, path) for path in entry["artifacts"]]
+        scope = entry["measurement_scope"]
+        score_ref, board_ref = entry.get("official_score_receipt"), entry.get("official_board_receipt")
+        if bool(score_ref) != bool(board_ref):
+            raise ValueError("Official ranking needs independent score and leaderboard receipts")
+        rank = None
+        if score_ref:
+            score = read(relative(directory, score_ref))
+            board = read(relative(directory, board_ref))
+            if score.get("task") != slug or score.get("score") != entry["official_superml_score"]:
+                raise ValueError("Official score receipt is not for the frozen case")
+            rank = rank_evidence(score, board)
+            if rank["status"] != "comparable" or rank["top5"] != entry["official_top_five"]:
+                raise ValueError(f"Unexpected ranking evidence for {slug}")
+        elif entry["official_superml_score"] is not None or entry["official_top_five"] is not None:
+            raise ValueError("Official claims are not backed by a comparable score")
+        if scope in {"train_holdout", "source_only", "organizer_open_replay", "organizer_simulator"} and not artifacts:
+            raise ValueError("A numerical evidence scope needs a report")
+        observed_scopes[scope] += 1
+        proofs.append({"case": entry["case"], "slug": slug, "blind_plan_sha256": plan["plan_sha256"],
+                       "scope": scope, "artifact_count": len(artifacts), "rank": rank})
+    return {"frozen_cases": len(proofs), "verified_blind_plans": len(proofs),
+            "verified_official_ranks": sum(row["rank"] is not None for row in proofs),
+            "measurement_scopes": dict(sorted(observed_scopes.items())), "cases": proofs}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ledger", type=Path)
+    parser.add_argument("seals", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(audit(args.ledger, args.seals), indent=2))
+
+
+if __name__ == "__main__":
+    main()

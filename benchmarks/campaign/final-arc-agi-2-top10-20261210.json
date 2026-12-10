@@ -1,0 +1,72 @@
+[
+  {
+    "case": "case-101",
+    "slug": "arc-prize-2026-arc-agi-2",
+    "metric": "exact-two-attempts-score-percent",
+    "direction": "max",
+    "source": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/leaderboard",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Yi-Chia Chen @ Fields Model",
+        "team_id": 15501171,
+        "score": "91.25"
+      },
+      {
+        "rank": 2,
+        "team": "Tufa Labs",
+        "team_id": 16756524,
+        "score": "90.00"
+      },
+      {
+        "rank": 3,
+        "team": "I have an overfitting problem",
+        "team_id": 16297545,
+        "score": "87.22"
+      },
+      {
+        "rank": 4,
+        "team": "okiek",
+        "team_id": 16942017,
+        "score": "85.56"
+      },
+      {
+        "rank": 5,
+        "team": "Majkel1337",
+        "team_id": 16373916,
+        "score": "83.61"
+      },
+      {
+        "rank": 6,
+        "team": "nvbanana",
+        "team_id": 15486939,
+        "score": "83.47"
+      },
+      {
+        "rank": 7,
+        "team": "_hans",
+        "team_id": 16768245,
+        "score": "83.47"
+      },
+      {
+        "rank": 8,
+        "team": "Ravi Teja Chilakala",
+        "team_id": 17021430,
+        "score": "83.19"
+      },
+      {
+        "rank": 9,
+        "team": "S & M & N & S & Y",
+        "team_id": 16797706,
+        "score": "82.50"
+      },
+      {
+        "rank": 10,
+        "team": "guoqin gu",
+        "team_id": 16505371,
+        "score": "82.36"
+      }
+    ],
+    "retrieval": "official paginated Kaggle final leaderboard CLI, captured 2026-12-10 UTC"
+  }
+]

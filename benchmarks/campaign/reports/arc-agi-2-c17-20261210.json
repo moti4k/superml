@@ -1,0 +1,238 @@
+{
+  "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "registration_sha256": "dc3219a9daacfbdb62b24acda8acd62bd823b75a6f33fe185e3599267145567b",
+  "panels": {
+    "development": {
+      "data_sha256": "1bafc6dbd21247af29ebe9ac83b9b975d97ce867fa65ece8a5875601d8bbefd8",
+      "predictions": {
+        "shape-and-color": "8a3186e51e7fe958ed0179bce1ec775cf17cbf2713e54e25e5ad39fb31a023af",
+        "objects": "de5df4b64c0bfb47a07eb95701480ccc90267fc334cb60f67d67cf3ffafe20c3",
+        "objects-diverse": "de5df4b64c0bfb47a07eb95701480ccc90267fc334cb60f67d67cf3ffafe20c3"
+      },
+      "comparisons": {
+        "shape-and-color": {
+          "control": {
+            "tasks": 160,
+            "queries": 170,
+            "correct": 5,
+            "pass_at_2": 0.029411764705882353,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.035,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 160,
+            "queries": 170,
+            "correct": 5,
+            "pass_at_2": 0.029411764705882353,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.035,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "hit_gain": 0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "objects": {
+          "control": {
+            "tasks": 160,
+            "queries": 170,
+            "correct": 5,
+            "pass_at_2": 0.029411764705882353,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.035,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 160,
+            "queries": 170,
+            "correct": 7,
+            "pass_at_2": 0.041176470588235294,
+            "task_mean_pass_at_2": 0.04375,
+            "seconds": 2.687,
+            "oracle_hits": 7,
+            "timeouts": 0
+          },
+          "hit_gain": 2,
+          "paired_95_interval": [
+            0.0,
+            0.029585798816568046
+          ]
+        },
+        "objects-diverse": {
+          "control": {
+            "tasks": 160,
+            "queries": 170,
+            "correct": 5,
+            "pass_at_2": 0.029411764705882353,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.035,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 160,
+            "queries": 170,
+            "correct": 7,
+            "pass_at_2": 0.041176470588235294,
+            "task_mean_pass_at_2": 0.04375,
+            "seconds": 2.653,
+            "oracle_hits": 7,
+            "timeouts": 0
+          },
+          "hit_gain": 2,
+          "paired_95_interval": [
+            0.0,
+            0.029585798816568046
+          ]
+        }
+      }
+    },
+    "confirmation": {
+      "data_sha256": "fa394c1081bf47f78ab145eb7a0d50439da5e16963e901986ebcc0cb1574c1a0",
+      "predictions": {
+        "shape-and-color": "90e5337e8de0813a230fe88db9a49d1b1802b612915358b95ea1129ec426730f",
+        "objects": "e5cfb6c4776fa4537c6edb4df1c6ea761fd9a7c75faa0487f1e5d4485f40c560"
+      },
+      "comparisons": {
+        "shape-and-color": {
+          "control": {
+            "tasks": 160,
+            "queries": 167,
+            "correct": 5,
+            "pass_at_2": 0.029940119760479042,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.034,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 160,
+            "queries": 167,
+            "correct": 5,
+            "pass_at_2": 0.029940119760479042,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.034,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "hit_gain": 0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "objects": {
+          "control": {
+            "tasks": 160,
+            "queries": 167,
+            "correct": 5,
+            "pass_at_2": 0.029940119760479042,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 0.034,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 160,
+            "queries": 167,
+            "correct": 5,
+            "pass_at_2": 0.029940119760479042,
+            "task_mean_pass_at_2": 0.03125,
+            "seconds": 2.359,
+            "oracle_hits": 5,
+            "timeouts": 0
+          },
+          "hit_gain": 0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "public_evaluation": {
+      "data_sha256": "8b776894aad194e78c8dc5a10d1c3b0f6d6f405c1ab3ce453a8233bb1e001b0d",
+      "predictions": {
+        "shape-and-color": "3e26701892b1eb862d8e441f200549bd8966c0d2eb1f51c0c5a8fe4f50d9ac27",
+        "objects": "3e26701892b1eb862d8e441f200549bd8966c0d2eb1f51c0c5a8fe4f50d9ac27"
+      },
+      "comparisons": {
+        "shape-and-color": {
+          "control": {
+            "tasks": 120,
+            "queries": 167,
+            "correct": 0,
+            "pass_at_2": 0.0,
+            "task_mean_pass_at_2": 0.0,
+            "seconds": 0.026,
+            "oracle_hits": 0,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 120,
+            "queries": 167,
+            "correct": 0,
+            "pass_at_2": 0.0,
+            "task_mean_pass_at_2": 0.0,
+            "seconds": 0.026,
+            "oracle_hits": 0,
+            "timeouts": 0
+          },
+          "hit_gain": 0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "objects": {
+          "control": {
+            "tasks": 120,
+            "queries": 167,
+            "correct": 0,
+            "pass_at_2": 0.0,
+            "task_mean_pass_at_2": 0.0,
+            "seconds": 0.026,
+            "oracle_hits": 0,
+            "timeouts": 0
+          },
+          "variant": {
+            "tasks": 120,
+            "queries": 167,
+            "correct": 0,
+            "pass_at_2": 0.0,
+            "task_mean_pass_at_2": 0.0,
+            "seconds": 2.763,
+            "oracle_hits": 0,
+            "timeouts": 0
+          },
+          "hit_gain": 0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "evidence": "arc_prize_open_release_using_kaggle_exact_score",
+  "implementation_sha256": "8ad4134a7d747186f28628db4e3f52c4776f44ab507ae4a537303896d910c93b",
+  "selected": "objects",
+  "isolation": {
+    "verified_fit_denied_reference_directory": true,
+    "verified_fit_denied_reference_file": true,
+    "verified_fit_denied_network": true,
+    "independent_grading_process": true,
+    "distinct_prediction_receipts_matched_earlier_replay": 7
+  },
+  "input_sha256": {
+    "development": "00b8ee3361a8c1404dae5e3bd747edf7c0eb4fa870f8bb2e4b7794e94d45f5f7",
+    "confirmation": "30c99f0c614dcbdc8e8ce88f098870f3e6fbff473efb92871cb684402e1973ac",
+    "public_evaluation": "8f9ff1272c85290356cdbe86e27de0d3c22e2badd05e37c289c5e8eb274e09c3"
+  }
+}

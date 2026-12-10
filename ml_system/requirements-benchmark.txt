@@ -3,3 +3,4 @@ flaml[automl]==2.3.6
 lightgbm==4.6.0
 liac-arff==2.5.0
 xgboost==2.1.4
+pyarrow==22.0.0

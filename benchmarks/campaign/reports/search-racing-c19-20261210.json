@@ -1,0 +1,1300 @@
+{
+  "experiment": "C19",
+  "technique": "adaptive-search-budget",
+  "recipe_scope": "Transfer test of staged compute allocation under a matched total iteration budget. The tabular recipe is separate from the ranked ARC systems and does not measure a contest place.",
+  "registration_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+  "policy": {
+    "candidate_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+    "development_families": [],
+    "confirmation_families": [
+      "energy-market",
+      "marketing-response",
+      "particle-imaging"
+    ],
+    "minimum_positive_families": 2,
+    "confirmations": [
+      {
+        "task": "electricity",
+        "seed": 173,
+        "family": "energy-market"
+      },
+      {
+        "task": "electricity",
+        "seed": 491,
+        "family": "energy-market"
+      },
+      {
+        "task": "bank-marketing",
+        "seed": 173,
+        "family": "marketing-response"
+      },
+      {
+        "task": "bank-marketing",
+        "seed": 491,
+        "family": "marketing-response"
+      },
+      {
+        "task": "MagicTelescope",
+        "seed": 173,
+        "family": "particle-imaging"
+      },
+      {
+        "task": "MagicTelescope",
+        "seed": 491,
+        "family": "particle-imaging"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "task": "electricity",
+      "family": "energy-market",
+      "seed": 173,
+      "policy_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+      "partitions": {
+        "fit": {
+          "rows": 22080,
+          "indices_sha256": "b80550dc036c95f9ca9552d75df65cc849c90b2c552a0b893711a458d70e31d8",
+          "file_sha256": "704bde1d8cd8e9ef8b921c13b424b8ad21dbcf18a8ac461f25b47140d409514c"
+        },
+        "selection": {
+          "rows": 7440,
+          "indices_sha256": "2030807ee305ce41520f84706cb69b7901e05c3a147cfd1e038b3fc30c63d574",
+          "file_sha256": "d63b60eb3c0afff18e531dae2b388a5e80d2aaaf76ce55ae3ff3bf8439d22933"
+        },
+        "held": {
+          "rows": 7632,
+          "indices_sha256": "0cb8eb6b304ff6154226f5ba7233085c61ed285c73b5a0828586314c120827e8",
+          "file_sha256": "672e0dc5cc11e30908562ab7fee912b5240b4e2587e455603af2c01de6c34170"
+        }
+      },
+      "trace": {
+        "uniform": {
+          "winner": 0,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8256683353963425
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8226301775849966
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8156234803391366
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7885650691936602
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8085749196748004
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.807423469165546
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8028621962893466
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7789904736130556
+            }
+          ],
+          "screen_seconds": 3.3336052499944344,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.4986262080492452
+        },
+        "racing": {
+          "winner": 0,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.8104083121300438
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.8255162003544911
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.8067887972140515
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7963203894897362
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7672460388570619
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.8078928275461446
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7807959696378706
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.8012417253104952
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8226301775849966
+            },
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8256683353963425
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.807423469165546
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.8156234803391366
+            },
+            {
+              "configuration": 0,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.8255317818062108
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.8129456107463509
+            }
+          ],
+          "screen_seconds": 3.0083067499799654,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.32543895801063627
+        }
+      },
+      "control": {
+        "task": "electricity",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "d4dde6a112f4af7c31aa7eb17f5f5e733b64b8faf6685f2431d3f08d3ec86aa4",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "08da500ee613d085e7ee2cf625c0aaabef86b8c520723cf18c8fcd3f3cc7903b",
+        "score": 0.7743485198218992,
+        "average_precision": 0.7069800935324683
+      },
+      "candidate": {
+        "task": "electricity",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "d4dde6a112f4af7c31aa7eb17f5f5e733b64b8faf6685f2431d3f08d3ec86aa4",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "3f4af4efd4fc8976e72993aff9ef7d9f6b06d04ed10c5e458aa45c91ce939482",
+        "score": 0.7690975984730952,
+        "average_precision": 0.7051109193313083
+      },
+      "paired_gain_interval": [
+        -0.011825810811488003,
+        0.001691670997920533
+      ],
+      "prediction_sha256": "836f95461e36c83e92103e3f1787db02eb2e49fae56d56500d7891b731ea7214"
+    },
+    {
+      "task": "electricity",
+      "family": "energy-market",
+      "seed": 491,
+      "policy_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+      "partitions": {
+        "fit": {
+          "rows": 26928,
+          "indices_sha256": "8cfc1b7a0b97e172cdcdafd4aa614da1f54e2cdfff6ccacdbd5d108fd5969679",
+          "file_sha256": "c27d8a8306d1284cffd9c56ac5404222936c042c2127e879e5da13a0f0cfc29a"
+        },
+        "selection": {
+          "rows": 9264,
+          "indices_sha256": "31852b81ace7b3da5bad8826c781852b02df8aa46d99a999d37586f0072929f5",
+          "file_sha256": "70042df9a059bbbc6d355f4d9eb8fe8e4670d89780f45f96bdbcfd9b6cc39e10"
+        },
+        "held": {
+          "rows": 9120,
+          "indices_sha256": "726c063df85fea537db7de48b728086b23ac7a312e49b1b78d576211a33693f8",
+          "file_sha256": "b8fad66149d610db111b0ed7ba7186703b99ffdcc6a964c8b115c75d22802c1b"
+        }
+      },
+      "trace": {
+        "uniform": {
+          "winner": 7,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.769333779590098
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7788126872048424
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7737596504078013
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.789624948039816
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7749499734441923
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7895554248764081
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7684024558438032
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7904743112154126
+            }
+          ],
+          "screen_seconds": 2.148772625019774,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.6720925000263378
+        },
+        "racing": {
+          "winner": 3,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7582689325031622
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7699519090157017
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7589417913792055
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7835157275873548
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7598373818713517
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7858688024545224
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7592756337393434
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7773273401224736
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7895554248764081
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.789624948039816
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7904743112154126
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7788126872048424
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.7964622669467933
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.7977587937813742
+            }
+          ],
+          "screen_seconds": 2.786172957974486,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.37946537497919053
+        }
+      },
+      "control": {
+        "task": "electricity",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "ffbbdead7e8891154953d6325390db5b8863d9e48fe89cf7c4f66a82595ef122",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "3280d7af8a2941173735f3c30e48e5e43a796fd6582deb652f0745e9600855d6",
+        "score": 0.8678464564292109,
+        "average_precision": 0.839785096181499
+      },
+      "candidate": {
+        "task": "electricity",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "ffbbdead7e8891154953d6325390db5b8863d9e48fe89cf7c4f66a82595ef122",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "3738802eaa4c27548b9d8f97b6245e99059c0f6646612f13f95d364221a78b98",
+        "score": 0.8764647956791514,
+        "average_precision": 0.8503016232442526
+      },
+      "paired_gain_interval": [
+        0.00346389394164158,
+        0.01460480822825909
+      ],
+      "prediction_sha256": "8c57c3c18f6138c672c20c3628596cae6d54bf5377c73a6a87305cbe4b99cceb"
+    },
+    {
+      "task": "bank-marketing",
+      "family": "marketing-response",
+      "seed": 173,
+      "policy_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+      "partitions": {
+        "fit": {
+          "rows": 27126,
+          "indices_sha256": "8309a2d973656601c993fb5cfbff571a90fdbd48d2f6d932d7bf060ab2c9a0d1",
+          "file_sha256": "2b85b4185efa055574adff53dde4d5706d60468ccf5682898b379fc2e404d70e"
+        },
+        "selection": {
+          "rows": 9042,
+          "indices_sha256": "ed00db7b894dfcd2cede51360c42cfeae8ce66a5945d19723e9d369067fa523f",
+          "file_sha256": "ffdb6bdfd4922106074505611240004f2267faff22dd4804d234606f18175bf0"
+        },
+        "held": {
+          "rows": 9043,
+          "indices_sha256": "4501405e5c31e6f4537c3950cbca5f72874e3030fe6c865e0d93d46780d2c216",
+          "file_sha256": "188e64a642efa815e59a0a2bbe51b3dc716fccc9c9ac49f86a6e810e229ffc4a"
+        }
+      },
+      "trace": {
+        "uniform": {
+          "winner": 2,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7932868927836769
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7974464406127946
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7987307909770391
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7984985803364764
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7968513231567105
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7940781728864156
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7961694300699698
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7906665765368166
+            }
+          ],
+          "screen_seconds": 2.5118744170758873,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.5114914170699194
+        },
+        "racing": {
+          "winner": 1,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7910406706607923
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7967426464460112
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7950429450583587
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7988025910043148
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7951506155032182
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.798662838436798
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.796204116645389
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7953645949744479
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7984985803364764
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7940781728864156
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7974464406127946
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7961694300699698
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.7938532428751642
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.7993361486678461
+            }
+          ],
+          "screen_seconds": 2.8032606249907985,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.34713820891920477
+        }
+      },
+      "control": {
+        "task": "bank-marketing",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "c4501b0fe030e4a8b7cb079149aebad6abf5959d7993dd7744774f9ffd8b063b",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "8b72db25c8e51b23cd972b054f610d3f520cdc5b042c4a6b1b1d9fe097756821",
+        "score": 0.8111821195933301,
+        "average_precision": 0.4566185583119334
+      },
+      "candidate": {
+        "task": "bank-marketing",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "c4501b0fe030e4a8b7cb079149aebad6abf5959d7993dd7744774f9ffd8b063b",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "eb694bf927147a1b4fa14267828c718138cb6502fa399da4e4d4103d44fb6a13",
+        "score": 0.810878265367602,
+        "average_precision": 0.45654531604590365
+      },
+      "paired_gain_interval": [
+        -0.004339792108891002,
+        0.004353708814505076
+      ],
+      "prediction_sha256": "55b2dcfee998d51b1a45d541cfe598fa7285477bd6e84909301fda28187f7569"
+    },
+    {
+      "task": "bank-marketing",
+      "family": "marketing-response",
+      "seed": 491,
+      "policy_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+      "partitions": {
+        "fit": {
+          "rows": 27126,
+          "indices_sha256": "ecd525482e9af33b2b19bb1cff35525f0c6bc9fc443eb5cb0bb226825dc50cd9",
+          "file_sha256": "7a5ddd47dce373a57dedb9b62805e1534b325426e8e15578c0b953408422760b"
+        },
+        "selection": {
+          "rows": 9042,
+          "indices_sha256": "2bc14ba507e9f4ea15c46c95d520e58b8203318b3c98b5c6c6df14b01ad0b463",
+          "file_sha256": "42fefac70761ba3fe4e33ec32d9fdd0ff07423d5cc770866463d059ef7099f92"
+        },
+        "held": {
+          "rows": 9043,
+          "indices_sha256": "e653e72fd01f0e807edfa05bdf21690c496a8779399aaf073403972ca7f869d5",
+          "file_sha256": "d5a25b5d752ff08d1618a3faa402a58664655c3cb7016e6f0448013537333ad2"
+        }
+      },
+      "trace": {
+        "uniform": {
+          "winner": 1,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7851718323224901
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7880790527179121
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7854712260058869
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7841679341670108
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7847548239200519
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7780782500729246
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7828307252501221
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7765857802561644
+            }
+          ],
+          "screen_seconds": 2.6042677919613197,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.35689312499016523
+        },
+        "racing": {
+          "winner": 2,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7804891446408885
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7885587455629595
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7806348164192278
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7871284274598346
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7785358642616045
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7818156397861886
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7747487531774324
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.7788392238162525
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7880790527179121
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7841679341670108
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7780782500729246
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.7854712260058869
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.7859993971875698
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.7884055563868758
+            }
+          ],
+          "screen_seconds": 2.933385791024193,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.6049853749573231
+        }
+      },
+      "control": {
+        "task": "bank-marketing",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "f38adf16be1bfc4310e5e4b7df7a93125cf6b56b7077f86df6e1000f3033dff7",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "aa6d8ff7692feb8d538aa39838d09c89bfa7bf7fb60a27a1b2358f52c247fe32",
+        "score": 0.802883655909651,
+        "average_precision": 0.4500046706635075
+      },
+      "candidate": {
+        "task": "bank-marketing",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "f38adf16be1bfc4310e5e4b7df7a93125cf6b56b7077f86df6e1000f3033dff7",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "bc63f5478be130147348263932aee171b37857ce7548c139a06aadbfe41140cd",
+        "score": 0.8014858909604847,
+        "average_precision": 0.45209575068284064
+      },
+      "paired_gain_interval": [
+        -0.006017987972876393,
+        0.0035379824548872367
+      ],
+      "prediction_sha256": "ca6a446fc027317a3e0d4412125aa0becfcc390e97de70c7441376e5c5a23a8b"
+    },
+    {
+      "task": "MagicTelescope",
+      "family": "particle-imaging",
+      "seed": 173,
+      "policy_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+      "partitions": {
+        "fit": {
+          "rows": 11412,
+          "indices_sha256": "c0d2d6b6127397b29ffedcdece0763653863285c330b6981273e9f0a99ceb0d7",
+          "file_sha256": "7bc77d16bcdac61d269bfc48fb272b1fecbbcb1a0a165ee71843a542ac577754"
+        },
+        "selection": {
+          "rows": 3804,
+          "indices_sha256": "0754281d38c06f552083556ccb28fb7656ea72381b381613875a36a04f381b52",
+          "file_sha256": "4e32fae6065fb4a64f83df3de80d6cfb9e254263de8a19a66cb57475e2892126"
+        },
+        "held": {
+          "rows": 3804,
+          "indices_sha256": "bb3163a0d52a841af014bb2aa2c111368e72566495c5293a460a1ef5386830bd",
+          "file_sha256": "f1848b88ed58c8c3d11f921b4c620f498cd637aade7c176bd07c7eb661593447"
+        }
+      },
+      "trace": {
+        "uniform": {
+          "winner": 3,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9213162992785592
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9303881063479766
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9270186646009042
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9321904962800515
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9293785618946825
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9312436884529451
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.929167469816712
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.931527973261468
+            }
+          ],
+          "screen_seconds": 1.5704634580761194,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.235114875016734
+        },
+        "racing": {
+          "winner": 3,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9101232668628172
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9260485199611579
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9186063497951816
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9301565566745102
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9228601658186614
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9302853637572632
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9235966392565195
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9292718793226142
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9312436884529451
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9321904962800515
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.931527973261468
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9303881063479766
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.9321601887311683
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.9317258815556744
+            }
+          ],
+          "screen_seconds": 2.280848916969262,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.2365607499377802
+        }
+      },
+      "control": {
+        "task": "MagicTelescope",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "3d321109d3ac593278e6f62c91850114657401ace56e0267f2b0f62ce91df8c2",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "2b4abb3c2b2ddb00fc9749feba97d7a564e6a69b008a35983838d42a853cc140",
+        "score": 0.9311224582574131,
+        "average_precision": 0.907441998621028
+      },
+      "candidate": {
+        "task": "MagicTelescope",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "3d321109d3ac593278e6f62c91850114657401ace56e0267f2b0f62ce91df8c2",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "aadc5a149ab891de2d81d937255b89e61e8e729774e10593e9f2f3c2206a5f91",
+        "score": 0.931245809981367,
+        "average_precision": 0.9082567435153813
+      },
+      "paired_gain_interval": [
+        -0.0026894903215103237,
+        0.0030089877713879963
+      ],
+      "prediction_sha256": "357569271b62e01f92e2a22812cb2b9c55d43eee7b8cda45c29e209f484ed4ba"
+    },
+    {
+      "task": "MagicTelescope",
+      "family": "particle-imaging",
+      "seed": 491,
+      "policy_sha256": "c9cc1e5592f222ce65182e27e13679d1944a5fa9058b33decedcae5451fadf6c",
+      "partitions": {
+        "fit": {
+          "rows": 11412,
+          "indices_sha256": "1440d86305821b078695f1c6822b4cde5f81605685eba7701d4ccebef7d0b033",
+          "file_sha256": "b1cfdb217beecbb23bbf355cc27fa9f1767ce8f49a83e748a8b073645f039b12"
+        },
+        "selection": {
+          "rows": 3804,
+          "indices_sha256": "8f5b0376d4df52869f52218acec148dd1cbb85e06cd135f360880815e86f2089",
+          "file_sha256": "5a12aa1074adbe44ddf0637a37ee3ec4690e0442596aa979bd2a233d89a45476"
+        },
+        "held": {
+          "rows": 3804,
+          "indices_sha256": "21a931e843f3b141d542968e38de84541d33446c9d01ad0037905390845360bc",
+          "file_sha256": "e076f6f5cf96a6eb925ed0ddd0837074837e5e74ec1d5ab0cbb1053e089026b0"
+        }
+      },
+      "trace": {
+        "uniform": {
+          "winner": 5,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9235629978772593
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9316370804374471
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.929055028810356
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9355052329013901
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9312594483783643
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.937164571202737
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9321553395233471
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9357670901237396
+            }
+          ],
+          "screen_seconds": 1.6008996249875054,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.43109804205596447
+        },
+        "racing": {
+          "winner": 5,
+          "matrix": [
+            {
+              "configuration": 0,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9158763973295413
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9265704159529239
+            },
+            {
+              "configuration": 2,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.921797280079333
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9317543706516245
+            },
+            {
+              "configuration": 4,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9248012127868761
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9341465454849632
+            },
+            {
+              "configuration": 6,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9254743434475685
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 48,
+              "completed_rounds": 48,
+              "selection_auc": 0.9332724757751762
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.937164571202737
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9357670901237396
+            },
+            {
+              "configuration": 3,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9355052329013901
+            },
+            {
+              "configuration": 1,
+              "stage_rounds": 96,
+              "completed_rounds": 96,
+              "selection_auc": 0.9316370804374471
+            },
+            {
+              "configuration": 5,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.9372388246975003
+            },
+            {
+              "configuration": 7,
+              "stage_rounds": 192,
+              "completed_rounds": 192,
+              "selection_auc": 0.9368978647725661
+            }
+          ],
+          "screen_seconds": 2.758231582934968,
+          "search_round_budget": 768,
+          "search_rounds": 768,
+          "final_rounds": 192,
+          "final_seconds": 0.4771199580281973
+        }
+      },
+      "control": {
+        "task": "MagicTelescope",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "1f0c0f7028fdf11ab93ad071f7b2c2bf4b2a163eb10572ba0c995d5cf66dc00a",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "4c827578d47b6d2b4418c9cc0ec5374ee552b56e9ee02e0825bd77b5314cb40c",
+        "score": 0.9309700112865312,
+        "average_precision": 0.9064649762484692
+      },
+      "candidate": {
+        "task": "MagicTelescope",
+        "metric": "roc_auc",
+        "direction": "max",
+        "precision": 12,
+        "test_population_sha256": "1f0c0f7028fdf11ab93ad071f7b2c2bf4b2a163eb10572ba0c995d5cf66dc00a",
+        "evaluator_sha256": "af609c26bc38dc474c0925c8ad5b4e225889cf638b3b047b80f6089257682a4d",
+        "artifact_sha256": "19a6feae3ed1537da93ae13d5f5436171daecaee67aab49eafd55aa96581ee06",
+        "score": 0.9284741846360124,
+        "average_precision": 0.9047604526583939
+      },
+      "paired_gain_interval": [
+        -0.005272252617523792,
+        -6.94125528721009e-05
+      ],
+      "prediction_sha256": "bf39ceb23750405c88c57271c330b4b3f787c103f804a454b73e3349d13d2078"
+    }
+  ],
+  "promotion": {
+    "promote": false,
+    "checks": {
+      "complete": true,
+      "independent_wins": false,
+      "no_credible_regression": false,
+      "matched_actual_iterations": true
+    },
+    "winning_families": [],
+    "regressing_families": [
+      "particle-imaging"
+    ],
+    "missing": []
+  },
+  "environment": {
+    "lightgbm": "4.6.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "pyarrow": "22.0.0"
+  },
+  "replay": {
+    "sealed_prediction_files_matching": 6,
+    "fit_denied_source_and_held_labels": true,
+    "holdout_grader_separate": true
+  }
+}

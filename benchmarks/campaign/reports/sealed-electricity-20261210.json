@@ -1,0 +1,50 @@
+{
+  "task": "electricity",
+  "metric": "auc",
+  "metric_value": 0.8373144443743296,
+  "higher_is_better": true,
+  "evaluation_scope": "independent_local_holdout",
+  "held_rows": 11376,
+  "population_sha256": "be9019066221c40117d9dc3f755920af28fcec322783894c3f1f663d1c0fc208",
+  "targets_sha256": "43fcc6ba7b3974757613a3c2ba049ca2f2ff7718cac67302c23952f9973053af",
+  "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+  "sealed": {
+    "registration_sha256": "9402f0958266c8827a55aec729fc61b3e1009c16bb81bdf929da7336f82b916f",
+    "selection_sha256": "e12621d3c78d8eb05a03873b345b6367ef927ed6a943e796cf2ec95e5d3bb566",
+    "model_sha256": "eaf4b2121a24cbb8869ee5f929d0912460443a22369d73034aff714e47439ade",
+    "predictions_sha256": "95b1c690ebb6ad38baf2eb31e5fdd4acfb2ec4efe84ff9d615a3a3419cd31c3e",
+    "research_sha256": "95ea644aa6c8a786aa4623540b3984e898766087fdc95ac4120fc60aefe32ec1",
+    "policy": "guided",
+    "recipes": [
+      "linear_onehot"
+    ],
+    "refit_rows": 33840,
+    "prediction_rows": 11376,
+    "class_order": [
+      "DOWN",
+      "UP"
+    ]
+  },
+  "held_access_boundary": "separate macOS sandbox denied source data, held target file and network",
+  "evidence_index_sha256": "ef8ef01f994c875964195d778cff9017ee5cf488716ce3ac88af60873fc5c62d",
+  "code_links_found": {
+    "time-series-cv": 3,
+    "rolling-window": 4,
+    "lightgbm": 4,
+    "temporal-convolution": 4
+  },
+  "source": {
+    "id": 151,
+    "name": "electricity",
+    "family": "energy-market",
+    "split": "chronological",
+    "exclude_features": [],
+    "version": 1,
+    "target": "class",
+    "source": "https://www.openml.org/d/151",
+    "url": "https://openml.org/datasets/0000/0151/dataset_151.arff",
+    "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2",
+    "bytes": 3092013
+  },
+  "source_csv_sha256": "371ea0992c2c50bd9f63102dc5b7e1d486aa3203de2ec2eed12c5a05fe8cca1a"
+}

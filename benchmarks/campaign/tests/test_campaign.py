@@ -8,6 +8,7 @@ import sqlite3
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -18,11 +19,13 @@ from ml_system.campaign.assessment import promote, rank_evidence
 from ml_system.campaign.blind import audit_events, validate_brief
 from ml_system.campaign.blend_transfer import choose_weight, percentile
 from ml_system.campaign.catalog import freeze
+from ml_system.campaign.cohort_review import audit as audit_cohort
 from ml_system.campaign.harvest import Throttled, collect, snapshot
 from ml_system.campaign.method_graph import align, verified_standings, verify_graph, verify_plan
 from ml_system.campaign.mle_replay import group_posterior
 from ml_system.campaign.orbit import clear_sun, predict_position
 from ml_system.campaign.retrieval_trial import ndcg10
+from ml_system.campaign.search_racing import budgets
 from ml_system.campaign.target_encoding import add_target_stats
 from ml_system.campaign.techniques import create_index, extract, search
 
@@ -301,6 +304,35 @@ class AssessmentTests(unittest.TestCase):
         self.assertTrue(promote(policy, [receipt])["promote"])
         with self.assertRaises(ValueError):
             promote({**policy, "development_families": ["later"]}, [receipt])
+
+
+class CohortEvidenceTests(unittest.TestCase):
+    def test_validate_all_frozen_cases_and_reject_unsupported_ranking(self):
+        directory = Path(__file__).resolve().parents[1]
+        ledger = directory / "cohort-status-20261210.json"
+        seals = directory / "cohort-submission-deadline-receipts.json"
+        result = audit_cohort(ledger, seals)
+        self.assertEqual(result["frozen_cases"], 10)
+        self.assertEqual(result["verified_blind_plans"], 10)
+        self.assertEqual(result["verified_official_ranks"], 0)
+
+        def altered(path):
+            rows = json.loads(path.read_text())
+            if path == ledger:
+                rows["cases"][0]["official_superml_score"] = 0.9
+            return rows
+
+        with patch("ml_system.campaign.cohort_review.read", side_effect=altered):
+            with self.assertRaisesRegex(ValueError, "Official claims"):
+                audit_cohort(ledger, seals)
+
+    def test_racing_only_compares_equal_screen_budgets(self):
+        directory = Path(__file__).resolve().parents[1]
+        spec = json.loads((directory / "tasks" / "search-racing-c19.json").read_text())
+        self.assertEqual({name: row[1] for name, row in budgets(spec).items()}, {"uniform": 768, "racing": 768})
+        spec["screen_rounds"] -= 1
+        with self.assertRaisesRegex(ValueError, "budgets must match"):
+            budgets(spec)
 
 
 if __name__ == "__main__":

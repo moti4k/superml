@@ -1,0 +1,24 @@
+{
+  "task": {
+    "name": "electricity",
+    "target": "class",
+    "metric": "auc",
+    "split": "time",
+    "time": "date",
+    "gap": 2
+  },
+  "research": {
+    "provider": "openml",
+    "contest": "electricity",
+    "traits": [
+      "sequential-observations"
+    ]
+  },
+  "search": {
+    "seed": 42,
+    "folds": 3,
+    "slots": 3,
+    "finalists": 2,
+    "policy": "guided"
+  }
+}
