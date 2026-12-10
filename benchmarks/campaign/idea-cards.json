@@ -566,6 +566,30 @@
         }
       ],
       "transfer_report": "reports/cdnet-occupancy-transfer-c26-20261210.json"
+    },
+    {
+      "id": "symmetric-position-pooling",
+      "stage": "features",
+      "title": "Compare symmetric window summaries under matched linear and tree models",
+      "mechanism": "Keep ordered numeric bins and append central, neighboring, and outer regional means. Shallow trees can split on a regional average directly.",
+      "keywords": "ordered numeric windows position bins region measurements histone expression counts chromosome summary pooling",
+      "requires": [
+        "ordered-window-input",
+        "verified-bin-coordinates"
+      ],
+      "conflicts": [
+        "bin-order-unavailable"
+      ],
+      "experiment": "Add the same orientation-invariant summaries to a linear learner and shallow trees. Match preprocessing, group holdouts and fit budgets. Report effects and degraded groups separately.",
+      "scope": "The DeepChrome study motivates comparing nonlinear treatment of observed histone windows. C30 used separate fixed learners on human E047 measurements and held whole chromosomes. Adding summaries changed linear AUC by -0.000002 and boosted-tree AUC by +0.00204. This evidence concerns the external E047 panel.",
+      "anchors": [],
+      "references": [
+        {
+          "url": "https://doi.org/10.1093/bioinformatics/btw427",
+          "kind": "primary_research"
+        }
+      ],
+      "transfer_report": "reports/tour-expression-c30-20261210.json"
     }
   ]
 }

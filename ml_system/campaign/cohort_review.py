@@ -28,6 +28,42 @@ def verify_artifacts(report_path, report, paths):
             raise ValueError(f"Unverified or unregistered artifact: {item['filename']}")
 
 
+def verify_expression(directory, entry, artifacts, scope, slug):
+    protocol_bytes = relative(directory, entry["expression_protocol"]).read_bytes()
+    protocol = json.loads(protocol_bytes)
+    protocol_hash = sha256(protocol_bytes).hexdigest()
+    report_path = relative(directory, entry["expression_report"])
+    report = read(report_path)
+    registered = report["registration"]
+    if (report_path not in artifacts or protocol["case"] != slug or report["case"] != slug
+            or report["evaluation_scope"] != scope or protocol["evaluation_scope"] != scope
+            or protocol["blind_plan_sha256"] != entry["blind_plan_sha256"]
+            or report["protocol_sha256"] != protocol_hash or registered["protocol_sha256"] != protocol_hash
+            or registered["source_sha256"] != protocol["source"]["archive_sha256"]):
+        raise ValueError("The expression evidence differs from its protocol or blind plan")
+    verify_artifacts(report_path, report, artifacts)
+    autosomes = {f"chr{i}" for i in range(1, 23)}
+    held = set()
+    scored = {row["fold"]: row for row in report["folds"]}
+    if (len(scored) != len(report["folds"]) or len(scored) != protocol["fitting"]["folds"]
+            or len(registered["folds"]) != len(scored)):
+        raise ValueError("The expression report must cover the registered folds")
+    for row in registered["folds"]:
+        identifier = row["fold"]
+        chromosomes, trained = set(row["held_chromosomes"]), set(row["fit_chromosomes"])
+        receipt = scored[identifier]["prediction_receipt"]
+        if (held & chromosomes or chromosomes & trained or (chromosomes | trained) != autosomes
+                or receipt["fold_sha256"] != digest(row)
+                or receipt["predictions_sha256"] != report["artifacts"][f"fold-{identifier}"]["sha256"]
+                or set(receipt["models"]) != set(protocol["fitting"]["arms"])
+                or receipt["fit_budget"]["attempts"] != protocol["fitting"]["max_fits_per_fold"]):
+            raise ValueError("The expression folds or predictions do not match the registration")
+        held |= chromosomes
+    if (held != autosomes or set(report["by_chromosome"]) != held
+            or sum(row["held_gene_count"] for row in registered["folds"]) != registered["data_audit"]["matched_autosomal"]):
+        raise ValueError("The expression evaluation must account for the entire held population")
+
+
 def keyed(rows):
     by_slug = {row["slug"]: row for row in rows}
     if len(by_slug) != len(rows):
@@ -87,6 +123,8 @@ def audit(ledger_path, seal_path):
                 and report.get("episodes", 0) > 0 and report.get("tasks", 0) > 0 for report in reports
             ):
                 raise ValueError("A published trace replay needs its own matching cohort receipt")
+        if scope == "external_e047_chromosome_holdout":
+            verify_expression(directory, entry, artifacts, scope, slug)
         if scope == "synthetic_clip_component":
             protocol = relative(directory, entry["simulation_protocol"]).read_bytes()
             primary_path = relative(directory, entry["simulation_report"])

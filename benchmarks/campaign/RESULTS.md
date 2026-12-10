@@ -148,7 +148,7 @@ ARC Prize reports **83.61%** at fifth place on the actual private test. The open
 
 ## Status for the ten deadline-selected cases
 
-All ten frozen plans match their registered content digests and recorded zero tool calls. Seven cases have numerical results from local holdouts, organizer-open panels, a simulator, external datasets, or published calibration logs. Three remaining cases returned HTTP 403 for their requested data. Zero of the ten have comparable official SuperML rankings. The ledger records the access and score scope for every case. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
+All ten frozen plans match their registered content digests and recorded zero tool calls. Eight cases have numerical results from local holdouts, organizer-open panels, a simulator, external datasets, or published calibration logs. The main Gemma and RSNA knee cases still have only access evidence. The Tour case now has an external result, while its competition archive still has an HTTP 403 access receipt. Zero of the ten have comparable official SuperML rankings. [Case ledger](cohort-status-20261210.json) · [Access receipt](reports/cohort-access-refresh-20261210.json)
 
 ### Ranked ARC-AGI-2 approaches
 
@@ -215,3 +215,20 @@ On C25, the paired 95% session-bootstrap intervals for normalized shape versus t
 C26 kept the fitted weights and thresholds and initialized the camera references from the first 128 unlabeled frames. It defined clip labels from motion in the center crop on three CDnet videos. The combined method eliminated four false-clear decisions in the pooled panel and increased false-occupied decisions from 13 to 16. The overall gain was **+0.00368 macro-F1**. The predeclared transfer gate did not pass because one scene tied and one regressed. The public dataset measures annotated motion. The original competition judged complete robotics projects. These experiments score the software perception component only. [C26 protocol](tasks/cdnet-occupancy-transfer-c26.json) · [C26 receipt](reports/cdnet-occupancy-transfer-c26-20261210.json) · [CDnet 2014, Wang et al.](https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2014/W12/papers/Wang_CDnet_2014_An_2014_CVPR_paper.pdf) · [Robotics contest](https://www.kaggle.com/competitions/build-with-ai-smart-automation-robotics-and-vision)
 
 Two executions in each campaign produced identical registered predictions and grades. During the verified executions, predictions ran with annotation and network access denied. [Reproduction commands](README.md#reproduce-perception-and-camera-transfer)
+
+## C30 — Expression windows on held chromosomes
+
+C30 implemented the published blind plan's raw linear control, window summaries, and nonlinear learner on an external Roadmap E047 archive of human-cell measurements. The labeled reference joined **18,437 autosomal genes** with five marks at 100 bins each. The archive had 20,343 count windows. The registered comparison excluded 913 non-autosomal windows and 993 autosomal windows with no matched finite expression measurement. It verified that the five mark tables used identical gene keys, bin identifiers and coordinates. [Frozen plan](receipts/case-03.json) · [C30 protocol](tasks/tour-expression-c30.json) · [Public Roadmap mirror](https://www.kaggle.com/datasets/mariamali12/deepchrome-e047-counts) · [DeepChrome study](https://doi.org/10.1093/bioinformatics/btw427)
+
+| Model and input | Mean held-chromosome AUC | Pooled OOF AUC |
+|---|---:|---:|
+| Logistic regression, raw ordered bins | 0.90602 | 0.90580 |
+| Logistic regression, bins and regional summaries | 0.90602 | 0.90580 |
+| Shallow boosting, raw ordered bins | 0.91390 | 0.91419 |
+| Shallow boosting, bins and regional summaries | 0.91594 | 0.91608 |
+
+Five folds held out whole chromosomes. Each fold defined high expression using the median RPKM of its training chromosomes, then applied the same threshold to the holdout. The pooled OOF score is descriptive because the thresholds vary by fold. Each learner used the same fold-local imputation and scaling. The 20 fits took 37.93 seconds in summed single-thread fit and serialization time.
+
+The summaries' paired effect was **−0.000002** for logistic regression and **+0.00204** for boosting. The respective unadjusted 95% chromosome-bootstrap intervals were **−0.000024 to +0.000021** and **+0.00045 to +0.00378**. With the raw inputs unchanged, switching to boosting added **+0.00788 AUC** with a paired interval of **+0.00556 to +0.01026**. The boosting summary improved 14 of 22 chromosomes and its largest loss versus raw boosting was **0.00425 AUC** on chromosome 19. The coordinate index was ascending for all windows, so the benchmark used symmetric regions without assigning transcription direction. [Full effects, fold receipts and predictions](reports/tour-expression-c30-20261210.json)
+
+Two executions reproduced all 20 model hashes, all five prediction file hashes and the independent grades. Fit and export replay ran with the original archive, the active fold's held targets, every other fold's directory and network access denied. This result measures transfer within the external E047 dataset. The competition's population and official ranking remain unavailable. [Reproduction commands](README.md#reproduce-the-chromosome-held-expression-ablation)

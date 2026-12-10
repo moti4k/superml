@@ -54,7 +54,7 @@ python -m ml_system.campaign.techniques inputs expanded.sqlite3 owner/notebook
 
 Kaggle harvesting uses the locally authenticated official Python SDK. The experiment ran with `kaggle==2.2.5`. The [DrivenData registration](source-repositories-drivendata-20261210.json) pins archive submodules to their recorded commits. Rows from the [Codabench public API](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/) carry public metadata and participant counts. They enter discovery without an inferred final rank, task score or claim that code was reviewed.
 
-The latest verified build indexes 1,465 files from 1,071 competitions and records 5,341 code observations. It has 151 ranked entries. The Kaggle harvest has visited 2,298 of 3,271 registered competitions, and 1,021 yielded an eligible notebook. [Coverage receipt](coverage-c29-20261210.json)
+The latest verified build indexes 1,540 files from 1,146 competitions and records 5,551 code observations. It has 151 ranked entries. The Kaggle harvest has visited 2,534 of 3,271 registered competitions, and 1,096 yielded an eligible notebook. [Coverage receipt](coverage-c30-20261210.json)
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
@@ -261,3 +261,19 @@ python -m ml_system.campaign.cdnet_transfer grade "$external" "$synthetic" "$mod
 ```
 
 The verification runs denied network and hidden-label access during prediction and probed both denials. See the receipts for the exact hashes, per-session or per-camera outcomes, and the scoring scope. [C25–C26 results](RESULTS.md#c25-and-c26--from-rendered-occupancy-to-real-video-motion)
+
+## Reproduce the chromosome-held expression ablation
+
+Download the public CC0-1.0 Roadmap mirror, preserving its archive and digest. C30 streams its count and expression tables, verifies bin order and coordinate alignment across five marks, and joins chromosome-held inputs with independent targets. The original Tour contest file is a separate source. [Archive metadata](https://www.kaggle.com/datasets/mariamali12/deepchrome-e047-counts) · [Protocol and digest](tasks/tour-expression-c30.json)
+
+```bash
+protocol=benchmarks/campaign/tasks/tour-expression-c30.json
+python -m ml_system.campaign.expression_windows prepare "$protocol" /tmp/superml-c30 \
+  --archive /path/to/deepchrome-e047-counts.zip
+for fold in 0 1 2 3 4; do
+  python -m ml_system.campaign.expression_windows fit "$protocol" /tmp/superml-c30 --fold "$fold"
+done
+python -m ml_system.campaign.expression_windows grade "$protocol" /tmp/superml-c30
+```
+
+In the verified macOS execution, `ml_system.workflow.sandbox_command` denied the original ZIP, the current fold's private directory, and the four other fold directories for each fit subprocess. The isolation probe explicitly checked the other folds' training inputs because they can contain the active fold's labels. Both replays followed the same registration. [C30 scores and evidence](RESULTS.md#c30--expression-windows-on-held-chromosomes)

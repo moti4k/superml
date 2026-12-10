@@ -330,3 +330,9 @@ Added an opt-in policy that preserves the guided shortlist prefix and binds the 
 The two original forecast panels reproduced their guided predictions. The new shortlist changed 16 times and reproduced 11 final prediction sets across all 18 comparisons. Four estimates declined and three improved. Every paired interval included zero, so the promotion gate stayed closed. Seoul showed a separate failure mode. Its cheap hourly profile improved the first-fold score but changed which components could enter the final blend. [C29 results](../benchmarks/system/RESULTS.md#c29--keep-the-guided-challengers-when-screening-a-matched-idea)
 
 The repeat reproduced all 72 prediction hashes. The 21 binary differences in text model files were traced to the process-local stop-word cache. The verified source index now covers 1,071 competitions and 1,465 source files. [Replay receipt](../benchmarks/system/paired-evidence-c29-results.json) · [Coverage receipt](../benchmarks/campaign/coverage-c29-20261210.json)
+
+## C30 External expression-window test for the frozen Tour case
+
+Used the CC0 Roadmap E047 mirror after the competition's original labeled file returned 403. The verified join produced 18,437 labeled autosomal windows. Five chromosome-held folds separated fitting, export verification and independent grading. The median expression cutoff was recomputed from training chromosomes in each fold. Both repetitions produced the same prediction hashes and model hashes.
+
+Fixed shallow boosting improved mean chromosome AUC from 0.90602 to 0.91390 with raw inputs. Appending three symmetric summaries per mark raised boosting to 0.91594 and changed logistic AUC by −0.000002. The added summaries improved 14 chromosomes and reduced AUC on eight. This gives the Tour case an external measured proxy with its original access limitation intact. [Protocol, evidence and reproduction](../benchmarks/campaign/RESULTS.md#c30--expression-windows-on-held-chromosomes)

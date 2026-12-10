@@ -40,13 +40,22 @@
       "blind_receipt": "receipts/case-03.json",
       "blind_plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "data_403",
+      "measurement_scope": "external_e047_chromosome_holdout",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Official labeled archive inaccessible for this account.",
-      "artifacts": [],
+      "scope_note": "External Roadmap E047 chromosome-held expression-window ablation. The original competition archive returned HTTP 403.",
+      "artifacts": [
+        "reports/tour-expression-c30-20261210.json",
+        "reports/tour-expression-c30-fold-0-predictions.npz",
+        "reports/tour-expression-c30-fold-1-predictions.npz",
+        "reports/tour-expression-c30-fold-2-predictions.npz",
+        "reports/tour-expression-c30-fold-3-predictions.npz",
+        "reports/tour-expression-c30-fold-4-predictions.npz"
+      ],
       "official_source": "https://www.kaggle.com/competitions/a-tour-of-machine-learning-2021/data",
-      "access_artifact": "reports/cohort-access-refresh-20261210.json"
+      "access_artifact": "reports/cohort-access-refresh-20261210.json",
+      "expression_protocol": "tasks/tour-expression-c30.json",
+      "expression_report": "reports/tour-expression-c30-20261210.json"
     },
     {
       "slug": "build-with-ai-smart-automation-robotics-and-vision",
