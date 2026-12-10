@@ -1,0 +1,20 @@
+[
+  {
+    "case": "case-201",
+    "modality": "Text retrieval and ranking with a fixed description catalogue",
+    "objective": "Retrieve the underlying reasoning error that produced a student's choice of an incorrect answer in a multiple-choice exercise. Return an ordered list of up to 25 catalogue identifiers for each question and incorrect choice.",
+    "available_data": "Labeled training questions have the question text, subject and skill metadata, four choices, the correct choice and an error ID for labeled distractors. The catalogue has textual names for candidate errors. At inference the question and option texts, correct choice, metadata and catalogue are observable. There is one relevant candidate per scored row.",
+    "metric": "Mean AP at 25 across scored distractors. With one relevant candidate per row this is zero if absent and reciprocal rank if retrieved within 25.",
+    "deployment_constraints": "The notebook runs with network off and up to nine hours on CPU or GPU. Previously materialized public models and data are allowed within the origin and license constraints.",
+    "uncertainties": "The distribution of new question topics and of catalogue errors with few or no labeled training distractors is unknown. The relationship between available training label coverage and the hidden scored rows is unknown."
+  },
+  {
+    "case": "case-202",
+    "modality": "Video and structured sequences, binary event detection",
+    "objective": "Predict contact between pairs of players or between a player and the ground for each supplied event row in an unseen play.",
+    "available_data": "Training labels cover eligible player pairs and ground contacts at 10 Hz. Available inputs include tracked positions and motion, approximate helmet boxes with player IDs, two synchronized camera views and timestamp metadata. An extra camera view may be out of sync. The test scorer supplies equivalent inputs and the complete row list.",
+    "metric": "A single Matthews correlation coefficient across all submitted binary event labels.",
+    "deployment_constraints": "A frozen notebook reruns on unseen game plays. Full plays are available at prediction time. The provided sample clips are for interface validation. Preserve a legal prediction for every required row.",
+    "uncertainties": "Selected games and camera conditions in evaluation are unknown. Tracking or box coverage can be incomplete. Event annotations can be shifted by one sample."
+  }
+]

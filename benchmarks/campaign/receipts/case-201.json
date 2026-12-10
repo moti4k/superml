@@ -1,0 +1,75 @@
+{
+  "case": "case-201",
+  "brief_sha256": "82cd2ebde982fd3f578c15bc709c98a24bed25036e4dc3985ccaea435dc095e5",
+  "prompt_sha256": "54f0e4565a93b16fe580415e60bd1dd424e47bd437600eb686026597295813d0",
+  "model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "c619fde36a124d83332437bd65e2788ccdf67361b99b0e04703c841fbd51424c",
+  "plan": {
+    "baseline": "Use a sparse rank-fusion control. Encode the question, selected distractor and correct option as separate fields. Combine word and character TF-IDF scores against catalogue names with scores from labeled distractors, using the best matching training exemplar per error ID. Give the two rankings equal weight in reciprocal-rank fusion and break ties by catalogue ID. Every catalogue ID is eligible through the name index, including IDs with zero labeled examples. Fit TF-IDF on fold-training text and the fixed inference-visible catalogue. Build the exemplar index from fold-training rows only. Record catalogue-only and exemplar-only scores as ablations.",
+    "deployment_checks": [
+      "Replay the frozen notebook with networking disabled. Measure end-to-end time and peak memory on the selected CPU or GPU path, including training, index construction, inference and output. Require completion within nine hours with a reserve for output and verification. Verify provenance and licensing for any pre-materialized public assets.",
+      "Use the same field parser and missing-value handling at training and inference. Keep blank text fields empty and use the text-only score when metadata is missing or unseen. Keep the catalogue route for IDs with no labeled support. Flag records whose correct-option identity cannot be resolved.",
+      "Check that every inference question contributes its three incorrect option rows and that each row emits at most 25 distinct, valid catalogue IDs in deterministic order. Verify distractor identity through joins, batching and serialization."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One development configuration. Reuse the sparse indices and change only query weights.",
+        "controlled_change": "Double the selected-distractor field weight in the sparse control. Hold the indices, fusion rule and folds fixed.",
+        "falsifier": "Drop the change if paired development MAP@25 fails to improve. Inspect questions whose distractactors have different labels to see whether their rankings became more distinct.",
+        "mechanism": "The selected wrong option can carry the distinguishing evidence when several distractors share the same question stem.",
+        "preprocessing": "Preserve option roles and fit the sparse transforms within each fold.",
+        "prerequisite": "Development questions include different error labels across their distractors, and the selected options contain terms that distinguish those labels.",
+        "stage": "1. Sparse retrieval"
+      },
+      {
+        "budget": "One smoothing setting and one fixed prior weight. Reuse saved candidate scores.",
+        "controlled_change": "Add a small, clipped subject-and-skill label log-lift to the scores of the same top 50 candidates. Back off to subject and then to a neutral adjustment.",
+        "falsifier": "Drop the prior if paired MAP@25 fails to improve overall or if gains on familiar skills come with a material loss on rare-label or unseen-skill rows.",
+        "mechanism": "Repeated associations between skills and errors can break ties between candidates with similar text scores.",
+        "preprocessing": "Estimate counts, smoothing and backoffs from fold-training rows. Give labels without training support and rows without usable metadata a neutral adjustment.",
+        "prerequisite": "Training-fold counts show recurring error enrichment across multiple question groups within a subject or skill.",
+        "stage": "2. Metadata reranking"
+      },
+      {
+        "budget": "One eligible frozen encoder and one fusion setting. Cache catalogue vectors and time a representative inference batch before the full run.",
+        "controlled_change": "Add one dense catalogue-name ranking to the sparse retriever with a fixed fusion weight.",
+        "falsifier": "Drop the branch if it adds no gold IDs to the top 50 in a development pilot of sparse misses. Confirm any coverage gain with exact development MAP@25.",
+        "mechanism": "Semantic similarity may retrieve catalogue names that describe the same mistake with different wording.",
+        "preprocessing": "Encode role-marked query fields and fixed catalogue names with one frozen, locally materialized model. Keep any score scaling within the training partition.",
+        "prerequisite": "Sparse misses include plausible paraphrases with little token overlap, and an eligible encoder is locally available.",
+        "stage": "3. Dense retrieval"
+      },
+      {
+        "budget": "One regularized logistic fit per fold. Use at most 50 inference candidates per row and up to 10 retrieved negatives per training row.",
+        "controlled_change": "Replace the chosen retriever's ordering within its fixed top 50 with a logistic scorer using its retrieval scores and separate question, distractor and correct-option similarities to each candidate name.",
+        "falsifier": "Skip fitting if top-50 recall leaves little room above current MAP@25. Otherwise drop the scorer if paired development MAP@25 fails to improve on the same candidate sets.",
+        "mechanism": "A learned combination of field scores can move an already retrieved error above candidates that match the topic but poorly explain the wrong option.",
+        "preprocessing": "Generate training candidate sets and features with inner question-grouped out-of-fold retrieval. Train on rows where the gold ID is retrieved and use retrieved non-gold IDs as negatives. Fit scaling and weights within the outer training fold.",
+        "prerequisite": "The retriever often finds the gold ID in its top 50 at ranks that leave room for improvement.",
+        "stage": "4. Learned reranking"
+      }
+    ],
+    "initial_eda": [
+      "Count questions, labeled distractors and catalogue entries. Tabulate label support by distinct question, including zero support. Check that labeled errors join to the catalogue and that each labeled row refers to an incorrect option.",
+      "Check missing or blank fields, repeated catalogue names, exact and near-duplicate questions, and subject and skill coverage. Inspect sibling distractors to see how much their wording and labels differ.",
+      "Inspect sparse retrieval misses and summarize gold ranks by label support, topic and metadata availability. Use fold-training support counts to define the validation slices."
+    ],
+    "metric_implementation_check": "Compute the mean over scored distractor rows. A gold ID at one-based rank r contributes 1/r for r ≤ 25 and zero otherwise. For five rows with gold ranks 1, 4, 25, 26 and absent, expect MAP@25 of 0.258. Test row alignment, stable ties, duplicate-ID rejection and unequal numbers of labeled distractors per question. Recall@50 diagnoses candidate coverage and upper-bounds MAP@25 for a reranker restricted to those candidates. It is a proxy for comparing retrievers.",
+    "selection_and_ensemble": "Evaluate each change against its current control on the same development rows. Advance recipes using exact MAP@25, paired uncertainty, shift slices and measured runtime. If two recipes recover different gold IDs, test one equal-weight reciprocal-rank blend on development data. Use the simpler recipe when gains are within uncertainty. Freeze the recipe, weights or refit procedure, candidate depth, tie rules and missing-value fallbacks before the held evaluator. Any final refit uses only the authorized labeled training data.",
+    "task_summary": "Rank catalogue error IDs for each question and incorrect option using the question, all four option texts, correct-choice identity, subject, skill and fixed catalogue. The scoring unit is one distractor row with one relevant error ID. Emit an ordered list of up to 25 IDs for each of the three incorrect options.",
+    "unknowns": [
+      "The distribution of new topics and rare or zero-support catalogue errors, and how training label coverage relates to the hidden scored rows.",
+      "Whether reliable timestamps or broader source identifiers are available for splitting, and how much labeled data supports a separate local audit.",
+      "Dataset and catalogue sizes, available notebook hardware, eligible local model assets and exact submission serialization."
+    ],
+    "validation": "Keep all distractors from a question together and group detectable near duplicates. Use a later-period split if reliable timestamps are available, keeping duplicate groups intact. Otherwise use grouped development folds and an untouched grouped local audit if sample size permits. Add an unseen-skill or unseen-subject stress split where feasible. Score only labeled validation rows and report overall MAP@25 plus common, rare and zero-training-support slices with row and question counts. Test missing metadata by masking it on a copy of the development rows and applying the deployment fallback. Report paired 95% bootstrap intervals by resampling question groups and recomputing the row-weighted metric. Treat the shift slices as stress tests because the hidden topic and label mix is unknown."
+  },
+  "seconds": 64.86
+}

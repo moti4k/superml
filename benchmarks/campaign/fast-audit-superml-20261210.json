@@ -1,0 +1,207 @@
+[
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "superml_plan",
+    "frozen_plan_sha256": "c619fde36a124d83332437bd65e2788ccdf67361b99b0e04703c841fbd51424c",
+    "nodes": [
+      {
+        "id": "context",
+        "stage": "features",
+        "method": "option-conditioned-query",
+        "label": "Вопрос, правильный вариант и выбранный дистрактор",
+        "requires": [],
+        "evidence": "receipts/case-201.json#/plan/baseline"
+      },
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "group-by-query",
+        "label": "Валидация целыми вопросами и группами дубликатов",
+        "requires": [],
+        "evidence": "receipts/case-201.json#/plan/validation"
+      },
+      {
+        "id": "cold",
+        "stage": "validation",
+        "method": "cold-start-slices",
+        "label": "Раздельная оценка меток по доступности примеров",
+        "requires": [
+          "split"
+        ],
+        "evidence": "receipts/case-201.json#/plan/validation"
+      },
+      {
+        "id": "sparse",
+        "stage": "retrieval",
+        "method": "sparse-retrieval",
+        "label": "Поиск по словам и символам в каталоге и обучающих примерах",
+        "requires": [
+          "context",
+          "split"
+        ],
+        "evidence": "receipts/case-201.json#/plan/baseline"
+      },
+      {
+        "id": "dense",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Семантический поиск по каталогу как контролируемое дополнение",
+        "requires": [
+          "context",
+          "split"
+        ],
+        "evidence": "receipts/case-201.json#/plan/hypotheses/2"
+      },
+      {
+        "id": "fusion",
+        "stage": "ensemble",
+        "method": "reciprocal-rank-fusion",
+        "label": "Слияние рангов каталога и примеров",
+        "requires": [
+          "sparse"
+        ],
+        "evidence": "receipts/case-201.json#/plan/baseline"
+      },
+      {
+        "id": "prior",
+        "stage": "ranking",
+        "method": "metadata-prior",
+        "label": "Априорная частота меток по предмету и навыку",
+        "requires": [
+          "fusion",
+          "split"
+        ],
+        "evidence": "receipts/case-201.json#/plan/hypotheses/1"
+      },
+      {
+        "id": "rerank",
+        "stage": "ranking",
+        "method": "feature-based-reranking",
+        "label": "Логистический скорер по отдельным сходствам",
+        "requires": [
+          "fusion",
+          "context",
+          "split"
+        ],
+        "evidence": "receipts/case-201.json#/plan/hypotheses/3"
+      },
+      {
+        "id": "metric",
+        "stage": "evaluation",
+        "method": "map25",
+        "label": "MAP@25 и ограничение списка",
+        "requires": [
+          "rerank",
+          "cold"
+        ],
+        "evidence": "receipts/case-201.json#/plan/metric_implementation_check"
+      }
+    ]
+  },
+  {
+    "case": "case-202",
+    "slug": "nfl-player-contact-detection",
+    "role": "superml_plan",
+    "frozen_plan_sha256": "5517b9e5af9cf9530cc11726bddac83cdaa2dc5d5bf6a2221913ddd27b9afd3e",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "group-by-game",
+        "label": "Целые игры и розыгрыши вне fit",
+        "requires": [],
+        "evidence": "receipts/case-202.json#/plan/validation"
+      },
+      {
+        "id": "track",
+        "stage": "features",
+        "method": "pair-kinematics",
+        "label": "Расстояние, относительная скорость и ускорение",
+        "requires": [],
+        "evidence": "receipts/case-202.json#/plan/baseline"
+      },
+      {
+        "id": "window",
+        "stage": "features",
+        "method": "temporal-tracking-windows",
+        "label": "Окна треков вокруг события",
+        "requires": [
+          "track"
+        ],
+        "evidence": "receipts/case-202.json#/plan/hypotheses/0"
+      },
+      {
+        "id": "boxes",
+        "stage": "features",
+        "method": "multiview-helmet-geometry",
+        "label": "Геометрия боксов и признаки покрытия двух камер",
+        "requires": [],
+        "evidence": "receipts/case-202.json#/plan/hypotheses/1"
+      },
+      {
+        "id": "sync",
+        "stage": "preprocessing",
+        "method": "tracking-to-video-alignment",
+        "label": "Синхронизация треков и видео",
+        "requires": [],
+        "evidence": "receipts/case-202.json#/plan/deployment_checks/1"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "tabular-boosting",
+        "label": "Бустинг на текущих трекинговых признаках",
+        "requires": [
+          "track",
+          "split"
+        ],
+        "evidence": "receipts/case-202.json#/plan/baseline"
+      },
+      {
+        "id": "visual",
+        "stage": "model",
+        "method": "short-clip-crop-model",
+        "label": "Модель изображения и движения на локальных кропах",
+        "requires": [
+          "boxes",
+          "sync",
+          "split"
+        ],
+        "evidence": "receipts/case-202.json#/plan/hypotheses/3"
+      },
+      {
+        "id": "soft",
+        "stage": "training",
+        "method": "temporal-soft-labels",
+        "label": "Мягкая цель на соседних отсчётах",
+        "requires": [
+          "split"
+        ],
+        "evidence": "receipts/case-202.json#/plan/hypotheses/2"
+      },
+      {
+        "id": "fusion",
+        "stage": "ensemble",
+        "method": "multimodal-score-fusion",
+        "label": "Смесь вероятностей по внефолдовым ошибкам",
+        "requires": [
+          "tree",
+          "visual"
+        ],
+        "evidence": "receipts/case-202.json#/plan/selection_and_ensemble"
+      },
+      {
+        "id": "metric",
+        "stage": "evaluation",
+        "method": "oof-mcc-threshold",
+        "label": "Порог MCC на общих OOF-прогнозах",
+        "requires": [
+          "fusion",
+          "split"
+        ],
+        "evidence": "receipts/case-202.json#/plan/selection_and_ensemble"
+      }
+    ]
+  }
+]

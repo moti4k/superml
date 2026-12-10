@@ -1,0 +1,75 @@
+{
+  "case": "case-202",
+  "brief_sha256": "7b19965d0056f051d70e182e43233bf9ecbf19f8f3970c8b5d89604568471dcf",
+  "prompt_sha256": "7df1c148d8889440037e6a204f74046cf9a21e99664a18b301141c078b123b52",
+  "model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "5517b9e5af9cf9530cc11726bddac83cdaa2dc5d5bf6a2221913ddd27b9afd3e",
+  "plan": {
+    "baseline": "Fit a shallow gradient-boosted tree model on current-sample tracking features. For player pairs use separation, relative velocity, closing speed and motion magnitudes. For ground rows use the player's speed, acceleration and motion changes available in the supplied fields. Include contact type and missingness indicators. Fit the model on eligible labeled rows and score every supplied row. When all tracking features are absent, use a smoothed contact-type prior estimated in the training partition. Select one pooled binary threshold using development predictions.",
+    "deployment_checks": [
+      "Dry-run the frozen notebook on the supplied sample clips for interface validation. Assert a one-to-one mapping between input rows and binary predictions, preserve supplied row identifiers and order, and check deterministic reruns.",
+      "Check timestamp units and offsets, join cardinality, and the behavior of swapped player order wherever pair semantics are verified. Test ground rows, play boundaries, dropped frames, missing player records and entirely missing views.",
+      "Use full-play context for the selected feature recipe. Feed coverage masks through the frozen model, gate any camera features on the frozen alignment checks, and exercise the tracking and prior fallbacks. Record coverage and alignment summaries without adapting the model or threshold."
+    ],
+    "hypotheses": [
+      {
+        "budget": "Two tree fits on one development split to screen two fixed window sizes. Advance one size to the remaining folds.",
+        "controlled_change": "Add centered trajectory features such as minimum separation, time of closest approach, and changes in speed or closing rate. Keep the tree settings and threshold-selection procedure fixed.",
+        "falsifier": "Drop the feature block if neither window improves pooled MCC on the screening split despite adequate tracking coverage.",
+        "mechanism": "Approach and recovery over neighboring samples can distinguish contact from momentary proximity.",
+        "preprocessing": "Build windows within each play from tracking inputs. Mask gaps and boundary positions and fit any data-dependent transforms within the training partition.",
+        "prerequisite": "Adjacent samples cover enough labeled rows, and a development error audit shows near misses or abrupt motion changes among baseline errors.",
+        "stage": "1. Tracking context"
+      },
+      {
+        "budget": "One additional tree fit on the screening split, then repeat across folds if it improves pooled MCC.",
+        "controlled_change": "Add player-matched helmet-box geometry and coverage flags from the two synchronized views to the selected tracking recipe.",
+        "falsifier": "Drop the block if it fails to improve errors on rows with verified alignment or fails to improve pooled MCC.",
+        "mechanism": "Image-space proximity and motion in two views can resolve some contacts that look similar in the tracking data.",
+        "preprocessing": "Match by play, view, player ID and timestamp using bounded joins. Fit any timing corrections or normalization on training plays. Emit missing values and masks for unmatched boxes.",
+        "prerequisite": "Timestamp checks and a small frame audit confirm reliable matches for a meaningful fraction of development rows.",
+        "stage": "2. Synchronized box geometry"
+      },
+      {
+        "budget": "One label-treatment refit using a fixed kernel on the screening split.",
+        "controlled_change": "Fit the same recipe with soft training targets that put 0.70 weight on the center label and 0.15 on each adjacent label. Return unavailable neighbor weight to the center.",
+        "falsifier": "Reject smoothing if it fails to improve exact pooled MCC against the original validation labels, even if a one-sample timing diagnostic improves.",
+        "mechanism": "Soft targets reduce the penalty for plausible contact timing when annotations shift by one 10 Hz sample.",
+        "preprocessing": "Smooth targets only across immediately adjacent labeled rows for the same pair or ground sequence within a training play. Score the original binary labels.",
+        "prerequisite": "A development audit finds that apparent contacts or confident near misses often coincide with labels one sample away.",
+        "stage": "3. Annotation timing"
+      },
+      {
+        "budget": "One synchronized view, a small crop model, a capped training subset and at most five epochs for the first screen.",
+        "controlled_change": "Add one crop-model score to the selected tabular recipe and compare it with the same recipe using tabular features alone.",
+        "falsifier": "Stop if the score fails to improve exact pooled MCC, or if the gain disappears under the development view-dropout check.",
+        "mechanism": "Local appearance and short-term motion around the tracked player can add contact evidence beyond helmet-box geometry.",
+        "preprocessing": "Extract short crops around matched boxes. Train the crop model inside each training fold and generate its training scores for the combiner by grouped cross-fitting. Mask unsupported crops.",
+        "prerequisite": "A small crop audit shows that contact evidence is visible in a meaningful share of the tabular model's errors.",
+        "stage": "4. Local video evidence"
+      }
+    ],
+    "initial_eda": [
+      "Count eligible rows, positive rates and run lengths by contact type and play, and by game where identifiers are available. Audit row keys, pair orientation, timestamp ordering, and the 10 Hz cadence.",
+      "Measure tracking and box coverage by contact type, view and available game metadata. Inspect a small development sample for timestamp alignment, player-ID match quality and one-sample annotation offsets.",
+      "Compare development splits on prevalence, coverage and available camera conditions. Record gaps that limit how well development measures the unknown evaluation mix."
+    ],
+    "metric_implementation_check": "Compute one MCC from TP, TN, FP and FN summed across all required rows with original binary labels, including ground rows. Verify row alignment and check the implementation against hand-computed cases for perfect, inverted, mixed and constant predictions. Confirm the evaluator's zero-denominator convention when available. Per-slice scores, average precision and one-sample-tolerant matching are diagnostics. Pooled MCC is the selection metric.",
+    "selection_and_ensemble": "Screen each change on development data against its stated control and confirm promising changes on the remaining grouped folds. Choose recipes and the threshold from pooled out-of-fold predictions. Consider a small blend only when component errors are complementary and grouped development results support a gain. Fit any blend weights within grouped development partitions. Report paired block-bootstrap intervals for MCC and its change versus baseline, resampling games when available or plays otherwise and recomputing pooled MCC in each draw. Label estimates from development predictions used for selection accordingly. Refit the chosen recipe on the allowed development training data and freeze preprocessing, weights, fallback logic and threshold before the held evaluator.",
+    "task_summary": "Predict one binary contact label per supplied row in an unseen play. A row represents an eligible player pair or a player-ground contact at a 10 Hz sample. The scorer provides the complete row list and equivalent inputs, and the frozen notebook can use the full play at prediction time. Scoring pools all submitted rows into one Matthews correlation coefficient.",
+    "unknowns": [
+      "Game identifiers, reliable game chronology, row key schema, and scorer conventions for degenerate MCC cases.",
+      "Evaluation game selection, camera conditions, missing-data rates and the extra view's alignment.",
+      "Frequency and direction of one-sample annotation offsets, and the available compute budget."
+    ],
+    "validation": "Keep whole plays together. Hold out later games for development validation when reliable game identifiers and chronology exist. Otherwise use unseen-game folds when possible and grouped play folds when only play grouping is available. Preserve natural prevalence and gaps in validation. Report exact pooled MCC under observed conditions and use dropped views, partial tracking and timestamp perturbations as development stress tests. Train with observed missingness and fold-local fallback estimates, and evaluate simulated training dropout as a separate controlled change only if stress tests show a need. Fit data-dependent joins, transforms and models within training partitions. Construct each play's features from its permitted inputs and apply the frozen transforms and fallbacks in deployment."
+  },
+  "seconds": 58.67
+}
