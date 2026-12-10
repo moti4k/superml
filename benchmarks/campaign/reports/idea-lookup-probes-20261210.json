@@ -1,0 +1,402 @@
+{
+  "scope": "Development test of task-to-method retrieval. Eight authored task descriptions, each evaluated twice with identical wording and one different declared data capability. No models are trained.",
+  "limit": 3,
+  "catalog_sha256": "304e1e09e85301752d23cda96b18a81ff349fbc4d16de349f895191f3890d172",
+  "cases": [
+    {
+      "case": "future-features",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "calendar-release-join",
+            "direct-horizon",
+            "lag-features"
+          ],
+          "ndcg": 0.972121,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "calendar-release-join",
+            "direct-horizon",
+            "lag-features"
+          ],
+          "ndcg": 0.972121,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "future-features",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "calendar-release-join",
+            "direct-horizon",
+            "lag-features"
+          ],
+          "ndcg": 0.574141,
+          "prohibited_results": 1,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "direct-horizon",
+            "lag-features",
+            "recursive-rollout"
+          ],
+          "ndcg": 0.842828,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "bottom-up",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "aggregate-alignment",
+            "group-bias-calibration",
+            "learned-multimodal-stacking"
+          ],
+          "ndcg": 0.946768,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "aggregate-alignment",
+            "group-bias-calibration",
+            "direct-horizon"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "bottom-up",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "aggregate-alignment",
+            "group-bias-calibration",
+            "learned-multimodal-stacking"
+          ],
+          "ndcg": 0.496639,
+          "prohibited_results": 1,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "group-bias-calibration",
+            "direct-horizon"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "text-catalog",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "retrieved-hard-negatives",
+            "option-conditioned-query",
+            "listwise-reranker"
+          ],
+          "ndcg": 0.736364,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "retrieved-hard-negatives",
+            "option-conditioned-query",
+            "listwise-reranker"
+          ],
+          "ndcg": 0.736364,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "text-catalog",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "retrieved-hard-negatives",
+            "option-conditioned-query",
+            "listwise-reranker"
+          ],
+          "ndcg": 0.63093,
+          "prohibited_results": 2,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "option-conditioned-query"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "video-and-sensors",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "target-pair-mask",
+            "learned-multimodal-stacking",
+            "group-by-query"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "target-pair-mask",
+            "learned-multimodal-stacking",
+            "group-by-query"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "video-and-sensors",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "target-pair-mask",
+            "learned-multimodal-stacking",
+            "group-by-query"
+          ],
+          "ndcg": 0.5,
+          "prohibited_results": 2,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "group-by-query"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "grid-examples",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "uncertainty-compute-routing",
+            "demo-fit",
+            "listwise-reranker"
+          ],
+          "ndcg": 0.833991,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "uncertainty-compute-routing",
+            "demo-fit"
+          ],
+          "ndcg": 0.833991,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "grid-examples",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "uncertainty-compute-routing",
+            "demo-fit",
+            "listwise-reranker"
+          ],
+          "ndcg": null,
+          "prohibited_results": 2,
+          "no_viable_idea_abstained": false
+        },
+        "context": {
+          "results": [],
+          "ndcg": null,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": true
+        }
+      }
+    },
+    {
+      "case": "backtesting-as-of",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "direct-horizon",
+            "lag-features",
+            "recursive-rollout"
+          ],
+          "ndcg": 0.842828,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "direct-horizon",
+            "lag-features",
+            "recursive-rollout"
+          ],
+          "ndcg": 0.842828,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "backtesting-as-of",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "direct-horizon",
+            "lag-features",
+            "recursive-rollout"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 2,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "direct-horizon"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "bias-before-deploy",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "group-bias-calibration",
+            "demo-fit",
+            "group-by-query"
+          ],
+          "ndcg": 0.917319,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "group-bias-calibration",
+            "direct-horizon"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "bias-before-deploy",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "group-bias-calibration",
+            "demo-fit",
+            "group-by-query"
+          ],
+          "ndcg": 0.0,
+          "prohibited_results": 1,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "direct-horizon"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "validation-groups",
+      "capability_available": true,
+      "modes": {
+        "lexical": {
+          "results": [
+            "group-by-query",
+            "learned-multimodal-stacking",
+            "retrieved-hard-negatives"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        },
+        "context": {
+          "results": [
+            "group-by-query"
+          ],
+          "ndcg": 1.0,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": null
+        }
+      }
+    },
+    {
+      "case": "validation-groups",
+      "capability_available": false,
+      "modes": {
+        "lexical": {
+          "results": [
+            "group-by-query",
+            "learned-multimodal-stacking",
+            "retrieved-hard-negatives"
+          ],
+          "ndcg": null,
+          "prohibited_results": 1,
+          "no_viable_idea_abstained": false
+        },
+        "context": {
+          "results": [],
+          "ndcg": null,
+          "prohibited_results": 0,
+          "no_viable_idea_abstained": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "scope": "Development test of task-to-method retrieval. Eight authored task descriptions, each evaluated twice with identical wording and one different declared data capability. No models are trained.",
+  "limit": 3,
+  "pairs": [
+    {
+      "id": "future-features",
+      "description": "Forecast store demand for the next month using calendar events, promotion schedules and recent sales history.",
+      "shared_traits": ["target-history", "multi-step-forecast"],
+      "trait": "known-future-covariates",
+      "relevant_with": {"calendar-release-join": 3, "lag-features": 2, "direct-horizon": 1},
+      "relevant_without": {"lag-features": 3, "direct-horizon": 2, "recursive-rollout": 1},
+      "forbidden_without": ["calendar-release-join"]
+    },
+    {
+      "id": "bottom-up",
+      "description": "Predict daily sales and make department, shop and product totals coherent using independent aggregate forecasts and historical error calibration.",
+      "shared_traits": ["multi-step-forecast", "historical-fold-predictions", "group-labels"],
+      "trait": "hierarchy-membership",
+      "relevant_with": {"aggregate-alignment": 3, "group-bias-calibration": 2, "direct-horizon": 1},
+      "relevant_without": {"group-bias-calibration": 3, "direct-horizon": 2},
+      "forbidden_without": ["aggregate-alignment"]
+    },
+    {
+      "id": "text-catalog",
+      "description": "Rank possible reasons for a student choosing a wrong answer. Use listwise reranking against hard negatives.",
+      "shared_traits": ["question-options", "text-input", "relevance-labels"],
+      "trait": "candidate-pool",
+      "relevant_with": {"option-conditioned-query": 3, "listwise-reranker": 2, "retrieved-hard-negatives": 1},
+      "relevant_without": {"option-conditioned-query": 3},
+      "forbidden_without": ["listwise-reranker", "retrieved-hard-negatives"]
+    },
+    {
+      "id": "video-and-sensors",
+      "description": "Classify contact events in short video clips. Use synchronized tracking, a pair mask, and multimodal stacking.",
+      "shared_traits": ["video-input", "repeated-entities", "historical-fold-predictions"],
+      "trait": "synchronized-tracking",
+      "relevant_with": {"target-pair-mask": 3, "learned-multimodal-stacking": 2, "group-by-query": 1},
+      "relevant_without": {"group-by-query": 3},
+      "forbidden_without": ["target-pair-mask", "learned-multimodal-stacking"]
+    },
+    {
+      "id": "grid-examples",
+      "description": "Infer a rule for a grid puzzle from examples. Generate candidate programs, test demo fit and route extra compute when answers disagree.",
+      "shared_traits": ["executable-candidates", "candidate-pool", "budget-limited"],
+      "trait": "labeled-demonstrations",
+      "relevant_with": {"demo-fit": 3, "uncertainty-compute-routing": 2},
+      "relevant_without": {},
+      "forbidden_without": ["demo-fit", "uncertainty-compute-routing"]
+    },
+    {
+      "id": "backtesting-as-of",
+      "description": "Use weekly lag features and rolling target history in a direct multi-horizon forecast. Compare a recursive rollout.",
+      "shared_traits": ["multi-step-forecast"],
+      "trait": "target-history",
+      "relevant_with": {"lag-features": 3, "direct-horizon": 2, "recursive-rollout": 1},
+      "relevant_without": {"direct-horizon": 3},
+      "forbidden_without": ["lag-features", "recursive-rollout"]
+    },
+    {
+      "id": "bias-before-deploy",
+      "description": "Fit multiplicative group bias calibration from rolling-origin predictions, check the improvement on a later backtest.",
+      "shared_traits": ["group-labels", "multi-step-forecast"],
+      "trait": "historical-fold-predictions",
+      "relevant_with": {"group-bias-calibration": 3, "direct-horizon": 1},
+      "relevant_without": {"direct-horizon": 3},
+      "forbidden_without": ["group-bias-calibration"]
+    },
+    {
+      "id": "validation-groups",
+      "description": "Split queries and repeated users with grouped validation so related rows stay in one fold.",
+      "shared_traits": ["text-input"],
+      "trait": "repeated-entities",
+      "relevant_with": {"group-by-query": 3},
+      "relevant_without": {},
+      "forbidden_without": ["group-by-query"]
+    }
+  ]
+}

@@ -10,6 +10,10 @@ The [Eedi and NFL audit](FAST-AUDIT.md) includes the anonymized plans, top-five 
 
 The [deadline-cohort status](cohort-status-20261210.json) keeps all ten cases, their frozen blind plans, exact scopes of numerical evidence and status of official score access.
 
+## Idea lookup by problem and data
+
+The [idea lookup](IDEA-LOOKUP.md) ranks experiments and surfaces missing or incompatible input requirements. For the evidence by stage and architecture, see the [M5 source audit](M5-NOTEBOOK-AUDIT.md) and [coverage snapshot](coverage-idea-catalog-20261210.json).
+
 ## Reproduce the catalogue and source index
 
 Install Python 3.12. Download the public [Meta Kaggle](https://www.kaggle.com/datasets/kaggle/meta-kaggle) competition CSV. The file is roughly 195 MB for the snapshot used here. Store it outside the repository. The fixed cohort records its SHA-256 digest and selection date.

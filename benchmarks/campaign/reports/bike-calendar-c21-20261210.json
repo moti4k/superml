@@ -1,0 +1,124 @@
+{
+  "registration_sha256": "bd57a11a67ef6fac62732edc61ded77d2ec18db306e4a6a38a3cb62f792e4521",
+  "archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2"
+  },
+  "evaluation_rows": 2181,
+  "holiday_hours": 47,
+  "scores": {
+    "control": {
+      "mae": 61.27681262478077,
+      "rmse": 100.67989174121396,
+      "holiday_mae": 62.06152967430318,
+      "nonholiday_mae": 61.25952972818866
+    },
+    "calendar": {
+      "mae": 60.931464562093836,
+      "rmse": 100.18688183363032,
+      "holiday_mae": 31.1432303334555,
+      "nonholiday_mae": 61.587531576501526
+    }
+  },
+  "delta_mae": -0.34534806268693075,
+  "paired_95_ci": [
+    -2.228578099961974,
+    1.3141421544992773
+  ],
+  "outside_fit_support": false,
+  "origins": [
+    {
+      "origin": "2012-01-02",
+      "fit_rows": 8669,
+      "evaluation_rows": 167,
+      "control_mae": 53.01170185462198,
+      "calendar_mae": 51.86615293008798
+    },
+    {
+      "origin": "2012-01-30",
+      "fit_rows": 9338,
+      "evaluation_rows": 168,
+      "control_mae": 29.86281386581126,
+      "calendar_mae": 30.5775329901598
+    },
+    {
+      "origin": "2012-02-27",
+      "fit_rows": 10007,
+      "evaluation_rows": 167,
+      "control_mae": 49.68921787253399,
+      "calendar_mae": 48.862418077652414
+    },
+    {
+      "origin": "2012-03-26",
+      "fit_rows": 10677,
+      "evaluation_rows": 168,
+      "control_mae": 82.25613746680804,
+      "calendar_mae": 76.90136281597928
+    },
+    {
+      "origin": "2012-04-23",
+      "fit_rows": 11347,
+      "evaluation_rows": 168,
+      "control_mae": 160.00782805887314,
+      "calendar_mae": 161.52971812877635
+    },
+    {
+      "origin": "2012-05-21",
+      "fit_rows": 12019,
+      "evaluation_rows": 168,
+      "control_mae": 57.098490265088046,
+      "calendar_mae": 60.90500218092283
+    },
+    {
+      "origin": "2012-06-18",
+      "fit_rows": 12691,
+      "evaluation_rows": 168,
+      "control_mae": 55.60314771868632,
+      "calendar_mae": 57.62020101666509
+    },
+    {
+      "origin": "2012-07-16",
+      "fit_rows": 13363,
+      "evaluation_rows": 168,
+      "control_mae": 64.37531001820142,
+      "calendar_mae": 64.2358413076981
+    },
+    {
+      "origin": "2012-08-13",
+      "fit_rows": 14035,
+      "evaluation_rows": 168,
+      "control_mae": 41.8041622436981,
+      "calendar_mae": 42.06323691081199
+    },
+    {
+      "origin": "2012-09-10",
+      "fit_rows": 14707,
+      "evaluation_rows": 168,
+      "control_mae": 49.364973924213245,
+      "calendar_mae": 48.03718433844216
+    },
+    {
+      "origin": "2012-10-08",
+      "fit_rows": 15379,
+      "evaluation_rows": 168,
+      "control_mae": 56.93786609340811,
+      "calendar_mae": 48.11030218786145
+    },
+    {
+      "origin": "2012-11-05",
+      "fit_rows": 16015,
+      "evaluation_rows": 167,
+      "control_mae": 49.97727268633559,
+      "calendar_mae": 51.51126248581
+    },
+    {
+      "origin": "2012-12-03",
+      "fit_rows": 16685,
+      "evaluation_rows": 168,
+      "control_mae": 46.4242120213656,
+      "calendar_mae": 49.706951554252925
+    }
+  ]
+}

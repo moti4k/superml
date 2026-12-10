@@ -1,0 +1,22 @@
+{
+  "id": "C21",
+  "idea": "calendar-release-join",
+  "source": "https://archive.ics.uci.edu/dataset/275/bike%2Bsharing%2Bdataset",
+  "download": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+  "target": "cnt",
+  "hypothesis": "Holiday schedules, working-day flags and month help a fixed direct weekly demand forecaster with weekly lags and hour and weekday features.",
+  "fit": "Expanding hourly history strictly before each forecast origin. Use supplied timestamped rows, while aligning lags to real clock hours.",
+  "origin_start": "2012-01-02",
+  "origins": 13,
+  "origin_stride_days": 28,
+  "horizon_hours": 168,
+  "lags": [168, 336, 504],
+  "control_features": ["hour", "day_of_week", "elapsed_days"],
+  "candidate_features": ["holiday", "workingday", "mnth"],
+  "exclude": ["instant", "casual", "registered", "temp", "atemp", "hum", "windspeed", "weathersit"],
+  "model": {"loss": "poisson", "max_iter": 120, "max_leaf_nodes": 31, "l2_regularization": 1.0, "early_stopping": false, "random_state": 42},
+  "primary_metric": "pooled mean absolute error",
+  "secondary": ["pooled RMSE", "MAE on holidays", "MAE on other dates", "MAE by origin"],
+  "decision": "Report paired origin bootstrap interval for candidate minus control MAE and all origin effects. Require pooled improvement and upper bound below zero to treat as outside-fit support on this dataset.",
+  "bootstrap": {"seed": 42, "draws": 5000}
+}

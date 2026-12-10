@@ -1,0 +1,325 @@
+[
+  {
+    "case": "m5-author-audit",
+    "slug": "m5-forecasting-accuracy",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "YJ_STU",
+    "rank_evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "nodes": [
+      {
+        "id": "calendar",
+        "stage": "preprocessing",
+        "method": "calendar-release-join",
+        "label": "Calendar join by forecast day",
+        "requires": [],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/1.%20preprocessing/1.%20preprocessing.ipynb",
+        "evidence_kind": "code",
+        "cell": 19,
+        "line": 16,
+        "snapshot_sha256": "1cb75053374d17f19d5973827cc90c38c56d14f9be60c64457e3afbd000969a8"
+      },
+      {
+        "id": "lags",
+        "stage": "features",
+        "method": "lag-features",
+        "label": "Within-series shifts and rolling moments",
+        "requires": [],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/1.%20preprocessing/1.%20preprocessing.ipynb",
+        "evidence_kind": "code",
+        "cell": 23,
+        "line": 34,
+        "snapshot_sha256": "1cb75053374d17f19d5973827cc90c38c56d14f9be60c64457e3afbd000969a8"
+      },
+      {
+        "id": "direct",
+        "stage": "model",
+        "method": "direct-horizon",
+        "label": "Direct multi-step LightGBM by store",
+        "requires": [
+          "calendar",
+          "lags"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/2.%20train/2-1.%20nonrecursive_store_TRAIN.ipynb",
+        "evidence_kind": "code",
+        "cell": 16,
+        "line": 26,
+        "snapshot_sha256": "83a91d3eabd6ad9b9d15f9d3be965d380dafaadcc0f18563a455213e3cbdef6e"
+      },
+      {
+        "id": "rollout",
+        "stage": "inference",
+        "method": "recursive-rollout",
+        "label": "Daily predictions feed later rolling features",
+        "requires": [
+          "calendar",
+          "lags"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/3.%20predict/1-1.%20recursive_store_PREDICT.ipynb",
+        "evidence_kind": "code",
+        "cell": 14,
+        "line": 44,
+        "snapshot_sha256": "d46cf72b3c91a57e3d2b4e01d475f4f93cf2edcc3cdae5f4c946f6fc6ef2377a"
+      },
+      {
+        "id": "mix",
+        "stage": "ensemble",
+        "method": "direct-recursive-ensemble",
+        "label": "Equal average of six aligned forecasts",
+        "requires": [
+          "direct",
+          "rollout"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/3.%20predict/3-1.%20Final%20ensemble.ipynb",
+        "evidence_kind": "code",
+        "cell": 9,
+        "line": 1,
+        "snapshot_sha256": "5886a75db8a45db862aba79bf1d8f8e0804a1ab33f497550962e9439a3c3104a"
+      }
+    ]
+  },
+  {
+    "case": "m5-author-audit",
+    "slug": "m5-forecasting-accuracy",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Matthias",
+    "rank_evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "nodes": [
+      {
+        "id": "bottom",
+        "stage": "model",
+        "method": "recursive-store-lightgbm",
+        "label": "Recursive LightGBM models by store",
+        "requires": [],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/m5-final-XX.ipynb",
+        "evidence_kind": "code",
+        "cell": 9,
+        "line": 44,
+        "snapshot_sha256": "5de5c9fe6f3e4aa36235143df76cccfa535faa23ba40575aba0ba71debfeead7"
+      },
+      {
+        "id": "top",
+        "stage": "model",
+        "method": "aggregate-nbeats",
+        "label": "N-BEATS ensemble forecasts five aggregate levels",
+        "requires": [],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/M5_NBEATS_TopLevel.ipynb",
+        "evidence_kind": "code",
+        "cell": 48,
+        "line": 3,
+        "snapshot_sha256": "a91bc5d86a7f0001ac54cda3bbfa26f167e063dc7e3ee45ce4e72237f73093aa"
+      },
+      {
+        "id": "alignment",
+        "stage": "postprocessing",
+        "method": "aggregate-alignment",
+        "label": "Compare bottom-up totals with independent aggregate forecasts",
+        "requires": [
+          "bottom",
+          "top"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/m5-alignandsubmit.ipynb",
+        "evidence_kind": "code",
+        "cell": 33,
+        "line": 5,
+        "snapshot_sha256": "770f1392eaabec04659e0b194cd36e22cb7321aa48c56b2bb0e7c12488090117"
+      },
+      {
+        "id": "selection",
+        "stage": "ensemble",
+        "method": "aggregate-guided-mixture",
+        "label": "Use aggregate comparison to guide mixture choice",
+        "requires": [
+          "alignment"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/readme.md",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "m5-author-audit",
+    "slug": "m5-forecasting-accuracy",
+    "role": "ranked_reference",
+    "rank": 3,
+    "team": "mf",
+    "rank_evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "nodes": [
+      {
+        "id": "windows",
+        "stage": "data",
+        "method": "sample-series-windows",
+        "label": "Sample training windows across product-store series",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/mf-3rd-place-solution-nn-approach",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "network",
+        "stage": "model",
+        "method": "recurrent-tweedie-forecast",
+        "label": "DeepAR-style recursive LSTM with Tweedie objective",
+        "requires": [
+          "windows"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/mf-3rd-place-solution-nn-approach",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "historical",
+        "stage": "evaluation",
+        "method": "multiple-historical-periods",
+        "label": "Select checkpoints using scores across historical periods",
+        "requires": [
+          "network"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/mf-3rd-place-solution-nn-approach",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "mean",
+        "stage": "ensemble",
+        "method": "checkpoint-ensemble",
+        "label": "Average selected recurrent forecasts",
+        "requires": [
+          "historical"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/writeups/mf-3rd-place-solution-nn-approach",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "m5-author-audit",
+    "slug": "m5-forecasting-accuracy",
+    "role": "ranked_reference",
+    "rank": 4,
+    "team": "monsaraida",
+    "rank_evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "nodes": [
+      {
+        "id": "origins",
+        "stage": "validation",
+        "method": "rolling-origin-evaluation",
+        "label": "Evaluate multiple forecast origins and horizons",
+        "requires": [],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A4/kaggle-m5a-4th/m5a_main.py#L631-L648",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "horizon",
+        "stage": "features",
+        "method": "horizon-shifted-target-features",
+        "label": "Shift target-derived statistics by the forecast horizon",
+        "requires": [
+          "origins"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A4/kaggle-m5a-4th/m5a_main.py#L299-L306",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "feedback",
+        "stage": "inference",
+        "method": "recursive-rollout",
+        "label": "Refresh daily feature state with predicted sales",
+        "requires": [
+          "horizon"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A4/kaggle-m5a-4th/m5a_main.py#L540-L565",
+        "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "m5-author-audit",
+    "slug": "m5-forecasting-accuracy",
+    "role": "ranked_reference",
+    "rank": 5,
+    "team": "Alan Lahoud",
+    "rank_evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "nodes": [
+      {
+        "id": "reserve",
+        "stage": "validation",
+        "method": "calibration-window",
+        "label": "Use earlier historical actuals and forecasts for bias estimation",
+        "requires": [],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A5/4-compute-mean-error-factors.ipynb",
+        "evidence_kind": "code",
+        "cell": 3,
+        "line": 1,
+        "snapshot_sha256": "8b82dc635ea03696fb5ac9dce4e92b1bce75a1e304640b2bf42ebc9588cbf8ff"
+      },
+      {
+        "id": "factor",
+        "stage": "postprocessing",
+        "method": "group-bias-calibration",
+        "label": "Ratio of actual mean to predicted mean by department and store",
+        "requires": [
+          "reserve"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A5/4-compute-mean-error-factors.ipynb",
+        "evidence_kind": "code",
+        "cell": 8,
+        "line": 10,
+        "snapshot_sha256": "8b82dc635ea03696fb5ac9dce4e92b1bce75a1e304640b2bf42ebc9588cbf8ff"
+      },
+      {
+        "id": "forecast",
+        "stage": "inference",
+        "method": "apply-group-calibration",
+        "label": "Multiply final horizon predictions by group-specific factors",
+        "requires": [
+          "factor"
+        ],
+        "evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A5/5-apply-factors-m5.ipynb",
+        "evidence_kind": "code",
+        "cell": 7,
+        "line": 3,
+        "snapshot_sha256": "26ffb92e5c7adcd61f77e0be60dc1a2fec2658e4562c979865780182724f802c"
+      }
+    ]
+  },
+  {
+    "case": "m5-author-audit",
+    "slug": "m5-forecasting-accuracy",
+    "role": "ranked_reference",
+    "rank": 7,
+    "team": "RandomLearner",
+    "rank_evidence": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "nodes": [
+      {
+        "id": "subset",
+        "stage": "data",
+        "method": "representative-store-subset",
+        "label": "Screen on one store per state",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/discussion/164826",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "cv",
+        "stage": "validation",
+        "method": "rolling-origin-evaluation",
+        "label": "Use separated 28-day periods to compare configurations",
+        "requires": [
+          "subset"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/discussion/164826",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "search",
+        "stage": "training",
+        "method": "subset-first-hyperparameter-search",
+        "label": "Select model hyperparameters on the lower-cost panel",
+        "requires": [
+          "cv"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/m5-forecasting-accuracy/discussion/164826",
+        "evidence_kind": "author_report"
+      }
+    ]
+  }
+]

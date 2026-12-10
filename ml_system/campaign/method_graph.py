@@ -67,8 +67,14 @@ def verify_graph(graph):
                     and re.fullmatch(r"[a-f0-9]{64}", node.get("snapshot_sha256", ""))
                     and digit_line and (type(cell) is int and cell > 0 or node.get("source_format") == "python")
                 )
-                if not (git_lines or kaggle_snapshot):
-                    raise ValueError("Pin code to commit lines or a Kaggle snapshot with a code anchor")
+                git_notebook = (
+                    resolved.hostname == "github.com"
+                    and re.fullmatch(r"/[^/]+/[^/]+/blob/[a-f0-9]{40}/.+\.ipynb", resolved.path)
+                    and re.fullmatch(r"[a-f0-9]{64}", node.get("snapshot_sha256", ""))
+                    and digit_line and type(cell) is int and cell > 0
+                )
+                if not (git_lines or kaggle_snapshot or git_notebook):
+                    raise ValueError("Pin code to commit lines or a hashed notebook and code cell")
         remaining[node["id"]] = set(dependencies)
     while remaining:
         ready = {node for node, parents in remaining.items() if not parents}

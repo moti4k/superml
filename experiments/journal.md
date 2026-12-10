@@ -267,3 +267,11 @@ The Electricity contract passed the full workflow with held labels and the sourc
 **Hypothesis**: Coordinating multiple daily workers over distinct crop jobs increases harvested volume and terminal bank balances. This tests a missing resource-allocation mechanism in the frozen blind plan and the prior no-hire policy. The matched no-hire routing arm separates the new scheduling rule from the effect of worker capacity.
 
 **Protocol**: Reuse the pinned Kaggl interpreter and prior rolling-volume controller. Keep crop scoring and cash reserve fixed across candidate crew variants. Compare zero, one and two hired workers at the same nine-plant cap. Compare fifteen against nine plants with two workers. Freeze development seeds, confirmation seeds, mirrored seats and separate scripted opponent suites before opening scores. Choose by development win equivalents and bank margin, then report paired confirmation intervals and per-opponent scores. The measured result applies to this local league.
+
+### Idea catalog audit and C21
+
+- Snapshotted 1,178 source files across 793 competitions with 4,481 code observations. Verified the rebuilt SQLite integrity.
+- Audited organizer-published M5 Accuracy source for ranks 1, 2, 4 and 5, plus author reports for ranks 3 and 7. Pinned evidence for six dependency graphs. Added 15 experiment cards mapped to M5, Eedi, NFL and ARC nodes.
+- On 16 authored profiles, adding declared data prerequisites improved mean nDCG@3 from 0.747 to 0.945 where a relevant idea existed. Incompatible suggestions in the top three went from 12 to 0. These are lookup results.
+- C21 compared the same weekly HistGradientBoosting forecaster on 13 UCI Bike Sharing origins. Calendar features changed MAE from 61.28 to 60.93. The paired origin interval of −2.23 to +1.31 did not meet the registered confirmation threshold. The 47 holiday hours warrant a larger follow-up.
+- [Lookup and reproduction](../benchmarks/campaign/IDEA-LOOKUP.md), [M5 audit](../benchmarks/campaign/M5-NOTEBOOK-AUDIT.md), [coverage receipt](../benchmarks/campaign/coverage-idea-catalog-20261210.json).

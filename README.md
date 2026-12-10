@@ -35,6 +35,8 @@ The [competition campaign](benchmarks/campaign/README.md) freezes recent tasks b
 
 ## Competition research
 
+Use the [idea lookup](benchmarks/campaign/IDEA-LOOKUP.md) to turn a task brief and data capabilities into experiments with explicit prerequisites and source evidence. See [six M5 solution graphs](benchmarks/campaign/M5-NOTEBOOK-AUDIT.md) and a controlled transfer test on bike demand.
+
 Ask SuperML to review a solution or ablation. The competition workflow extracts validation, data preparation, models, failed alternatives, and deployment assumptions. It turns transferable mechanisms into matched experiments with explicit decision criteria.
 
 The [competition casebook](benchmarks/kaggle/PATTERNS.md) maps author decisions to transfer checks. The [self-improvement cycle](benchmarks/kaggle/README.md#refine-the-competition-skill) tests candidate skill revisions on development cases and a separate confirmation set.

@@ -12,6 +12,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from .campaign.blind import digest
+from .campaign.ideas import load_catalog, search as search_ideas
 from .campaign.transfer import recommend
 from .recipes import build
 from .runner import RECIPES, predict_file, run
@@ -114,10 +115,15 @@ def link_evidence(task, contract, code_index, archive_index, reports):
         if path is not None and not path.is_file():
             raise FileNotFoundError(path)
     cards = recommend(traits, provider, contest, code_index, archive_index, [read(path) for path in reports])
-    return {"provider": provider, "contest": contest, "traits": sorted(traits), "mechanism_cards": cards,
-            "code_index_sha256": checksum(code_index) if code_index else None,
-            "archive_index_sha256": checksum(archive_index) if archive_index else None,
-            "transfer_report_sha256": [checksum(path) for path in reports]}
+    evidence = {"provider": provider, "contest": contest, "traits": sorted(traits), "mechanism_cards": cards,
+                "code_index_sha256": checksum(code_index) if code_index else None,
+                "archive_index_sha256": checksum(archive_index) if archive_index else None,
+                "transfer_report_sha256": [checksum(path) for path in reports]}
+    if "description" in profile:
+        ideas, receipt = load_catalog()
+        suggestions = search_ideas(ideas, profile["description"], traits, profile.get("unavailable", []))
+        evidence["idea_lookup"] = {"catalog_sha256": receipt, **suggestions}
+    return evidence
 
 
 def fit(location, code_index=None, archive_index=None, reports=()):

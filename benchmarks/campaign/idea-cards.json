@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "graph_files": [
+    "m5-author-graphs.json",
+    "fast-audit-references-20261210.json",
+    "arc-audit-references-20261210.json"
+  ],
+  "cards": [
+    {
+      "id": "calendar-release-join",
+      "stage": "preprocessing",
+      "title": "Join known calendar and schedules",
+      "mechanism": "Join events and scheduled covariates available at each forecast cutoff.",
+      "keywords": "demand forecast promotions future calendar даты календарь прогноз продажи промо",
+      "requires": [
+        "multi-step-forecast",
+        "known-future-covariates"
+      ],
+      "conflicts": [
+        "forecast-origin-schedule-unavailable"
+      ],
+      "experiment": "Compare the same learner on identical forecast origins with and without release-time-filtered covariates.",
+      "scope": "M5 shows an implemented calendar join. Verify price release times separately. C21 on UCI Bike Sharing saw pooled MAE 61.28 to 60.93; the paired interval included no effect. Holiday improvement came from just 47 evaluated hours.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          1,
+          "calendar"
+        ]
+      ],
+      "transfer_report": "reports/bike-calendar-c21-20261210.json"
+    },
+    {
+      "id": "lag-features",
+      "stage": "features",
+      "title": "Within-series lag and rolling features",
+      "mechanism": "Summarize past target history with lagged and rolling moments.",
+      "keywords": "sales demand weekly cutoff history windows временной ряды лаги скользящие признаки продажи",
+      "requires": [
+        "target-history"
+      ],
+      "conflicts": [],
+      "experiment": "Compare the same model with and without past-only target lags. Assert prefix invariance at each cutoff.",
+      "scope": "M5 shows shift-before-roll. The lag geometry must follow the actual target availability.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          1,
+          "lags"
+        ],
+        [
+          "m5-forecasting-accuracy",
+          4,
+          "horizon"
+        ]
+      ]
+    },
+    {
+      "id": "direct-horizon",
+      "stage": "model",
+      "title": "Direct multi-horizon forecast",
+      "mechanism": "Predict the forecast period with features known at the origin and no predicted target feedback.",
+      "keywords": "demand sales weekly days h-step forecasting прямой прогноз продажи горизонты",
+      "requires": [
+        "multi-step-forecast"
+      ],
+      "conflicts": [],
+      "experiment": "Compare direct and recursive models at equal training/inference budgets and report error by horizon.",
+      "scope": "M5 used a direct LightGBM by store. Its individual causal contribution is not established by the ranking.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          1,
+          "direct"
+        ]
+      ]
+    },
+    {
+      "id": "recursive-rollout",
+      "stage": "inference",
+      "title": "Recursive forecast rollout",
+      "mechanism": "Feed the predicted target back into the state before computing subsequent lagged features.",
+      "keywords": "sales forecast recursive horizon autoregressive рекурсия продажи прогноз история лаги",
+      "requires": [
+        "multi-step-forecast",
+        "target-history"
+      ],
+      "conflicts": [],
+      "experiment": "Compare with direct prediction on synchronized rolling origins and plot horizon error decay. Never supply future realized targets.",
+      "scope": "Both M5 ranks 1 and 4 implement the feedback loop. Residual drift can compound across steps.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          1,
+          "rollout"
+        ],
+        [
+          "m5-forecasting-accuracy",
+          4,
+          "feedback"
+        ],
+        [
+          "m5-forecasting-accuracy",
+          3,
+          "network"
+        ]
+      ]
+    },
+    {
+      "id": "direct-recursive-ensemble",
+      "stage": "ensemble",
+      "title": "Blend forecasts with different rollout mechanics",
+      "mechanism": "Align direct and recursive predictions by id and horizon before equal-weight averaging.",
+      "keywords": "два прогноза бленд ансамбль продажи прогноз смесь",
+      "requires": [
+        "multi-step-forecast",
+        "target-history",
+        "historical-fold-predictions"
+      ],
+      "conflicts": [],
+      "experiment": "On the same untouched origins, compare each forecast alone and the fixed combination.",
+      "scope": "M5 rank 1 averages six predictions from two mechanisms and several modelling grains.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          1,
+          "mix"
+        ]
+      ]
+    },
+    {
+      "id": "aggregate-alignment",
+      "stage": "postprocessing",
+      "title": "Guide bottom-up forecasts using independent aggregate totals",
+      "mechanism": "Compare sums of bottom-level forecasts with independent estimates from a hierarchy to guide component selection or correction.",
+      "keywords": "department store product coherent sales totals reconciliation hierarchy агрегаты иерархия согласование продажи",
+      "requires": [
+        "multi-step-forecast",
+        "hierarchy-membership"
+      ],
+      "conflicts": [],
+      "experiment": "Compare bottom-up, fixed aggregate-guided mixture and any scaled variant on the same rolling origins and hierarchy-level metric.",
+      "scope": "M5 rank 2 notebook shows aggregate diagnostics and a fixed mixture. No independent improvement from reconciliation was measured.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          2,
+          "alignment"
+        ],
+        [
+          "m5-forecasting-accuracy",
+          2,
+          "selection"
+        ]
+      ]
+    },
+    {
+      "id": "group-bias-calibration",
+      "stage": "postprocessing",
+      "title": "Group-wise multiplicative bias calibration",
+      "mechanism": "Estimate the ratio of historical actual and predicted averages by group, then scale later predictions.",
+      "keywords": "department shop historical error calibration rolling origin residual смещение калибровка группы постобработка",
+      "requires": [
+        "multi-step-forecast",
+        "group-labels",
+        "historical-fold-predictions"
+      ],
+      "conflicts": [],
+      "experiment": "Hold the base predictions fixed. Compare identity, global scale and shrunk group scale, with a fallback for near-zero denominators.",
+      "scope": "M5 rank 5 demonstrates group mean ratios. Small or nonstationary groups require checks.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          5,
+          "factor"
+        ],
+        [
+          "m5-forecasting-accuracy",
+          5,
+          "forecast"
+        ]
+      ]
+    },
+    {
+      "id": "option-conditioned-query",
+      "stage": "features",
+      "title": "Construct queries from distinct answer options",
+      "mechanism": "Encode the question, correct answer and selected distractor to identify the likely misconception.",
+      "keywords": "wrong answer student error reason text catalogue дистрактор неверный ответ вопрос ранжирование",
+      "requires": [
+        "text-input",
+        "question-options"
+      ],
+      "conflicts": [],
+      "experiment": "Compare question-only input with question plus correct and incorrect options on the same grouped retrieval split.",
+      "scope": "Observed in Eedi author code for answer-conditioned educational retrieval.",
+      "anchors": [
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          1,
+          "context"
+        ],
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          2,
+          "context"
+        ]
+      ]
+    },
+    {
+      "id": "listwise-reranker",
+      "stage": "ranking",
+      "title": "Listwise reranking of retrieved candidates",
+      "mechanism": "Rescore a bounded candidate pool jointly after retrieval and preserve the original document identifiers.",
+      "keywords": "catalogue search listwise ranking retrieval пул кандидатов ранжирование порядок документов",
+      "requires": [
+        "text-input",
+        "candidate-pool"
+      ],
+      "conflicts": [],
+      "experiment": "Compare independent and joint reranking on the identical frozen pool, reporting candidate recall, ranking gain and latency.",
+      "scope": "Observed across Eedi teams. Benefit is bounded by retrieval recall and context capacity.",
+      "anchors": [
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          1,
+          "list"
+        ],
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          3,
+          "list"
+        ]
+      ]
+    },
+    {
+      "id": "retrieved-hard-negatives",
+      "stage": "training",
+      "title": "Train with retrieved hard negatives",
+      "mechanism": "Mine relevant-looking distractors from training queries and account for incomplete relevance labels.",
+      "keywords": "search retrieval confusing documents ranking hard negatives сложные негативы поиск",
+      "requires": [
+        "text-input",
+        "candidate-pool",
+        "relevance-labels"
+      ],
+      "conflicts": [],
+      "experiment": "Hold the encoder, candidates per query and budget fixed. Compare random negatives with retrieved negatives across multiple domains.",
+      "scope": "Eedi used mined negatives. In SuperML C16 the tested hard-negative variant worsened lexical reranking on SciFact and FiQA.",
+      "anchors": [
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          1,
+          "neg"
+        ],
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          5,
+          "neg"
+        ]
+      ]
+    },
+    {
+      "id": "target-pair-mask",
+      "stage": "features",
+      "title": "Target-pair masks for short video clips",
+      "mechanism": "Project synchronized tracking into frames to mark the actors whose contact is being classified.",
+      "keywords": "projection events video contact synchronized tracking маска пара видео координаты контакт",
+      "requires": [
+        "video-input",
+        "synchronized-tracking"
+      ],
+      "conflicts": [],
+      "experiment": "Compare the same crops, training and clips with and without the projected pair masks. Audit frame-to-track offsets.",
+      "scope": "Observed in NFL contact detection ranks 1 and 2. Transfer requires calibration of coordinates and timestamps.",
+      "anchors": [
+        [
+          "nfl-player-contact-detection",
+          1,
+          "mask"
+        ],
+        [
+          "nfl-player-contact-detection",
+          2,
+          "mask"
+        ]
+      ]
+    },
+    {
+      "id": "learned-multimodal-stacking",
+      "stage": "ensemble",
+      "title": "Out-of-fold stacking across tracking and video",
+      "mechanism": "Stack visual confidence with tracking features using predictions from independent groups.",
+      "keywords": "sensors event contact multimodal blending tracking video мультимодальный стекинг трекинг ансамбль",
+      "requires": [
+        "video-input",
+        "synchronized-tracking",
+        "historical-fold-predictions"
+      ],
+      "conflicts": [],
+      "experiment": "Compare visual and tracking heads, fixed mean and an OOF stacker on identical held-out events.",
+      "scope": "NFL code shows learned stacking. Out-of-fold predictions are a transfer requirement to test here.",
+      "anchors": [
+        [
+          "nfl-player-contact-detection",
+          1,
+          "stack"
+        ],
+        [
+          "nfl-player-contact-detection",
+          5,
+          "stack"
+        ]
+      ]
+    },
+    {
+      "id": "group-by-query",
+      "stage": "validation",
+      "title": "Keep related rows in the same validation fold",
+      "mechanism": "Place repeated entities or sibling rows of the same query into a single split group.",
+      "keywords": "queries grouped validation repeated users groups video events split группы разбиение перекрестная валидация повторы",
+      "requires": [
+        "repeated-entities"
+      ],
+      "conflicts": [],
+      "experiment": "Compare row-wise and group-wise estimates, audit overlap, and use the split that matches deployment.",
+      "scope": "Eedi participants grouped by question. Transfer the leakage check when the target deployment contains unseen groups.",
+      "anchors": [
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          4,
+          "split"
+        ],
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          5,
+          "split"
+        ]
+      ]
+    },
+    {
+      "id": "demo-fit",
+      "stage": "validation",
+      "title": "Validate programs against labeled demonstrations",
+      "mechanism": "Execute symbolic candidates on the provided input-output demonstrations before ranking them.",
+      "keywords": "infer rule examples grid puzzle ARC program synthesis задача пример сетка проверка программа",
+      "requires": [
+        "executable-candidates",
+        "labeled-demonstrations"
+      ],
+      "conflicts": [],
+      "experiment": "Compare unfiltered proposals with demo-fit filtering at equal generation budget. Score only the held-out outputs.",
+      "scope": "ARC-AGI-2 authors test demos. Fitting the demos alone cannot establish generalization.",
+      "anchors": [
+        [
+          "arc-prize-2026-arc-agi-2",
+          1,
+          "check"
+        ],
+        [
+          "arc-prize-2026-arc-agi-2",
+          3,
+          "check"
+        ]
+      ]
+    },
+    {
+      "id": "uncertainty-compute-routing",
+      "stage": "inference",
+      "title": "Route extra attempts to unresolved inputs",
+      "mechanism": "Spend additional inference when distinct demo-checked candidates disagree.",
+      "keywords": "budget route extra compute grid puzzle rerun disagreement ARC неопределенность бюджет попытки",
+      "requires": [
+        "executable-candidates",
+        "labeled-demonstrations",
+        "budget-limited"
+      ],
+      "conflicts": [],
+      "experiment": "With the same total tokens and wall time, compare uniform retries and disagreement routing. Record timeouts and solved cases.",
+      "scope": "ARC-AGI-2 rank 1 implements escalation. SuperML C19 saw no gain for a different adaptive screening policy; this remains a hypothesis.",
+      "anchors": [
+        [
+          "arc-prize-2026-arc-agi-2",
+          1,
+          "gate"
+        ]
+      ]
+    }
+  ]
+}
