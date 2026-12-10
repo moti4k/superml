@@ -315,3 +315,28 @@ Training plus calibration scoring on the 160,000-row Airline fit took about 0.7 
 
 Across two isolated runs, all 32 model files, eight prediction files and independent metric values reproduced exactly. The second fit also denied the first run directory and grade report.
 A final run after making the optional benchmark imports lazy reproduced the same 32 model files and eight prediction files on the frozen panels.
+
+## C42 — Evaluate OOF logit stacking against two fixed means
+
+The [Airline winner graph](AIRLINE-SOLUTION-GRAPH.md) motivated a binary logistic head on out-of-fold logits. The original stacking papers motivate training the combiner on fit-excluded predictions. This comparison uses three fixed SuperML recipes and no source pretrained weights. It evaluates a standardized L2 logistic head, an equal probability mean and an equal logit mean. All three use the same three full-development refits for held inference. The head costs nine additional base-model fits and one logistic fit. [Wolpert](https://doi.org/10.1016/S0893-6080(05)80023-1) · [Breiman](https://doi.org/10.1023/A:1018046112532)
+
+The fixed contracts assign identical feature rows to the same group on unordered tasks. Electricity keeps complete days in chronological order and omits two dates at each relevant split. The OOF stack omits the initial warmup where there is no past fit. The normal workflow enforces class and row alignment, fit and validation exclusion, per-fold checksums and a hard 13-attempt cap. The audit reconstructs the cached OOF streams and checks that every exported member reproduces its checkpoint's probabilities. [Protocol](tasks/oof-stack-c42.json) · [Reproduction](README.md#reproduce-the-oof-logit-stack-comparison)
+
+| Family | Registration | Held rows | Probability mean AUC | Logit mean AUC | OOF stack AUC | Stack vs logit mean, paired 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Airline | 307 | 9,000 | 0.94958 | 0.95022 | 0.95219 | +0.00197 [+0.00045, +0.00339] |
+| Airline | 919 | 9,000 | 0.95138 | 0.95215 | 0.95528 | +0.00312 [+0.00183, +0.00461] |
+| Phoneme | 307 | 1,348 | 0.94578 | 0.94791 | 0.95714 | +0.00923 [+0.00508, +0.01286] |
+| Phoneme | 919 | 1,349 | 0.95348 | 0.95559 | 0.96139 | +0.00580 [+0.00245, +0.00926] |
+| Bank Marketing | 307 | 11,306 | 0.79299 | 0.79310 | 0.79505 | +0.00194 [−0.00218, +0.00505] |
+| Bank Marketing | 919 | 11,304 | 0.80402 | 0.80541 | 0.80726 | +0.00184 [−0.00176, +0.00515] |
+| Electricity | 82% prefix | 9,552 | 0.74138 | 0.74213 | 0.76507 | +0.02294 [+0.00168, +0.04242] |
+| Electricity | Full prefix | 11,376 | 0.85201 | 0.85344 | 0.84452 | −0.00892 [−0.01537, −0.00072] |
+
+Airline used a fixed stratified sample of 36,000 rows from the contest train mirror as development evidence. Phoneme passed both means in both registrations. Bank Marketing gains were inconclusive. The Electricity comparison reversed between the two historical origins. The gate required two confirmation families and no credible regression. One family passed and one comparison regressed, so the stack remains an opt-in comparison policy. The grouped splits preserve identical feature rows. They do not establish external speaker or customer identities. The Electricity task is a retrospective classification benchmark. [Full evaluation receipt](reports/oof-stack-c42.json)
+
+A post-hoc diagnostic selected the strongest single member by pooled OOF AUC and scored it on the already frozen held rows. On Phoneme it chose Extra Trees, which beat the stack by 0.00152 and 0.00216 AUC. On Airline it chose the histogram booster, which was within 0.00024 of the stack on both splits. On Bank Marketing the stack beat that diagnostic single model by 0.00360 and 0.00427. This exposes the difference between learning to downweight weak ensemble members and adding value beyond a strong single member. The diagnostic did not change the registered promotion decision.
+
+For the Electricity comparisons, the grading interval resamples seven-date blocks. The opposite signs make this result unsuitable as authority for learned blending in chronological deployment. Transfer to another time series requires distinct training origins and a control chosen using past data alone.
+
+Independent preparation, isolated retraining and grading reproduced all 24 prediction streams, eight OOF head artifacts and 24 serialized refit checkpoints. The combined joblib model bundles were not byte-identical across processes. Held forecasts reproduced exactly from each bundle. The chronological full-prefix run also resumed with no new fits.

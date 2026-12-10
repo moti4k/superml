@@ -367,6 +367,34 @@
       "comparison": "Train an autoregressive model on serialized table rows and compare fidelity and downstream prediction utility with other synthetic-data generators. Ablate feature permutation and prior language-model training.",
       "reported_finding": "GReaT supports generation conditioned on subsets of available fields and reached strong synthesis utility in the reported benchmarks.",
       "limitations": "Synthesis and classifier ranking on untouched real cases are different endpoints. The competition winner additionally used labeled source data, class likelihood contrasts and numerous prediction streams."
+    },
+    {
+      "id": "stacked-generalization",
+      "title": "Stacked generalization",
+      "authors": "Wolpert",
+      "year": 1992,
+      "venue": "Neural Networks",
+      "version": "Published article",
+      "url": "https://doi.org/10.1016/S0893-6080(05)80023-1",
+      "doi": "10.1016/S0893-6080(05)80023-1",
+      "locator": "Original second-level construction and classification examples",
+      "comparison": "Construct a second prediction problem from forecasts of base learners that were taught on different subsets of the original training data.",
+      "reported_finding": "The construction demonstrates how a higher-level learner can use complementary errors of base learners.",
+      "limitations": "Shared OOF identity, time boundaries and promotion against a strong control require a separate deployment-specific comparison."
+    },
+    {
+      "id": "stacked-regressions",
+      "title": "Stacked regressions",
+      "authors": "Breiman",
+      "year": 1996,
+      "venue": "Machine Learning",
+      "version": "Published article",
+      "url": "https://doi.org/10.1023/A:1018046112532",
+      "doi": "10.1023/A:1018046112532",
+      "locator": "Method and the tree, linear-subset and ridge examples",
+      "comparison": "Use cross-validated predictions to fit non-negative least-squares weights and compare stacking to model-selection controls.",
+      "reported_finding": "The paper reports prediction gains in its regression and tree-size comparisons.",
+      "limitations": "C42 uses binary logistic regression on logits and unrestricted coefficients. Its AUC and chronological transfer are separate empirical questions."
     }
   ]
 }

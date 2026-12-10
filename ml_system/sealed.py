@@ -19,6 +19,7 @@ from .fit_budget import FitBudget, sha as checksum
 from .recipes import base_model_features, build
 from .runner import RECIPES, paired_interval, predict_file, run
 from .sealed_search import create_plan, implementation_sha256, manifest, select
+from .stacking import STACK_POLICY
 from .task import Task, digest_indices, feature_frame, make_splits, score
 
 
@@ -254,6 +255,8 @@ def fit_registered(location, public, registration, code_index, archive_index, re
     budget = FitBudget(search / "attempts", plan["max_fits"])
     selected, baseline = choices["frozen_holdout_recipes"], choices["baseline"]
     seed = plan["options"]["seed"]
+    use_stack = plan["options"]["policy"] == STACK_POLICY
+    baseline_members = selected if use_stack else [baseline]
 
     def export(scratch):
         scratch.mkdir()
@@ -261,7 +264,7 @@ def fit_registered(location, public, registration, code_index, archive_index, re
         labels = np.unique(target) if task.classification else None
         fitted = {}
         with threadpool_limits(limits=1):
-            for name in dict.fromkeys([*selected, baseline]):
+            for name in dict.fromkeys([*selected, *baseline_members]):
                 def refit(path, recipe=name):
                     joblib.dump(build(task, RECIPES[recipe], seed).fit(features, target), path, compress=3)
 
@@ -270,14 +273,27 @@ def fit_registered(location, public, registration, code_index, archive_index, re
                     raise RuntimeError(f"Refit failed for the frozen recipe {name}. See the attempt receipt.")
                 fitted[name] = joblib.load(fit_path)
         exports = {}
-        for role, names in (("selected", selected), ("baseline", [baseline])):
+        stack_receipt = {}
+        for role, names in (("selected", selected), ("baseline", baseline_members)):
             suffix = "" if role == "selected" else "-baseline"
             model_path = scratch / f"model{suffix}.joblib"
             prediction_path = scratch / f"predictions{suffix}.parquet"
-            joblib.dump({"task": task, "models": [fitted[name] for name in names],
-                         "features": list(features.columns), "labels": labels}, model_path, compress=3)
+            bundle = {"task": task, "models": [fitted[name] for name in names],
+                      "features": list(features.columns), "labels": labels}
+            if use_stack and role == "selected":
+                head = joblib.load(stack_head_path(search, choices))
+                if (head["members"] != selected or not np.array_equal(head["class_order"], labels)
+                        or digest_indices(head["oof_rows"]) != choices["stack"]["ordered_oof_ids_sha256"]):
+                    raise ValueError("The stacking head does not match the ordered base members or OOF rows")
+                bundle["stacking_head"] = head["head"]
+            joblib.dump(bundle, model_path, compress=3)
             pd.DataFrame(predict_file(held, model_path), index=held.index).to_parquet(prediction_path)
             exports[role] = {"model_sha256": checksum(model_path), "predictions_sha256": checksum(prediction_path)}
+        if use_stack:
+            path = scratch / "predictions-logit-mean.parquet"
+            mean = predict_file(held, scratch / "model-baseline.joblib", aggregation="logit_mean")
+            pd.DataFrame(mean, index=held.index).to_parquet(path)
+            stack_receipt = {"stack": {**choices["stack"], "logit_mean_sha256": checksum(path)}}
         write(scratch / "receipt.json", {
             "format_version": 2, "registration_sha256": digest(registration),
             "selection_sha256": frozen["selection_sha256"], "plan_sha256": frozen["plan_sha256"],
@@ -285,10 +301,18 @@ def fit_registered(location, public, registration, code_index, archive_index, re
             "baseline": {"recipe": baseline, **exports["baseline"]}, "policy": plan["options"]["policy"],
             "recipes": selected, "refit_rows": len(train), "prediction_rows": len(held),
             "class_order": labels.tolist() if labels is not None else None, "fit_budget": budget.summary(),
-            "attempts_sha256": digest(budget.records()),
+            "attempts_sha256": digest(budget.records()), **stack_receipt,
         })
 
     stage_directory(location, "sealed", export)
+
+
+def stack_head_path(search, selection):
+    record = selection["stack"]
+    model = (search / record["head_bundle"]).resolve()
+    if not model.is_relative_to(search.resolve()) or checksum(model) != record["head_bundle_sha256"]:
+        raise ValueError("The frozen OOF stacking artifact changed")
+    return model
 
 
 def check_sealed(location, registration):
@@ -315,6 +339,11 @@ def check_sealed(location, registration):
             or baseline["model_sha256"] != checksum(sealed / "model-baseline.joblib")
             or baseline["predictions_sha256"] != checksum(sealed / "predictions-baseline.parquet")):
         raise ValueError("The selected recipe or its matched control changed after export")
+    if receipt["policy"] == STACK_POLICY:
+        stack_head_path(search, selection)
+        logit_sha = checksum(sealed / "predictions-logit-mean.parquet")
+        if receipt.get("stack") != {**selection["stack"], "logit_mean_sha256": logit_sha}:
+            raise ValueError("The stacking comparison does not match the frozen OOF or logit control")
     budget = FitBudget(search / "attempts", plan["max_fits"])
     if (receipt["attempts_sha256"] != digest(budget.records()) or receipt["fit_budget"] != budget.summary()
             or receipt["fit_budget"]["attempts"] > plan["max_fits"]):
@@ -337,8 +366,15 @@ def verify_export(location, out):
         actual = pd.DataFrame(predict_file(held, model_path), index=held.index)
         if not actual.equals(expected):
             raise ValueError(f"{role} callback differs from frozen predictions")
+    checks = dict.fromkeys(roles, "exact")
+    if "stack" in receipt:
+        mean = predict_file(held, sealed / "model-baseline.joblib", aggregation="logit_mean")
+        expected = pd.read_parquet(sealed / "predictions-logit-mean.parquet")
+        if not pd.DataFrame(mean, index=held.index).equals(expected):
+            raise ValueError("Equal logit mean differs from its frozen predictions")
+        checks["logit_mean"] = "exact"
     write(out, {"registration_sha256": digest(registration), "receipt_sha256": checksum(location / "sealed/receipt.json"),
-                "checks": dict.fromkeys(roles, "exact"), "rows": len(held)})
+                "checks": checks, "rows": len(held)})
 
 def grade(location, out):
     public, registration = prepared(location)
@@ -383,6 +419,21 @@ def grade(location, out):
             splits_options(registration["contract"])["seed"],
         )
         result["grader_sha256"] = checksum(Path(__file__))
+    if "stack" in receipt:
+        mean = pd.read_parquet(sealed / "predictions-logit-mean.parquet")
+        if not mean.index.equals(targets.index) or list(mean.columns) != expected_columns:
+            raise ValueError("Equal logit mean has a different held population")
+        direction = 1 if task.higher else -1
+        mean_values = mean.to_numpy()
+        mean_score = score(task, y, mean_values, native_labels)
+        result["equal_logit_mean"] = {"metric_value": mean_score, "gain": direction * (score_value - mean_score),
+            "paired_95_interval": paired_interval(task, y, chosen, mean_values, native_labels,
+                targets["unit"].to_numpy(), splits_options(registration["contract"])["seed"])}
+        result["held_log_loss"] = {
+            label: float(-np.log(np.clip(values[np.arange(len(y)), (y == native_labels[1]).astype(int)],
+                                         np.finfo(float).eps, 1)).mean())
+            for label, values in (("stack", chosen), ("probability_mean", control), ("logit_mean", mean_values))
+        }
     write(out, result)
     return score_value
 

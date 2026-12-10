@@ -1,0 +1,20 @@
+{
+  "experiment": "C42",
+  "idea": "aligned-oof-logit-stacking",
+  "metric": "auc",
+  "members": ["linear_onehot", "hist_ordinal", "extra_trees_ordinal"],
+  "folds": 3,
+  "max_fits": 13,
+  "minimum_positive_families": 2,
+  "seeds": [307, 919],
+  "sources": [
+    {"name": "airline-s6e10", "family": "passenger-satisfaction", "role": "development", "file": "airline.csv", "target": "satisfaction", "drop": ["id"], "source": "https://raw.githubusercontent.com/SaiabhijnaP/airline-passenger-satisfaction/0277a513a951bde4349fdf20fd71edf16160528d/train.csv", "sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36", "rows_cap": 36000, "sample_seed": 1529},
+    {"name": "phoneme", "family": "speech-acoustics", "role": "confirmation", "file": "1489.arff", "target": "Class", "drop": [], "source": "https://openml.org/data/v1/download/1592281/phoneme.arff", "sha256": "8dcd1c5236cea66cdc4e75cb84fbb4da7a4b1e8b1fe5ad5cd3fd825a1ae4c48b"},
+    {"name": "bank-marketing", "family": "marketing-response", "role": "confirmation", "file": "1461.arff", "target": "Class", "drop": ["V12"], "source": "https://openml.org/datasets/0000/1461/dataset_1461.arff", "sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2"},
+    {"name": "electricity", "family": "energy-market", "role": "confirmation", "file": "151.arff", "target": "class", "drop": [], "time": "date", "gap": 2, "prefixes": [0.82, 1.0], "source": "https://openml.org/datasets/0000/0151/dataset_151.arff", "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2"}
+  ],
+  "control": "Equal probability mean, plus equal logit mean. All aggregation rules serve the exact same full-development refitted base models. The learned head includes the incremental cost of nine cross-fitted base models and one logistic fit.",
+  "splits": "Identical feature fingerprints are grouped on all unordered datasets. Electricity uses whole-day blocks, two omitted dates, and expanding development folds. Preserve the observed time support and report earlier warmup excluded from the OOF head.",
+  "gate": "Positive paired 95% lower bounds against both controls on both registrations in at least two confirmation families, with no credible regression to either control in a confirmation panel. The AUC gate is applied once; log loss is supplemental.",
+  "scope": "Retrospective transfer measured on independent held rows within each source. Seeds and time prefixes are not independent datasets. Airline is a subset of the exposed competition training mirror. The official hosted score remains unknown."
+}

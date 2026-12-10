@@ -12,6 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from .planner import plan
 from .recipes import BANK, PAIRED_BANK, base_model_features, build
+from .stacking import ensemble_values
 from .task import audit, digest_indices, feature_frame, make_splits, score
 
 RECIPES = {recipe.name: recipe for recipe in (*BANK, *PAIRED_BANK)}
@@ -228,13 +229,14 @@ def run(frame, task, output, *, seed=42, folds=3, slots=4, finalists=3,
     return report
 
 
-def predict_file(frame, saved_model):
+def predict_file(frame, saved_model, *, aggregation=None):
     bundle = joblib.load(saved_model)
     task, labels = bundle["task"], bundle["labels"]
     from dataclasses import replace
     x = feature_frame(frame, replace(task, features=tuple(bundle["features"])))
     with threadpool_limits(limits=1):
-        values = np.mean([predictions(model, x, task, labels) for model in bundle["models"]], axis=0)
+        values = ensemble_values([predictions(model, x, task, labels) for model in bundle["models"]],
+                                 bundle.get("stacking_head"), aggregation=aggregation)
     if labels is None:
         return {task.target: values}
     return {f"probability_{label}": values[:, col] for col, label in enumerate(labels)}

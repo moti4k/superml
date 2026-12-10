@@ -67,9 +67,11 @@ The Optiver audits added cards for a past-only target scale, a capacity-matched 
 
 The Airline audit links class-conditional scoring and aligned stacking to the winning code. The C41 inexpensive likelihood implementation adds one parent per field. Its blend regressed on both exposed Airline splits and did not show a reliable gain in both repeats on any confirmation family. The measured result does not enable a search slot. [C41 trial](RESULTS.md#c41--test-class-conditional-likelihood-as-an-alternative-ensemble-member)
 
+C42 adds a binary OOF logit-stack policy to the sealed workflow. A task contract pins compatible members, fold identities and the total fit budget. The audit quantifies gains against two fixed means, checks the strongest OOF-selected single member separately, and records the chronological reversal. The promotion rule stays closed. [C42 evidence](RESULTS.md#c42--evaluate-oof-logit-stacking-against-two-fixed-means)
+
 ## Find and audit scientific papers
 
-The [paper catalog](research-papers.json) has 25 analyses. Each entry identifies the source version and section or table, describes the authors' control and data, and separates the reported result from limitations. When a PDF was downloaded, the entry pins the exact copy and its SHA256. The idea links state the capabilities needed to apply the mechanism and propose a local test. Some ideas link both papers and ranked competition code.
+The [paper catalog](research-papers.json) has 27 analyses. Each entry identifies the source version and section or table, describes the authors' control and data, and separates the reported result from limitations. When a PDF was downloaded, the entry pins the exact copy and its SHA256. The idea links state the capabilities needed to apply the mechanism and propose a local test. Some ideas link both papers and ranked competition code.
 
 ```bash
 python -m ml_system.campaign.ideas --source paper \

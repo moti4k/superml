@@ -5,6 +5,7 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
@@ -14,6 +15,7 @@ from .fit_budget import FitBudget, sha
 from .planner import plan
 from .recipes import base_model_features, build
 from .runner import RECIPES, predictions, select_policy, write_json
+from .stacking import MEAN_CONTROL, STACK_POLICY, checked_splits, fit_head
 from .task import audit, digest_indices, feature_frame, score
 
 
@@ -21,7 +23,7 @@ def implementation_sha256():
     root = Path(__file__).parent
     dependencies = (
         "sealed.py", "sealed_search.py", "fit_budget.py", "runner.py",
-        "recipes.py", "task.py", "planner.py", "evidence.json", "campaign/ideas.py",
+        "recipes.py", "task.py", "planner.py", "stacking.py", "evidence.json", "campaign/ideas.py",
     )
     return digest({name: sha(root / name) for name in dependencies})
 
@@ -81,7 +83,7 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     for key, minimum in (("folds", 2), ("slots", 1), ("finalists", 1)):
         if type(options[key]) is not int or options[key] < minimum:
             raise ValueError(f"Invalid search option {key!r}")
-    if (options["policy"] not in {"guided", "diverse", "neutral", "evidence", "paired_evidence"}
+    if (options["policy"] not in {"guided", "diverse", "neutral", "evidence", "paired_evidence", STACK_POLICY}
             or not options["minimum_gain"] >= 0):
         raise ValueError("Invalid search policy or blend margin")
 
@@ -96,7 +98,14 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     proposal = plan(task, x, profile, options["slots"], index, (research["contest"],),
                     include_diverse=options["policy"] == "diverse", include_paired=options["policy"] == "paired_evidence")
     rationale = None
-    if options["policy"] == "evidence":
+    if options["policy"] == STACK_POLICY:
+        names = options.get("members")
+        if (not task.classification or len(np.unique(y)) != 2 or not isinstance(names, list)
+                or not 2 <= len(names) <= 3 or not all(isinstance(name, str) for name in names)
+                or len(set(names)) != len(names) or not set(names) <= set(proposal["recipes"])):
+            raise ValueError("OOF stacking needs a binary task and two or three distinct compatible members")
+        checked_splits(task, train, splits)
+    elif options["policy"] == "evidence":
         names, rationale = reserve_evidence_slot(proposal, research)
     elif options["policy"] == "paired_evidence":
         names, rationale = reserve_paired_slot(proposal, research)
@@ -105,6 +114,11 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     finalists = min(options["finalists"], len(names))
     refit_allowance = min(len(names), min(3, finalists) + 1)
     worst_case = len(names) + finalists * (len(splits) - 1) + refit_allowance
+    baseline = proposal["baseline"]
+    if options["policy"] == STACK_POLICY:
+        refit_allowance = len(names)
+        worst_case = len(names) * len(splits) + refit_allowance + 1
+        baseline = MEAN_CONTROL
     maximum = options.get("max_fits", worst_case)
     if type(maximum) is not int or maximum < worst_case:
         raise ValueError(f"max_fits must cover up to {worst_case} fits, including the control and export")
@@ -116,9 +130,38 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
                      ("joblib", "numpy", "pandas", "pyarrow", "scikit-learn", "scipy", "threadpoolctl")},
         "task": asdict(task), "options": options, "profile": profile,
         "max_fits": maximum, "max_planned_fits_without_interruptions": worst_case, "refit_allowance": refit_allowance,
-        "baseline": proposal["baseline"], "recipes": proposal["recipes"], "candidates": names,
+        "baseline": baseline, "recipes": proposal["recipes"], "candidates": names,
         "planner_reasons": proposal["reasons"], "evidence_slot": rationale,
     }
+
+
+def stack_selection(search, members, run_fold, train, y, labels, inner, rows, budget, seed):
+    oof = []
+    for member in members:
+        blocks = [run_fold(member, fold) for fold in range(len(inner))]
+        if any(block is None or block.shape != (len(evaluate), 2)
+               for block, (_, evaluate) in zip(blocks, inner, strict=True)):
+            raise RuntimeError(f"Incomplete OOF probabilities for {member}")
+        oof.append(np.concatenate(blocks))
+    identities = train.index.to_numpy()[rows]
+    fold_ids = np.repeat(np.arange(len(inner)), [len(evaluate) for _, evaluate in inner])
+    probabilities = np.stack(oof)
+
+    def save(path):
+        head = fit_head(probabilities, y[rows], labels, seed)
+        joblib.dump({"head": head, "members": members, "class_order": labels,
+                     "oof_rows": identities, "oof_folds": fold_ids, "oof_probabilities": probabilities},
+                    path, compress=3)
+
+    local = budget.attempt(phase="development", recipe="logistic_stack", fold=None, suffix=".joblib", produce=save)
+    if local is None:
+        raise RuntimeError("The OOF stacking head failed to fit")
+    return {"frozen_holdout_recipes": members, "baseline": MEAN_CONTROL,
+            "stack": {"head_bundle": str(local.relative_to(search)), "head_bundle_sha256": sha(local),
+                      "ordered_oof_ids_sha256": digest_indices(identities), "rows": len(rows),
+                      "base_folds": [{"fit_ids_sha256": digest_indices(train.index.to_numpy()[a]),
+                                      "evaluate_ids_sha256": digest_indices(train.index.to_numpy()[b]),
+                                      "fit_rows": len(a), "evaluate_rows": len(b)} for a, b in inner]}}
 
 
 def select(search, task, train, splits, plan_record):
@@ -137,6 +180,9 @@ def select(search, task, train, splits, plan_record):
     budget = FitBudget(search / "attempts", plan_record["max_fits"])
     options = plan_record["options"]
     seed = options["seed"]
+    use_stack = options["policy"] == STACK_POLICY
+    if use_stack:
+        inner, oof_rows = checked_splits(task, train, splits)
 
     def run_fold(name, fold):
         fit, evaluate = inner[fold]
@@ -151,15 +197,21 @@ def select(search, task, train, splits, plan_record):
         return np.load(path, allow_pickle=False) if path is not None else None
 
     with threadpool_limits(limits=1):
-        chosen = select_policy(plan_record["candidates"], run_fold, inner, task, y, labels,
-                               options["finalists"], options["minimum_gain"])
+        if use_stack:
+            payload = stack_selection(search, plan_record["candidates"], run_fold, train, y, labels, inner, oof_rows,
+                                      budget, seed)
+        else:
+            chosen = select_policy(plan_record["candidates"], run_fold, inner, task, y, labels,
+                                   options["finalists"], options["minimum_gain"])
+            payload = {"development": chosen, "frozen_holdout_recipes": chosen["selected"],
+                       "baseline": plan_record["baseline"]}
     reservation = plan_record.get("evidence_slot") or {}
     if "matched_control" in reservation:
-        screen = chosen["screen"]
+        screen = payload["development"]["screen"]
         candidate, control = reservation["recipe"], reservation["matched_control"]
-        chosen["paired_screen"] = {"recipe": candidate, "control": control,
-                                   "recipe_score": screen.get(candidate), "control_score": screen.get(control)}
-    payload = {"development": chosen, "frozen_holdout_recipes": chosen["selected"], "baseline": plan_record["baseline"]}
+        payload["development"]["paired_screen"] = {"recipe": candidate, "control": control,
+                                                  "recipe_score": screen.get(candidate),
+                                                  "control_score": screen.get(control)}
     write_json(selection, payload)
     receipt = {"plan_sha256": sha(search / "plan.json"), "selection_sha256": sha(selection)}
     write_json(frozen, receipt)

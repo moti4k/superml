@@ -353,3 +353,18 @@ python -m benchmarks.campaign.conditional_auc_clusters "$protocol" runs/conditio
 ```
 
 The report links the ordered predictions, exported models, held population and attempted fits. The graded traces record the matched comparison and the independent group-resampling diagnostic. [Evaluation and scope](RESULTS.md#c41--test-class-conditional-likelihood-as-an-alternative-ensemble-member)
+
+### Reproduce the OOF logit-stack comparison
+
+Use the [benchmark dependencies](../../ml_system/requirements-benchmark.txt) and save the four source files under the names in the [C42 protocol](tasks/oof-stack-c42.json). The campaign generates one normal SuperML CSV contract per panel and uses the ordinary prepare, fit, export and grade entry point. Choose the macOS sandbox or Linux Bubblewrap at launch. Add `--hide-held-copy` for any existing labeled aliases from prior experiments.
+
+```bash
+protocol=benchmarks/campaign/tasks/oof-stack-c42.json
+python -m benchmarks.campaign.oof_stack_trial "$protocol" prepare /path/to/data runs/stack-data
+python -m benchmarks.campaign.oof_stack_trial "$protocol" run /path/to/data runs/stack-data runs/stack-models --isolation macos
+python -m benchmarks.campaign.oof_stack_trial "$protocol" report runs/stack-data runs/stack-models runs/stack-report.json
+```
+
+For a single binary task, `search.policy = "oof_stack"` takes two or three distinct compatible `search.members` in fixed order. The attempt cap must cover `members * (folds + 1) + 1` for all base fits, full-development refits and the logistic head. This opt-in path evaluates one fixed learned ensemble and two fixed means. The outer report does not select or refit methods from held labels.
+
+The study additionally checks cached row IDs and class order, fold fingerprints and prediction equality for each exported member against its original refit. The post-hoc comparison with the single member chosen by pooled OOF AUC is recorded separately from the promotion gate. [C42 results](RESULTS.md#c42--evaluate-oof-logit-stacking-against-two-fixed-means)

@@ -1185,7 +1185,7 @@
       ],
       "conflicts": [],
       "experiment": "Compare equal probability mean, equal logit mean and a nested L2 logit stack. Measure gain by outer fold and include equal-budget own-only runs.",
-      "scope": "The winning implementation exports aligned pairs and fits a logistic stack. For redistribution or a new task, validate source permission, row identity and training exclusion before use.",
+      "scope": "The winning implementation exports aligned pairs and fits a logistic stack. For redistribution or a new task, validate source permission, row identity and training exclusion before use. C42 implemented an explicit sealed-workflow policy with fixed members. Only Phoneme passed both means in both confirmation repeats, and the OOF-selected Extra Trees had higher held AUC there. Electricity reversed across time origins. Keep this policy opt-in and include a strong single member in future promotion tests.",
       "anchors": [
         [
           "playground-series-s6e10",
@@ -1197,7 +1197,12 @@
           1,
           "stack"
         ]
-      ]
+      ],
+      "papers": [
+        "stacked-generalization",
+        "stacked-regressions"
+      ],
+      "transfer_report": "reports/oof-stack-c42.json"
     }
   ],
   "paper_catalog": "research-papers.json"
