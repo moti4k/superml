@@ -1,0 +1,2423 @@
+[
+  {
+    "contest": "abstraction-and-reasoning-challenge",
+    "provider": "kaggle",
+    "repository": "alejandrodemiquel/arc_kaggle",
+    "commit": "463c2378b1e4d1ad41c46083734a315f64f2b180",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 4479414,
+        "topic": 154391,
+        "url": "https://www.kaggle.com/competitions/abstraction-and-reasoning-challenge/discussion/154391",
+        "body_sha256": "ac9ddcb73e7a76f1ce3bc1ec8ef12718d87e5e9b506d532c942d3b358c2dbe42"
+      }
+    ]
+  },
+  {
+    "contest": "ai-mathematical-olympiad-prize",
+    "provider": "kaggle",
+    "repository": "aimo-cmu-math/aimo-2nd-solution",
+    "commit": "56e706fc64a97cf9b912b2424034b8bfe5f1d7a1",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 11933308,
+        "topic": 518964,
+        "url": "https://www.kaggle.com/competitions/ai-mathematical-olympiad-prize/discussion/518964",
+        "body_sha256": "95a325cd03ee2d7c8a7a2f3cc2e416366d59141aff233c801a2a788fbf2d877f"
+      }
+    ]
+  },
+  {
+    "contest": "ai-mathematical-olympiad-progress-prize-2",
+    "provider": "kaggle",
+    "repository": "analokmaus/kaggle-aimo2-fast-math-r1",
+    "commit": "09bf8ff6c71928da3ca4cca35d0643fc68f1b5e7",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 13275024,
+        "topic": 571252,
+        "url": "https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-2/discussion/571252",
+        "body_sha256": "d746f06a11969188aaa7d7e6a6b1887e08300b6cda3f49fd6917c230bb7274be"
+      }
+    ]
+  },
+  {
+    "contest": "airbus-ship-detection",
+    "provider": "kaggle",
+    "repository": "seutao/kaggle_airbus2018_8th_code",
+    "commit": "784a2ec2812b2079a49b913bf8ffaa9d58657858",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 1960669,
+        "topic": 71601,
+        "url": "https://www.kaggle.com/competitions/airbus-ship-detection/discussion/71601",
+        "body_sha256": "c25588b65376fe475f959945b1c89509f65fe9e9bbb2c262796bca94d14d3118"
+      }
+    ]
+  },
+  {
+    "contest": "allstate-claims-severity",
+    "provider": "kaggle",
+    "repository": "alno/kaggle-allstate-claims-severity",
+    "commit": "68abacb50ba856e0c36103dd3be9e1f80565b7f9",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 386284,
+        "topic": 26427,
+        "url": "https://www.kaggle.com/competitions/allstate-claims-severity/discussion/26427",
+        "body_sha256": "bc308b159351adcdc992ac39a93e22ff1b591ca92842bd88489b3cc227ab5fca"
+      }
+    ]
+  },
+  {
+    "contest": "amazon-employee-access-challenge",
+    "provider": "kaggle",
+    "repository": "pyduan/amazonaccess",
+    "commit": "f8addfefcee80f0ca15e416954af3926f3007d16",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 45442,
+        "topic": 5283,
+        "url": "https://www.kaggle.com/competitions/amazon-employee-access-challenge/discussion/5283",
+        "body_sha256": "2ea6613360e8dab490b6d184ab898b1d15deaa978d9da8b94a2d476fc638da43"
+      }
+    ]
+  },
+  {
+    "contest": "amex-default-prediction",
+    "provider": "kaggle",
+    "repository": "jxzly/kaggle-american-express-default-prediction-1st-solution",
+    "commit": "03b86f584bb61a34e31eb6343bd33ae753a92c02",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 8713674,
+        "topic": 348111,
+        "url": "https://www.kaggle.com/competitions/amex-default-prediction/discussion/348111",
+        "body_sha256": "6ad410227b5f155c3749a41e880e35120d0646ce373fd3827d4482384c99161a"
+      }
+    ]
+  },
+  {
+    "contest": "aptos2019-blindness-detection",
+    "provider": "kaggle",
+    "repository": "bloodaxe/kaggle-2019-blindness-detection",
+    "commit": "8fa0dd14dd79768f22d495db4454fb8ba170ed0b",
+    "cited_in": [
+      {
+        "rank": 7,
+        "team_id": 3340118,
+        "topic": 108058,
+        "url": "https://www.kaggle.com/competitions/aptos2019-blindness-detection/discussion/108058",
+        "body_sha256": "720fae9c41e8601092842adf8a6b745c8253c4479ec2cc9b222750c693300d08"
+      }
+    ]
+  },
+  {
+    "contest": "ariel-data-challenge-2025",
+    "provider": "kaggle",
+    "repository": "alehandreus/ariel-2025",
+    "commit": "37bea44e4fdf7343f2579c9fb53739f19d9a1905",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 14092259,
+        "topic": 609629,
+        "url": "https://www.kaggle.com/competitions/ariel-data-challenge-2025/discussion/609629",
+        "body_sha256": "650844e49016aec125e61c1afcfe1a05aa652c7f7882f688bc09f450cd1316dc"
+      }
+    ]
+  },
+  {
+    "contest": "ashrae-energy-prediction",
+    "provider": "kaggle",
+    "repository": "chabir/kaggle_materials",
+    "commit": "87960fd734b5ebf11cac9972b2ef4b7a1bb61de6",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 3796602,
+        "topic": 124984,
+        "url": "https://www.kaggle.com/competitions/ashrae-energy-prediction/discussion/124984",
+        "body_sha256": "c37bb4e91ef1beba917e887f383278cce848328f9f8f3770ca7f83e8913c2365"
+      }
+    ]
+  },
+  {
+    "contest": "asl-fingerspelling",
+    "provider": "kaggle",
+    "repository": "affjljoo3581/google-american-sign-language-fingerspelling-recognition",
+    "commit": "1e38a8dd1e97fbdb6dd4b7768f54421def1e9608",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 10408940,
+        "topic": 434415,
+        "url": "https://www.kaggle.com/competitions/asl-fingerspelling/discussion/434415",
+        "body_sha256": "b2002e3f9b7d04dba36a09729e42e64ced6b9bdb4fe5ad4b3b961261ea18596e"
+      }
+    ]
+  },
+  {
+    "contest": "asl-signs",
+    "provider": "kaggle",
+    "repository": "theoviel/kaggle_islr",
+    "commit": "148ccb9b35b321149ac716ed69966dd8e7efeb09",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 9966859,
+        "topic": 406537,
+        "url": "https://www.kaggle.com/competitions/asl-signs/discussion/406537",
+        "body_sha256": "52e762af67ebbf8e6ee92b7bbb329ff1e87ec3ec14a99856385d8fd52349c1e9"
+      }
+    ]
+  },
+  {
+    "contest": "avazu-ctr-prediction",
+    "provider": "kaggle",
+    "repository": "guestwalk/kaggle-avazu",
+    "commit": "f5d652c8fb1cfcc3af0f34dfcaa337e601672c7f",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 126711,
+        "topic": 12608,
+        "url": "https://www.kaggle.com/competitions/avazu-ctr-prediction/discussion/12608",
+        "body_sha256": "d811d1ca2c4e1fd55bd6a2c951d0cdae92417e14734fa31558c6b6a6f16e3865"
+      }
+    ]
+  },
+  {
+    "contest": "avito-context-ad-clicks",
+    "provider": "kaggle",
+    "repository": "gzsiceberg/kaggle-avito",
+    "commit": "c821046ce9df02b0e2a76e2da6d920881594f26e",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 198173,
+        "topic": 16084,
+        "url": "https://www.kaggle.com/competitions/avito-context-ad-clicks/discussion/16084",
+        "body_sha256": "1bf418cf682db022373ceff1e33a2f07e98a7336ffac805ac6090fef04fe72a2"
+      }
+    ]
+  },
+  {
+    "contest": "avito-demand-prediction",
+    "provider": "kaggle",
+    "repository": "darraghdog/avito-demand",
+    "commit": "d25c441e6c37557cb3ba1637df9487ca00b99822",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 1668303,
+        "topic": 59914,
+        "url": "https://www.kaggle.com/competitions/avito-demand-prediction/discussion/59914",
+        "body_sha256": "4cfa9b617b1930804f6d449ea7f23691d8d2c96fb43dcef3ed8758e261b4c165"
+      }
+    ]
+  },
+  {
+    "contest": "basket-analysis",
+    "provider": "kaggle",
+    "repository": "sjvasquez/instacart-basket-prediction",
+    "commit": "f45fc284b4e8c9858784ed186d7a22e5e78237fb",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 722719,
+        "topic": 38097,
+        "url": "https://www.kaggle.com/competitions/basket-analysis/discussion/38097",
+        "body_sha256": "6baea392ec2d5a672d66307ccbc76020903a895d78b6cc02f45938a85f108079"
+      }
+    ]
+  },
+  {
+    "contest": "benetech-making-graphs-accessible",
+    "provider": "kaggle",
+    "repository": "kassii/benetech_1st_place_train",
+    "commit": "6afac7c957e9a7261799daf45635d940ac543243",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 10186935,
+        "topic": 418786,
+        "url": "https://www.kaggle.com/competitions/benetech-making-graphs-accessible/discussion/418786",
+        "body_sha256": "0835540dba9e38ec4bef1fd0da291fabb4da91866f2cd44684d2126aa2c188c2"
+      }
+    ]
+  },
+  {
+    "contest": "bengaliai-cv19",
+    "provider": "kaggle",
+    "repository": "tawatawara/kaggle-bengaliai-cv19",
+    "commit": "fe09fe8a94645504cd755df092c33c2e14308247",
+    "cited_in": [
+      {
+        "rank": 10,
+        "team_id": 4156531,
+        "topic": 136815,
+        "url": "https://www.kaggle.com/competitions/bengaliai-cv19/discussion/136815",
+        "body_sha256": "0197438050111ccfd88b10e11741d471954a5d40558cb0370bbc856c03f19e5d"
+      }
+    ]
+  },
+  {
+    "contest": "bengaliai-speech",
+    "provider": "kaggle",
+    "repository": "bd317/bengaliai_speech_recognition_5th_solution",
+    "commit": "e24c063fd5922b6898bdbc2c3fd89ba03227798e",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 10753094,
+        "topic": 448006,
+        "url": "https://www.kaggle.com/competitions/bengaliai-speech/discussion/448006",
+        "body_sha256": "3158aa556da07f26871dad627f2dd574a87f6b8f40200f898f666081c5dc5584"
+      }
+    ]
+  },
+  {
+    "contest": "birdclef-2021",
+    "provider": "kaggle",
+    "repository": "tattaka/birdclef-2021",
+    "commit": "7fed19356f8e4cc499ed29dbcdd7b8e960de6cef",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 6567017,
+        "topic": 243293,
+        "url": "https://www.kaggle.com/competitions/birdclef-2021/discussion/243293",
+        "body_sha256": "15bbf51c4bad45cc46a66772c53e6c7a10bb9d0508ea1ef4c997cdaccc8857f8"
+      }
+    ]
+  },
+  {
+    "contest": "birdclef-2022",
+    "provider": "kaggle",
+    "repository": "christofhenkel/kaggle-birdclef2021-2nd-place",
+    "commit": "26438069466242e9154aacb9818926dba7ddc7f0",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 8182561,
+        "topic": 327044,
+        "url": "https://www.kaggle.com/competitions/birdclef-2022/discussion/327044",
+        "body_sha256": "cdd516af03f43dfb218145d6dd01289f0da4730ce4fe6c3e7de8c048216ec654"
+      }
+    ]
+  },
+  {
+    "contest": "birdclef-2023",
+    "provider": "kaggle",
+    "repository": "atsunorifujita/birdclef-2023-identify-bird-calls-in-soundscapes",
+    "commit": "8c02fc46921216a5c56738ad6c76aad38774783e",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 10010287,
+        "topic": 412753,
+        "url": "https://www.kaggle.com/competitions/birdclef-2023/discussion/412753",
+        "body_sha256": "c37916718aa3a496679185018fedcf2ae59819ed8ee476f3aa4667d805ace770"
+      }
+    ]
+  },
+  {
+    "contest": "birdclef-2024",
+    "provider": "kaggle",
+    "repository": "christofhenkel/kaggle-birdclef24-3rd-place-solution-dieter",
+    "commit": "5b5e18244239eb675fd9f60ae70bd14fb860a523",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 11931295,
+        "topic": 511905,
+        "url": "https://www.kaggle.com/competitions/birdclef-2024/discussion/511905",
+        "body_sha256": "87e7993aad898b448b59521a0049ad35d993c59f76d94bdc0956533ed80030b8"
+      }
+    ]
+  },
+  {
+    "contest": "birdclef-2025",
+    "provider": "kaggle",
+    "repository": "dylanliu2/birdclef2025-4th-place-solution",
+    "commit": "08acde0e76a246df3a85a908a8f7db592f803fe6",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 13550073,
+        "topic": 584034,
+        "url": "https://www.kaggle.com/competitions/birdclef-2025/discussion/584034",
+        "body_sha256": "2d4a9334f1ea63b037488fd674fe9c18c97a4f37e3ffa5dbdd25640019f8f755"
+      }
+    ]
+  },
+  {
+    "contest": "birdsong-recognition",
+    "provider": "kaggle",
+    "repository": "f0k/kagglebirds2020",
+    "commit": "f86b459389b1d0b0af96ebc9252ffc8496c272e8",
+    "cited_in": [
+      {
+        "rank": 7,
+        "team_id": 5310485,
+        "topic": 183571,
+        "url": "https://www.kaggle.com/competitions/birdsong-recognition/discussion/183571",
+        "body_sha256": "e4a0dfad7b8b5ae3553cfaa8297ad71054962f6c675b5b5defeeae6912187682"
+      }
+    ]
+  },
+  {
+    "contest": "blood-vessel-segmentation",
+    "provider": "kaggle",
+    "repository": "burnmyletters/blood-vessel-segmentation-public",
+    "commit": "8d532f717197ee0af1e59b386908c9480372a85b",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 11210558,
+        "topic": 475052,
+        "url": "https://www.kaggle.com/competitions/blood-vessel-segmentation/discussion/475052",
+        "body_sha256": "e2198eef39f5f766ddadc013ce76843329d73f2388cd1a7980c66b2b9b470402"
+      }
+    ]
+  },
+  {
+    "contest": "byu-locating-bacterial-flagellar-motors-2025",
+    "provider": "kaggle",
+    "repository": "brendanartley/byu-competition",
+    "commit": "df5c2ad02e0739ea227fae3410b8f1c3266bb406",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 13446978,
+        "topic": 583143,
+        "url": "https://www.kaggle.com/competitions/byu-locating-bacterial-flagellar-motors-2025/discussion/583143",
+        "body_sha256": "a1d90325bd977714470703639f03daf8698b421027dd2362440b009f8f3d9662"
+      }
+    ]
+  },
+  {
+    "contest": "cafa-5-protein-function-prediction",
+    "provider": "kaggle",
+    "repository": "btbpanda/cafa5-protein-function-prediction-2nd-place",
+    "commit": "52dce6c471337f2820550f779a6a1bb201353b2a",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 10249256,
+        "topic": 434064,
+        "url": "https://www.kaggle.com/competitions/cafa-5-protein-function-prediction/discussion/434064",
+        "body_sha256": "cffa136737142c2d56ec026975230b4f74ec05524a417bedebb48de5f910d729"
+      }
+    ]
+  },
+  {
+    "contest": "carvana-image-masking-challenge",
+    "provider": "kaggle",
+    "repository": "asanakoy/kaggle_carvana_segmentation",
+    "commit": "7f3670edd64c9b73bd226a615127072c8fafed62",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 889380,
+        "topic": 46176,
+        "url": "https://www.kaggle.com/competitions/carvana-image-masking-challenge/discussion/46176",
+        "body_sha256": "1f44e7baf6cba6c9035f5cc97208f173eb83977b7539664cf43b9afd5aadf27e"
+      }
+    ]
+  },
+  {
+    "contest": "cat-in-the-dat-ii",
+    "provider": "kaggle",
+    "repository": "datacanvasio/deeptables",
+    "commit": "333b4d35362fa730a67405e39ff678b06bff8712",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 4277049,
+        "topic": 140465,
+        "url": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140465",
+        "body_sha256": "c47b75bf524c023a55daa6bcc38aaa6ce13d0a9b5ff357f593128f394449de93"
+      }
+    ]
+  },
+  {
+    "contest": "chaii-hindi-and-tamil-question-answering",
+    "provider": "kaggle",
+    "repository": "akariasai/xorqa",
+    "commit": "c894f529b3adb046dc5fec871b2be0e8535f526c",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 7252769,
+        "topic": 287917,
+        "url": "https://www.kaggle.com/competitions/chaii-hindi-and-tamil-question-answering/discussion/287917",
+        "body_sha256": "1620aba2224f95655dcaa9be17d582ebc6fec0860f08918a7d6645c924dcf75e"
+      }
+    ]
+  },
+  {
+    "contest": "champs-scalar-coupling",
+    "provider": "kaggle",
+    "repository": "boschresearch/bcai_kaggle_champs",
+    "commit": "4a42e18b5b88043fb40ec15289216a1d88789698",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 3343837,
+        "topic": 106575,
+        "url": "https://www.kaggle.com/competitions/champs-scalar-coupling/discussion/106575",
+        "body_sha256": "2c31d8fb905fcb457943dcf2d9a7eaec18cc03256c3eaf22a05d5ec46c5800e0"
+      }
+    ]
+  },
+  {
+    "contest": "child-mind-institute-detect-sleep-states",
+    "provider": "kaggle",
+    "repository": "sakami0000/child-mind-institute-detect-sleep-states-1st-place",
+    "commit": "d50865a396c466281c1853f893da4c18005e08a3",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 10972377,
+        "topic": 459715,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715",
+        "body_sha256": "5f52c3cf6056505ac453a7d2e38da2cc7872fff4be75da9dbd3c08284df710fc"
+      }
+    ]
+  },
+  {
+    "contest": "child-mind-institute-problematic-internet-use",
+    "provider": "kaggle",
+    "repository": "beagledeveloper/child_mind_institute-problematic_internet_use_8th_place",
+    "commit": "a63b6c01df2d3f45ec8449da2e625504cd655483",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 12730664,
+        "topic": 552760,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-problematic-internet-use/discussion/552760",
+        "body_sha256": "61ef530eb52dfcd7236c641c168326e5b6f0526b47c15c3a6cd1a5a04327ca97"
+      }
+    ]
+  },
+  {
+    "contest": "cmi-detect-behavior-with-sensor-data",
+    "provider": "kaggle",
+    "repository": "statist-bhfz/kaggle_cmi_1st_place_solution",
+    "commit": "416787d5b171704a42428ea5157454dc98ced920",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 13896582,
+        "topic": 603611,
+        "url": "https://www.kaggle.com/competitions/cmi-detect-behavior-with-sensor-data/discussion/603611",
+        "body_sha256": "558f6ae52c55d6d02724d207254bd55e6b9f708c90831f225aa52fe96ec09cfd"
+      }
+    ]
+  },
+  {
+    "contest": "coleridgeinitiative-show-us-the-data",
+    "provider": "kaggle",
+    "repository": "osciiart/kaggle_coleridge_4th_solution",
+    "commit": "2a86cb1b7dda4df40df6e76cdcf9f0c9c09a5809",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 6555555,
+        "topic": 251457,
+        "url": "https://www.kaggle.com/competitions/coleridgeinitiative-show-us-the-data/discussion/251457",
+        "body_sha256": "ef0b2ea1ed0c5d4c334be244213634b2def252141dafbf8b6bf145de48a42638"
+      }
+    ]
+  },
+  {
+    "contest": "commonlit-evaluate-student-summaries",
+    "provider": "kaggle",
+    "repository": "amontgomerie/commonlit-summaries-competition",
+    "commit": "055a72570efb0226f2cdc729faac814bf51adeb3",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 10726831,
+        "topic": 446712,
+        "url": "https://www.kaggle.com/competitions/commonlit-evaluate-student-summaries/discussion/446712",
+        "body_sha256": "50caad823e19897e10fbb7dcc21ceec99b3f626a80c0f1043eea52dc019c95c4"
+      }
+    ]
+  },
+  {
+    "contest": "commonlitreadabilityprize",
+    "provider": "kaggle",
+    "repository": "anjum48/commonlitreadabilityprize",
+    "commit": "b310742520b847b452ced0d27f47a934e834e4de",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 6823320,
+        "topic": 258148,
+        "url": "https://www.kaggle.com/competitions/commonlitreadabilityprize/discussion/258148",
+        "body_sha256": "08252a41dca95cf2d56c5d58ade9bae418f33070198caa9f7a7fa105c9aeebec"
+      }
+    ]
+  },
+  {
+    "contest": "conways-reverse-game-of-life-2020",
+    "provider": "kaggle",
+    "repository": "morgannewellsun/reverse-conway",
+    "commit": "1750bf6ab96b8d6ccc1d8905264097e091adb82c",
+    "cited_in": [
+      {
+        "rank": 10,
+        "team_id": 5880169,
+        "topic": 210485,
+        "url": "https://www.kaggle.com/competitions/conways-reverse-game-of-life-2020/discussion/210485",
+        "body_sha256": "34cece2ac781d0ef4146c865cab7903a2eab9ab6cf38d3bffd6081756fd3feb6"
+      }
+    ]
+  },
+  {
+    "contest": "criteo-display-ad-challenge",
+    "provider": "kaggle",
+    "repository": "guestwalk/kaggle-2014-criteo",
+    "commit": "eb39c37f6a36668fdcaf90cef4be280011e5cf35",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 111677,
+        "topic": 10555,
+        "url": "https://www.kaggle.com/competitions/criteo-display-ad-challenge/discussion/10555",
+        "body_sha256": "16e6041563899bb0260cba341640268b3f59d54bca304a1cfd8e3ede20a4fdd7"
+      }
+    ]
+  },
+  {
+    "contest": "crowdflower-search-relevance",
+    "provider": "kaggle",
+    "repository": "chenglongchen/kaggle_crowdflower",
+    "commit": "a72eabb2e53c308c345905eff79c3c8e3a389239",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 181206,
+        "topic": 15186,
+        "url": "https://www.kaggle.com/competitions/crowdflower-search-relevance/discussion/15186",
+        "body_sha256": "0f4612dcd37d52921fbed18aed0c19fa6fadb96ba5df7fdf810cc189aa2dd64c"
+      }
+    ]
+  },
+  {
+    "contest": "csiro-biomass",
+    "provider": "kaggle",
+    "repository": "linkinpony/csiro",
+    "commit": "02675e6718d54d0e0c794f437a539489015320a4",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 14633000,
+        "topic": 671654,
+        "url": "https://www.kaggle.com/competitions/csiro-biomass/discussion/671654",
+        "body_sha256": "267d676ce589ca32b44a14ff059b7224d720ae5ae9fa4af3b2733653db6dd855"
+      }
+    ]
+  },
+  {
+    "contest": "cvpr-2018-autonomous-driving",
+    "provider": "kaggle",
+    "repository": "wwoody827/cvpr-2018-autonomous-driving-autopilot-solution",
+    "commit": "4778b6135c7cb58f01452c2c9e00d2a4659e6f9a",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 1554222,
+        "topic": 60996,
+        "url": "https://www.kaggle.com/competitions/cvpr-2018-autonomous-driving/discussion/60996",
+        "body_sha256": "198cc60eda3012beb09288d483394ca86a5831391c588fa4630d11185b93c001"
+      }
+    ]
+  },
+  {
+    "contest": "czii-cryo-et-object-identification",
+    "provider": "kaggle",
+    "repository": "christofhenkel/kaggle-cryoet-1st-place-segmentation",
+    "commit": "394a10a019741edee16fd691c5ca74c2d1129322",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 12900776,
+        "topic": 561510,
+        "url": "https://www.kaggle.com/competitions/czii-cryo-et-object-identification/discussion/561510",
+        "body_sha256": "8c2c13aaa174a8efb151a9e6af389422c039e137997920350cb55ef578e132c4"
+      }
+    ]
+  },
+  {
+    "contest": "data-science-bowl-2018",
+    "provider": "kaggle",
+    "repository": "jacobkie/2018dsb",
+    "commit": "84b6e1c22c266aa9e9d313411913902c6c13bb21",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 1298652,
+        "topic": 61170,
+        "url": "https://www.kaggle.com/competitions/data-science-bowl-2018/discussion/61170",
+        "body_sha256": "a5c890b4e863cc7cfc2f1ba217218a2293a2211c697df0007d339692606b1048"
+      }
+    ]
+  },
+  {
+    "contest": "data-science-bowl-2019",
+    "provider": "kaggle",
+    "repository": "lime-robot/dsb2019",
+    "commit": "70446f1f56b778721fc6607154a3a9d59f12e792",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 3957064,
+        "topic": 127891,
+        "url": "https://www.kaggle.com/competitions/data-science-bowl-2019/discussion/127891",
+        "body_sha256": "7700908ea236c0a3c8f057130a409cbee8fceca5fe737ee78707e582920972a4"
+      }
+    ]
+  },
+  {
+    "contest": "datasciencebowl",
+    "provider": "kaggle",
+    "repository": "auroraxie/kaggle-ndsb",
+    "commit": "284de39b3b6075a8e9978505f2e7fc1b21db6104",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 134789,
+        "topic": 13293,
+        "url": "https://www.kaggle.com/competitions/datasciencebowl/discussion/13293",
+        "body_sha256": "25632340635ed8252189be2bd2555480c396667ea7accb9ac24a85c0693fef35"
+      }
+    ]
+  },
+  {
+    "contest": "deepfake-detection-challenge",
+    "provider": "kaggle",
+    "repository": "ntech-lab/deepfake-detection-challenge",
+    "commit": "52095ce4a49f298faf075a5eb28391722b9e4103",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 4117187,
+        "topic": 158158,
+        "url": "https://www.kaggle.com/competitions/deepfake-detection-challenge/discussion/158158",
+        "body_sha256": "3c38fc5f4f55f7f38b64f35c516ea09658996c8aa1be07c5fded1d5b6a8f104b"
+      }
+    ]
+  },
+  {
+    "contest": "diabetic-retinopathy-detection",
+    "provider": "kaggle",
+    "repository": "benanne/kaggle-ndsb",
+    "commit": "11a66cdbddee16c69514b9530a727df0ac6e136f",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 172220,
+        "topic": 15617,
+        "url": "https://www.kaggle.com/competitions/diabetic-retinopathy-detection/discussion/15617",
+        "body_sha256": "f382325bbd56f103591f5127bfbc3b4bd28baf6296608dc80a94ba63ba6f49b5"
+      }
+    ]
+  },
+  {
+    "contest": "dstl-satellite-imagery-feature-detection",
+    "provider": "kaggle",
+    "repository": "toshi-k/kaggle-satellite-imagery-feature-detection",
+    "commit": "69f03cc80e4d4494ff0b88e7a7d297c001c20632",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 450977,
+        "topic": 30123,
+        "url": "https://www.kaggle.com/competitions/dstl-satellite-imagery-feature-detection/discussion/30123",
+        "body_sha256": "0b5b1e1ea9826c5b54cb027a500b06a685d81eb9db0363dcc0ca4d0b49a2867f"
+      }
+    ]
+  },
+  {
+    "contest": "eedi-mining-misconceptions-in-mathematics",
+    "provider": "kaggle",
+    "repository": "charmq00/kaggle_eedi_public",
+    "commit": "a0fd24a11869b91e67865f95057e2b8e2dbf0106",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 12686681,
+        "topic": 551559,
+        "url": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551559",
+        "body_sha256": "c91fcfb59030bf79ed6fac43eda028644396de8a25acb8af55e229518052b0b9"
+      }
+    ]
+  },
+  {
+    "contest": "facebook-v-predicting-check-ins",
+    "provider": "kaggle",
+    "repository": "aikinogard/5th_place_solution_facebook_check_ins",
+    "commit": "9bc0d3e6d9d79e9b896d28e0baac7ba4cd5e18ac",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 343367,
+        "topic": 22112,
+        "url": "https://www.kaggle.com/competitions/facebook-v-predicting-check-ins/discussion/22112",
+        "body_sha256": "1710026aef9699db163055bb703d818fbfa8fda256f8860c9630cdc25f442db9"
+      }
+    ]
+  },
+  {
+    "contest": "favorita-grocery-sales-forecasting",
+    "provider": "kaggle",
+    "repository": "sjvasquez/web-traffic-forecasting",
+    "commit": "6cb4a91da94b85857ed637afb53a8d9594f7623c",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 1097498,
+        "topic": 47582,
+        "url": "https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/discussion/47582",
+        "body_sha256": "07a65d9e1f0312cd91d337e7870a114c41e671775c8384ba646efe9e373e468f"
+      },
+      {
+        "rank": 4,
+        "team_id": 1147833,
+        "topic": 47529,
+        "url": "https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting/discussion/47529",
+        "body_sha256": "dc343e967f6f0e6487ab7c065fcbe083f47dd19070dde15cbcbd36971b80fac0"
+      }
+    ]
+  },
+  {
+    "contest": "feedback-prize-2021",
+    "provider": "kaggle",
+    "repository": "affjljoo3581/feedback-prize-competition",
+    "commit": "034427117cc8a3e1dd63401b3519fc28e3f18830",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 7898311,
+        "topic": 313330,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-2021/discussion/313330",
+        "body_sha256": "9bcd7d9dcb8ba7331cc841bc710566ea62c3cae72275592aba9a33ab61b5176d"
+      }
+    ]
+  },
+  {
+    "contest": "feedback-prize-effectiveness",
+    "provider": "kaggle",
+    "repository": "rbiswasfc/kaggle-feedback-effectiveness-3rd-place-solution",
+    "commit": "47e0464dc7c78cb29f7aa3ba7b0e3c36bb8d6dfa",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 8801764,
+        "topic": 347433,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347433",
+        "body_sha256": "898e513de048bbbd4b31e65326bc1e56bb15c8a5873858d0468d8f96a32f6636"
+      }
+    ]
+  },
+  {
+    "contest": "feedback-prize-english-language-learning",
+    "provider": "kaggle",
+    "repository": "amed1710/feedback-prize--english-language-learning",
+    "commit": "94dc63c16a845b8c4e8167d82daffb63e2ccecb6",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 9090487,
+        "topic": 369609,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-english-language-learning/discussion/369609",
+        "body_sha256": "42f5c16594e858ccd84bf7dd43fe447ef1b1bf8bc30d3b6942bdced8aa5d94f4"
+      }
+    ]
+  },
+  {
+    "contest": "freesound-audio-tagging",
+    "provider": "kaggle",
+    "repository": "sainathadapa/kaggle-freesound-audio-tagging",
+    "commit": "c84dffbb1064c80f38e3c66c7bc893eedad6a519",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 1830924,
+        "topic": 64262,
+        "url": "https://www.kaggle.com/competitions/freesound-audio-tagging/discussion/64262",
+        "body_sha256": "8c78d210d0f3944aea4c24dc884506a3fc41d8a5e66b37b066e3778b6d7ad067"
+      }
+    ]
+  },
+  {
+    "contest": "freesound-audio-tagging-2019",
+    "provider": "kaggle",
+    "repository": "ex4sperans/freesound-classification",
+    "commit": "71b9920ce0ae376aa7f1a3a2943f0f92f4820813",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 2997956,
+        "topic": 97926,
+        "url": "https://www.kaggle.com/competitions/freesound-audio-tagging-2019/discussion/97926",
+        "body_sha256": "0cc37024af559d25b9c15ef95de8df9d2e98beaa2f67dc65e07fca7cb850ac9b"
+      }
+    ]
+  },
+  {
+    "contest": "g2net-detecting-continuous-gravitational-waves",
+    "provider": "kaggle",
+    "repository": "junkoda/kaggle_g2net2_solution",
+    "commit": "de0fd0d6afd858100bf9dbbdfb4482665b93bd87",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 9279861,
+        "topic": 375910,
+        "url": "https://www.kaggle.com/competitions/g2net-detecting-continuous-gravitational-waves/discussion/375910",
+        "body_sha256": "9b2fee3755bbd2c31ea547b472ec5f4f61fef2e34c5004a40694c9f5fe28b1ab"
+      }
+    ]
+  },
+  {
+    "contest": "g2net-gravitational-wave-detection",
+    "provider": "kaggle",
+    "repository": "analokmaus/kaggle-g2net-public",
+    "commit": "2a85695c1cdd1bdf618ab9df22d3abd188e6a690",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 7035812,
+        "topic": 275341,
+        "url": "https://www.kaggle.com/competitions/g2net-gravitational-wave-detection/discussion/275341",
+        "body_sha256": "b8c01354e1a4dc3f0b4bc6c4058287144d0bf4dba4e5205ff5373d64772fe81b"
+      }
+    ]
+  },
+  {
+    "contest": "galaxy-zoo-the-galaxy-challenge",
+    "provider": "kaggle",
+    "repository": "benanne/kaggle-galaxies",
+    "commit": "bb1908d23ed80e9aeb706166007830760769daf0",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 70362,
+        "topic": 7722,
+        "url": "https://www.kaggle.com/competitions/galaxy-zoo-the-galaxy-challenge/discussion/7722",
+        "body_sha256": "769f841e48877241482345abcee2b1de21cc17161099f54e612c66690fb1243a"
+      }
+    ]
+  },
+  {
+    "contest": "gendered-pronoun-resolution",
+    "provider": "kaggle",
+    "repository": "zake7749/fill-the-gap",
+    "commit": "b1e47149b1827fdc8ef2b832835325b496a724d1",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 2737214,
+        "topic": 90484,
+        "url": "https://www.kaggle.com/competitions/gendered-pronoun-resolution/discussion/90484",
+        "body_sha256": "bbf7fab8ab67a5bb01343ddbff2ef93c0305d10dd822ebf69fdbb1042a978a63"
+      }
+    ]
+  },
+  {
+    "contest": "generative-dog-images",
+    "provider": "kaggle",
+    "repository": "bestfitting/kaggle",
+    "commit": "fd2ac94fba182182fd86b8e8d6afec9b4a0408e3",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 3363561,
+        "topic": 104281,
+        "url": "https://www.kaggle.com/competitions/generative-dog-images/discussion/104281",
+        "body_sha256": "b5096ab5b824f6fe54b19645359f2e99f1a82640c100424fde81becc8ab24e19"
+      }
+    ]
+  },
+  {
+    "contest": "global-wheat-detection",
+    "provider": "kaggle",
+    "repository": "amirassov/kaggle-global-wheat-detection",
+    "commit": "b26295ea257f73089f1a067b70b4a7ee638f6b83",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 4901417,
+        "topic": 172569,
+        "url": "https://www.kaggle.com/competitions/global-wheat-detection/discussion/172569",
+        "body_sha256": "b4c745bba5ce5f0b399e77d62fcc0671303405712d95c6c0faf5969f70fa350e"
+      }
+    ]
+  },
+  {
+    "contest": "google-code-golf-2025",
+    "provider": "kaggle",
+    "repository": "4eta/google-code-golf-2025",
+    "commit": "9c53ab0f75106d25ab74e7fc07e146fdbee7c72f",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 14204595,
+        "topic": 614150,
+        "url": "https://www.kaggle.com/competitions/google-code-golf-2025/discussion/614150",
+        "body_sha256": "b092e880c7c430690d937af90688f36c9ac90ead0525eca5087e7a9b5c12e851"
+      }
+    ]
+  },
+  {
+    "contest": "google-football",
+    "provider": "kaggle",
+    "repository": "yuricat/tamakerifever",
+    "commit": "fe0d2af3d2fbeaf107f79587e7636e421fb40bce",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 5705223,
+        "topic": 203412,
+        "url": "https://www.kaggle.com/competitions/google-football/discussion/203412",
+        "body_sha256": "ea8bdb2dee10a00ca71f33ac3c549d05a4bffdf4485a3a3071291102e31c4ebd"
+      }
+    ]
+  },
+  {
+    "contest": "google-quest-challenge",
+    "provider": "kaggle",
+    "repository": "oleg-yaroshevskiy/quest_qa_labeling",
+    "commit": "730a9632314e54584f69f909d5e2ef74d843e02c",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 4132452,
+        "topic": 129840,
+        "url": "https://www.kaggle.com/competitions/google-quest-challenge/discussion/129840",
+        "body_sha256": "6c0af200fe659ab9e0c5c4429a05f1512bd69db7ac28f8ed5a2a26bf2dc3ad7e"
+      }
+    ]
+  },
+  {
+    "contest": "google-research-identify-contrails-reduce-global-warming",
+    "provider": "kaggle",
+    "repository": "drhb/2nd-place-contrails",
+    "commit": "2234ad7d8675e2899564c41235a6bf8c7d73fce7",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 10597072,
+        "topic": 430491,
+        "url": "https://www.kaggle.com/competitions/google-research-identify-contrails-reduce-global-warming/discussion/430491",
+        "body_sha256": "e559dcc2dbc1f5d32c9988c89057a7d25665a3b338ba98a0d963b2aac2b31cdd"
+      }
+    ]
+  },
+  {
+    "contest": "google-smartphone-decimeter-challenge",
+    "provider": "kaggle",
+    "repository": "fkaneko/kaggle_google_smartphone_decimeter_challenge",
+    "commit": "aac6efb8ad4cbdbe490dbfdea4898366de60d1be",
+    "cited_in": [
+      {
+        "rank": 10,
+        "team_id": 6847528,
+        "topic": 262364,
+        "url": "https://www.kaggle.com/competitions/google-smartphone-decimeter-challenge/discussion/262364",
+        "body_sha256": "720ae0a4231814fc726f4a500c20873c48d11b94cb579f400993bebd914d7d10"
+      }
+    ]
+  },
+  {
+    "contest": "google-universal-image-embedding",
+    "provider": "kaggle",
+    "repository": "louieshao/1st-place-solution-in-google-universal-image-embedding",
+    "commit": "c856c824575c7deb28ce0b23e31725da943b168e",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 8893543,
+        "topic": 359316,
+        "url": "https://www.kaggle.com/competitions/google-universal-image-embedding/discussion/359316",
+        "body_sha256": "a2cac50309fa8fcd22aee188b9af4f34f1461ed86ceafc8871dc323f3f51fa5e"
+      }
+    ]
+  },
+  {
+    "contest": "grasp-and-lift-eeg-detection",
+    "provider": "kaggle",
+    "repository": "alexandrebarachant/grasp-and-lift-eeg-challenge",
+    "commit": "36fe555d523c3ca3f201e765b1b1004dc5383dd2",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 197978,
+        "topic": 16479,
+        "url": "https://www.kaggle.com/competitions/grasp-and-lift-eeg-detection/discussion/16479",
+        "body_sha256": "6bfdb695428489c443625276e8710c8d8eb49e9ea715d80af42f0dc8fb8934bf"
+      }
+    ]
+  },
+  {
+    "contest": "happy-whale-and-dolphin",
+    "provider": "kaggle",
+    "repository": "tyamaguchi17/kaggle-happywhale-1st-place-solution-charmq",
+    "commit": "c4ca5e2fe63cf5952fc8afaf0e85d7613a29d00b",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 8097649,
+        "topic": 320192,
+        "url": "https://www.kaggle.com/competitions/happy-whale-and-dolphin/discussion/320192",
+        "body_sha256": "6f9f0e4ffdfff131751a182d391c9b863fd28a009cd63c02e3c806b70bcbaa0d"
+      }
+    ]
+  },
+  {
+    "contest": "hashcode-photo-slideshow",
+    "provider": "kaggle",
+    "repository": "w9pcjlyb/photo-slideshow-optimization",
+    "commit": "ab86c468d4b199ccb029a5ff6d95251106876cf4",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 4974945,
+        "topic": 170575,
+        "url": "https://www.kaggle.com/competitions/hashcode-photo-slideshow/discussion/170575",
+        "body_sha256": "bfe4fe903f99354e0a017a5603a62d2310f1c7c9ba9ce246e7ed328dbada430c"
+      }
+    ]
+  },
+  {
+    "contest": "higgs-boson",
+    "provider": "kaggle",
+    "repository": "timsalimans/higgsml",
+    "commit": "86fad61d392e54e6beca5e90066d2137ebda8a0b",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 103574,
+        "topic": 10488,
+        "url": "https://www.kaggle.com/competitions/higgs-boson/discussion/10488",
+        "body_sha256": "321f5703e9d97f2bad386cf153c5b680c28da6856445ca37760d8fc5b7533a66"
+      }
+    ]
+  },
+  {
+    "contest": "hms-harmful-brain-activity-classification",
+    "provider": "kaggle",
+    "repository": "christofhenkel/kaggle-asl-fingerspelling-1st-place-solution",
+    "commit": "82d4b5bbad44738469a1bfc668540675ce3975eb",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 11572500,
+        "topic": 492471,
+        "url": "https://www.kaggle.com/competitions/hms-harmful-brain-activity-classification/discussion/492471",
+        "body_sha256": "b9bbdedef75939fd12a56aa2162797116b0a21a3391804fd1efe5cdbf7b264dc"
+      }
+    ]
+  },
+  {
+    "contest": "home-credit-default-risk",
+    "provider": "kaggle",
+    "repository": "kazukionodera/home-credit-default-risk",
+    "commit": "41eb0c0679dbf6cc156f8d3e699b40be731d6e9a",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 1746650,
+        "topic": 64722,
+        "url": "https://www.kaggle.com/competitions/home-credit-default-risk/discussion/64722",
+        "body_sha256": "55ecdaf29be4304c09c7599dc2496748d9e8ef533bd2ee4aba7ee3a1edc3e1ce"
+      }
+    ]
+  },
+  {
+    "contest": "hotel-id-2021-fgvc8",
+    "provider": "kaggle",
+    "repository": "smly/hotelid-2021-first-place-solution",
+    "commit": "e36fd6a0ac792e3f664d45d31afa7f3485b44c8b",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 6436771,
+        "topic": 242087,
+        "url": "https://www.kaggle.com/competitions/hotel-id-2021-fgvc8/discussion/242087",
+        "body_sha256": "f819ba755910bf0e8c82a71fa0ff3bac722c538cc15bd0bc69892ef14a33c08d"
+      }
+    ]
+  },
+  {
+    "contest": "hpa-single-cell-image-classification",
+    "provider": "kaggle",
+    "repository": "iseekwonderful/hpa-singlecell-2nd-dual-head-pipeline",
+    "commit": "8033fb317fa59694db44c9823bdf06752cf0a1bc",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 6212560,
+        "topic": 238645,
+        "url": "https://www.kaggle.com/competitions/hpa-single-cell-image-classification/discussion/238645",
+        "body_sha256": "6e60c35bce2e014e2eb25be4e157216e6e53598f8cc04e53081c83886abfdafa"
+      }
+    ]
+  },
+  {
+    "contest": "hubmap-hacking-the-human-vasculature",
+    "provider": "kaggle",
+    "repository": "nischaydnk/hubmap-2023-3rd-place-solution",
+    "commit": "055b9323bb5ae835a5ad1f790b90743aa4b0ebcd",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 10535448,
+        "topic": 430242,
+        "url": "https://www.kaggle.com/competitions/hubmap-hacking-the-human-vasculature/discussion/430242",
+        "body_sha256": "1e257bf8b78b8b4a3c1df8d474422963f7a8988e0e83c32280ce2621d127836e"
+      }
+    ]
+  },
+  {
+    "contest": "hubmap-kidney-segmentation",
+    "provider": "kaggle",
+    "repository": "optimox/hubmap",
+    "commit": "16da543e4978b50dc02c7eb9158cef7f83f82d78",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 5877428,
+        "topic": 238024,
+        "url": "https://www.kaggle.com/competitions/hubmap-kidney-segmentation/discussion/238024",
+        "body_sha256": "d700b3ee79fff0d568fe141c89c18e860ad7942169a202c86f3008ad088fd6da"
+      }
+    ]
+  },
+  {
+    "contest": "hubmap-organ-segmentation",
+    "provider": "kaggle",
+    "repository": "qubvel/segmentation_models.pytorch",
+    "commit": "accf0e4c76d129703eb562cf56b6c690c158a6a2",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 8893081,
+        "topic": 354683,
+        "url": "https://www.kaggle.com/competitions/hubmap-organ-segmentation/discussion/354683",
+        "body_sha256": "ab6f2b5829afd43243ba2c16257242d2bfe769b536feba53ffceab25844d4afe"
+      }
+    ]
+  },
+  {
+    "contest": "human-protein-atlas-image-classification",
+    "provider": "kaggle",
+    "repository": "pudae/kaggle-hpa",
+    "commit": "3e7888cadaa18403231136800bfd1ac324d6db66",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 2526720,
+        "topic": 77320,
+        "url": "https://www.kaggle.com/competitions/human-protein-atlas-image-classification/discussion/77320",
+        "body_sha256": "e837a25d9df3dab9cc1df36a5f13be1753e4c30aca371066f7ca8d610a309157"
+      }
+    ]
+  },
+  {
+    "contest": "humpback-whale-identification",
+    "provider": "kaggle",
+    "repository": "aaxwaz/humpback-whale-identification-challenge",
+    "commit": "49217cdfba93f87ce7b0c9deec896cf7de0dc484",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 2465388,
+        "topic": 82369,
+        "url": "https://www.kaggle.com/competitions/humpback-whale-identification/discussion/82369",
+        "body_sha256": "93fb70c6f7bfd7596cd85e2bd7032d3846c521aa07f4c2fec4b775669b6d0849"
+      }
+    ]
+  },
+  {
+    "contest": "hungry-geese",
+    "provider": "kaggle",
+    "repository": "isaiahpressman/kaggle_hungry_geese",
+    "commit": "f4d9fcb0811704bd339ad5c7ff937dd0d9e25763",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 6209666,
+        "topic": 263686,
+        "url": "https://www.kaggle.com/competitions/hungry-geese/discussion/263686",
+        "body_sha256": "34ee4878204341e2b5337dc0828c429a8cc44510ade52576782d36fea1362ba9"
+      }
+    ]
+  },
+  {
+    "contest": "icecube-neutrinos-in-deep-ice",
+    "provider": "kaggle",
+    "repository": "anjum48/icecube-neutrinos-in-deep-ice",
+    "commit": "cfe1a33581ea81996146c1f881a3e5d45db67a30",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 9836062,
+        "topic": 403713,
+        "url": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/403713",
+        "body_sha256": "cc8e6e2f353e57ac75850d90925e8ad8328f3360924112852227fc8c63fbad1a"
+      }
+    ]
+  },
+  {
+    "contest": "image-matching-challenge-2022",
+    "provider": "kaggle",
+    "repository": "prunetruong/densematching",
+    "commit": "b054fe9f7988c70db1e0e7347d0b1bafe135cc27",
+    "cited_in": [
+      {
+        "rank": 7,
+        "team_id": 8468199,
+        "topic": 329015,
+        "url": "https://www.kaggle.com/competitions/image-matching-challenge-2022/discussion/329015",
+        "body_sha256": "9f8f1165267bfaa5aa6cb3bf95be73883ac091ac799ede4e712f43a7c17f878b"
+      }
+    ]
+  },
+  {
+    "contest": "image-matching-challenge-2024",
+    "provider": "kaggle",
+    "repository": "huggingface/pytorch-image-models",
+    "commit": "5930020463d00f7b209d2a577bb31e86badb2889",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 11925593,
+        "topic": 510603,
+        "url": "https://www.kaggle.com/competitions/image-matching-challenge-2024/discussion/510603",
+        "body_sha256": "028d8de4e9ebb7e528c22a601ed8b7f55a4c6c495eb52c2cfef8c7128bad07cf"
+      }
+    ]
+  },
+  {
+    "contest": "image-matching-challenge-2025",
+    "provider": "kaggle",
+    "repository": "ns-rokuyon/kaggle-image-matching-challenge-2025",
+    "commit": "07b5695b99a8ae4725d5d952f0065c2157fadd7d",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 13602229,
+        "topic": 583058,
+        "url": "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583058",
+        "body_sha256": "31cf935592a535860655c127f98ac5814456799d8568994e5c92e9b09347a450"
+      }
+    ]
+  },
+  {
+    "contest": "imaterialist-challenge-furniture-2018",
+    "provider": "kaggle",
+    "repository": "skrypka/imaterialist-furniture-2018",
+    "commit": "f7fce9ac4befd511fb5d95687e630ca11b2f197c",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 1459209,
+        "topic": 57951,
+        "url": "https://www.kaggle.com/competitions/imaterialist-challenge-furniture-2018/discussion/57951",
+        "body_sha256": "28bb59660d89e6e62f4b2af4310dc420a023b693447dfdb9c710cc6c09ac8373"
+      }
+    ]
+  },
+  {
+    "contest": "imaterialist-fashion-2020-fgvc7",
+    "provider": "kaggle",
+    "repository": "apls777/kaggle-imaterialist2020-model",
+    "commit": "6a653615fa48cbeaf34adda7c0545a49739b3189",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 4651803,
+        "topic": 154306,
+        "url": "https://www.kaggle.com/competitions/imaterialist-fashion-2020-fgvc7/discussion/154306",
+        "body_sha256": "55396bf65be76b1a0f466406319b59559534f63af6f0177cf7f914e22b84d8ec"
+      }
+    ]
+  },
+  {
+    "contest": "inclusive-images-challenge",
+    "provider": "kaggle",
+    "repository": "azat-d/inclusive-images-challenge",
+    "commit": "dd7539b286f3a0191d617e514e912e0d05d1a683",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 2073533,
+        "topic": 72651,
+        "url": "https://www.kaggle.com/competitions/inclusive-images-challenge/discussion/72651",
+        "body_sha256": "cd4db716a8912dd48909d03f06e021c0e89b0cd97acb8137b672792340407b47"
+      }
+    ]
+  },
+  {
+    "contest": "indoor-location-navigation",
+    "provider": "kaggle",
+    "repository": "ttvand/indoor-location-navigation-public",
+    "commit": "4daf81ea60e440fd07181888c1ad803e8980aa75",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 6370350,
+        "topic": 240176,
+        "url": "https://www.kaggle.com/competitions/indoor-location-navigation/discussion/240176",
+        "body_sha256": "bc4066df5d25eaa74cf3f8193da45238c0458d66e5181d4bcb1f80e1d8080b78"
+      }
+    ]
+  },
+  {
+    "contest": "intel-mobileodt-cervical-cancer-screening",
+    "provider": "kaggle",
+    "repository": "felixlaumon/kaggle-right-whale",
+    "commit": "f5b8a369866144c7b9ccfeed803b578ae10abe3e",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 551826,
+        "topic": 35478,
+        "url": "https://www.kaggle.com/competitions/intel-mobileodt-cervical-cancer-screening/discussion/35478",
+        "body_sha256": "cd46a7fb4daba111e0d2c43277f38666c655ebfd1c90dc2f3b7d40df1d61cd56"
+      }
+    ]
+  },
+  {
+    "contest": "isic-2024-challenge",
+    "provider": "kaggle",
+    "repository": "fyk7/kaggle-isic2024-5th-table-part-",
+    "commit": "a739069430ce8aec224579668f0368aef669f587",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 12327282,
+        "topic": 533056,
+        "url": "https://www.kaggle.com/competitions/isic-2024-challenge/discussion/533056",
+        "body_sha256": "96063ec55ba7f43a69c512636a44e41d1604a5f2dfc78f337d3b6fa214c517e1"
+      }
+    ]
+  },
+  {
+    "contest": "iwildcam2021-fgvc8",
+    "provider": "kaggle",
+    "repository": "alcunha/deep_sort_iwildcam2021ufam",
+    "commit": "2861a86cda56aa853465e9795048c17b59a5fad9",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 6442174,
+        "topic": 245460,
+        "url": "https://www.kaggle.com/competitions/iwildcam2021-fgvc8/discussion/245460",
+        "body_sha256": "3a02906f05040d981d9ae3bc3c53c39301ce52903bb8b13c16e9c24447e7db84"
+      }
+    ]
+  },
+  {
+    "contest": "jigsaw-toxic-severity-rating",
+    "provider": "kaggle",
+    "repository": "guanshuoxu/jigsaw-rate-severity-of-toxic-comments",
+    "commit": "84243994c70124d1a529bb6931f579f7d185d64c",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 8079932,
+        "topic": 306274,
+        "url": "https://www.kaggle.com/competitions/jigsaw-toxic-severity-rating/discussion/306274",
+        "body_sha256": "dd603bbab81075706f75da1e54968be00e4ab063590bf9fbf5c637e7b0068613"
+      }
+    ]
+  },
+  {
+    "contest": "jigsaw-unintended-bias-in-toxicity-classification",
+    "provider": "kaggle",
+    "repository": "iezepov/combat-wombat-bias-in-toxicity",
+    "commit": "41bade697fd4c30b633c065a85b773d642b65daf",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 3033292,
+        "topic": 101927,
+        "url": "https://www.kaggle.com/competitions/jigsaw-unintended-bias-in-toxicity-classification/discussion/101927",
+        "body_sha256": "320b6d66c1bea9b2ede0e6a255446e3335c1ff320887f879f160a7bafbbb5cb5"
+      }
+    ]
+  },
+  {
+    "contest": "kaggle-llm-science-exam",
+    "provider": "kaggle",
+    "repository": "rbiswasfc/llm-science-exam",
+    "commit": "2c2a24f6d21a512566af058c7a1676751fd16401",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 10678290,
+        "topic": 447647,
+        "url": "https://www.kaggle.com/competitions/kaggle-llm-science-exam/discussion/447647",
+        "body_sha256": "07d6178082c51a97c4ea5c2c010fbbed2b46afee0adde714ba4631b9d0a2cc20"
+      }
+    ]
+  },
+  {
+    "contest": "kkbox-music-recommendation-challenge",
+    "provider": "kaggle",
+    "repository": "lystdo/codes-for-wsdm-cup-music-rec-1st-place-solution",
+    "commit": "1b8510aea8f4c16e0eef80368dc130f4f275db3e",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 948327,
+        "topic": 45942,
+        "url": "https://www.kaggle.com/competitions/kkbox-music-recommendation-challenge/discussion/45942",
+        "body_sha256": "ee51270c2b9ecbef3b4f3b6b2a6d40ef558a28b5652348c8abc1869ad98adb11"
+      }
+    ]
+  },
+  {
+    "contest": "kore-2022",
+    "provider": "kaggle",
+    "repository": "itswin/kore-2022",
+    "commit": "545509fe2dc68a52148e0fd4b5507adfbbba9789",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 8473777,
+        "topic": 339979,
+        "url": "https://www.kaggle.com/competitions/kore-2022/discussion/339979",
+        "body_sha256": "839ce3f4b1b1e1420201c28c77e49779a491785e906a2f7ec8863fe3d4280c9e"
+      }
+    ]
+  },
+  {
+    "contest": "kore-2022-beta",
+    "provider": "kaggle",
+    "repository": "w9pcjlyb/kore-beta-bot",
+    "commit": "2fa39ad4defbdd535efd0164a068ebdff38ac35d",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 8334834,
+        "topic": 317737,
+        "url": "https://www.kaggle.com/competitions/kore-2022-beta/discussion/317737",
+        "body_sha256": "e93378183c0985c7b88fd38a5b389a2de5ac4651b77b84dd21eb46ae94df318a"
+      }
+    ]
+  },
+  {
+    "contest": "kuzushiji-recognition",
+    "provider": "kaggle",
+    "repository": "knjcode/kaggle-kuzushiji-recognition-2019",
+    "commit": "2aa47722e961745898f70d40145ecd286666f8b7",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 3446319,
+        "topic": 113049,
+        "url": "https://www.kaggle.com/competitions/kuzushiji-recognition/discussion/113049",
+        "body_sha256": "db4231ff8e17533bdc69649ff0f243f05169c81de44f7a4490d4929abda2558d"
+      }
+    ]
+  },
+  {
+    "contest": "landmark-recognition-2020",
+    "provider": "kaggle",
+    "repository": "bestfitting/instance_level_recognition",
+    "commit": "683f021b4e65876835f028797ec28b0d1071bb45",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 5334396,
+        "topic": 188299,
+        "url": "https://www.kaggle.com/competitions/landmark-recognition-2020/discussion/188299",
+        "body_sha256": "429b5edd453b6097e6944d2e141f0ed9c9a23126e5e97959e97369610f32abab"
+      }
+    ]
+  },
+  {
+    "contest": "landmark-retrieval-2019",
+    "provider": "kaggle",
+    "repository": "filipradenovic/cnnimageretrieval-pytorch",
+    "commit": "1e66a417afa2247edde6d35f3a9a2a465778a3a8",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 3026759,
+        "topic": 94843,
+        "url": "https://www.kaggle.com/competitions/landmark-retrieval-2019/discussion/94843",
+        "body_sha256": "2c10a22875ee44a695867eb61d2c8a79541e3fa6447bd50779aca754a3068b2c"
+      }
+    ]
+  },
+  {
+    "contest": "landmark-retrieval-2020",
+    "provider": "kaggle",
+    "repository": "raykoooo/3rd_place_to_kaggle_google_landmark_retrieval_2020",
+    "commit": "e8f47b9a6e4ca4f13a4f587b0cc115c1bb07e6bc",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 5304887,
+        "topic": 177162,
+        "url": "https://www.kaggle.com/competitions/landmark-retrieval-2020/discussion/177162",
+        "body_sha256": "394349fe5a0b2f413ad50885e082f446358cd15ee4f8f6696249e4af3f67f1ab"
+      }
+    ]
+  },
+  {
+    "contest": "landmark-retrieval-2021",
+    "provider": "kaggle",
+    "repository": "lyakaap/landmark2019-1st-and-3rd-place-solution",
+    "commit": "3fee857dd2b2927ede70c43bffd99b41eb394507",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 7249164,
+        "topic": 276632,
+        "url": "https://www.kaggle.com/competitions/landmark-retrieval-2021/discussion/276632",
+        "body_sha256": "1429c0aa6f5d527a1e96936b861da958cf42bd808e2e77b9b1310f484642971c"
+      }
+    ]
+  },
+  {
+    "contest": "landmark-retrieval-challenge",
+    "provider": "kaggle",
+    "repository": "filipradenovic/cnnimageretrieval-pytorch",
+    "commit": "1e66a417afa2247edde6d35f3a9a2a465778a3a8",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 1502849,
+        "topic": 58482,
+        "url": "https://www.kaggle.com/competitions/landmark-retrieval-challenge/discussion/58482",
+        "body_sha256": "2e2905a39d5f5a08cf98531ce26d6571b89c59c6e59e5b7baba86345b65d1c34"
+      }
+    ]
+  },
+  {
+    "contest": "leap-atmospheric-physics-ai-climsim",
+    "provider": "kaggle",
+    "repository": "chunhanli/2nd-kaggle-leap",
+    "commit": "df6df337af5405b01c2820e6f0f8b2d67ed217f5",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 12045622,
+        "topic": 523055,
+        "url": "https://www.kaggle.com/competitions/leap-atmospheric-physics-ai-climsim/discussion/523055",
+        "body_sha256": "7fde1cb9e78e31bdfae422a0257561c34f0fb6e7c0b016a20e15c07f33d4b5a9"
+      }
+    ]
+  },
+  {
+    "contest": "learning-agency-lab-automated-essay-scoring-2",
+    "provider": "kaggle",
+    "repository": "syhen/2nd-place-solution-kaggle-learning-agency-lab-automated-essay-scoring-2.0",
+    "commit": "1b44be72d2ca474cea04b253f031ce8e4a2b1971",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 11914496,
+        "topic": 516790,
+        "url": "https://www.kaggle.com/competitions/learning-agency-lab-automated-essay-scoring-2/discussion/516790",
+        "body_sha256": "cbb55279a3f230e522669c7931fd3b98a3a6333315680e374087339633bb710a"
+      }
+    ]
+  },
+  {
+    "contest": "learning-equality-curriculum-recommendations",
+    "provider": "kaggle",
+    "repository": "aerdem4/curriculum-recommendations",
+    "commit": "c7afca24e62b4a08ab16e85b5bcdb2ce59bc6127",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 9721488,
+        "topic": 394812,
+        "url": "https://www.kaggle.com/competitions/learning-equality-curriculum-recommendations/discussion/394812",
+        "body_sha256": "9aaaaa43f112d17dce615cc9ae1986a0c05e3a587c5b160b628c7938e7399c25"
+      }
+    ]
+  },
+  {
+    "contest": "linking-writing-processes-to-writing-quality",
+    "provider": "kaggle",
+    "repository": "darraghdog/kaggle-linking-writing-3rd-place-solution",
+    "commit": "80536ed1b0fa3a7550e0018a1e5d9811532b0cc3",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 11366683,
+        "topic": 466906,
+        "url": "https://www.kaggle.com/competitions/linking-writing-processes-to-writing-quality/discussion/466906",
+        "body_sha256": "3496f34ce127752c816dbf2b9e73b2ae25ad2e78b3a8ea3037f8d2f8ce195b64"
+      }
+    ]
+  },
+  {
+    "contest": "lish-moa",
+    "provider": "kaggle",
+    "repository": "guitarmind/kaggle_moa_winner_hungry_for_gold",
+    "commit": "eeba59fe3285938721dc4f47791e1154e3334b06",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 5472682,
+        "topic": 201510,
+        "url": "https://www.kaggle.com/competitions/lish-moa/discussion/201510",
+        "body_sha256": "47e4fb70292aa4cd4bb6fe604d61842aca7043684fec3381eef0a41906a75b52"
+      }
+    ]
+  },
+  {
+    "contest": "liverpool-ion-switching",
+    "provider": "kaggle",
+    "repository": "stdereka/liverpool-ion-switching",
+    "commit": "f44c57e88a3e7889720c88710135f2c7d31b416e",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 4533108,
+        "topic": 153991,
+        "url": "https://www.kaggle.com/competitions/liverpool-ion-switching/discussion/153991",
+        "body_sha256": "e0297f9422a5c740d7f804e1000fd4bdf6816f6bb2a2920472da9195d07ea961"
+      }
+    ]
+  },
+  {
+    "contest": "llm-20-questions",
+    "provider": "kaggle",
+    "repository": "isaka-code/llm-20-questions",
+    "commit": "c13f0fea375f8955168a2bfc2858101c2c0cdcaf",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 12116949,
+        "topic": 529525,
+        "url": "https://www.kaggle.com/competitions/llm-20-questions/discussion/529525",
+        "body_sha256": "1cd8b73bb61dd0ef246b86379e3fe262632f8d924879a65cffe8d85c17ae6e3e"
+      }
+    ]
+  },
+  {
+    "contest": "llm-detect-ai-generated-text",
+    "provider": "kaggle",
+    "repository": "jday96314/aicontentdetection",
+    "commit": "79a3b6e0f278745178bd6ee89807d7bc8f565f43",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 11192839,
+        "topic": 470093,
+        "url": "https://www.kaggle.com/competitions/llm-detect-ai-generated-text/discussion/470093",
+        "body_sha256": "7dba512258fbf43974d7cc808c835aa3b9df644655e373a12007dfa32e946d8c"
+      }
+    ]
+  },
+  {
+    "contest": "llm-prompt-recovery",
+    "provider": "kaggle",
+    "repository": "matheuspf/llm-prompt-recovery",
+    "commit": "e7a938e51ed75a109b689a62089ce7cf909fb355",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 11705758,
+        "topic": 494621,
+        "url": "https://www.kaggle.com/competitions/llm-prompt-recovery/discussion/494621",
+        "body_sha256": "910666b2a8ea9eb5588eb5398f6848b43abc9107caa17f9dd8e4b60bb347dcc8"
+      }
+    ]
+  },
+  {
+    "contest": "lmsys-chatbot-arena",
+    "provider": "kaggle",
+    "repository": "blackpearl-lab/kddcup-2024-oag-challenge-1st-solutions",
+    "commit": "ee1d1db5f7581c759678140d3f6edb09bea03ca5",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 12147952,
+        "topic": 527629,
+        "url": "https://www.kaggle.com/competitions/lmsys-chatbot-arena/discussion/527629",
+        "body_sha256": "6d7eee21c83d0541b79c416607d1f96928bfec18ef3a12c5f2d1fb5bc82310f8"
+      }
+    ]
+  },
+  {
+    "contest": "lux-ai-2021",
+    "provider": "kaggle",
+    "repository": "isaiahpressman/kaggle_lux_ai_2021",
+    "commit": "7b79d1cf9ab28590d27bfa13a6cc1f5b4de640e9",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 7285543,
+        "topic": 294993,
+        "url": "https://www.kaggle.com/competitions/lux-ai-2021/discussion/294993",
+        "body_sha256": "d4e6b9db1f8613b7dda26e9773ca9fd0cbd88403f19e1f1784c2b7bff4729b68"
+      }
+    ]
+  },
+  {
+    "contest": "lux-ai-season-2",
+    "provider": "kaggle",
+    "repository": "ryandy/lux-s2-public",
+    "commit": "a3d874bb88ce404c797c65ddfcc21011659056e5",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 9792136,
+        "topic": 407982,
+        "url": "https://www.kaggle.com/competitions/lux-ai-season-2/discussion/407982",
+        "body_sha256": "68ed270a9180b6eea9ce0c627d6584debbf52db9f9f7741a9556c6fc4dbecd53"
+      }
+    ]
+  },
+  {
+    "contest": "lux-ai-season-3",
+    "provider": "kaggle",
+    "repository": "elias-buerger/kaggle-lux-s3",
+    "commit": "382c8c4943d1e2b08eca8f99409350b139722e19",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 13084568,
+        "topic": 571111,
+        "url": "https://www.kaggle.com/competitions/lux-ai-season-3/discussion/571111",
+        "body_sha256": "75df74afdd6b0f5b5cda4d4fdfcdcdc1c152ae7d515db111f7bc7ff2e62263c4"
+      }
+    ]
+  },
+  {
+    "contest": "lyft-motion-prediction-autonomous-vehicles",
+    "provider": "kaggle",
+    "repository": "asanakoy/kaggle-lyft-motion-prediction-av",
+    "commit": "3c7290dafec92f7186e843cefe96a06d03cba880",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 5480310,
+        "topic": 205376,
+        "url": "https://www.kaggle.com/competitions/lyft-motion-prediction-autonomous-vehicles/discussion/205376",
+        "body_sha256": "b59c9eb436535af7b19c02b3d405ee9cd57fb1ec4f9fd33527df089e4f6af526"
+      }
+    ]
+  },
+  {
+    "contest": "m5-forecasting-uncertainty",
+    "provider": "kaggle",
+    "repository": "marisakamozz/m5",
+    "commit": "95d9bf4c254b6d6d0ffdf530c87f79bbaf783fc6",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 4946257,
+        "topic": 166854,
+        "url": "https://www.kaggle.com/competitions/m5-forecasting-uncertainty/discussion/166854",
+        "body_sha256": "774351caca68603716ee8e7b30fcc636ffc7a9d8408a7e98930c66a8b462ab25"
+      }
+    ]
+  },
+  {
+    "contest": "make-data-count-finding-data-references",
+    "provider": "kaggle",
+    "repository": "bogoconic1/9th-place-kaggle-mdc-finding-data-references",
+    "commit": "adb5ba1623ea1db16c066c5d6ca15973ce042bd2",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 13957674,
+        "topic": 606743,
+        "url": "https://www.kaggle.com/competitions/make-data-count-finding-data-references/discussion/606743",
+        "body_sha256": "1558365400f8c705ca8fb05b7ea49815562ed2498c79243126792b66c312b982"
+      }
+    ]
+  },
+  {
+    "contest": "malware-classification",
+    "provider": "kaggle",
+    "repository": "sash-ko/kaggle-malware-classification",
+    "commit": "70e3ae17b5e648aa8fb793a649dd1945a34d07aa",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 159753,
+        "topic": 14170,
+        "url": "https://www.kaggle.com/competitions/malware-classification/discussion/14170",
+        "body_sha256": "00d4f28e3d2ad5c4c03b17b7b24c12b3124cf1287c14dcd159eec7f55d1acb40"
+      }
+    ]
+  },
+  {
+    "contest": "map-charting-student-math-misunderstandings",
+    "provider": "kaggle",
+    "repository": "tascj/kaggle-map-charting-student-math-misunderstandings",
+    "commit": "15a78ee56301ab2ebc1c883c65a51984c9a45f4e",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 14321992,
+        "topic": 612268,
+        "url": "https://www.kaggle.com/competitions/map-charting-student-math-misunderstandings/discussion/612268",
+        "body_sha256": "12d38b32c189f8992572bb3b67fa4636916e554ae3223e7c3f6f35ef32042e06"
+      }
+    ]
+  },
+  {
+    "contest": "march-machine-learning-mania-2023",
+    "provider": "kaggle",
+    "repository": "nickhilton/march-madness",
+    "commit": "e9acc9cd4f53a5c563fcd290c466e4bacd61fbe3",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 10057285,
+        "topic": 401588,
+        "url": "https://www.kaggle.com/competitions/march-machine-learning-mania-2023/discussion/401588",
+        "body_sha256": "0674890b940028af0efe0142d7adcbcf95282842d0ff26754b53a1a82cfbeea4"
+      }
+    ]
+  },
+  {
+    "contest": "mayo-clinic-strip-ai",
+    "provider": "kaggle",
+    "repository": "ilyalos/mayo-clinic-strip-ai",
+    "commit": "5af7fa7db20d0d6da9c0ef3f0d7e399af0f2309d",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 8948943,
+        "topic": 358089,
+        "url": "https://www.kaggle.com/competitions/mayo-clinic-strip-ai/discussion/358089",
+        "body_sha256": "f0f0670c3237df3d39c873b208c974f0548096a2f754dbfd66a9feff8704e10a"
+      }
+    ]
+  },
+  {
+    "contest": "mens-machine-learning-competition-2019",
+    "provider": "kaggle",
+    "repository": "youhoo0521/kaggle-march-madness-men-2019",
+    "commit": "10cf2a930af814524976cf298e91a6cad8e8dfa1",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 2889275,
+        "topic": 90254,
+        "url": "https://www.kaggle.com/competitions/mens-machine-learning-competition-2019/discussion/90254",
+        "body_sha256": "1b7f38e512524ff0646141cc3d4c9013de16ee8fed885fb4876752e0d17a9736"
+      }
+    ]
+  },
+  {
+    "contest": "mercari-price-suggestion-challenge",
+    "provider": "kaggle",
+    "repository": "chenglongchen/kaggle_homedepot",
+    "commit": "55c1033d0af3b6cf2f033fe4bcf3e1e0ffda3445",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 1202467,
+        "topic": 50319,
+        "url": "https://www.kaggle.com/competitions/mercari-price-suggestion-challenge/discussion/50319",
+        "body_sha256": "d11ec6295dc5694e71cb1470948a4e483c9c251689a40126a221b119c244e7ba"
+      }
+    ]
+  },
+  {
+    "contest": "microsoft-malware-prediction",
+    "provider": "kaggle",
+    "repository": "imor-de/microsoft_malware_prediction_kaggle_2nd",
+    "commit": "81f9acba68b18b66136178e2887f8172fb0fdc16",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 2623601,
+        "topic": 84065,
+        "url": "https://www.kaggle.com/competitions/microsoft-malware-prediction/discussion/84065",
+        "body_sha256": "d84dbc457f3e0b5b8bfba069d310697e96004b586e29db1f90f2826817dcdfb8"
+      }
+    ]
+  },
+  {
+    "contest": "mlb-player-digital-engagement-forecasting",
+    "provider": "kaggle",
+    "repository": "lopuhin/kaggle-imet-2019",
+    "commit": "f1ec0827149a8218430a6884acf49c27ba6fcb1f",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 6958138,
+        "topic": 256620,
+        "url": "https://www.kaggle.com/competitions/mlb-player-digital-engagement-forecasting/discussion/256620",
+        "body_sha256": "c0dfc9a9f078c444d67e47ef6b1e487e5a1d7252c3d5c0b63a77f7f17144062b"
+      }
+    ]
+  },
+  {
+    "contest": "nbme-score-clinical-patient-notes",
+    "provider": "kaggle",
+    "repository": "rbiswasfc/kaggle-nbme-3rd-place-solution",
+    "commit": "0e9d9946be9fb3468eba277c807bb578f5024c9b",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 8112960,
+        "topic": 322832,
+        "url": "https://www.kaggle.com/competitions/nbme-score-clinical-patient-notes/discussion/322832",
+        "body_sha256": "42b80e6548f5dfd4ed8361531a96fdbb36f0a5d87903d7e801169d380ce2041e"
+      }
+    ]
+  },
+  {
+    "contest": "neurips-open-polymer-prediction-2025",
+    "provider": "kaggle",
+    "repository": "jday96314/neurips-polymer-prediction",
+    "commit": "a7a2bc90e6f5e6f1f3e00ab556e4f7ff555aae53",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 13982663,
+        "topic": 607947,
+        "url": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/discussion/607947",
+        "body_sha256": "9b27a4d0cdb485347d74f0b144be2d155e39671aa934b9a0321f080fbdc7d66a"
+      }
+    ]
+  },
+  {
+    "contest": "nfl-health-and-safety-helmet-assignment",
+    "provider": "kaggle",
+    "repository": "xingyizhou/centernet",
+    "commit": "4c50fd3a46bdf63dbf2082c5cbb3458d39579e6c",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 7243287,
+        "topic": 285112,
+        "url": "https://www.kaggle.com/competitions/nfl-health-and-safety-helmet-assignment/discussion/285112",
+        "body_sha256": "a9286375c6b3470946f7b3d26ab6d7d434073993f3cad9968316e10c8e9d3885"
+      }
+    ]
+  },
+  {
+    "contest": "nfl-impact-detection",
+    "provider": "kaggle",
+    "repository": "open-mmlab/mmdetection",
+    "commit": "cfd5d3a985b0249de009b67d04f37263e11cdf3d",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 5946125,
+        "topic": 209012,
+        "url": "https://www.kaggle.com/competitions/nfl-impact-detection/discussion/209012",
+        "body_sha256": "ba7b7a2a1c7d71f0e3cc0a84b5d2cc7e46c71c281f95a05a39db382884b3d1a1"
+      }
+    ]
+  },
+  {
+    "contest": "nips-2017-non-targeted-adversarial-attack",
+    "provider": "kaggle",
+    "repository": "toshi-k/kaggle-nips-2017-adversarial-attack",
+    "commit": "8f15f0e7b610584a3fcfb9ebb4f62a3c8b69f4f3",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 881706,
+        "topic": 43413,
+        "url": "https://www.kaggle.com/competitions/nips-2017-non-targeted-adversarial-attack/discussion/43413",
+        "body_sha256": "ed69ad1e1f5bb9c763698c66105704c505cb8d41cdf1cb827a47fc50eb7976de"
+      }
+    ]
+  },
+  {
+    "contest": "noaa-fisheries-steller-sea-lion-population-count",
+    "provider": "kaggle",
+    "repository": "asanakoy/kaggle_sea_lions_counting",
+    "commit": "181121cc38319efe2d2451ef82bdd4146113be18",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 642096,
+        "topic": 35442,
+        "url": "https://www.kaggle.com/competitions/noaa-fisheries-steller-sea-lion-population-count/discussion/35442",
+        "body_sha256": "ff3ab0d692d61793ce26bbf67c4215823e906082611e0eb174f2f97210c38d48"
+      }
+    ]
+  },
+  {
+    "contest": "noaa-right-whale-recognition",
+    "provider": "kaggle",
+    "repository": "felixlaumon/kaggle-right-whale",
+    "commit": "f5b8a369866144c7b9ccfeed803b578ae10abe3e",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 229292,
+        "topic": 18325,
+        "url": "https://www.kaggle.com/competitions/noaa-right-whale-recognition/discussion/18325",
+        "body_sha256": "e2915d8d49bb748e7944e5efae5adc8e6cc925e5cddb624c7d4687515f6ae270"
+      }
+    ]
+  },
+  {
+    "contest": "novozymes-enzyme-stability-prediction",
+    "provider": "kaggle",
+    "repository": "shujun-he/novaenzymes",
+    "commit": "68f8e816091f6aa3899d574811540eb196971ee8",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 9204166,
+        "topic": 375900,
+        "url": "https://www.kaggle.com/competitions/novozymes-enzyme-stability-prediction/discussion/375900",
+        "body_sha256": "e37c70151c4014d3fff10c15e9160068b166779e4446daeb16e348847922be74"
+      }
+    ]
+  },
+  {
+    "contest": "nta-landmarks-detection",
+    "provider": "kaggle",
+    "repository": "hrnet/hrnet-facial-landmark-detection",
+    "commit": "f776dbe8eb6fec831774a47209dae5547ae2cda5",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 5050551,
+        "topic": 162244,
+        "url": "https://www.kaggle.com/competitions/nta-landmarks-detection/discussion/162244",
+        "body_sha256": "00b569d4c63a632947db2897d63acc86877b00e0d36ef6d79be62855c079585c"
+      }
+    ]
+  },
+  {
+    "contest": "open-images-2019-instance-segmentation",
+    "provider": "kaggle",
+    "repository": "amirassov/kaggle-imaterialist",
+    "commit": "f1ae37100801203500d20119b9de7e19b0d89a1c",
+    "cited_in": [
+      {
+        "rank": 7,
+        "team_id": 3398723,
+        "topic": 110983,
+        "url": "https://www.kaggle.com/competitions/open-images-2019-instance-segmentation/discussion/110983",
+        "body_sha256": "908d98690619a3e3648677cc8f6d36d54e854320fd3c12a58b937ab011cbe638"
+      }
+    ]
+  },
+  {
+    "contest": "open-images-2019-object-detection",
+    "provider": "kaggle",
+    "repository": "sense-x/tsd",
+    "commit": "fb1fdd7f14f3c136f4b849914977fae1d8d49398",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 3495357,
+        "topic": 137092,
+        "url": "https://www.kaggle.com/competitions/open-images-2019-object-detection/discussion/137092",
+        "body_sha256": "40ca3d7f3a024b552979e1df3204b33f06098aa26653adae3eba9991a203fd24"
+      }
+    ]
+  },
+  {
+    "contest": "open-problems-multimodal",
+    "provider": "kaggle",
+    "repository": "makotu1208/open-problems-multimodal-3rd-solution",
+    "commit": "64ccd426added0f77e3661cd843b8c624ba9a979",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 9051179,
+        "topic": 366428,
+        "url": "https://www.kaggle.com/competitions/open-problems-multimodal/discussion/366428",
+        "body_sha256": "2ed0c5af5cd47f6f1164d72c4e494afb91976d1cc67bd705256f82aad0b658de"
+      }
+    ]
+  },
+  {
+    "contest": "open-problems-single-cell-perturbations",
+    "provider": "kaggle",
+    "repository": "lzj1769/7th_place_solution_single-cell-perturbations",
+    "commit": "8a432b7b8a4ba2f6cea21c009612128181330a6e",
+    "cited_in": [
+      {
+        "rank": 7,
+        "team_id": 10905092,
+        "topic": 459623,
+        "url": "https://www.kaggle.com/competitions/open-problems-single-cell-perturbations/discussion/459623",
+        "body_sha256": "9ed4db13ac65870f09e925a7bfff66543dceb02f7f96b648d37d5738e9365495"
+      }
+    ]
+  },
+  {
+    "contest": "otto-recommender-system",
+    "provider": "kaggle",
+    "repository": "cdeotte/kaggle-otto-comp",
+    "commit": "2bb896260c329806ee1d2170fa1e581351485440",
+    "cited_in": [
+      {
+        "rank": 3,
+        "team_id": 9390268,
+        "topic": 383013,
+        "url": "https://www.kaggle.com/competitions/otto-recommender-system/discussion/383013",
+        "body_sha256": "be6a43d205aa12e01b0d4c804848d727aa3f68c3ea212f64f271e7c877f958a1"
+      }
+    ]
+  },
+  {
+    "contest": "physionet-ecg-image-digitization",
+    "provider": "kaggle",
+    "repository": "alphanumericslab/ecg-image-kit",
+    "commit": "27b90f56896c9fc78b05a83ca14844ea2637aa0b",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 14573481,
+        "topic": 669897,
+        "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669897",
+        "body_sha256": "af387f6bcfe7f7756c041e4a668ddf3dd76a6b019919401018cd7966a6e43ca9"
+      },
+      {
+        "rank": 5,
+        "team_id": 14572537,
+        "topic": 670227,
+        "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/670227",
+        "body_sha256": "478aa10d747e47e6cf03c04b37471fc9d1413756e7c3cc29ad814bb17f3c06e7"
+      },
+      {
+        "rank": 8,
+        "team_id": 14584078,
+        "topic": 669740,
+        "url": "https://www.kaggle.com/competitions/physionet-ecg-image-digitization/discussion/669740",
+        "body_sha256": "fffe13c46a6a06cb5a5b26f8b5f663815a04d93b51873e6d1308ddfd4ac66197"
+      }
+    ]
+  },
+  {
+    "contest": "pii-detection-removal-from-educational-data",
+    "provider": "kaggle",
+    "repository": "bogoconic1/pii-detection-1st-place",
+    "commit": "c91a0d552dfdcfd651f6c6e057f1fa339c291167",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 11537455,
+        "topic": 497374,
+        "url": "https://www.kaggle.com/competitions/pii-detection-removal-from-educational-data/discussion/497374",
+        "body_sha256": "84531311d50867798a9c3653a5ec67d1c050fa721b4190bc0767570241916a3e"
+      }
+    ]
+  },
+  {
+    "contest": "pkdd-15-taxi-trip-time-prediction-ii",
+    "provider": "kaggle",
+    "repository": "hochthom/kaggle-taxi-ii",
+    "commit": "559020662f1491acce6d52113759d34981300fe8",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 184328,
+        "topic": 15162,
+        "url": "https://www.kaggle.com/competitions/pkdd-15-taxi-trip-time-prediction-ii/discussion/15162",
+        "body_sha256": "5100baa2a3215576f04943dd22ceaef352c48f143d1fa10f67deebfabced6ac4"
+      }
+    ]
+  },
+  {
+    "contest": "pku-autonomous-driving",
+    "provider": "kaggle",
+    "repository": "4uiiurz1/kaggle-pku-autonomous-driving",
+    "commit": "cc7bf6694e58934aadcdc7138527edec9009d411",
+    "cited_in": [
+      {
+        "rank": 5,
+        "team_id": 3864397,
+        "topic": 127065,
+        "url": "https://www.kaggle.com/competitions/pku-autonomous-driving/discussion/127065",
+        "body_sha256": "48ddc636a4bad202c9f49859db8cc9ac2caa2861e146d901a6b1d6541d6b7fcb"
+      }
+    ]
+  },
+  {
+    "contest": "planet-understanding-the-amazon-from-space",
+    "provider": "kaggle",
+    "repository": "mctigger/kaggleplanetpytorch",
+    "commit": "ca0b235bcd194f29b9d9207e3349a22634dc76da",
+    "cited_in": [
+      {
+        "rank": 9,
+        "team_id": 630246,
+        "topic": 36887,
+        "url": "https://www.kaggle.com/competitions/planet-understanding-the-amazon-from-space/discussion/36887",
+        "body_sha256": "095a5cfd987cbd4e6d3fb21cfb1c0fabeecab04f00a6bd2bd70e791f7004ccb1"
+      }
+    ]
+  },
+  {
+    "contest": "planttraits2024",
+    "provider": "kaggle",
+    "repository": "dysdsyd/planttraits2024",
+    "commit": "62bc55fa4735872fbc446f607c78579e938cc2bc",
+    "cited_in": [
+      {
+        "rank": 1,
+        "team_id": 11886563,
+        "topic": 510393,
+        "url": "https://www.kaggle.com/competitions/planttraits2024/discussion/510393",
+        "body_sha256": "c480b0817ad2deec2f07d86d367bbf652d575fe51e653b40e4eed77affb4446f"
+      }
+    ]
+  },
+  {
+    "contest": "playground-series-s4e12",
+    "provider": "kaggle",
+    "repository": "yuwei-1/kaggle-tools",
+    "commit": "4efa5b9d9b159387d8eadf8292703ef8f9bbc594",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 13048134,
+        "topic": 554505,
+        "url": "https://www.kaggle.com/competitions/playground-series-s4e12/discussion/554505",
+        "body_sha256": "e1bc77f282625a395fac3b642a45f70d18123a44c80c6c717a100e3d84cd7661"
+      }
+    ]
+  },
+  {
+    "contest": "playground-series-s5e4",
+    "provider": "kaggle",
+    "repository": "masaishi/kaggle-s5e4-6th-solution",
+    "commit": "1193364f6123ac7310ceecadce4b8213676964ec",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 13658767,
+        "topic": 575783,
+        "url": "https://www.kaggle.com/competitions/playground-series-s5e4/discussion/575783",
+        "body_sha256": "1f4ab46454ea93e0197228544cdb9d4a7e1fac14f8205a11c8a163ee8b719f02"
+      }
+    ]
+  },
+  {
+    "contest": "porto-seguro-safe-driver-prediction",
+    "provider": "kaggle",
+    "repository": "xiaozhouwang/kaggle-porto-seguro",
+    "commit": "83d794f6dce63246aef67209bf596bdae54fea22",
+    "cited_in": [
+      {
+        "rank": 2,
+        "team_id": 953217,
+        "topic": 44558,
+        "url": "https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/discussion/44558",
+        "body_sha256": "87338e7ae934c6d68f5a31da1e89b00cb53d7c3e357d484552515e2f7468831c"
+      }
+    ]
+  },
+  {
+    "contest": "predict-ai-model-runtime",
+    "provider": "kaggle",
+    "repository": "hengck23/solution-predict-ai-model-runtime",
+    "commit": "c9c5194b308931af8076c063afef84766e3ad19e",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 10851421,
+        "topic": 456084,
+        "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084",
+        "body_sha256": "a4c278dce7a15fcfe4d263ffc96c717bc5aeb1be7923b586574e8cf27d56835c"
+      }
+    ]
+  },
+  {
+    "contest": "predict-student-performance-from-game-play",
+    "provider": "kaggle",
+    "repository": "minhtriphan/kaggle-competition---predicting-student-performance",
+    "commit": "38e99fceb92e9f8ae8ecf283e5389a0c65954755",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 9847247,
+        "topic": 420528,
+        "url": "https://www.kaggle.com/competitions/predict-student-performance-from-game-play/discussion/420528",
+        "body_sha256": "4aabf3cae51cdb7851ef00c4ca05a00f7525b954a63e6f0b9e0d966c6a260d7f"
+      }
+    ]
+  },
+  {
+    "contest": "prostate-cancer-grade-assessment",
+    "provider": "kaggle",
+    "repository": "analokmaus/kaggle-panda-challenge-public",
+    "commit": "ae4c79ddf0606a9f28b4e34d638f1d0d65b620c1",
+    "cited_in": [
+      {
+        "rank": 6,
+        "team_id": 4782990,
+        "topic": 169230,
+        "url": "https://www.kaggle.com/competitions/prostate-cancer-grade-assessment/discussion/169230",
+        "body_sha256": "b3a3c0a0e8322ec3ff7026424641061d21362c7c0683bdc8f5177fe36b39a281"
+      }
+    ]
+  },
+  {
+    "contest": "quora-insincere-questions-classification",
+    "provider": "kaggle",
+    "repository": "k-fujikawa/kaggle-quora-insincere-questions-classification",
+    "commit": "ef43ba60f23eea919f2b0f4b4f351bcaf72df7a3",
+    "cited_in": [
+      {
+        "rank": 4,
+        "team_id": 2426717,
+        "topic": 81632,
+        "url": "https://www.kaggle.com/competitions/quora-insincere-questions-classification/discussion/81632",
+        "body_sha256": "d39c6e0ac42dc7b37dc4d4fe30ac11c92bcb3a54268a264aac20bb682b5fae7a"
+      }
+    ]
+  },
+  {
+    "contest": "quora-question-pairs",
+    "provider": "kaggle",
+    "repository": "qqgeogor/kaggle-quora-solution-8th",
+    "commit": "a8bc634fa90bb30dca7309c712cfa4303105cd43",
+    "cited_in": [
+      {
+        "rank": 8,
+        "team_id": 574877,
+        "topic": 34371,
+        "url": "https://www.kaggle.com/competitions/quora-question-pairs/discussion/34371",
+        "body_sha256": "036238043e0262281f01e4d1c5de40bf8e669581f41b75d190fb1cc6114ca7fe"
+      }
+    ]
+  },
+  {
+    "contest": "ranzcr-clip-catheter-line-classification",
+    "provider": "kaggle",
+    "repository": "analokmaus/kaggle-ranzcr-clip-public",
+    "commit": "4ce37105dbe0ff29f1ff17379eff50974166dc94",
+    "cited_in": [
+      {
+        "rank": 7,
+        "team_id": 6012271,
+        "topic": 226621,
+        "url": "https://www.kaggle.com/competitions/ranzcr-clip-catheter-line-classification/discussion/226621",
+        "body_sha256": "de189cc4b4691c20ec8b25d6778bbad8483bde0fd5a8b7dd4e0df0bd6789d0dd"
+      }
+    ]
+  }
+]

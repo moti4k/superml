@@ -45,12 +45,27 @@ VALIDATORS = {"sklearn.model_selection.StratifiedKFold", "sklearn.model_selectio
 TRANSFORMS = {"features", "preprocessing"}
 ESTIMATORS = {"model", "ensemble", "postprocessing"}
 MERGES = {"numpy.concatenate", "numpy.column_stack", "numpy.hstack",
-          "scipy.sparse.hstack", "pandas.concat"}
+          "scipy.sparse.hstack"}
 TUPLE_WRAPPERS = {"numpy.asarray", "numpy.array", "lightgbm.Dataset", "xgboost.DMatrix",
                   "catboost.Pool"}
 LOW_LEVEL_TRAIN = {"lightgbm.train": "lightgbm", "xgboost.train": "xgboost"}
 MERGE_API = {"pandas.merge", "pandas.merge_asof", "DataFrame.merge"}
-PANDAS_READ = {"pandas.read_csv", "pandas.read_parquet", "pandas.read_feather", "pandas.DataFrame"}
+PANDAS_READ = {"pandas.read_csv", "pandas.read_table", "pandas.read_parquet", "pandas.read_feather"}
+CROSS_VALIDATION = {
+    "sklearn.model_selection.cross_val_predict": "validation:cross-fitted-predictions",
+    "sklearn.model_selection.cross_val_score": "validation:cross-validated-scoring",
+    "sklearn.model_selection.cross_validate": "validation:cross-validated-scoring",
+}
+PREDICTION_METRICS = {
+    "roc_auc_score": ("validation:roc-auc", "y_score"),
+    "average_precision_score": ("validation:average-precision", "y_score"),
+    "log_loss": ("validation:log-loss", "y_pred"),
+    "accuracy_score": ("validation:classification-accuracy", "y_pred"),
+    "f1_score": ("validation:f1-score", "y_pred"),
+    "mean_squared_error": ("validation:squared-error", "y_pred"),
+    "root_mean_squared_error": ("validation:squared-error", "y_pred"),
+    "mean_absolute_error": ("validation:absolute-error", "y_pred"),
+}
 FRAME_COPIES = {"astype", "copy", "drop", "dropna", "reset_index", "rename",
                 "select_dtypes", "set_index", "sort_index", "sort_values"}
 FRAME_METHODS = {"merge", "diff", "fillna", "shift"}
@@ -217,6 +232,8 @@ class Trace:
             return None
         if method in FRAME_COPIES:
             return receiver
+        if method == "to_numpy":
+            return receiver.sites
         if method in TABLE_WINDOWS:
             stage = ":".join(CALLS[method])
             return Window(receiver, self.site(stage, "DataFrame." + method, node))
@@ -282,6 +299,20 @@ class Trace:
             self.edge("passes_explicit_value", origin, site)
         return site
 
+    def fold_loop_bindings(self, loop, env):
+        iterator, target = loop.iter, loop.target
+        if isinstance(iterator, ast.Call) and self.api(iterator.func, env) == "builtins.enumerate":
+            if (not isinstance(target, (ast.List, ast.Tuple)) or len(target.elts) != 2
+                    or not isinstance(target.elts[0], ast.Name)):
+                return {}
+            iterator, target = argument(iterator, 0, "iterable"), target.elts[1]
+        if (isinstance(target, (ast.List, ast.Tuple)) and len(target.elts) == 2
+                and all(isinstance(item, ast.Name) for item in target.elts)
+                and target.elts[0].id != target.elts[1].id
+                and (split := self.split(iterator, env))):
+            return {item.id: SplitIndex(split) for item in target.elts}
+        return {}
+
     def torch_call(self, node, env, api):
         if api in TORCH_FUNCTIONS:
             origins = self.sites(argument(node, 0, "input"), env)
@@ -296,6 +327,24 @@ class Trace:
             if layer.constructor.method in {"architecture:lstm", "architecture:gru"}:
                 return OutputTuple((value, value))
             return value
+        return None
+
+    def cross_validation(self, node, env, api):
+        if (len(node.args) > 3 or any(kw.arg is None for kw in node.keywords)
+                or any(isinstance(item, ast.Starred) for item in node.args)):
+            return None
+        site = self.site(CROSS_VALIDATION[api], api, node)
+        estimator = self.value(argument(node, 0, "estimator"), env)
+        if isinstance(estimator, Instance) and estimator.constructor.method.split(":")[0] in ESTIMATORS:
+            self.edge("uses_declared_estimator", estimator.constructor, site)
+        splitter = self.value(argument(node, 3, "cv"), env)
+        if isinstance(splitter, Instance) and splitter.constructor.api in VALIDATORS:
+            self.edge("uses_declared_splitter", splitter.constructor, site)
+        inputs = self.sites(argument(node, 1, "X"), env) | self.sites(argument(node, 2, "y"), env)
+        for origin in inputs:
+            self.edge("passes_explicit_value", origin, site)
+        if api.endswith(".cross_val_predict"):
+            return frozenset({site})
         return None
 
     def call(self, node, env):
@@ -317,6 +366,16 @@ class Trace:
             return OutputTuple(tuple(parts))
         if api in {"sklearn.pipeline.Pipeline", "sklearn.pipeline.make_pipeline"}:
             return self.pipe(node, env, api)
+        if api in CROSS_VALIDATION:
+            return self.cross_validation(node, env, api)
+        if api.startswith("sklearn.metrics.") and (metric := PREDICTION_METRICS.get(api.rsplit(".", 1)[-1])):
+            stage, prediction_keyword = metric
+            predictions = self.sites(argument(node, 1, prediction_keyword), env)
+            for prediction in predictions:
+                # The reference labels are outside this prediction edge.
+                if prediction.api.endswith((".predict", ".predict_proba", ".decision_function", ".cross_val_predict")):
+                    self.edge("scores_predictions", prediction, self.site(stage, api, node))
+            return None
         if api in LOW_LEVEL_TRAIN:
             site = self.site("model:" + LOW_LEVEL_TRAIN[api], api, node)
             for origin in self.sites(argument(node, 1, "train_set", "dtrain"), env):
@@ -324,6 +383,16 @@ class Trace:
             return Instance(site, fitted=site)
         if api in MERGES:
             return self.sites(argument(node, 0, "objs", "tup", "blocks", "arrays"), env, sequence=True)
+        if api == "pandas.concat":
+            inputs = argument(node, 0, "objs")
+            if isinstance(inputs, (ast.List, ast.Tuple)) and len(inputs.elts) >= 2:
+                frames = [self.value(item, env) for item in inputs.elts]
+                if all(isinstance(frame, Tabular) for frame in frames):
+                    origins = frozenset().union(*(frame.sites for frame in frames))
+                    return Tabular(self.data_operation(node, api, origins, "features:table-concatenation"))
+                return frozenset().union(*(frame.sites if isinstance(frame, Tabular) else frame
+                                           for frame in frames if isinstance(frame, (Tabular, frozenset))))
+            return self.sites(inputs, env)
         if api in TUPLE_WRAPPERS:
             return self.sites(argument(node, 0, "data", "a", "object"), env)
         method = library_method(api)
@@ -332,7 +401,14 @@ class Trace:
         if api in VALIDATORS:
             return Instance(self.site(":".join(method), api, node))
         if api in PANDAS_READ:
-            return Tabular()
+            # With chunking or iteration, these CSV readers yield a reader rather than a DataFrame.
+            if api in {"pandas.read_csv", "pandas.read_table"} and any(
+                kw.arg in {None, "chunksize", "iterator"} for kw in node.keywords
+            ):
+                return None
+            return Tabular(self.data_operation(node, api, (), "data:tabular-file-input"))
+        if api == "pandas.DataFrame":
+            return Tabular(self.sites(argument(node, 0, "data"), env))
         if api in MERGE_API:
             inputs = (self.sites(argument(node, 0, "left"), env)
                       | self.sites(argument(node, 1, "right"), env))
@@ -374,7 +450,7 @@ class Trace:
         fit = (operation == "fit" or (operation == "fit_transform" and stage in TRANSFORMS)
                or (operation == "fit_predict" and stage in ESTIMATORS))
         transform = operation in {"transform", "fit_transform"} and stage in TRANSFORMS
-        predict = operation in {"predict", "predict_proba", "fit_predict"} and stage in ESTIMATORS
+        predict = operation in {"predict", "predict_proba", "decision_function", "fit_predict"} and stage in ESTIMATORS
         if not (fit or transform or predict):
             return None
         constructor = receiver.constructor
@@ -399,6 +475,9 @@ class Trace:
         if isinstance(node, ast.Name):
             return env.get(node.id)
         if isinstance(node, ast.Attribute):
+            value = self.value(node.value, env) if node.attr == "values" else None
+            if isinstance(value, Tabular):
+                return value.sites
             if isinstance(node.value, ast.Name):
                 model = env.get(node.value.id)
                 if isinstance(model, keras_flow.Model):
@@ -456,7 +535,7 @@ class Trace:
         for name, api in imports:
             if name == "*":
                 env.clear()
-            elif api.partition(".")[0] in LIBRARIES | keras_flow.ROOTS:
+            elif api.partition(".")[0] in LIBRARIES | keras_flow.ROOTS or api == "builtins.enumerate":
                 env[name] = api
             else:
                 env.pop(name, None)
@@ -581,11 +660,8 @@ class Trace:
                 self.block(node.body, inner)
             else:
                 loop_body = inner.copy()
-                if (isinstance(node, ast.For) and isinstance(node.target, (ast.List, ast.Tuple))
-                        and len(node.target.elts) == 2 and all(isinstance(item, ast.Name) for item in node.target.elts)
-                        and (split := self.split(node.iter, env))):
-                    for target in node.target.elts:
-                        loop_body[target.id] = SplitIndex(split)
+                if isinstance(node, ast.For):
+                    loop_body.update(self.fold_loop_bindings(node, env))
                 for attr in ("body", "orelse", "finalbody"):
                     body = getattr(node, attr, None)
                     if isinstance(body, list):
@@ -606,7 +682,7 @@ class Trace:
 
 
 def trace_source(path, raw, trace):
-    env = {}
+    env = {"enumerate": "builtins.enumerate"}
     errors = 0
     notebook_cells = None
     if path.suffix == ".ipynb":

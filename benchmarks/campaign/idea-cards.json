@@ -1,6 +1,7 @@
 {
   "version": 1,
   "graph_files": [
+    "c55-runtime-ranked-pipelines.json",
     "c54-ranked-pipelines.json",
     "c53-ranked-pipelines.json",
     "c52-ranked-pipelines.json",
@@ -1975,6 +1976,49 @@
       "papers": [
         "entity-embeddings-categorical"
       ]
+    },
+    {
+      "id": "matched-slate-ranking-for-observable-candidates",
+      "stage": "training",
+      "title": "Compare pointwise, pairwise and listwise losses on matched candidate slates",
+      "requires": [
+        "group-split",
+        "within-entity-candidates",
+        "ordered-target",
+        "candidate-identity"
+      ],
+      "conflicts": [
+        "no-candidate-groups"
+      ],
+      "mechanism": "Optimizing relative order directly aligns the objective with a held-group ranking evaluation. Matching candidate slates isolates the loss from batch composition.",
+      "experiment": "Freeze the same backbone, entity-held split, candidate IDs, seeds and optimizer updates. Cross pointwise regression, pairwise hinge and ListMLE with two fixed slate lengths. Report entity-cluster bootstrap for the official ranking measure, shortlist regret on original target units, ties, padding and CPU and GPU cost. Independently test whether forward-time scoring changes the result if a timestamp exists.",
+      "scope": "Primary results are compiler graph experiments on TPU v3. Benefits may differ by collection, held graph count, shortlist depth and repeat measurements. A transfer experiment remains open.",
+      "anchors": [
+        [
+          "predict-ai-model-runtime",
+          1,
+          "loss"
+        ],
+        [
+          "predict-ai-model-runtime",
+          2,
+          "listmle"
+        ],
+        [
+          "predict-ai-model-runtime",
+          5,
+          "loss"
+        ],
+        [
+          "predict-ai-model-runtime",
+          10,
+          "loss"
+        ]
+      ],
+      "papers": [
+        "tpugraphs"
+      ],
+      "keywords": "learning to rank ranking candidate slate compiler runtime shortlist regret group pairwise hinge ListMLE pointwise loss optimizer budget"
     }
   ],
   "paper_catalog": "research-papers.json"

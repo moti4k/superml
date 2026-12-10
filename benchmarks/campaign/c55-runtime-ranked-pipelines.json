@@ -1,0 +1,616 @@
+[
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "Viet-Br Connection",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "prune",
+        "stage": "preprocessing",
+        "method": "config-neighbor-subgraph",
+        "label": "Retain configurable layout nodes and their immediate neighbors",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "dedup",
+        "stage": "data",
+        "method": "duplicate-configuration-filter",
+        "label": "Remove duplicate layout configurations before training",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "scale",
+        "stage": "preprocessing",
+        "method": "standardization",
+        "label": "Scale numerical node fields and use shared learned embeddings for aligned categorical inputs",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "sage",
+        "stage": "architecture",
+        "method": "graphsage-message-passing",
+        "label": "Process the sampled layouts with residual SAGE blocks",
+        "requires": [
+          "prune",
+          "dedup",
+          "scale"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "channel",
+        "stage": "architecture",
+        "method": "channel-excitation",
+        "label": "Apply a bottleneck gate to node feature channels",
+        "requires": [
+          "sage"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "cross-config",
+        "stage": "architecture",
+        "method": "cross-candidate-gating",
+        "label": "Normalize a learned gate across configurations of the same graph",
+        "requires": [
+          "channel"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "pairwise-hinge-ranking",
+        "label": "Train the per-configuration scores with pairwise hinge loss",
+        "requires": [
+          "cross-config"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      },
+      {
+        "id": "tta",
+        "stage": "ensemble",
+        "method": "aligned-candidate-resampling",
+        "label": "Rebatch configuration permutations and restore original order before averaging",
+        "requires": [
+          "loss"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "Latenciaga",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "dedup",
+        "stage": "data",
+        "method": "duplicate-configuration-filter",
+        "label": "Use a configuration deduplicator that keeps the row with the lowest normalized target",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/obs01ete/kaggle_latenciaga/blob/b6b55b16fd444d423946eab3d5c8b293f7dc8939/src/data.py#L41-L69"
+      },
+      {
+        "id": "slates",
+        "stage": "data",
+        "method": "within-entity-candidate-slates",
+        "label": "Sample hierarchical batches with multiple configurations per graph",
+        "requires": [
+          "dedup"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/obs01ete/kaggle_latenciaga/blob/b6b55b16fd444d423946eab3d5c8b293f7dc8939/src/data.py#L349-L384"
+      },
+      {
+        "id": "sage",
+        "stage": "architecture",
+        "method": "graphsage-message-passing",
+        "label": "Fuse configuration and node inputs at the start of residual SAGE blocks and sum node predictions",
+        "requires": [
+          "slates"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456365"
+      },
+      {
+        "id": "listmle",
+        "stage": "training",
+        "method": "listmle-ranking",
+        "label": "Train the Layout-NLP models with masked ListMLE",
+        "requires": [
+          "sage"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/obs01ete/kaggle_latenciaga/blob/b6b55b16fd444d423946eab3d5c8b293f7dc8939/src/losses.py#L74-L114"
+      },
+      {
+        "id": "diffmat",
+        "stage": "training",
+        "method": "pairwise-difference-matrix",
+        "label": "Apply the DiffMat pairwise objective to Tile and combine it with MAPE on Layout-XLA",
+        "requires": [
+          "sage",
+          "slates"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456365"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Duck",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "operation-schema-features",
+        "label": "Add operation semantics and the ordered operand shapes from compiler metadata",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456377"
+      },
+      {
+        "id": "positions",
+        "stage": "features",
+        "method": "random-walk-position",
+        "label": "Compute random-walk positional encodings on the original graph",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jafluri/kaggle_tpu_graph/blob/c03e8649ef7e1b5b9a8b2f8435ce1eabb1c2c9cb/src/tpu_graph/data/data_loader.py#L252-L271"
+      },
+      {
+        "id": "prune",
+        "stage": "preprocessing",
+        "method": "config-neighbor-subgraph",
+        "label": "Keep configurable nodes plus neighbors in most layout collections and contract other nodes in one collection",
+        "requires": [
+          "positions"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456377"
+      },
+      {
+        "id": "hybrid",
+        "stage": "architecture",
+        "method": "local-global-graph-mixing",
+        "label": "Mix directional SAGE convolution and Linformer features in each block",
+        "requires": [
+          "features",
+          "prune"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jafluri/kaggle_tpu_graph/blob/c03e8649ef7e1b5b9a8b2f8435ce1eabb1c2c9cb/src/tpu_graph/networks/networks.py#L350-L389"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "pairwise-hinge-ranking",
+        "label": "Train model scores with a hinge objective within a list of configurations",
+        "requires": [
+          "hybrid"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jafluri/kaggle_tpu_graph/blob/c03e8649ef7e1b5b9a8b2f8435ce1eabb1c2c9cb/scripts/training.py#L177-L194"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 4,
+    "role": "ranked_reference",
+    "team": "ri🚀Ethan",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "join",
+        "stage": "features",
+        "method": "table-join",
+        "label": "Join selected endpoint and opcode fields to edges involving configurable nodes",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456462"
+      },
+      {
+        "id": "interactions",
+        "stage": "architecture",
+        "method": "bilinear-node-configuration-interactions",
+        "label": "Form a node-feature and configuration-feature cross-product and concatenate mean configuration features",
+        "requires": [
+          "join"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456462"
+      },
+      {
+        "id": "mlp",
+        "stage": "model",
+        "method": "pooled-interaction-mlp",
+        "label": "Feed the interaction summary into a dense runtime-ranking head",
+        "requires": [
+          "interactions"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456462"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 5,
+    "role": "ranked_reference",
+    "team": "knshnb",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "dimension",
+        "stage": "architecture",
+        "method": "tensor-dimension-token-transformer",
+        "label": "Encode six tensor dimensions as tokens and reuse attention output for repeated inputs",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/knshnb/kaggle-tpu-graph-5th-place/blob/3f2dfb86836156a3ce86fecb64becc5baa632659/src/nn.py#L132-L139"
+      },
+      {
+        "id": "gnn",
+        "stage": "architecture",
+        "method": "bidirectional-graph-message-passing",
+        "label": "Propagate along forward and reverse edges with configurable graph convolution",
+        "requires": [
+          "dimension"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://github.com/knshnb/kaggle-tpu-graph-5th-place/blob/3f2dfb86836156a3ce86fecb64becc5baa632659/src/nn.py#L141-L155"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "pairwise-hinge-ranking",
+        "label": "Mix hinge losses within each graph and across batch elements",
+        "requires": [
+          "gnn"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/knshnb/kaggle-tpu-graph-5th-place/blob/3f2dfb86836156a3ce86fecb64becc5baa632659/scripts/train.py#L209-L240"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "within-entity-normalized-blending",
+        "label": "Normalize each model score within graph and average aligned configuration scores",
+        "requires": [
+          "loss"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/knshnb/kaggle-tpu-graph-5th-place/blob/3f2dfb86836156a3ce86fecb64becc5baa632659/scripts/make_submission.py#L18-L36"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 6,
+    "role": "ranked_reference",
+    "team": "none‎",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "prune",
+        "stage": "preprocessing",
+        "method": "config-neighbor-subgraph",
+        "label": "Construct five-hop subgraphs from configurable nodes for the layout models",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084"
+      },
+      {
+        "id": "sage",
+        "stage": "architecture",
+        "method": "graphsage-message-passing",
+        "label": "Compare residual GraphSAGE and GIN on the smaller layout graphs",
+        "requires": [
+          "prune"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084"
+      },
+      {
+        "id": "layout-loss",
+        "stage": "training",
+        "method": "pairwise-hinge-ranking",
+        "label": "Train relative configuration scores using a pairwise layout objective",
+        "requires": [
+          "sage"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084"
+      },
+      {
+        "id": "accumulation",
+        "stage": "training",
+        "method": "gradient-accumulation",
+        "label": "Accumulate layout gradients over individual subgraphs before one optimizer update",
+        "requires": [
+          "layout-loss"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084"
+      },
+      {
+        "id": "tile",
+        "stage": "architecture",
+        "method": "graph-attention-convolution",
+        "label": "Use graph-attention convolutions for the Tile branch",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084"
+      },
+      {
+        "id": "tile-loss",
+        "stage": "training",
+        "method": "listmle-ranking",
+        "label": "Optimize the ordering of Tile candidates with ListMLE",
+        "requires": [
+          "tile"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 7,
+    "role": "ranked_reference",
+    "team": "LLLLL",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "sample",
+        "stage": "data",
+        "method": "within-entity-candidate-slates",
+        "label": "Sample 500 or 1000 configurations per layout instance to reduce training memory",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456673"
+      },
+      {
+        "id": "route",
+        "stage": "model",
+        "method": "observable-model-family-specialists",
+        "label": "Use pooled models and specialists assigned through observed node and edge shapes",
+        "requires": [
+          "sample"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456673"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Combine predictions from the layout model variants",
+        "requires": [
+          "route"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456673"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 8,
+    "role": "ranked_reference",
+    "team": "30CrMnSiA & senkin13",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "graph-summary-statistics",
+        "label": "Summarize graph and configuration inputs with counts and statistics on Tile",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456645"
+      },
+      {
+        "id": "prune",
+        "stage": "preprocessing",
+        "method": "constant-and-duplicate-features",
+        "label": "Flatten configured inputs and remove constant or duplicate columns on Layout",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456645"
+      },
+      {
+        "id": "matches",
+        "stage": "model",
+        "method": "observable-model-family-specialists",
+        "label": "Find comparable training graphs using observed graph dimensions for Layout",
+        "requires": [
+          "prune"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456645"
+      },
+      {
+        "id": "boost",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Fit track-specific boosters against scaled runtime targets",
+        "requires": [
+          "features",
+          "matches"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456645"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 9,
+    "role": "ranked_reference",
+    "team": "Preferred Runtimer",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "compress",
+        "stage": "preprocessing",
+        "method": "config-shortest-path-subgraph",
+        "label": "Keep the union of paths from selected graph root to configurable nodes",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206"
+      },
+      {
+        "id": "stable-scale",
+        "stage": "preprocessing",
+        "method": "log-magnitude-features",
+        "label": "Transform the remaining node features to reduce scale differences",
+        "requires": [
+          "compress"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206"
+      },
+      {
+        "id": "slates",
+        "stage": "data",
+        "method": "within-entity-candidate-slates",
+        "label": "Sample 512 configurations per layout graph for training",
+        "requires": [
+          "stable-scale"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "pairwise-hinge-ranking",
+        "label": "Train separate layout-collection models with a pairwise hinge objective",
+        "requires": [
+          "slates"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206"
+      },
+      {
+        "id": "specialists",
+        "stage": "model",
+        "method": "observable-model-family-specialists",
+        "label": "Fit additional models for observable architecture families",
+        "requires": [
+          "loss"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206"
+      },
+      {
+        "id": "ensemble",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Blend pooled and specialized layout models",
+        "requires": [
+          "loss",
+          "specialists"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206"
+      }
+    ]
+  },
+  {
+    "case": "predict-ai-model-runtime",
+    "slug": "predict-ai-model-runtime",
+    "rank": 10,
+    "role": "ranked_reference",
+    "team": "DI",
+    "rank_evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/leaderboard",
+    "nodes": [
+      {
+        "id": "slates",
+        "stage": "data",
+        "method": "within-entity-candidate-slates",
+        "label": "Stream chunks of layout configurations while keeping graph features resident",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129"
+      },
+      {
+        "id": "global",
+        "stage": "architecture",
+        "method": "local-global-graph-mixing",
+        "label": "Use local GNN mixing with global linear attention in the layout graph encoder",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129"
+      },
+      {
+        "id": "fusion",
+        "stage": "architecture",
+        "method": "intermediate-configuration-fusion",
+        "label": "Pool configurable-node states and fuse them with each configuration before the final reduction",
+        "requires": [
+          "global",
+          "slates"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "listmle-ranking",
+        "label": "Run ListMLE across hundreds of candidates from the same graph",
+        "requires": [
+          "fusion"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Mix layout predictions from alternative graph models and model configurations",
+        "requires": [
+          "loss"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129"
+      }
+    ]
+  }
+]

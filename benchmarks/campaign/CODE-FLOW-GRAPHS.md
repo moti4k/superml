@@ -1,6 +1,6 @@
 # Read pipeline dependencies from competition source
 
-SuperML now extracts partial graphs from pinned Python and notebook source. Each edge stores both method IDs, exact source coordinates and the SHA-256 of the file. The index records three kinds of observations.
+SuperML extracts partial graphs from pinned Python and notebook source. Each edge stores both method IDs, exact source coordinates and the SHA-256 of the file.
 
 | Relation | Evidence required |
 | --- | --- |
@@ -10,6 +10,9 @@ SuperML now extracts partial graphs from pinned Python and notebook source. Each
 | `declared_model_output` | A functional model lists outputs whose known symbolic roots match its input declaration |
 | `wraps_declared_layer` | A supported wrapper receives an explicit Keras layer |
 | `declared_training_setting` | An explicit optimizer, loss or callback is associated with a subsequent fit call on the same Keras model binding |
+| `uses_declared_estimator` | A supported cross-validation API receives a known estimator constructor |
+| `uses_declared_splitter` | A supported cross-validation API receives a known splitter |
+| `scores_predictions` | A recognized scorer receives a tracked prediction in its prediction argument |
 
 The extractor checks imports and assignment bindings. For direct PyTorch modules, it follows recognized layer fields from initialization into forward calls, including supported functional transforms and tensor merges. It handles scikit-learn holdouts and fold indices, selected pandas operations, explicit LightGBM and XGBoost input wrappers, and simple NumPy prediction averages. Notebook cells are read in stored order. Unknown control-flow joins and notebook magics stop value tracking. Dynamic calls, custom layers, control-flow joins and the exact submitted configuration still need source review. The analysis parses code without running it. See [scikit-learn Pipeline](https://scikit-learn.org/1.7/modules/generated/sklearn.pipeline.Pipeline.html), [GroupKFold](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GroupKFold.html) and [PyTorch modules](https://docs.pytorch.org/docs/2.12/generated/torch.nn.Module.html).
 
@@ -52,6 +55,14 @@ The seven newly reviewed solutions cover demand forecasting, insurance classific
 
 The Rossmann study adds a [registered transfer hypothesis](idea-cards.json) for fit-only entity embeddings on forward-time data. Its paper compares chronological and shuffled samples. The chronological neural comparison reports MAPE of 0.101 with one-hot inputs and 0.093 with embeddings. Both rounded scores were 0.070 on the shuffled panel. These are paper benchmark results on a subsample, with a different metric from the official contest. [Entity Embeddings of Categorical Variables, Tables III and IV](https://arxiv.org/pdf/1604.06737v1#page=7)
 
+## Extend input and evaluation coverage
+
+The tracer now connects explicit table readers and concatenation with preprocessing and model calls. Recognized scikit-learn cross-validation calls retain the declared estimator and splitter. A score function can be linked to an explicit prediction binding. Verify group isolation and official metric parity separately. [pandas I/O](https://pandas.pydata.org/pandas-docs/stable/reference/io.html) · [scikit-learn model validation API](https://scikit-learn.org/1.7/api/sklearn.model_selection.html)
+
+On the same 6,469 pinned files, the expanded tracer found 1,244 partial graphs across 738 contests, compared with 1,016 across 654 before the change. Adding 1,634 files from existing pinned repositories raised measured coverage to 1,473 source graphs across 751 contests. The graph count represents 1,437 different file digests. The call-location audit checked 21,180 endpoints against the parsed source. [Matched comparison and collection receipts](reports/code-flow-c55.json)
+
+The ranked index includes the complete [Google Fast or Slow top ten](RUNTIME-RANKED-GRAPHS.md). The set covers compact tabular and MLP baselines alongside graph pruning, candidate-conditioned attention, and multiple ranking objectives.
+
 ## Rebuild or expand coverage
 
 The two plan commands read the local Meta Kaggle catalogue. The queues cycle through contests so that a first pass spreads across competitions. Keep a slice of each plan with its capture receipts.
@@ -69,5 +80,7 @@ python -m ml_system.campaign.code_flow github-receipts.json source-cache source-
   --additional notebook-receipts.json notebook-cache
 python -m ml_system.campaign.file_flow github-receipts.json source-cache file-flow.sqlite3
 ```
+
+To extend a prior capture, use the [pinned repository plan](source-repositories-expanded-c55.json) and supply the earlier manifests as repeated `--prior-receipts` arguments. The higher file limit selects a larger prefix of each repository tree. Only files with missing receipts at the exact revision and attribution are downloaded.
 
 GitHub capture records full commits and verifies blob hashes. Kaggle capture requires competition attribution in notebook metadata and records the source digest. The notebook collector stops on HTTP 429. Use `--flows source-flow.sqlite3` and `--handoffs file-flow.sqlite3` together with the other [index build inputs](RESEARCH-INDEX.md#build-or-extend-the-snapshot). The bundled database carries the derived records. Raw writeups, notebook data and downloaded code are kept outside the repository.

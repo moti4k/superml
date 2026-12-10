@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 from pathlib import Path
 import sqlite3
@@ -8,7 +9,7 @@ from textwrap import dedent
 import unittest
 from unittest.mock import patch
 
-from ml_system.campaign import code_flow, kaggle_sources, ranked_sources, research_index
+from ml_system.campaign import code_flow, collect_sources, kaggle_sources, ranked_sources, research_index
 
 
 def extract(code):
@@ -19,6 +20,25 @@ def extract(code):
 
 
 class CodeFlowTests(unittest.TestCase):
+    def test_expanding_a_repository_only_skips_identically_attributed_pinned_files(self):
+        body = b"import pandas\n"
+        blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body, usedforsecurity=False).hexdigest()
+        tree = {"tree": [
+            {"path": path, "type": "blob", "size": len(body), "sha": blob}
+            for path in ("a.py", "b.py")
+        ]}
+        prior = {"contest": "task", "repository": "EXAMPLE/repo", "commit": "a" * 40, "path": "a.py"}
+        spec = {"contest": "task", "repository": "example/repo", "commit": "a" * 40}
+        with tempfile.TemporaryDirectory() as temp, patch.object(collect_sources, "github_api", return_value=tree), \
+                patch.object(collect_sources, "urlopen", side_effect=lambda *a, **k: io.BytesIO(body)):
+            records, errors = collect_sources.fetch([spec], temp, max_files=2, prior_receipts=[prior])
+            self.assertEqual(errors, [])
+            self.assertEqual([row["path"] for row in records], ["b.py"])
+            cited = {**spec, "cited_in": [{"topic": 12}]}
+            attributed, errors = collect_sources.fetch([cited], temp, max_files=2, prior_receipts=[prior])
+            self.assertEqual(errors, [])
+            self.assertEqual([row["path"] for row in attributed], ["a.py", "b.py"])
+
     def test_dependency_passes_through_alias_and_library_wrapper(self):
         actual = extract("""
             from sklearn.preprocessing import StandardScaler as Scale
@@ -144,6 +164,70 @@ class CodeFlowTests(unittest.TestCase):
         self.assertIn(("passes_explicit_value", "features:group-aggregation", "validation:holdout-split"), actual)
         self.assertIn(("passes_explicit_value", "validation:holdout-split", "model:ridge-regression"), actual)
         self.assertIn(("passes_explicit_value", "validation:grouped-cv", "model:ridge-regression"), actual)
+
+    def test_explicit_tabular_inputs_cross_validation_and_scoring(self):
+        actual = extract("""
+            import pandas as pd
+            from sklearn.linear_model import LogisticRegression
+            from sklearn.metrics import roc_auc_score, log_loss
+            from sklearn.model_selection import GroupKFold, cross_val_predict, cross_val_score
+
+            first = pd.read_parquet("train_a.parquet")
+            second = pd.read_csv("train_b.csv")
+            X = pd.concat([first, second]).fillna(0).to_numpy()
+            clf = LogisticRegression()
+            folds = GroupKFold(n_splits=5)
+            pred = cross_val_predict(clf, X, y, cv=folds, method="predict_proba")
+            roc_auc_score(y, pred[:, 1])
+            scores = cross_val_score(clf, X, y, cv=folds)
+            log_loss(y, scores)
+        """)
+        self.assertIn(("passes_explicit_value", "data:tabular-file-input", "features:table-concatenation"), actual)
+        self.assertIn(("passes_explicit_value", "features:table-concatenation", "preprocessing:missing-value-fill"), actual)
+        self.assertIn(("passes_explicit_value", "preprocessing:missing-value-fill", "validation:cross-fitted-predictions"), actual)
+        self.assertIn(("uses_declared_estimator", "model:logistic-regression", "validation:cross-fitted-predictions"), actual)
+        self.assertIn(("uses_declared_splitter", "validation:grouped-cv", "validation:cross-validated-scoring"), actual)
+        self.assertIn(("scores_predictions", "validation:cross-fitted-predictions", "validation:roc-auc"), actual)
+        self.assertFalse(any(right == "validation:log-loss" for _, _, right in actual))
+
+    def test_fit_and_score_anchors_are_not_generated_from_unresolved_objects(self):
+        actual = extract("""
+            import pandas as pd
+            from sklearn.linear_model import Ridge
+            from sklearn.metrics import mean_absolute_error
+            from sklearn.model_selection import cross_val_predict
+
+            chunks = pd.read_csv("train.csv", chunksize=500)
+            Ridge().fit(chunks, y)
+            rows = pd.read_feather("train.ftr")
+            X = rows.values
+            model = Ridge().fit(X, y)
+            pred = model.predict(held)
+            mean_absolute_error(y_true=y_held, y_pred=pred)
+            mean_absolute_error(y_true=pred, y_pred=unknown)
+            ambiguous = cross_val_predict(Ridge(), X, y, **dynamic_config)
+            mean_absolute_error(y_held, ambiguous)
+            cross_val_predict = alternate
+            mean_absolute_error(y_held, cross_val_predict(model, X, y))
+        """)
+        self.assertEqual(actual, {
+            ("passes_explicit_value", "data:tabular-file-input", "model:ridge-regression"),
+            ("uses_fitted_estimator", "model:ridge-regression", "model:ridge-regression"),
+            ("scores_predictions", "model:ridge-regression", "validation:absolute-error"),
+        })
+
+    def test_enumerated_cv_split_respects_builtin_shadowing(self):
+        code = """
+            from sklearn.linear_model import Ridge
+            from sklearn.model_selection import GroupKFold
+            folds = GroupKFold()
+            for fold, (fit, held) in enumerate(folds.split(X, y)):
+                Ridge().fit(X[fit], y[fit])
+        """
+        self.assertEqual(extract(code), {
+            ("passes_explicit_value", "validation:grouped-cv", "model:ridge-regression"),
+        })
+        self.assertEqual(extract(code.replace("folds = ", "enumerate = custom\n            folds = ")), set())
 
     def test_notebook_cell_locations_and_magic_barrier(self):
         cells = [

@@ -64,11 +64,18 @@ def public_commit(repository):
     return commit
 
 
-def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024, *, resolve_public_head=False):
+def receipt_key(record, commit, path):
+    return (record.get("provider", "kaggle"), record["contest"], record["repository"].lower(), commit, path)
+
+
+def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024, *, resolve_public_head=False, prior_receipts=()):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
     records, failures = [], []
     total_bytes = 0
+    captured = defaultdict(list)
+    for row in prior_receipts:
+        captured[receipt_key(row, row["commit"], row["path"])].append(row)
     for spec in specs:
         repository, commit = spec["repository"], spec.get("commit")
         if not GITHUB_REPO.fullmatch(repository):
@@ -90,6 +97,11 @@ def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024, *, resolve_publ
             continue
         blobs = {item["path"]: item["sha"] for item in snapshot["tree"] if item.get("type") == "blob"}
         for rank, path in select_files(snapshot["tree"], spec, max_files):
+            previous = captured.get(receipt_key(spec, commit, path.as_posix()), ())
+            if any(row.get("rank") == rank and row.get("rank_source") == spec.get("rank_source")
+                   and all(claim in row.get("cited_in", ()) for claim in spec.get("cited_in", ()))
+                   for row in previous):
+                continue
             url = f"https://raw.githubusercontent.com/{repository}/{commit}/{quote(path.as_posix())}"
             name = hashlib.sha256(url.encode()).hexdigest() + path.suffix
             destination = cache / name
@@ -134,11 +146,14 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--max-files-per-entry", type=int, default=4)
     parser.add_argument("--resolve-public-head", action="store_true")
+    parser.add_argument("--prior-receipts", type=Path, action="append", default=[],
+                        help="Skip file receipts already captured at that commit with the same attribution")
     args = parser.parse_args()
     if args.max_files_per_entry < 1:
         parser.error("Provide a positive number of files per entry")
+    prior = [row for manifest in args.prior_receipts for row in json.loads(manifest.read_text())]
     records, failures = fetch(json.loads(args.repositories.read_text()), args.cache, args.max_files_per_entry,
-                              resolve_public_head=args.resolve_public_head)
+                              resolve_public_head=args.resolve_public_head, prior_receipts=prior)
     with args.manifest.open("x", encoding="utf-8") as file:
         json.dump(records, file, ensure_ascii=False, indent=2)
         file.write("\n")

@@ -598,6 +598,21 @@
       "competitions": [
         "rossmann-store-sales"
       ]
+    },
+    {
+      "id": "tpugraphs",
+      "title": "TpuGraphs: A Performance Prediction Dataset on Large Tensor Computational Graphs",
+      "authors": "Phothilimthana et al.",
+      "year": 2023,
+      "venue": "NeurIPS Datasets and Benchmarks",
+      "version": "Proceedings",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/ded1a89e2b3b925444ada973af66336e-Abstract-Datasets_and_Benchmarks.html",
+      "locator": "Section 4 and Appendix C, Tables 6 and 8",
+      "comparison": "Compare loss and configuration-fusion point across baseline graph models, each with selected hyperparameters and three training seeds. Table 6 contrasts full-graph and segmented training on Layout:XLA:Random.",
+      "reported_finding": "On Tile:XLA, EarlySAGE test top-five error was 4.2% with ListMLE and 10.3% with MSE. On Layout:XLA:Random, full-graph test Kendall tau was 0.37 versus 0.32 for GST, while top-one error was 12.2% versus 8.1%.",
+      "limitations": "This is a fixed TPU v3 and compiler collection. The best setting and the metric can change across collections. The competition composite score differs from these benchmark metrics.",
+      "snapshot_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ded1a89e2b3b925444ada973af66336e-Paper-Datasets_and_Benchmarks.pdf",
+      "source_sha256": "05ef094b23f8e63f4b2fdaa8009aaeff66c77c642406ab313a0a3661af567672"
     }
   ]
 }

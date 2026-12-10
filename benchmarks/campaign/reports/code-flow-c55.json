@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "matched_corpus": {
+    "previous": {
+      "sources": 6469,
+      "sources_with_edges": 1016,
+      "sources_with_cross_method_edges": 727,
+      "contests": 1413,
+      "contests_with_edges": 654,
+      "contests_with_cross_method_edges": 475,
+      "edges_by_relation": {
+        "declared_model_output": 68,
+        "declared_step_order": 2802,
+        "declared_training_setting": 423,
+        "passes_explicit_value": 3713,
+        "uses_fitted_estimator": 983,
+        "wraps_declared_layer": 51
+      },
+      "cross_cell_edges": 813,
+      "explicit_sources": 545,
+      "declared_sources": 371,
+      "distinct_method_pair_dependencies": 330,
+      "cited_sources": 4613,
+      "cited_sources_with_edges": 425,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 22,
+          "contests": 14,
+          "rank_slots": 16
+        },
+        {
+          "provider": "kaggle",
+          "sources": 994,
+          "contests": 640,
+          "rank_slots": 9
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 378,
+        "ValueError": 2,
+        "restricted": 18,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 17
+      }
+    },
+    "new_tracer": {
+      "sources": 6469,
+      "sources_with_edges": 1244,
+      "sources_with_cross_method_edges": 1079,
+      "contests": 1413,
+      "contests_with_edges": 738,
+      "contests_with_cross_method_edges": 647,
+      "edges_by_relation": {
+        "declared_model_output": 68,
+        "declared_step_order": 2802,
+        "declared_training_setting": 423,
+        "passes_explicit_value": 4714,
+        "scores_predictions": 89,
+        "uses_declared_estimator": 38,
+        "uses_declared_splitter": 24,
+        "uses_fitted_estimator": 1016,
+        "wraps_declared_layer": 51
+      },
+      "cross_cell_edges": 1221,
+      "explicit_sources": 852,
+      "declared_sources": 371,
+      "distinct_method_pair_dependencies": 421,
+      "cited_sources": 4613,
+      "cited_sources_with_edges": 565,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 36,
+          "contests": 21,
+          "rank_slots": 25
+        },
+        {
+          "provider": "kaggle",
+          "sources": 1208,
+          "contests": 717,
+          "rank_slots": 10
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 378,
+        "ValueError": 2,
+        "restricted": 18,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 17
+      }
+    }
+  },
+  "expanded_corpus": {
+    "sources": 8102,
+    "sources_with_edges": 1473,
+    "sources_with_cross_method_edges": 1273,
+    "contests": 1413,
+    "contests_with_edges": 751,
+    "contests_with_cross_method_edges": 662,
+    "edges_by_relation": {
+      "declared_model_output": 81,
+      "declared_step_order": 3177,
+      "declared_training_setting": 423,
+      "passes_explicit_value": 5616,
+      "scores_predictions": 89,
+      "uses_declared_estimator": 38,
+      "uses_declared_splitter": 25,
+      "uses_fitted_estimator": 1089,
+      "wraps_declared_layer": 52
+    },
+    "cross_cell_edges": 1231,
+    "explicit_sources": 1016,
+    "declared_sources": 435,
+    "distinct_method_pair_dependencies": 436,
+    "cited_sources": 6246,
+    "cited_sources_with_edges": 794,
+    "by_provider": [
+      {
+        "provider": "drivendata",
+        "sources": 36,
+        "contests": 21,
+        "rank_slots": 25
+      },
+      {
+        "provider": "kaggle",
+        "sources": 1437,
+        "contests": 730,
+        "rank_slots": 10
+      }
+    ],
+    "issues": {
+      "unparsed_code_units": 531,
+      "ValueError": 2,
+      "restricted": 18,
+      "too_large": 1,
+      "UnicodeDecodeError": 1,
+      "duplicate_receipts_merged": 18
+    },
+    "distinct_graph_source_digests": 1437
+  },
+  "git_collection": {
+    "repositories": 160,
+    "new_files": 1634,
+    "errors": {
+      "byte_budget": 1
+    },
+    "repositories_with_new_files": 150,
+    "contests_with_new_files": 152,
+    "maximum_files_per_repository": 22,
+    "maximum_source_bytes_per_repository": 5242880,
+    "plan_sha256": "6ee25ba45582a6de386875ac35ab70ef740d460dae0fd42969b374069c2880d7",
+    "receipts_sha256": "609abcf850c6d46797fdfc52891805461ff95ce3813198665776c2e628313f4b"
+  },
+  "kaggle_linked_notebooks": {
+    "source_or_attribution_unavailable": 2,
+    "Provider returned HTTP 403": 1
+  },
+  "file_handoffs": {
+    "source_files": 6457,
+    "io_by_direction": {
+      "read": 1093,
+      "write": 203
+    },
+    "handoffs": 33,
+    "repositories_with_handoffs": 10,
+    "contests_with_handoffs": 9,
+    "issues": {
+      "unparsed_code_units": 437,
+      "ValueError": 2,
+      "cwd_changes_discarded": 53,
+      "too_large": 1,
+      "UnicodeDecodeError": 1
+    }
+  },
+  "ranked_primary": [
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 1,
+      "team_id": 11119312,
+      "team": "Viet-Br Connection",
+      "topic": 456343,
+      "first_post": 2530875,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456343",
+      "body_sha256": "84a7ecf9530428a6c3c01534d411b1519fb8774e5f35732adc744658b955ddd4"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 2,
+      "team_id": 10929108,
+      "team": "Latenciaga",
+      "topic": 456365,
+      "first_post": 2530965,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456365",
+      "body_sha256": "f633475047458c8a3275fec3dd1ef6d185cb2015f15db34ad5fb515f75e17536"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 3,
+      "team_id": 10884933,
+      "team": "Duck",
+      "topic": 456377,
+      "first_post": 2531022,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456377",
+      "body_sha256": "9871aadcd3c6d792d9259f4be9afe730cbcf7eb5a6e23542d151d3f65b16a24d"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 4,
+      "team_id": 11056922,
+      "team": "ri🚀Ethan",
+      "topic": 456462,
+      "first_post": 2531381,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456462",
+      "body_sha256": "08a87a697298c837d890c76b8882c81806cafc96978935c773ae33773f6a0f92"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 5,
+      "team_id": 10890201,
+      "team": "knshnb",
+      "topic": 456093,
+      "first_post": 2529179,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456093",
+      "body_sha256": "d6c06b9211c9cbfafeae567f709d792782c2af691b1b67539cbf5e096c8d10ba"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 6,
+      "team_id": 10851421,
+      "team": "none‎",
+      "topic": 456084,
+      "first_post": 2529128,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456084",
+      "body_sha256": "a4c278dce7a15fcfe4d263ffc96c717bc5aeb1be7923b586574e8cf27d56835c"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 7,
+      "team_id": 10847083,
+      "team": "LLLLL",
+      "topic": 456673,
+      "first_post": 2532640,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456673",
+      "body_sha256": "2a5302e6d18797af33c937bd5ac019817e99112a8eb7f4c85fde04c1b7b154a2"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 8,
+      "team_id": 10847173,
+      "team": "30CrMnSiA & senkin13",
+      "topic": 456645,
+      "first_post": 2532412,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456645",
+      "body_sha256": "8c6f0a3dd3f1e3b454ae91b12bff4d7b0d2ca11531dcb253db2ca5a7295c09ae"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 9,
+      "team_id": 10848513,
+      "team": "Preferred Runtimer",
+      "topic": 456206,
+      "first_post": 2530018,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456206",
+      "body_sha256": "99fc3ee7fa4ab00df2261192a158bb83e078218456b6055da118fa54904c2aa6"
+    },
+    {
+      "contest": "predict-ai-model-runtime",
+      "rank": 10,
+      "team_id": 10846817,
+      "team": "DI",
+      "topic": 456129,
+      "first_post": 2529394,
+      "url": "https://www.kaggle.com/competitions/predict-ai-model-runtime/discussion/456129",
+      "body_sha256": "d51a61356f2a1d5407d9e14e342e213d3d99fa280941e6587bc188139df9e67e"
+    }
+  ],
+  "ranked_counts": {
+    "reviewed_ranked_solutions": 102,
+    "reviewed_ranked_contests": 34,
+    "pipeline_transitions": 414
+  },
+  "graph_review_backlog": {
+    "batch": 1,
+    "batch_size": 4000,
+    "rank_slots": 3862,
+    "contests": 641,
+    "reviewed_graphs": 102,
+    "queued": 3760,
+    "queued_with_cited_source_graphs": 295,
+    "queued_with_cross_method_graphs": 254,
+    "batches": 1,
+    "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "snapshot_sha256": "3d62b7a08767d2515c9a23e5eb799b33dbeb2358b622d0f83e7f423ecc3357bc"
+  },
+  "source_location_audit": {
+    "hashes_verified": 1473,
+    "call_locations_verified": 21180
+  },
+  "artifact_sha256": {
+    "expanded-flow": "b1505b6a48b5c7f2d9a202ecf7c923911c133adc85bcc0804ab51a1d340b9cd2",
+    "file-flow": "39ee150d799da18c3341ef83fc115f443a98ea304bebfbc40e3197d01f3f7949",
+    "index": "4c69a9bd7dd82c15806f622b28f1ecb0e37cb70b0bc39cc52ac1086edd851871",
+    "index-with-archive": "3d62b7a08767d2515c9a23e5eb799b33dbeb2358b622d0f83e7f423ecc3357bc"
+  },
+  "byte_exact_replay": {
+    "code_flow": true,
+    "file_flow": true,
+    "joined_index": true
+  }
+}
