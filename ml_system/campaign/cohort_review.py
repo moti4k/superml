@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -69,6 +70,20 @@ def audit(ledger_path, seal_path):
             raise ValueError("Official claims are not backed by a comparable score")
         if scope in {"train_holdout", "source_only", "organizer_open_replay", "organizer_simulator"} and not artifacts:
             raise ValueError("A numerical evidence scope needs a report")
+        if scope == "external_trace_replay":
+            protocol = relative(directory, entry["trace_protocol"]).read_bytes()
+            protocol_hash = sha256(protocol).hexdigest()
+            reports = [read(path) for path in artifacts]
+            if json.loads(protocol)["case"] != slug or not any(
+                report.get("case") == slug and report.get("evaluation_scope") == "public_author_calibration_logs"
+                and report.get("protocol_sha256") == protocol_hash
+                and report.get("episodes", 0) > 0 and report.get("tasks", 0) > 0 for report in reports
+            ):
+                raise ValueError("A published trace replay needs its own matching cohort receipt")
+        if entry.get("access_artifact"):
+            access = read(relative(directory, entry["access_artifact"]))
+            if not any(row["slug"] == slug for row in access["cases"]):
+                raise ValueError("The access receipt does not cover this competition")
         observed_scopes[scope] += 1
         proofs.append({"case": entry["case"], "slug": slug, "blind_plan_sha256": plan["plan_sha256"],
                        "scope": scope, "artifact_count": len(artifacts), "rank": rank})

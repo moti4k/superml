@@ -463,6 +463,29 @@
           "scope": "On the typed Amazon Access inputs, replacing frequency-encoded boosting with category pooling tied at seed 42 and lowered the point estimate at seed 137. The second interval crossed zero."
         }
       }
+    },
+    {
+      "id": "held-repository-agent-evaluation",
+      "stage": "evaluation",
+      "title": "Select agent configurations outside the evaluation repository",
+      "mechanism": "Match configurations by task and recorded serving settings, then hold complete repositories out of selection.",
+      "keywords": "coding agent repair logs reliability held repository terminal verdict pass tests configuration рубрика агент оценка",
+      "requires": [
+        "agent-run-logs",
+        "repository-groups",
+        "terminal-outcomes"
+      ],
+      "conflicts": [],
+      "experiment": "Compare a single fixed configuration with configuration selection by terminal success and explicit-submit success. Match temperatures and compare outcomes on a new repository and seed.",
+      "scope": "C24 found no gain for either selection rule on the archived Gemma calibration episodes. The direct thinking-cap contrast preserved working-tree pass while changing which tasks passed.",
+      "anchors": [],
+      "references": [
+        {
+          "url": "https://github.com/Aeterna-Data-AI-ML-Research/Kaggle-Gemma-4-Developer-Agent-Competition/blob/2b40e525eabfe29d0c812e371d459da20ea0af96/PAPER.md#3-evaluation-design",
+          "kind": "primary_research"
+        }
+      ],
+      "transfer_report": "reports/gemma-trace-audit-c24-20261210.json"
     }
   ]
 }

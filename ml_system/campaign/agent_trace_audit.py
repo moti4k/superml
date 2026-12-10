@@ -70,6 +70,9 @@ def prepare_panel(rows, protocol):
         raise ValueError("Published task population differs from the registration")
     if any(set(group) != set(repositories) for group in panels.values()):
         raise ValueError("All arms must cover the same complete task set")
+    if any(len({(row["temperature"], row["thinking_budget"]) for row in group.values()}) != 1
+           for group in panels.values()):
+        raise ValueError("A named configuration mixes different recorded serving settings")
     return dict(panels), repositories
 
 
@@ -166,7 +169,8 @@ def run(protocol, cache):
         for endpoint in ENDPOINTS
     }
     return {
-        "experiment": protocol["experiment"], "scope": protocol["scope"], "episodes": len(rows),
+        "experiment": protocol["experiment"], "case": protocol["case"],
+        "evaluation_scope": "public_author_calibration_logs", "scope": protocol["scope"], "episodes": len(rows),
         "tasks": len(repositories), "repositories": dict(sorted(Counter(repositories.values()).items())),
         "scoring_source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "phase_summaries": phases, "fixed_contrasts": contrasts, "leave_one_repository_out": primary,

@@ -10,12 +10,13 @@
       "blind_receipt": "receipts/case-01.json",
       "blind_plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "plan_only",
+      "measurement_scope": "data_403",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Official issue-test runner and hidden task roster required.",
+      "scope_note": "Authenticated file listing succeeds. Direct release file tasks.jsonl returned HTTP 403. Official scoring still requires the separate evaluator and hidden tasks.",
       "artifacts": [],
-      "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/evaluation"
+      "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/evaluation",
+      "access_artifact": "reports/cohort-access-refresh-20261210.json"
     },
     {
       "slug": "playground-series-s6e11",
@@ -44,7 +45,8 @@
       "official_top_five": null,
       "scope_note": "Official labeled archive inaccessible for this account.",
       "artifacts": [],
-      "official_source": "https://www.kaggle.com/competitions/a-tour-of-machine-learning-2021/data"
+      "official_source": "https://www.kaggle.com/competitions/a-tour-of-machine-learning-2021/data",
+      "access_artifact": "reports/cohort-access-refresh-20261210.json"
     },
     {
       "slug": "build-with-ai-smart-automation-robotics-and-vision",
@@ -55,9 +57,10 @@
       "measurement_scope": "plan_only",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Official project and writeup judging required.",
+      "scope_note": "The competition file list contains only NOTE.md. Official project and writeup judging is required.",
       "artifacts": [],
-      "official_source": "https://www.kaggle.com/competitions/build-with-ai-smart-automation-robotics-and-vision/overview"
+      "official_source": "https://www.kaggle.com/competitions/build-with-ai-smart-automation-robotics-and-vision/overview",
+      "access_artifact": "reports/cohort-access-refresh-20261210.json"
     },
     {
       "slug": "gemma-4-developer-agent-paper",
@@ -65,12 +68,16 @@
       "blind_receipt": "receipts/case-06.json",
       "blind_plan_sha256": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "plan_only",
+      "measurement_scope": "external_trace_replay",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Official jury rubric scores are undisclosed.",
-      "artifacts": [],
-      "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/overview/evaluation"
+      "scope_note": "C24 independently replays author calibration verdicts on 150 tasks and holds out repositories when choosing settings. Jury scores and the authors’ sealed task panel are unavailable.",
+      "artifacts": [
+        "reports/gemma-trace-audit-c24-20261210.json"
+      ],
+      "official_source": "https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/overview/evaluation",
+      "access_artifact": "reports/cohort-access-refresh-20261210.json",
+      "trace_protocol": "tasks/gemma-trace-audit-c24.json"
     },
     {
       "slug": "arc-prize-2026-arc-agi-2",
@@ -120,7 +127,8 @@
       "artifacts": [
         "reports/airline-source-42.json"
       ],
-      "official_source": "https://www.kaggle.com/competitions/playground-series-s6e10/data"
+      "official_source": "https://www.kaggle.com/competitions/playground-series-s6e10/data",
+      "access_artifact": "reports/cohort-access-refresh-20261210.json"
     },
     {
       "slug": "rsna-knee-abnormality-detection",
@@ -133,7 +141,8 @@
       "official_top_five": null,
       "scope_note": "Public file list available. A direct download of train.csv returned HTTP 403 on 2026-12-10; no DICOM bundles fetched.",
       "artifacts": [],
-      "official_source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data"
+      "official_source": "https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data",
+      "access_artifact": "reports/cohort-access-refresh-20261210.json"
     },
     {
       "slug": "kaggriculture",

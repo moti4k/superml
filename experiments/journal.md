@@ -294,3 +294,11 @@ Added a guarded evidence slot to the sealed workflow. A ranked and applicable ca
 Across six tasks and two seeds, C23 changed ten of twelve shortlists under the same fit-attempt limit. Four forecast comparisons had negative paired intervals. The text and typed access-control results did not meet the promotion rule. The low-cardinality Spaceship control reproduced guided predictions. The three bindings retain scoped negative or inconclusive evidence. [C23 report](../benchmarks/system/RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)
 
 The next completed notebook collection batch increased the verified index snapshot to 1,254 files in 860 competitions, with 4,808 static observations. [Coverage receipt](../benchmarks/campaign/coverage-c23-20261210.json)
+
+## C24 Gemma paper-track trace audit
+
+The authenticated Kaggle CLI listed files but denied direct requested files in four remaining cases. The paper and robotics listings exposed a placeholder. Used the published author traces for an independent paper-track calibration audit with 1,350 episodes, 150 tasks and 11 repositories.
+
+Verified the strict verdict definition, paired effects and a repository-held configuration policy. Lowering the thinking cap from 4,096 to 1,024 produced 48 passes in both arms, with nine gains and nine losses. The three-arm repository-held policy also tied fixed D69 and exchanged ten gains for ten losses. Neither policy was promoted after the two-arm, temperature-matched seed replication. The clock-notice comparison was sensitive to the reference seed and temperature. Repeated the audit byte for byte and associated this scope with the frozen paper-track case. [Report](../benchmarks/campaign/reports/gemma-trace-audit-c24-20261210.json) · [Access audit](../benchmarks/campaign/reports/cohort-access-refresh-20261210.json)
+
+The next verified index snapshot contains 1,295 files across 901 competitions and 4,949 static observations. [Coverage receipt](../benchmarks/campaign/coverage-c24-20261210.json)

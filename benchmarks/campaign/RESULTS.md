@@ -148,7 +148,7 @@ ARC Prize reports **83.61%** at fifth place on the actual private test. The open
 
 ## Status for the ten deadline-selected cases
 
-All ten frozen plans match their registered content digests and recorded zero tool calls. The [case ledger](cohort-status-20261210.json) joins each plan to its measured evidence and scoring access by competition slug. Five cases have numerical results on a local holdout, an open organizer panel, the organizer's simulator, or an external source dataset. Each uses a different evaluation scope from the respective final private competition. The full official held scores remain unavailable. In particular, RSNA lists the archive files but returned HTTP 403 on a direct request for `train.csv`. The available platform flag for closed submissions cannot by itself establish the population of any late-scored attempt.
+All ten frozen plans match their registered content digests and recorded zero tool calls. The [case ledger](cohort-status-20261210.json) joins each plan to its measured evidence and scoring access by competition slug. Six cases have numerical results on a local holdout, an open organizer panel, the organizer's simulator, an external source dataset or a replay of published calibration logs. Each uses a different evaluation scope from the respective final private competition. The full official held scores remain unavailable. In particular, RSNA lists the archive files but returned HTTP 403 on a direct request for `train.csv`. The available platform flag for closed submissions cannot by itself establish the population of any late-scored attempt.
 
 ### Ranked ARC-AGI-2 approaches
 
@@ -182,3 +182,17 @@ The reference screened all eight LightGBM configurations for 96 rounds. Racing s
 | MagicTelescope | 491 | 0.93097 | 0.92847 | −0.00527 to −0.00007 |
 
 No family met the requirement of a positive interval on both repeats. One MagicTelescope trial showed a credible regression. Screening wall time was about 16.6 seconds for racing and 13.8 seconds for uniform allocation in total. The tested schedule therefore stays experimental. This comparison covers a fixed grid and allocation policy on three datasets. [Registered experiment](tasks/search-racing-c19.json), [held scores, runtime and prediction receipts](reports/search-racing-c19-20261210.json), [successive halving background](https://jmlr.org/papers/v18/16-558.html)
+
+## C24 — Independent audit of the Gemma Paper Track evidence
+
+Replayed **1,350 published calibration episodes** over **150 tasks in 11 repositories**. The scorer checked every strict verdict against working-tree success and the explicit-submit flag, and paired comparisons on the same task IDs. A second execution reproduced the report byte for byte. [Protocol](tasks/gemma-trace-audit-c24.json) · [Audit receipt](reports/gemma-trace-audit-c24-20261210.json) · [Author paper and data](https://github.com/Aeterna-Data-AI-ML-Research/Kaggle-Gemma-4-Developer-Agent-Competition/blob/2b40e525eabfe29d0c812e371d459da20ea0af96/PAPER.md)
+
+| Contrast | Working-tree results | Watched outcome |
+|---|---:|---|
+| 1,024 versus 4,096 thinking tokens on the same recorded seed | 48/150 in both | 9 gains and 9 losses on different tasks, paired interval −6.0 to +5.3 percentage points |
+| Additional test gate on top of clock notices | 48/150 versus 50/150 | Paired interval −6.0 to +3.3 points |
+| Repository-held selection versus fixed D69 | 46/150 in both | Changed outcomes for 20 tasks, with 10 gains and 10 losses |
+
+The strict-submit advantage associated with clock notices was **+8.67 points** with the alternate-seed reference and **+5.33 points** with the alternate-temperature reference. The latter interval included zero. Each reference differs on a recorded setting, so both contrasts remain descriptive. The selection comparison uses logged temperature metadata. For example, the paper glossary calls the low-scale arm greedy and the episodes record temperature 0.2. The two-arm experiment across seeds uses configurations with matching recorded temperatures. It gave 46/150 versus 46/150 in one direction and 46/150 versus 47/150 in the other, so neither selection rule met the registered gate. The logs have 774 entries above the nominal virtual-time cap. Those entries still contribute their published outcomes.
+
+This is a numerical result on public third-party calibration logs for the paper track. It supports conclusions about measurement and candidate selection on that panel. The separate authorized Kaggle file probe returned HTTP 403 for `tasks.jsonl` in the main Gemma contest, along with the requested training files for Airline, Tour and knee MRI. The robotics and paper competition listings show a placeholder `NOTE.md`. [Official starter data description](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent/input) · [Access receipt](reports/cohort-access-refresh-20261210.json)

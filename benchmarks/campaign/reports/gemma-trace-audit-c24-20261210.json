@@ -1,0 +1,881 @@
+{
+  "experiment": "C24",
+  "case": "gemma-4-developer-agent-paper",
+  "evaluation_scope": "public_author_calibration_logs",
+  "scope": "Independent replay of public author calibration logs. Leave-one-repository-out outcomes are retrospective; the authors' sealed task panel, private Kaggle tasks, live model calls and official jury grades are outside the inputs.",
+  "episodes": 1350,
+  "tasks": 150,
+  "repositories": {
+    "attrs": 14,
+    "click": 14,
+    "fastapi": 36,
+    "flask": 8,
+    "httpx": 11,
+    "pydantic": 14,
+    "pytest": 14,
+    "requests": 1,
+    "rich": 10,
+    "starlette": 14,
+    "urllib3": 14
+  },
+  "scoring_source_sha256": "d49597bd623a91c19637b268bf9716dfebd270da193adb6922cd2b5b65e25663",
+  "phase_summaries": [
+    {
+      "configuration": [
+        "phase1",
+        "d69",
+        null,
+        0
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 47,
+      "strict_submit_pass": 28,
+      "explicit_submissions": 40,
+      "mean_virtual_seconds": 404.4208666666667,
+      "logged_seconds_over_nominal_cap": 94
+    },
+    {
+      "configuration": [
+        "phase1",
+        "d69",
+        null,
+        1
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 46,
+      "strict_submit_pass": 30,
+      "explicit_submissions": 41,
+      "mean_virtual_seconds": 394.6108,
+      "logged_seconds_over_nominal_cap": 88
+    },
+    {
+      "configuration": [
+        "phase1",
+        "scale10",
+        null,
+        0
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 46,
+      "strict_submit_pass": 21,
+      "explicit_submissions": 34,
+      "mean_virtual_seconds": 412.3000666666666,
+      "logged_seconds_over_nominal_cap": 93
+    },
+    {
+      "configuration": [
+        "phase1",
+        "scale10",
+        null,
+        1
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 45,
+      "strict_submit_pass": 26,
+      "explicit_submissions": 36,
+      "mean_virtual_seconds": 411.62846666666667,
+      "logged_seconds_over_nominal_cap": 96
+    },
+    {
+      "configuration": [
+        "phase1",
+        "tr20",
+        null,
+        0
+      ],
+      "temperature": 0.0,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 47,
+      "strict_submit_pass": 27,
+      "explicit_submissions": 38,
+      "mean_virtual_seconds": 402.02806666666663,
+      "logged_seconds_over_nominal_cap": 89
+    },
+    {
+      "configuration": [
+        "phase1",
+        "tr20",
+        null,
+        1
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 48,
+      "strict_submit_pass": 22,
+      "explicit_submissions": 34,
+      "mean_virtual_seconds": 405.2717333333333,
+      "logged_seconds_over_nominal_cap": 86
+    },
+    {
+      "configuration": [
+        "phase2",
+        "tr20",
+        "P2_A",
+        0
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 50,
+      "strict_submit_pass": 35,
+      "explicit_submissions": 53,
+      "mean_virtual_seconds": 392.947,
+      "logged_seconds_over_nominal_cap": 76
+    },
+    {
+      "configuration": [
+        "phase2",
+        "tr20",
+        "P2_B",
+        0
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 4096,
+      "tasks": 150,
+      "working_tree_pass": 48,
+      "strict_submit_pass": 31,
+      "explicit_submissions": 51,
+      "mean_virtual_seconds": 391.92673333333335,
+      "logged_seconds_over_nominal_cap": 73
+    },
+    {
+      "configuration": [
+        "phase3",
+        "tr20",
+        null,
+        1
+      ],
+      "temperature": 0.2,
+      "thinking_budget": 1024,
+      "tasks": 150,
+      "working_tree_pass": 48,
+      "strict_submit_pass": 28,
+      "explicit_submissions": 45,
+      "mean_virtual_seconds": 378.2266,
+      "logged_seconds_over_nominal_cap": 79
+    }
+  ],
+  "fixed_contrasts": [
+    {
+      "name": "add-test-gate",
+      "candidate": [
+        "phase2",
+        "tr20",
+        "P2_B",
+        0
+      ],
+      "control": [
+        "phase2",
+        "tr20",
+        "P2_A",
+        0
+      ],
+      "scope": "Test-gate difference at matching seed, clock notices, temperature and model arm.",
+      "comparison": {
+        "bootstrap_units": 150,
+        "grouping": "task",
+        "working_tree_pass": {
+          "wins": 6,
+          "losses": 8,
+          "delta": -0.013333333333333334,
+          "paired_95_interval": [
+            -0.06,
+            0.03333333333333333
+          ]
+        },
+        "strict_submit_pass": {
+          "wins": 12,
+          "losses": 16,
+          "delta": -0.02666666666666667,
+          "paired_95_interval": [
+            -0.1,
+            0.04
+          ]
+        }
+      }
+    },
+    {
+      "name": "thinking-1024-versus-4096",
+      "candidate": [
+        "phase3",
+        "tr20",
+        null,
+        1
+      ],
+      "control": [
+        "phase1",
+        "tr20",
+        null,
+        1
+      ],
+      "scope": "Thinking-limit difference at matching seed, temperature and model arm.",
+      "comparison": {
+        "bootstrap_units": 150,
+        "grouping": "task",
+        "working_tree_pass": {
+          "wins": 9,
+          "losses": 9,
+          "delta": 0.0,
+          "paired_95_interval": [
+            -0.06,
+            0.05333333333333334
+          ]
+        },
+        "strict_submit_pass": {
+          "wins": 15,
+          "losses": 9,
+          "delta": 0.04,
+          "paired_95_interval": [
+            -0.02666666666666667,
+            0.10016666666666728
+          ]
+        }
+      }
+    },
+    {
+      "name": "clock-notice-contrast-alternate-seed",
+      "candidate": [
+        "phase2",
+        "tr20",
+        "P2_A",
+        0
+      ],
+      "control": [
+        "phase1",
+        "tr20",
+        null,
+        1
+      ],
+      "scope": "Same temperature and different seeds. Descriptive only.",
+      "comparison": {
+        "bootstrap_units": 150,
+        "grouping": "task",
+        "working_tree_pass": {
+          "wins": 10,
+          "losses": 8,
+          "delta": 0.013333333333333334,
+          "paired_95_interval": [
+            -0.04,
+            0.07333333333333333
+          ]
+        },
+        "strict_submit_pass": {
+          "wins": 22,
+          "losses": 9,
+          "delta": 0.08666666666666667,
+          "paired_95_interval": [
+            0.013333333333333334,
+            0.16
+          ]
+        }
+      }
+    },
+    {
+      "name": "clock-notice-contrast-alternate-temperature",
+      "candidate": [
+        "phase2",
+        "tr20",
+        "P2_A",
+        0
+      ],
+      "control": [
+        "phase1",
+        "tr20",
+        null,
+        0
+      ],
+      "scope": "Same recorded seed and different temperatures. Descriptive only.",
+      "comparison": {
+        "bootstrap_units": 150,
+        "grouping": "task",
+        "working_tree_pass": {
+          "wins": 10,
+          "losses": 7,
+          "delta": 0.02,
+          "paired_95_interval": [
+            -0.03333333333333333,
+            0.07333333333333333
+          ]
+        },
+        "strict_submit_pass": {
+          "wins": 16,
+          "losses": 8,
+          "delta": 0.05333333333333334,
+          "paired_95_interval": [
+            -0.006666666666666667,
+            0.12
+          ]
+        }
+      }
+    }
+  ],
+  "leave_one_repository_out": {
+    "arms": [
+      "d69",
+      "tr20",
+      "scale10"
+    ],
+    "select_seed": 1,
+    "test_seed": 1,
+    "policies": {
+      "working_tree_pass": {
+        "choice_by_held_repository": {
+          "attrs": {
+            "selected": "tr20",
+            "held_tasks": 14
+          },
+          "click": {
+            "selected": "tr20",
+            "held_tasks": 14
+          },
+          "fastapi": {
+            "selected": "tr20",
+            "held_tasks": 36
+          },
+          "flask": {
+            "selected": "d69",
+            "held_tasks": 8
+          },
+          "httpx": {
+            "selected": "tr20",
+            "held_tasks": 11
+          },
+          "pydantic": {
+            "selected": "tr20",
+            "held_tasks": 14
+          },
+          "pytest": {
+            "selected": "tr20",
+            "held_tasks": 14
+          },
+          "requests": {
+            "selected": "tr20",
+            "held_tasks": 1
+          },
+          "rich": {
+            "selected": "tr20",
+            "held_tasks": 10
+          },
+          "starlette": {
+            "selected": "tr20",
+            "held_tasks": 14
+          },
+          "urllib3": {
+            "selected": "tr20",
+            "held_tasks": 14
+          }
+        },
+        "score": {
+          "tasks": 150,
+          "working_tree_pass": 46,
+          "strict_submit_pass": 22,
+          "explicit_submissions": 35,
+          "mean_virtual_seconds": 407.1252,
+          "logged_seconds_over_nominal_cap": 86
+        },
+        "control": {
+          "tasks": 150,
+          "working_tree_pass": 46,
+          "strict_submit_pass": 30,
+          "explicit_submissions": 41,
+          "mean_virtual_seconds": 394.6108,
+          "logged_seconds_over_nominal_cap": 88
+        },
+        "comparison": {
+          "bootstrap_units": 11,
+          "grouping": "repository",
+          "working_tree_pass": {
+            "wins": 10,
+            "losses": 10,
+            "delta": 0.0,
+            "paired_95_interval": [
+              -0.04196542893725992,
+              0.045878616796048016
+            ]
+          },
+          "strict_submit_pass": {
+            "wins": 9,
+            "losses": 17,
+            "delta": -0.05333333333333334,
+            "paired_95_interval": [
+              -0.10077682235684972,
+              -0.015503875968992248
+            ]
+          }
+        }
+      },
+      "strict_submit_pass": {
+        "choice_by_held_repository": {
+          "attrs": {
+            "selected": "d69",
+            "held_tasks": 14
+          },
+          "click": {
+            "selected": "d69",
+            "held_tasks": 14
+          },
+          "fastapi": {
+            "selected": "d69",
+            "held_tasks": 36
+          },
+          "flask": {
+            "selected": "d69",
+            "held_tasks": 8
+          },
+          "httpx": {
+            "selected": "d69",
+            "held_tasks": 11
+          },
+          "pydantic": {
+            "selected": "d69",
+            "held_tasks": 14
+          },
+          "pytest": {
+            "selected": "d69",
+            "held_tasks": 14
+          },
+          "requests": {
+            "selected": "d69",
+            "held_tasks": 1
+          },
+          "rich": {
+            "selected": "d69",
+            "held_tasks": 10
+          },
+          "starlette": {
+            "selected": "d69",
+            "held_tasks": 14
+          },
+          "urllib3": {
+            "selected": "d69",
+            "held_tasks": 14
+          }
+        },
+        "score": {
+          "tasks": 150,
+          "working_tree_pass": 46,
+          "strict_submit_pass": 30,
+          "explicit_submissions": 41,
+          "mean_virtual_seconds": 394.6108,
+          "logged_seconds_over_nominal_cap": 88
+        },
+        "control": {
+          "tasks": 150,
+          "working_tree_pass": 46,
+          "strict_submit_pass": 30,
+          "explicit_submissions": 41,
+          "mean_virtual_seconds": 394.6108,
+          "logged_seconds_over_nominal_cap": 88
+        },
+        "comparison": {
+          "bootstrap_units": 11,
+          "grouping": "repository",
+          "working_tree_pass": {
+            "wins": 0,
+            "losses": 0,
+            "delta": 0.0,
+            "paired_95_interval": [
+              0.0,
+              0.0
+            ]
+          },
+          "strict_submit_pass": {
+            "wins": 0,
+            "losses": 0,
+            "delta": 0.0,
+            "paired_95_interval": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seed_direction_replication": [
+    {
+      "arms": [
+        "d69",
+        "scale10"
+      ],
+      "select_seed": 0,
+      "test_seed": 1,
+      "policies": {
+        "working_tree_pass": {
+          "choice_by_held_repository": {
+            "attrs": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "click": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "fastapi": {
+              "selected": "d69",
+              "held_tasks": 36
+            },
+            "flask": {
+              "selected": "d69",
+              "held_tasks": 8
+            },
+            "httpx": {
+              "selected": "d69",
+              "held_tasks": 11
+            },
+            "pydantic": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "pytest": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "requests": {
+              "selected": "d69",
+              "held_tasks": 1
+            },
+            "rich": {
+              "selected": "d69",
+              "held_tasks": 10
+            },
+            "starlette": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "urllib3": {
+              "selected": "d69",
+              "held_tasks": 14
+            }
+          },
+          "score": {
+            "tasks": 150,
+            "working_tree_pass": 46,
+            "strict_submit_pass": 30,
+            "explicit_submissions": 41,
+            "mean_virtual_seconds": 394.6108,
+            "logged_seconds_over_nominal_cap": 88
+          },
+          "control": {
+            "tasks": 150,
+            "working_tree_pass": 46,
+            "strict_submit_pass": 30,
+            "explicit_submissions": 41,
+            "mean_virtual_seconds": 394.6108,
+            "logged_seconds_over_nominal_cap": 88
+          },
+          "comparison": {
+            "bootstrap_units": 11,
+            "grouping": "repository",
+            "working_tree_pass": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "paired_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "strict_submit_pass": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "paired_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "strict_submit_pass": {
+          "choice_by_held_repository": {
+            "attrs": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "click": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "fastapi": {
+              "selected": "d69",
+              "held_tasks": 36
+            },
+            "flask": {
+              "selected": "d69",
+              "held_tasks": 8
+            },
+            "httpx": {
+              "selected": "d69",
+              "held_tasks": 11
+            },
+            "pydantic": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "pytest": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "requests": {
+              "selected": "d69",
+              "held_tasks": 1
+            },
+            "rich": {
+              "selected": "d69",
+              "held_tasks": 10
+            },
+            "starlette": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "urllib3": {
+              "selected": "d69",
+              "held_tasks": 14
+            }
+          },
+          "score": {
+            "tasks": 150,
+            "working_tree_pass": 46,
+            "strict_submit_pass": 30,
+            "explicit_submissions": 41,
+            "mean_virtual_seconds": 394.6108,
+            "logged_seconds_over_nominal_cap": 88
+          },
+          "control": {
+            "tasks": 150,
+            "working_tree_pass": 46,
+            "strict_submit_pass": 30,
+            "explicit_submissions": 41,
+            "mean_virtual_seconds": 394.6108,
+            "logged_seconds_over_nominal_cap": 88
+          },
+          "comparison": {
+            "bootstrap_units": 11,
+            "grouping": "repository",
+            "working_tree_pass": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "paired_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "strict_submit_pass": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "paired_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "arms": [
+        "d69",
+        "scale10"
+      ],
+      "select_seed": 1,
+      "test_seed": 0,
+      "policies": {
+        "working_tree_pass": {
+          "choice_by_held_repository": {
+            "attrs": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "click": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "fastapi": {
+              "selected": "scale10",
+              "held_tasks": 36
+            },
+            "flask": {
+              "selected": "d69",
+              "held_tasks": 8
+            },
+            "httpx": {
+              "selected": "d69",
+              "held_tasks": 11
+            },
+            "pydantic": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "pytest": {
+              "selected": "scale10",
+              "held_tasks": 14
+            },
+            "requests": {
+              "selected": "d69",
+              "held_tasks": 1
+            },
+            "rich": {
+              "selected": "d69",
+              "held_tasks": 10
+            },
+            "starlette": {
+              "selected": "scale10",
+              "held_tasks": 14
+            },
+            "urllib3": {
+              "selected": "d69",
+              "held_tasks": 14
+            }
+          },
+          "score": {
+            "tasks": 150,
+            "working_tree_pass": 46,
+            "strict_submit_pass": 25,
+            "explicit_submissions": 39,
+            "mean_virtual_seconds": 400.5946666666666,
+            "logged_seconds_over_nominal_cap": 91
+          },
+          "control": {
+            "tasks": 150,
+            "working_tree_pass": 47,
+            "strict_submit_pass": 28,
+            "explicit_submissions": 40,
+            "mean_virtual_seconds": 404.4208666666667,
+            "logged_seconds_over_nominal_cap": 94
+          },
+          "comparison": {
+            "bootstrap_units": 11,
+            "grouping": "repository",
+            "working_tree_pass": {
+              "wins": 3,
+              "losses": 4,
+              "delta": -0.006666666666666667,
+              "paired_95_interval": [
+                -0.015625,
+                0.0
+              ]
+            },
+            "strict_submit_pass": {
+              "wins": 1,
+              "losses": 4,
+              "delta": -0.02,
+              "paired_95_interval": [
+                -0.038461538461538464,
+                0.0
+              ]
+            }
+          }
+        },
+        "strict_submit_pass": {
+          "choice_by_held_repository": {
+            "attrs": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "click": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "fastapi": {
+              "selected": "d69",
+              "held_tasks": 36
+            },
+            "flask": {
+              "selected": "d69",
+              "held_tasks": 8
+            },
+            "httpx": {
+              "selected": "d69",
+              "held_tasks": 11
+            },
+            "pydantic": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "pytest": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "requests": {
+              "selected": "d69",
+              "held_tasks": 1
+            },
+            "rich": {
+              "selected": "d69",
+              "held_tasks": 10
+            },
+            "starlette": {
+              "selected": "d69",
+              "held_tasks": 14
+            },
+            "urllib3": {
+              "selected": "d69",
+              "held_tasks": 14
+            }
+          },
+          "score": {
+            "tasks": 150,
+            "working_tree_pass": 47,
+            "strict_submit_pass": 28,
+            "explicit_submissions": 40,
+            "mean_virtual_seconds": 404.4208666666667,
+            "logged_seconds_over_nominal_cap": 94
+          },
+          "control": {
+            "tasks": 150,
+            "working_tree_pass": 47,
+            "strict_submit_pass": 28,
+            "explicit_submissions": 40,
+            "mean_virtual_seconds": 404.4208666666667,
+            "logged_seconds_over_nominal_cap": 94
+          },
+          "comparison": {
+            "bootstrap_units": 11,
+            "grouping": "repository",
+            "working_tree_pass": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "paired_95_interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "strict_submit_pass": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "paired_95_interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "promoted": {
+    "working_tree_pass": false,
+    "strict_submit_pass": false
+  },
+  "protocol_sha256": "e456b85d2b8c2a347cf58ed2eded5ebfc45839d5b0b0cb6ab51da409ddcd8ce6",
+  "repeat_verification": {
+    "byte_identical_before_adding_this_receipt": true,
+    "executed_author_patch_or_model": false,
+    "byte_identical_with_network_denied": true
+  }
+}

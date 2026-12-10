@@ -223,3 +223,14 @@ python -m ml_system.campaign.arc_reference grade "$reference" runs/arc-c17 runs/
 ```
 
 The [ranked ARC approach diagrams](ARC-SOLUTION-GRAPHS.md) connect the anonymous plan to the available author code and reports. The independent AlexNot comparison used the released public ARC-AGI-2 population. [Comparison](reports/arc-agi-2-c18-20261210.json), [official private leaderboard](final-arc-agi-2-top10-20261210.json)
+
+## Audit published agent-configuration traces
+
+C24 reads the Apache-2.0 author episode logs pinned by the [Gemma Trace Audit protocol](tasks/gemma-trace-audit-c24.json). It verifies their checksums and extracts task membership, setting identities, final verdicts and costs. It reports paired effects, then selects from the logged configurations with each evaluation repository omitted. The public calibration scope is recorded separately from organizer replay or platform rank.
+
+```bash
+python -m ml_system.campaign.agent_trace_audit benchmarks/campaign/tasks/gemma-trace-audit-c24.json \
+  /path/to/trace-cache /path/to/c24-report.json
+```
+
+The cache can start empty and fetch the pinned files. With a populated cache the replay can run offline. [C24 results](RESULTS.md#c24--independent-audit-of-the-gemma-paper-track-evidence)

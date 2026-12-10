@@ -1,0 +1,76 @@
+{
+  "first_observation_utc": "2026-12-10T13:04:33.646389+00:00",
+  "receipt_created_utc": "2026-12-10T13:09:19.377671+00:00",
+  "method": "Official authenticated Kaggle CLI. File lists are filtered to simple filenames; data entries are read-only single-file requests.",
+  "cases": [
+    {
+      "slug": "gemma-4-developer-agent",
+      "listed_filenames_sample": [
+        "HARNESS_README.md"
+      ],
+      "file_list_accessible": true,
+      "download_probe": {
+        "filename": "tasks.jsonl",
+        "exit": 1,
+        "http_error": 403
+      }
+    },
+    {
+      "slug": "gemma-4-developer-agent-paper",
+      "listed_filenames_sample": [
+        "NOTE.md"
+      ],
+      "file_list_accessible": true
+    },
+    {
+      "slug": "build-with-ai-smart-automation-robotics-and-vision",
+      "listed_filenames_sample": [
+        "NOTE.md"
+      ],
+      "file_list_accessible": true
+    },
+    {
+      "slug": "playground-series-s6e10",
+      "listed_filenames_sample": [
+        "sample_submission.csv",
+        "test.csv",
+        "train.csv"
+      ],
+      "file_list_accessible": true,
+      "download_probe": {
+        "filename": "train.csv",
+        "exit": 1,
+        "http_error": 403
+      }
+    },
+    {
+      "slug": "a-tour-of-machine-learning-2021",
+      "listed_filenames_sample": [
+        "data_test.csv",
+        "data_train.csv",
+        "sample_submission.csv"
+      ],
+      "file_list_accessible": true,
+      "file_probe_sequence": "confirmed in a second read-only request following listing",
+      "download_probe": {
+        "filename": "data_train.csv",
+        "exit": 1,
+        "http_error": 403
+      }
+    },
+    {
+      "slug": "rsna-knee-abnormality-detection",
+      "listed_filenames_sample": [
+        "sample_submission.csv",
+        "test.csv",
+        "test_series.csv"
+      ],
+      "file_list_accessible": true,
+      "download_probe": {
+        "filename": "train.csv",
+        "exit": 1,
+        "http_error": 403
+      }
+    }
+  ]
+}
