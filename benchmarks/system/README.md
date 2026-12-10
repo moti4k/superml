@@ -97,3 +97,16 @@ python -m benchmarks.system.sealed_replay benchmarks/system/sealed-v2-protocol.j
 ```
 
 The macOS mode denies the source files, held labels and network for fitting and export verification. It probes each denial before starting. On other hosts, run under equivalent process isolation. A replay without `--macos-sandbox` records that the process boundary was not exercised. Results and prediction hashes apply to the pinned local holdouts.
+
+## Compare executable evidence against guided screening
+
+C23 uses two screening slots, three fit-only development folds and up to eight model fits per arm. The `evidence` arm can replace the second candidate with a registered recipe linked to a ready catalog idea. It keeps the same control and candidate count. The `guided` arm starts from the normal feature-profile order.
+
+```bash
+python -m benchmarks.system.evidence_replay benchmarks/system/evidence-vs-guided-20261210.json \
+  /path/to/benchmark-cache runs/evidence-vs-guided --macos-sandbox --workers 3
+```
+
+The [protocol](evidence-vs-guided-20261210.json) pins six tasks and two seeds. See [data source digests](data.json) for the cache. Forecast contracts use calendar features observable for the whole evaluation horizon. Category roles preserve their source type when the input is written to CSV. Fitting and export verification use the same label and source-file isolation probe as C22.
+
+The C23 results record the original execution commit and catalog hash. Later catalog notes attach the measured outcomes to the same three bindings. [Results summary](RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)

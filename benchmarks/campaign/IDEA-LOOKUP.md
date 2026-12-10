@@ -11,9 +11,9 @@ python -m ml_system.campaign.ideas \
 
 The lookup returns ideas in three groups. `ready` means the task profile states that the prerequisites hold. `needs_data` identifies an open question about the inputs. `incompatible` records a requirement contradicted by the profile. Each result includes matching terms, matching capabilities, provenance and an experiment proposal. With an empty brief, the lookup can use declared data capabilities alone. Choose capability names from the [catalog](idea-cards.json).
 
-Pass `--profile` with a JSON object containing `description`, `available` and `unavailable`. In a sealed training contract, use `research.description`, `research.traits` and `research.unavailable`. The sealed run adds the catalog digest and recommendations to `search/research.json`. The learner continues to use the registered search budget, so observed model changes can be tested independently. Availability that depends on the real deployment clock, licenses or data joins must be established separately from the column names.
+Pass `--profile` with a JSON object containing `description`, `available` and `unavailable`. In a sealed training contract, use `research.description`, `research.traits` and `research.unavailable`. The sealed run adds the catalog digest and recommendations to `search/research.json`. The default policies use the lookup as supporting evidence. The experimental `evidence` policy can offer one compatible recipe from a ready card within the same fit budget. Availability that depends on the real deployment clock, licenses or data joins must be established separately from the column names.
 
-The catalog has 15 manually reviewed hypotheses across M5, Eedi, NFL and ARC. A linked node records its source, upstream dependencies and verified competition placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
+The catalog has 17 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation and category encoding. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
 
 ## First check of retrieval
 
@@ -24,7 +24,7 @@ Eight authored task briefs were evaluated twice with identical wording and one c
 | Text similarity | 0.747 | 12 | 0/2 |
 | Text similarity with data requirements | 0.945 | 0 | 2/2 |
 
-The benchmark is a contract stress test with hand-authored queries. It deliberately contains contradicted data assumptions. When all requirements hold, ordering still depends on lexical overlap. The query about student misconceptions ranked hard negatives ahead of the query construction mechanic. A held-out panel written by independent reviewers and equal-budget model searches can measure whether the ranking proposes better experiments faster. [Probe registration](tasks/idea-lookup-probes.json) · [Per-profile results](reports/idea-lookup-probes-20261210.json)
+This benchmark used the original 15-card snapshot and hand-authored queries. It deliberately contains contradicted data assumptions. When all requirements hold, ordering still depends on lexical overlap. The query about student misconceptions ranked hard negatives ahead of the query construction mechanic. A held-out panel written by independent reviewers and equal-budget model searches can measure whether the ranking proposes better experiments faster. [Probe registration](tasks/idea-lookup-probes.json) · [Per-profile results](reports/idea-lookup-probes-20261210.json)
 
 ## First transfer from the new cards
 
@@ -41,3 +41,11 @@ The paired interval for calendar minus control MAE is **−2.23 to +1.31**. The 
 python -m ml_system.campaign.calendar_trial \
   benchmarks/campaign/tasks/bike-calendar-c21.json /path/to/bike-sharing.zip
 ```
+
+## Let an applicable idea enter the model search
+
+Use `"policy": "evidence"` inside the sealed contract's `search` object together with `research.description`. This policy starts with the guided shortlist. It preserves the first control and may replace the final exploratory slot with a distinct locally implemented recipe. The idea must be marked ready based on the stated capabilities. The recipe must be compatible with the task's model bank. If the destination competition is the card's only evidence source, the card is excluded before ranking.
+
+A calendar recipe requires declared future availability and declared calendar features. Category pooling requires an observed base feature with at least 32 categories. Mixed word and character features require a text task and a declared short-text variation context. The search plan records the card, replacement, catalog hash and adaptation. [C23 protocol](../system/evidence-vs-guided-20261210.json)
+
+C23 changed ten shortlists out of twelve and recorded four credible losses. The evidence policy remains experimental. The affected cards link to the recipe-specific outcomes. [C23 results](../system/RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)

@@ -4,6 +4,7 @@ import unittest
 
 from ml_system.campaign.ideas import CATALOG, load_catalog, search
 from ml_system.sealed import link_evidence, task_from
+from ml_system.sealed_search import reserve_evidence_slot
 
 
 def measure(catalog_path, probes_path):
@@ -49,6 +50,21 @@ class IdeaTests(unittest.TestCase):
         self.assertIn("calendar-release-join", [card["id"] for card in absent["incompatible"]])
         unknown = search(self.cards, description, known[:1])
         self.assertIn("calendar-release-join", [card["id"] for card in unknown["needs_data"]])
+
+    def test_destination_contest_cannot_supply_a_recipe_binding(self):
+        constraints = ["multi-step-forecast", "known-future-covariates"]
+        result = search(self.cards, "forecast using calendar", constraints, exclude=("m5-forecasting-accuracy",))
+        self.assertNotIn("calendar-release-join", [card["id"] for card in result["ready"]])
+
+    def test_evidence_slot_preserves_control_and_abstains_when_data_unavailable(self):
+        proposal = {"screen": {"guided": ["linear_onehot", "hist_calendar"]},
+                    "recipes": dict.fromkeys(["linear_onehot", "hist_calendar", "linear_calendar"])}
+        for traits, expected in ((["multi-step-forecast"], "hist_calendar"),
+                                 (["multi-step-forecast", "known-future-covariates"], "linear_calendar")):
+            matches = search(self.cards, "forecast using calendar", traits)
+            names, evidence = reserve_evidence_slot(proposal, {"idea_lookup": {"catalog_sha256": "pinned", **matches}})
+            self.assertEqual(names, ["linear_onehot", expected])
+            self.assertEqual(evidence["status"] == "changed", expected == "linear_calendar")
 
     def test_unrelated_text_does_not_propose_catalog_cards(self):
         self.assertFalse(any(search(self.cards, "xyzzy quux").values()))

@@ -286,3 +286,11 @@ The public notebook collector resumed from its existing ledger after a transient
 Replaced the additional inner holdout in the default sealed path with the prepared development folds. The registered path persists model-fit attempts, counts interrupted attempts and resumes from validated checkpoints. The selected recipe and matched baseline are refitted and exported before the grader reads held labels. An export check runs separately with the private targets, source files and network denied.
 
 Electricity, Spaceship Titanic and SMS Spam used the same held rows across versions. The fit counts changed from 9/19/13 to 9/9/9. Electricity AUC improved by 0.01528. Spaceship accuracy declined by 0.00228 and SMS average precision remained equal. The three experiments assess the workflow on three different local task structures. [C22 results](../benchmarks/system/RESULTS.md#c22--budgeted-sealed-execution)
+
+## C23 evidence-based candidate allocation
+
+Added a guarded evidence slot to the sealed workflow. A ranked and applicable card may offer one locally implemented recipe, holding the first guided control and the slot count fixed. Sources from the destination contest are excluded. Explicitly registered categorical values are now preserved during CSV ingestion, including numeric codes.
+
+Across six tasks and two seeds, C23 changed ten of twelve shortlists under the same fit-attempt limit. Four forecast comparisons had negative paired intervals. The text and typed access-control results did not meet the promotion rule. The low-cardinality Spaceship control reproduced guided predictions. The three bindings retain scoped negative or inconclusive evidence. [C23 report](../benchmarks/system/RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)
+
+The next completed notebook collection batch increased the verified index snapshot to 1,254 files in 860 competitions, with 4,808 static observations. [Coverage receipt](../benchmarks/campaign/coverage-c23-20261210.json)

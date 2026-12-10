@@ -74,3 +74,22 @@ Both workflows received the same labeled source and held rows. The new workflow 
 | UCI SMS Spam | 1,410 | Average precision | 0.98384 | 0.98384 | 0.97356 | 13 → 9 |
 
 The new path made **27 fits across the suite**, versus **41** previously, within the ten-fit ceiling for each task. Electricity gained about 0.01528 AUC by selecting a linear/tree blend. Spaceship's single boosted model lost about 0.00228 accuracy against the previous blend. SMS selected the same character n-gram recipe and preserved the score. The paired interval for the Spaceship change was −0.01036 to +0.00680. The second run reproduced every score and all nine prediction file digests across legacy, selected and baseline exports. These local panels have no corresponding official leaderboard score. The fit limit counts attempts, and wall time also depends on the number of examples and estimator chosen. [Protocol](sealed-v2-protocol.json) · [Run and replay receipts](sealed-v2-results.json) · [Reproduction](README.md#replay-the-budgeted-sealed-workflow)
+
+## C23 — One executable idea at a fixed screening budget
+
+The two arms shared the data, fold manifests, control recipe, six development fits and a maximum of eight fit attempts per run. The evidence arm replaced the guided challenger only when a catalog card had both satisfied prerequisites and an available local implementation. All fits and export checks ran with source files, held labels and network denied. Both versions used the same independently graded holdout.
+
+| Task | Metric | Guided 42 / 137 | Evidence 42 / 137 |
+|---|---|---:|---:|
+| Bike Sharing | RMSLE ↓ | 0.59558 / 0.59558 | 0.81847 / 0.81847 |
+| Metro Interstate Traffic | RMSE ↓ | 496.03 / 496.03 | 920.02 / 920.02 |
+| SMS Spam | AP ↑ | 0.98384 / 0.98139 | 0.98230 / 0.98038 |
+| Disaster Tweets | F1 ↑ | 0.75777 / 0.76459 | 0.75128 / 0.75917 |
+| Amazon Access | AUC ↑ | 0.84262 / 0.85713 | 0.84262 / 0.85197 |
+| Spaceship Titanic | Accuracy ↑ | 0.81011 / 0.80233 | 0.81011 / 0.80233 |
+
+The catalog changed ten shortlists. Nine obtained a lower point estimate and one reproduced the original predictions. Four forecast intervals excluded zero. The remaining intervals included zero. Spaceship had no eligible new recipe and preserved the guided predictions exactly on both seeds. The case identities and day-based holdouts are shared across seeds for the chronological tasks.
+
+The registered promotion gate failed. Replacing the calendar boosting recipe with a calendar linear model changed the learner as well as which hypothesis could advance. A matched calendar-feature ablation would keep the learner fixed. C23 also does not isolate a contribution from adding word features to a potential ensemble, since the text shortlist affects which ensembles are available. The catalog records these results against the specific recipe bindings.
+
+A CSV-schema check revealed that the provisional Amazon input had interpreted numeric roles as quantities. The sealed loader now preserves explicitly categorical values as strings. The panel was rerun on source-faithful types under the original protocol. The forecast and text prediction hashes reproduced after the fix. [Protocol](evidence-vs-guided-20261210.json) · [Per-case scores, artifacts and technical audit](evidence-vs-guided-20261210-results.json) · [Reproduction](README.md#compare-executable-evidence-against-guided-screening)

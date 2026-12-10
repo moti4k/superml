@@ -33,7 +33,13 @@
         "recipes": [
           "linear_calendar"
         ],
-        "adaptation": "Use sine/cosine calendar features in a regularized linear model. The M5 archive motivates checking known calendar information. It does not evaluate these basis functions."
+        "adaptation": "Use sine/cosine calendar features in a regularized linear model. The M5 archive motivates checking known calendar information. It does not evaluate these basis functions.",
+        "local_evaluation": {
+          "experiment": "C23",
+          "report": "benchmarks/system/evidence-vs-guided-20261210-results.json",
+          "promoted": false,
+          "scope": "The linear calendar recipe lost to the calendar boosted-tree recipe on both fixed forecast tasks and both seeds. This result is scoped to the shortlist substitution."
+        }
       }
     },
     {
@@ -416,7 +422,13 @@
         "recipes": [
           "text_word_char"
         ],
-        "adaptation": "Append a word TF-IDF view to the character features of the same classifier."
+        "adaptation": "Append a word TF-IDF view to the character features of the same classifier.",
+        "local_evaluation": {
+          "experiment": "C23",
+          "report": "benchmarks/system/evidence-vs-guided-20261210-results.json",
+          "promoted": false,
+          "scope": "The mixed representation produced smaller point estimates on both short-text tasks. Every paired confidence interval crossed zero."
+        }
       }
     },
     {
@@ -443,7 +455,13 @@
         "recipes": [
           "linear_rare"
         ],
-        "adaptation": "Pool values with fewer than five training observations before one-hot encoding."
+        "adaptation": "Pool values with fewer than five training observations before one-hot encoding.",
+        "local_evaluation": {
+          "experiment": "C23",
+          "report": "benchmarks/system/evidence-vs-guided-20261210-results.json",
+          "promoted": false,
+          "scope": "On the typed Amazon Access inputs, replacing frequency-encoded boosting with category pooling tied at seed 42 and lowered the point estimate at seed 137. The second interval crossed zero."
+        }
       }
     }
   ]
