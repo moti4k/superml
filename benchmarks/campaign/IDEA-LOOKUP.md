@@ -13,7 +13,7 @@ The lookup returns ideas in three groups. `ready` means the task profile states 
 
 Pass `--profile` with a JSON object containing `description`, `available` and `unavailable`. In a sealed training contract, use `research.description`, `research.traits` and `research.unavailable`. The sealed run adds the catalog digest and recommendations to `search/research.json`. The default policies use the lookup as supporting evidence. The experimental `evidence` policy can offer one compatible recipe from a ready card within the same fit budget. Availability that depends on the real deployment clock, licenses or data joins must be established separately from the column names.
 
-The catalog has 30 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding, video change detection and ordered measurement windows. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
+The catalog has 42 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding, video change detection and ordered measurement windows. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
 
 ## First check of retrieval
 
@@ -64,3 +64,31 @@ For numeric measurement windows with verified bin coordinates, the catalog propo
 The RSNA audit adds training-only auxiliary teachers, region-restricted pooling, separate target validity masks and validated inference fallback. A teacher idea becomes ready when both an extra fit-time modality and an independent expert panel are declared. The region idea needs an inference-available region proposal. The mask idea needs credible target mapping across sources. The fallback idea requires a valid base model and a fixed output contract. These entries propose controlled experiments. C31 measured global slice pooling and adjacent slices on one public MRI series. [RSNA graphs and findings](RESULTS.md#ranked-rsna-approaches)
 
 The Optiver audits added cards for a past-only target scale, a capacity-matched finite-difference branch and contemporaneous peer context. The cards describe prerequisites and comparisons. The linked author results establish where a technique appeared. Transfer remains to be measured. [Optiver graphs](OPTIVER-SOLUTION-GRAPHS.md)
+
+## Find and audit scientific papers
+
+The [paper catalog](research-papers.json) has 19 analyses. Each entry identifies the source version and section or table, describes the authors' control and data, and separates the reported result from limitations. When a PDF was downloaded, the entry pins the exact copy and its SHA256. The idea links state the capabilities needed to apply the mechanism and propose a local test. Some ideas link both papers and ranked competition code.
+
+```bash
+python -m ml_system.campaign.ideas --source paper \
+  --text 'calibrate heteroscedastic regression prediction intervals' \
+  --available supervised-regression --available calibration-set
+
+python -m ml_system.campaign.ideas --source competition \
+  --text 'reconcile hierarchy and aggregate sales forecasts' \
+  --available multi-step-forecast --available hierarchy-membership
+```
+
+The first lookup marks exchangeability as an open assumption. Explicitly unavailable capabilities make a related idea incompatible. New sealed runs add `paper_lookup` to `search/research.json`. The catalog digest includes the resolved analyses. The workflow loads these files locally at planning time and stores the result for replay. Paper claims do not create executable training recipes.
+
+To extend coverage, search the public Crossref metadata with a short, explicit query. Only these search terms go to the provider. The response supplies bibliographic leads. Read the primary paper, check its study type and comparator, and then add the versioned analysis and a linked transfer experiment to the catalog. Crossref's DOI-based coverage omits some conference papers and preprints, so use primary proceedings and arXiv where appropriate. [Crossref REST API](https://www.crossref.org/documentation/retrieve-metadata/rest-api/)
+
+```bash
+python -m ml_system.campaign.literature 'retrieval late interaction token embeddings' --limit 8
+```
+
+### Conflicting results become experiments
+
+DLinear compared direct linear forecasters against earlier attention baselines. PatchTST reported a gain from patching within a fixed lookback on Traffic. The catalog pairs these sources and asks for identical lookback, horizon and normalization. The original RevIN study and a later preprint motivate separate tests of per-window scale, trainable affine parameters and the training loss scale. [DLinear](https://arxiv.org/abs/2205.13504v3) · [PatchTST](https://arxiv.org/abs/2211.14730v2) · [RevIN](https://openreview.net/pdf?id=cGDAkQo1C0p) · [Normalization ablation](https://arxiv.org/abs/2603.11869v1)
+
+The MLE-agent entries link targeted block refinement, diagnostic reasoning, experiment memory and session handoff to separate matched-budget tests. The Spooky pilot uses another catalog hypothesis, supervised n-gram log ratios. Its held log losses were above the medal cutoff for all three seeds. [Protocol and actual scores](MLE-BENCH.md)

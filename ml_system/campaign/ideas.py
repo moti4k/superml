@@ -9,10 +9,12 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from .literature import load_papers
 from .method_graph import IDENTIFIER, STAGES, verify_graph
 
 CATALOG = Path(__file__).resolve().parents[2] / "benchmarks" / "campaign" / "idea-cards.json"
 WORDS = re.compile(r"[^\W_]+", re.UNICODE)
+PAPER_STOP_WORDS = set("a an and as at by for from in is of on or the to use using with и в на с для по как из мы".split())
 
 
 def tags(values):
@@ -41,6 +43,11 @@ def load_catalog(path=CATALOG):
                     "competition": graph["slug"], "rank": graph["rank"],
                     "rank_evidence": graph["rank_evidence"], "node": node,
                 }
+    paper_catalog = catalog.get("paper_catalog")
+    if paper_catalog and Path(paper_catalog).name != paper_catalog:
+        raise ValueError("The paper catalogue must be a sibling of the idea catalogue")
+    papers = load_papers(path.parent / paper_catalog) if paper_catalog else {}
+    used_papers = set()
     ids = set()
     for card in catalog["cards"]:
         key = card["id"]
@@ -55,9 +62,16 @@ def load_catalog(path=CATALOG):
                or not urlsplit(ref["url"]).hostname for ref in references):
             raise ValueError(f"Invalid research evidence: {key}")
         anchors = card.pop("anchors")
-        if not required or required & conflicts or not (anchors or references):
+        paper_ids = card.pop("papers", [])
+        if (not required or required & conflicts or not (anchors or references or paper_ids)
+                or not isinstance(paper_ids, list) or len(set(paper_ids)) != len(paper_ids)
+                or any(paper_id not in papers for paper_id in paper_ids)):
             raise ValueError(f"Invalid capabilities or missing evidence: {key}")
-        card["evidence"] = [*(graphs[tuple(anchor)] for anchor in anchors), *references]
+        used_papers.update(paper_ids)
+        card["evidence"] = [*(graphs[tuple(anchor)] for anchor in anchors),
+                            *(papers[paper_id] for paper_id in paper_ids), *references]
+    if used_papers != papers.keys():
+        raise ValueError("Every paper analysis needs an idea with a transfer experiment")
     # Include the resolved source nodes so a change to an evidence anchor changes the receipt.
     receipt = sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest()
     return catalog["cards"], receipt
@@ -67,18 +81,33 @@ def terms(value):
     return set(WORDS.findall(value.casefold()))
 
 
-def search(cards, description, available=(), unavailable=(), *, mode="context", limit=5, exclude=()):
+def search(cards, description, available=(), unavailable=(), *, mode="context", limit=5, exclude=(), source="all"):
     """Return ready ideas and explain rejected or unverified requirements."""
     if mode not in {"context", "lexical"} or limit < 1:
         raise ValueError("Use context or lexical mode and a positive result limit")
+    if source not in {"all", "paper", "competition"}:
+        raise ValueError("Choose all, paper or competition evidence")
     available, unavailable = tags(available), tags(unavailable)
     if available & unavailable:
         raise ValueError("A capability cannot be both available and unavailable")
-    cards = [{**card, "evidence": [item for item in card["evidence"] if item.get("competition") not in exclude]}
-             for card in cards]
-    cards = [card for card in cards if card["evidence"]]
+    eligible = []
+    for card in cards:
+        evidence = [item for item in card["evidence"] if item.get("competition") not in exclude]
+        if source == "paper":
+            evidence = [item for item in evidence if item.get("kind") == "paper_analysis"]
+        elif source == "competition":
+            evidence = [item for item in evidence if "competition" in item]
+        if evidence:
+            eligible.append({**card, "evidence": evidence})
+    cards = eligible
     query = terms(description)
-    documents = [terms(" ".join((c["id"], c["title"], c["mechanism"], c["keywords"]))) for c in cards]
+    documents = [terms(" ".join((card["id"], card["title"], card["mechanism"], card["keywords"]))) for card in cards]
+    if source == "paper":
+        query -= PAPER_STOP_WORDS
+        for document, card in zip(documents, cards, strict=True):
+            for paper in card["evidence"]:
+                document.update(terms(paper["title"]))
+            document.difference_update(PAPER_STOP_WORDS)
     frequency = Counter(term for doc in documents for term in doc)
     weights = {term: 1 + log((1 + len(cards)) / (1 + n)) for term, n in frequency.items()}
     ranked = {"ready": [], "needs_data": [], "incompatible": []}
@@ -118,6 +147,7 @@ def main():
     parser.add_argument("--unavailable", action="append", default=[])
     parser.add_argument("--catalog", type=Path, default=CATALOG)
     parser.add_argument("--mode", choices=("context", "lexical"), default="context")
+    parser.add_argument("--source", choices=("all", "paper", "competition"), default="all")
     parser.add_argument("--limit", type=int, default=5)
     options = parser.parse_args()
     profile = json.loads(options.profile.read_text()) if options.profile else {}
@@ -125,7 +155,7 @@ def main():
     result = search(cards, options.text or profile.get("description", ""),
                     [*profile.get("available", []), *options.available],
                     [*profile.get("unavailable", []), *options.unavailable],
-                    mode=options.mode, limit=options.limit)
+                    mode=options.mode, limit=options.limit, source=options.source)
     print(json.dumps({"catalog_sha256": receipt, **result}, indent=2, ensure_ascii=False))
 
 

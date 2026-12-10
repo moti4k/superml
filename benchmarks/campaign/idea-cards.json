@@ -124,6 +124,9 @@
           1,
           "direct"
         ]
+      ],
+      "papers": [
+        "dlinear"
       ]
     },
     {
@@ -203,6 +206,9 @@
           2,
           "selection"
         ]
+      ],
+      "papers": [
+        "mint"
       ]
     },
     {
@@ -309,6 +315,9 @@
           5,
           "neg"
         ]
+      ],
+      "papers": [
+        "ance"
       ]
     },
     {
@@ -762,6 +771,9 @@
           "kind": "primary_research",
           "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/retrieval-candidates-c36-results.json"
         }
+      ],
+      "papers": [
+        "rrf"
       ]
     },
     {
@@ -843,6 +855,238 @@
           "contexts"
         ]
       ]
+    },
+    {
+      "id": "ordered-categorical-statistics",
+      "stage": "preprocessing",
+      "title": "Test cross-fitted categorical statistics",
+      "mechanism": "Use ordered or fold-excluded target summaries with smoothing. Separate the encoding effect from the learner.",
+      "keywords": "catboost high cardinality categoricals target encoding long tail табличные категориальные признаки",
+      "requires": [
+        "tabular-input",
+        "high-cardinality-input"
+      ],
+      "conflicts": [],
+      "experiment": "Compare category pooling, fold-excluded target encoding and the native ordered learner. Freeze outer groups, charge equal fits and measure unseen-category score.",
+      "scope": "Outer groups and time determine which history is observable. A random permutation inside training does not resolve a deployment boundary.",
+      "anchors": [],
+      "papers": [
+        "catboost"
+      ]
+    },
+    {
+      "id": "boosted-tree-tuning-control",
+      "stage": "model",
+      "title": "Use a tuned tree control for tabular neural models",
+      "mechanism": "Evaluate the best tree control at the same selection and compute budget as the proposed neural family.",
+      "keywords": "structured tabular features neural xgboost hist gradient boosting MLP tree sample efficiency",
+      "requires": [
+        "tabular-input"
+      ],
+      "conflicts": [],
+      "experiment": "Match training rows, feature availability, split, fit count and runtime. Compare best development choices on the same held rows and record inference cost.",
+      "scope": "Benchmark evidence favors trees in the tested tabular setting. Transfer requires the same deployment split.",
+      "anchors": [],
+      "papers": [
+        "tabular-trees"
+      ]
+    },
+    {
+      "id": "small-data-in-context-tabular",
+      "stage": "model",
+      "title": "Try the permitted small-table pretrained predictor",
+      "mechanism": "Compare an in-context tabular learner with fit-only tree and linear controls.",
+      "keywords": "tabpfn prior data fitted small sample few shot synthetic pretrained classification regression baseline",
+      "requires": [
+        "tabular-input",
+        "small-table",
+        "allowed-pretrained-weights"
+      ],
+      "conflicts": [
+        "strict-low-latency-single-row"
+      ],
+      "experiment": "Measure single-row and batched inference and peak memory. Fit and tune CatBoost and a linear baseline on the same data and report per-fold effects.",
+      "scope": "Test the permitted checkpoint version. Declare the size and model availability before qualifying a recipe.",
+      "anchors": [],
+      "papers": [
+        "tabpfn"
+      ]
+    },
+    {
+      "id": "conformalized-quantile-intervals",
+      "stage": "postprocessing",
+      "title": "Calibrate regression intervals with held-out residuals",
+      "mechanism": "Use lower and upper conditional quantile predictions and a separate split-conformal correction.",
+      "keywords": "uncertainty calibrated interval prediction coverage quantile heteroscedastic CQR интервалы неопределенность квантили",
+      "requires": [
+        "supervised-regression",
+        "calibration-set",
+        "exchangeable-rows"
+      ],
+      "conflicts": [
+        "temporal-calibration-shift"
+      ],
+      "experiment": "Compare raw quantiles, constant-width split conformal and conformalized quantile intervals on the same prediction rows. Freeze the alpha level and report coverage and width overall and by regime.",
+      "scope": "Keep calibration separate from model selection. Marginal coverage alone does not ensure subgroup coverage.",
+      "anchors": [],
+      "papers": [
+        "cqr"
+      ]
+    },
+    {
+      "id": "reversible-past-window-normalization",
+      "stage": "preprocessing",
+      "title": "Isolate reversible scaling on a past-only window",
+      "mechanism": "Normalize at the prediction origin and restore the target scale using the same available history.",
+      "keywords": "revin scale normalization shift time series distribution causal forecast нормализация прогноз временные",
+      "requires": [
+        "ordered-window-input",
+        "observed-target-history"
+      ],
+      "conflicts": [
+        "target-scale-unobservable"
+      ],
+      "experiment": "Compare global training scale, fixed per-window scaling and reversible normalization with an affine layer. Freeze lookback and criterion and test prefix parity before scoring.",
+      "scope": "Useful context includes active scale changes. Check whether level and scale convey information about the target.",
+      "anchors": [],
+      "papers": [
+        "revin",
+        "revin-role"
+      ]
+    },
+    {
+      "id": "patch-versus-direct-forecast",
+      "stage": "model",
+      "title": "Compare patched attention with a direct linear forecast",
+      "mechanism": "Compare tokenizing overlapping past-window patches with point tokens and with a direct linear model.",
+      "keywords": "patchtst dlinear transformer sequence forecast long horizon patch attention forecasting прогноз патчи",
+      "requires": [
+        "multi-step-forecast",
+        "ordered-window-input"
+      ],
+      "conflicts": [],
+      "experiment": "Match lookback, horizon, scale and split. Hold the attention architecture fixed to isolate patching and compare both variants with tuned direct linear output.",
+      "scope": "Decision depends on available context and cost. Preserve causal feature construction for all arms.",
+      "anchors": [],
+      "papers": [
+        "patchtst",
+        "dlinear"
+      ]
+    },
+    {
+      "id": "token-late-interaction",
+      "stage": "ranking",
+      "title": "Test late interaction on the same candidate set",
+      "mechanism": "Score query tokens against precomputed document-token embeddings while keeping candidate depth fixed.",
+      "keywords": "colbert relevance rank passage semantic maxsim rerank retrieval late interaction token candidates ранжирование",
+      "requires": [
+        "retrieval",
+        "candidate-pool",
+        "allowed-pretrained-weights"
+      ],
+      "conflicts": [
+        "no-token-index-budget"
+      ],
+      "experiment": "Use identical shortlisted IDs for the original order, lightweight lexical reranker, late interaction and cross-encoder. Report nDCG, tail latency, memory and cold-index cost.",
+      "scope": "Token-level scoring may be useful when lexical reranking loses semantic evidence. Confirm resource feasibility separately.",
+      "anchors": [],
+      "papers": [
+        "colbert"
+      ]
+    },
+    {
+      "id": "frozen-visual-linear-probe",
+      "stage": "model",
+      "title": "Benchmark frozen vision features with a small head",
+      "mechanism": "Attach the same linear head to available pretrained image embeddings, then compare with limited fine-tuning.",
+      "keywords": "dinov2 visual image embedding frozen pretrained linear probe computer vision классификация изображений",
+      "requires": [
+        "image-input",
+        "allowed-pretrained-weights"
+      ],
+      "conflicts": [],
+      "experiment": "Measure fixed old features and frozen candidate features with matched heads, augmentations and data. Compare fit cost, export cost and held site or object groups.",
+      "scope": "The paper motivates a cheap control. Provenance and disjoint domain data are still needed.",
+      "anchors": [],
+      "papers": [
+        "dinov2"
+      ]
+    },
+    {
+      "id": "domain-holdout-probe",
+      "stage": "validation",
+      "title": "Check a deployment-matched domain holdout",
+      "mechanism": "Hold out whole deployment domains with the same base learner and record per-domain and group scores.",
+      "keywords": "wilds domain shift site hospital unseen region temporal group generalization группы домен валидация",
+      "requires": [
+        "domain-group-labels"
+      ],
+      "conflicts": [],
+      "experiment": "Compare ordinary and domain-matched evaluation using comparable training sizes. Verify groups are operationally meaningful and use uncertainty intervals over groups.",
+      "scope": "This is a diagnostic of transfer. It is not evidence that a specific adaptation would recover the gap.",
+      "anchors": [],
+      "papers": [
+        "wilds"
+      ]
+    },
+    {
+      "id": "nb-log-ratios-for-text",
+      "stage": "features",
+      "title": "Test supervised NB log ratios against the same text baseline",
+      "mechanism": "Weight binary n-grams by smoothed class log-count ratios estimated on fitting labels only.",
+      "keywords": "nb svm ngram bigram writing style author text classification log loss probability автор стиль n граммы",
+      "requires": [
+        "text-input",
+        "supervised-classification"
+      ],
+      "conflicts": [],
+      "experiment": "Compare binary n-gram logistic regression and one-vs-rest logistic with fitted NB ratios on identical vocabularies and folds. For log loss, compare calibration using only development data.",
+      "scope": "The multiclass probability variant is a new transfer hypothesis based on the binary NB-SVM paper.",
+      "anchors": [],
+      "papers": [
+        "nbsvm"
+      ]
+    },
+    {
+      "id": "diagnostic-targeted-mle-search",
+      "stage": "training",
+      "title": "Refine one measured pipeline block at a time",
+      "mechanism": "Use matched ablations and diagnostic evidence to propose the next pipeline change. Compare against search using only scalar scores.",
+      "keywords": "mle benchmark mle bench mlestar gome agent targeted refinement experiment ablation leaderboard",
+      "requires": [
+        "agent-experiment-budget",
+        "development-metrics",
+        "mlebench-task-suite"
+      ],
+      "conflicts": [],
+      "experiment": "Compare score-only branching with diagnostic-guided block edits at identical model, wall-clock and tool budgets. Count validated exports and Any Medal on the locked held suite.",
+      "scope": "Keep competitor solutions to the exact evaluation tasks out of the blind comparison.",
+      "anchors": [],
+      "papers": [
+        "mlestar",
+        "gome"
+      ]
+    },
+    {
+      "id": "verified-mle-experiment-memory",
+      "stage": "training",
+      "title": "Reuse verified experiment receipts across search sessions",
+      "mechanism": "Resume with a compact factual archive of hypotheses, matching controls, rejected variants and sealed artifacts.",
+      "keywords": "mle agent context reset session handoff mlevolve repeated experiment memory reproducibility benchmark",
+      "requires": [
+        "agent-experiment-budget",
+        "sealed-experiment-receipts",
+        "mlebench-task-suite"
+      ],
+      "conflicts": [],
+      "experiment": "Compare fresh bounded sessions with and without a populated evidence handoff. Keep models, total budget, feedback and dataset access fixed. Score exactly one development-selected export per task and seed.",
+      "scope": "Session resets, multiple models and evidence memory are distinct interventions. Evaluate them separately before combining.",
+      "anchors": [],
+      "papers": [
+        "mlevolve",
+        "hma"
+      ]
     }
-  ]
+  ],
+  "paper_catalog": "research-papers.json"
 }

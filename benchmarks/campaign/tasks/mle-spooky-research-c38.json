@@ -1,0 +1,31 @@
+{
+  "task": "spooky-author-identification",
+  "split": "low",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "raw_training": {
+    "url": "https://raw.githubusercontent.com/DavidAGelman/SpookyAuthorID/248b362093b2b7adc930133620a8e2fa29795473/train.csv",
+    "sha256": "8bdfe94b21975a5d3b345367eb302223b156b4b1907f8d6ce1ac4137c9d9c23e",
+    "scope": "Read only the historical training CSV from the pinned public mirror. Use the official benchmark preparer and require its published prepared-data checksums."
+  },
+  "prepared_md5": {
+    "public": {
+      "sample_submission.csv": "3b754ff50b2b4416150bb00c86c34889",
+      "test.csv": "2ea5096a8e8cf340b13a7a18d9bdd914",
+      "train.csv": "1124166bf7b8b1e337a32fe568732447"
+    },
+    "private": {"test.csv": "fb1381c6c9a7e9efd236c625807a0c8a"}
+  },
+  "seeds": [41, 42, 43],
+  "selection": "Minimize three-class log loss on one of five StratifiedGroupKFold splits of public training. Groups are casefolded whitespace-normalized text. Freeze one refit for each seed before any official grade.",
+  "hypothesis": "Smoothed class log-count ratios give additional validation signal over binary n-gram logits and TF-IDF.",
+  "research": {
+    "description": "Classify the author of short fiction text, comparing binary ngram NB log ratios and TF-IDF by multiclass log loss.",
+    "traits": ["text-input", "supervised-classification", "short-text-variation"]
+  },
+  "recipes": ["binary-logit", "tfidf-logit", "nb-log-ratios"],
+  "max_fits_per_seed": 4,
+  "vectorizer": {"word_max_features": 65000, "char_max_features": 80000, "min_df": 2},
+  "logit": {"C": 4.0, "max_iter": 250},
+  "wall_seconds_per_seed": 180,
+  "scope": "Single official Lite task. No Kaggle participant solution code read or run. CPU-only smaller than the canonical MLE-bench resource envelope."
+}

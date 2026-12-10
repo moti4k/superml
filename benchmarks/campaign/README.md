@@ -319,3 +319,7 @@ python -m benchmarks.campaign.run_code_localization_linux "$protocol" \
 ```
 
 Prepare and rank again in a fresh sibling directory to reproduce the prediction digest. Both registered runs used the same immutable archive cache. The fit receives only task descriptions and source snapshots. A separate grader reads the reference edit paths. [Scores and replay receipt](RESULTS.md#c32--locate-python-edits-from-a-frozen-repository-snapshot)
+
+## Scientific evidence and MLE-bench v1
+
+The scientific catalog links reviewed papers to task descriptions and data capabilities. The MLE-bench protocol records the pinned split, official grader, budget and task coverage. [Literature lookup](IDEA-LOOKUP.md#find-and-audit-scientific-papers) · [MLE-bench v1 pilot](MLE-BENCH.md)

@@ -59,6 +59,8 @@ For document retrieval, the same command takes a contract that pins the corpus, 
 
 The [offline ML system](benchmarks/system/README.md) takes a task contract and CSV through profiling, hypothesis screening, fold-local preprocessing, model and ensemble selection, and held-out evaluation. It saves the selected model and an auditable record of how it was chosen. The [sealed workflow](benchmarks/campaign/README.md#sealed-execution-from-one-contract) adds a fit-attempt budget, checkpoint resume and a separate grader.
 
+The [scientific evidence catalog](benchmarks/campaign/IDEA-LOOKUP.md#find-and-audit-scientific-papers) links reviewed papers to applicable task profiles, matched experiments and original result tables. New runs bind those recommendations in `search/research.json`.
+
 The [decade-wide index](benchmarks/system/README.md#historical-competition-index) searches competition solutions by modality, stage, rank and reported outcome. See the [numerical benchmark](benchmarks/system/RESULTS.md) and [research notes](benchmarks/system/RESEARCH.md) for measured results and comparisons with other systems.
 
 The [competition campaign](benchmarks/campaign/README.md) freezes recent tasks before reviewing participant solutions, indexes notebook and repository evidence, runs staged model searches, and verifies that score and rank comparisons use compatible tests.

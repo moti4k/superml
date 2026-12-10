@@ -111,6 +111,7 @@ def link_evidence(task, contract, code_index, archive_index, reports, train=None
     profile = contract.get("research", {})
     traits = set(profile.get("traits", []))
     traits.add("text-input" if task.text else "tabular-input")
+    traits.add("supervised-classification" if task.classification else "supervised-regression")
     if train is not None and not task.text:
         base = base_model_features(feature_frame(train, task), task)
         categorical = base.select_dtypes(exclude=np.number)
@@ -137,11 +138,14 @@ def link_profile(profile, name, traits, code_index, archive_index, reports):
                 "code_index_sha256": checksum(code_index) if code_index else None,
                 "archive_index_sha256": checksum(archive_index) if archive_index else None,
                 "transfer_report_sha256": [checksum(path) for path in reports]}
+    ideas, receipt = load_catalog()
+    description = profile.get("description", "")
+    unavailable = profile.get("unavailable", [])
     if "description" in profile:
-        ideas, receipt = load_catalog()
-        suggestions = search_ideas(ideas, profile["description"], traits, profile.get("unavailable", []),
-                                   exclude=(contest,))
+        suggestions = search_ideas(ideas, description, traits, unavailable, exclude=(contest,))
         evidence["idea_lookup"] = {"catalog_sha256": receipt, **suggestions}
+    papers = search_ideas(ideas, description, traits, unavailable, exclude=(contest,), source="paper")
+    evidence["paper_lookup"] = {"catalog_sha256": receipt, **papers}
     return evidence
 
 
