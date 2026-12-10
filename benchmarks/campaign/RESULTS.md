@@ -65,3 +65,9 @@ The first broad Kaggle batch stopped on HTTP 429. Collection resumed at three-se
 | Calibration-selected tree weight against a fixed 75% LightGBM blend | The policy retained 75% in five of six trials. The one change improved Credit-g from **0.78750** to **0.80190**, with paired gain interval **−0.00635 to +0.03650**. The second Credit-g seed produced an exact tie. | Scope remains experimental. [Six trials](reports/weight-transfer-openml-20261210.json) |
 
 Both experiments use pinned OpenML datasets from three families apiece. The first experiment reproduced all six held prediction digests. The promotion gate requires positive paired intervals at both seeds in at least two families and no credible regression. Neither recipe passed.
+
+## ARC-AGI-3 interactive evaluation
+
+The anonymous plan proposed frame-history novelty and shallow transition routing. On 12 public development environments, plain frame novelty scored **0.03980** on the SDK's 0–100 scale and reached two levels in 24 runs. Uniform actions, history novelty and history with graph routing each scored **0.03841** and reached one level. The graph took **zero** routes because its trigger was never met. The comparison therefore measures the implemented exploration policy, with no evidence about the benefit of a route once taken.
+
+Plain novelty stayed selected. On the other 13 public environment IDs it completed zero levels in 26 runs with 384 calls apiece. The full replay reproduced **122** action traces and scorecard results. Kaggle's verified final top-ten cutoff is **53.01** on the separate private competition population. The offline result is a baseline measured by the organizer's SDK on public environments. [Local scorecard receipt](reports/arc-agi-3-c12-20261210.json), [Kaggle final list](final-arc-agi-3-top10.json), [organizer's final results](https://arcprize.org/competitions/2026)

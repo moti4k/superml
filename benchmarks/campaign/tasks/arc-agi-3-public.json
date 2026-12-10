@@ -1,0 +1,49 @@
+{
+  "toolkit_commit": "f2e6fee26aba92243cf768a01c8e9f08b8579a31",
+  "engine_version": "0.9.3",
+  "evidence": "organizer_public_offline_scorecard",
+  "action_cap": 384,
+  "seeds": [
+    41,
+    83
+  ],
+  "development_games": [
+    "m0r0-492f87ba",
+    "sp80-589a99af",
+    "vc33-5430563c",
+    "tn36-ef4dde99",
+    "sk48-d8078629",
+    "ls20-9607627b",
+    "g50t-5849a774",
+    "ka59-38d34dbb",
+    "dc22-fdcac232",
+    "lf52-271a04aa",
+    "r11l-495a7899",
+    "lp85-305b61c3"
+  ],
+  "confirmation_games": [
+    "sb26-7fbdac44",
+    "cn04-2fe56bfb",
+    "tu93-0768757b",
+    "cd82-fb555c5d",
+    "bp35-0a0ad940",
+    "s5i5-18d95033",
+    "ar25-0c556536",
+    "ft09-0d8bbf25",
+    "su15-1944f8ab",
+    "sc25-635fd71a",
+    "tr87-cd924810",
+    "wa30-ee6fef47",
+    "re86-8af5384d"
+  ],
+  "variants": [
+    "uniform",
+    "novelty",
+    "history",
+    "graph"
+  ],
+  "default_control": "novelty",
+  "selection": "Highest mean scorecard score on development games, with fixed simplicity order for ties. Confirm against novelty on 13 previously unused game IDs.",
+  "toolkit_code_sha256": "c76c930914488c1dc1c9ae3b53ee8b3156bdf2a47aa729a75cd11f14631d526e",
+  "engine_code_sha256": "521d4b7c3a59cb2a9bcf2b3f507f2bdb86b252e048aada2d234e8902853e7277"
+}

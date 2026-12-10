@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from ml_system.campaign.arc import grid, solve
+from ml_system.campaign.arc_interactive import Explorer, legal_actions
 from ml_system.campaign.assessment import promote, rank_evidence
 from ml_system.campaign.blind import audit_events, validate_brief
 from ml_system.campaign.blend_transfer import choose_weight, percentile
@@ -122,6 +123,29 @@ class SourceTests(unittest.TestCase):
             with sqlite3.connect(dbfile) as db:
                 self.assertEqual(len(search(db, technique="rank-transform", contest="same-contest")), 2)
                 self.assertEqual(search(db, technique="rank-transform", rank_from=1, rank_to=10), [])
+
+
+class InteractiveExplorationTests(unittest.TestCase):
+    def test_graph_uses_frontier_route_and_drops_inconsistent_edge(self):
+        explorer = Explorer("graph", 41)
+        route, fallback = (1, None, None), (2, None, None)
+        current, frontier = ("current",), ("frontier",)
+        explorer.actions[frontier] = (route,)
+        explorer.observe(current, route, frontier)
+        explorer.observe(current, fallback, current)
+        self.assertEqual(explorer.choose(current, (route, fallback)), route)
+        self.assertEqual(explorer.routes_taken, 1)
+        explorer.observe(current, route, ("unexpected",))
+        self.assertEqual(explorer.choose(current, (route, fallback)), fallback)
+        self.assertEqual(explorer.routes_taken, 1)
+        explorer.reset()
+        self.assertEqual(explorer.known_moves, {})
+
+    def test_click_coordinates_and_legal_action_set(self):
+        actions = legal_actions((0, 6, 2, 2))
+        self.assertEqual(actions[0], (2, None, None))
+        self.assertEqual(len(actions), 65)
+        self.assertTrue(all(kind == 6 and 0 <= x < 64 and 0 <= y < 64 for kind, x, y in actions[1:]))
 
 
 class TransferTests(unittest.TestCase):

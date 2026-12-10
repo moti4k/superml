@@ -191,3 +191,11 @@ The technical correction removed reserved names and cabin IDs from model-routing
 ## 2026-12-10 — C09 measured coverage
 
 The first Kaggle collection stopped at HTTP 429 after retaining 55 code snapshots. The resumed batch increased the total to 108 eligible snapshots from 123 inspected contests, with three seconds between requests. The pinned DrivenData archive added 206 fetched files and Codabench added 1,654 public metadata rows. The merged static index covers 533 parsed sources, 167 contests, 144 attributed placements and 1,701 observations. Two source receipts could not be structurally parsed; 26 individual code units were skipped. Retain the full machine-readable coverage receipt and role-specific count boundaries.
+
+## 2026-12-10 — C12: interactive exploration on ARC-AGI-3
+
+**Hypothesis**: Observation history can separate ambiguous visible states, and a shallow graph of observed transitions can route the policy to unexplored actions. The frozen anonymous plan proposed both mechanisms before review of participant solutions.
+
+**Protocol**: Pin the organizer's simulator and freeze the 25 public game versions without playing them. Use a deterministic hash order for 12 development IDs and 13 confirmation IDs. Compare uniform actions, per-frame novelty, novelty with the last frame and action, and a bounded route to the nearest observed state with unexplored actions. All policies use the same legal click grid and 384-call limit per game and seed, including resets. Use seeds 41 and 83. Clear policy state when the level changes or a lost game restarts. Select by mean development scorecard score and confirm against the novelty control. Break ties in favor of retaining the control and then simpler variants. Report the organizer's offline score and game-paired uncertainty as public development evidence.
+
+**C12 completed**: The novelty control scored 0.03980 on development, with two levels across 24 runs, and remained selected. Confirmation on 13 new public game IDs yielded zero levels across 26 runs. The graph triggered zero route calls in its 24 development runs. All 122 traces and scores replayed exactly. The smoke check identified multiple SDK scorecard records from reset handling; the evaluator uses the official per-environment aggregate. The final Kaggle top-ten cutoff of 53.01 refers to the organizer's private population.

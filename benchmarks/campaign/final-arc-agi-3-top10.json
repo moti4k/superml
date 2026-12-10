@@ -1,0 +1,60 @@
+{
+  "retrieved_utc": "2026-12-10T10:22:51.424368+00:00",
+  "source": "https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/leaderboard",
+  "evidence": "official_final_leaderboard_excerpt",
+  "verification": "The first publicly listed score and team match the organizer final results. Public simulation cohort differs from the private leaderboard population.",
+  "score_unit": "percent, as displayed on Kaggle",
+  "raw_response_sha256": "66b6ae0d10a67d629f88cce63273cbc1a511b4e4292f354cb1407bb474194e8e",
+  "top10": [
+    {
+      "rank": 1,
+      "score": 72.56,
+      "team": "Tufa Labs"
+    },
+    {
+      "rank": 2,
+      "score": 71.16,
+      "team": "Yi-Chia Chen @ Fields Model"
+    },
+    {
+      "rank": 3,
+      "score": 59.3,
+      "team": "NVARC3"
+    },
+    {
+      "rank": 4,
+      "score": 56.68,
+      "team": "xz"
+    },
+    {
+      "rank": 5,
+      "score": 55.67,
+      "team": "Grigoriy Zatravkin & co"
+    },
+    {
+      "rank": 6,
+      "score": 54.27,
+      "team": "the last dance \ud83d\udd7a"
+    },
+    {
+      "rank": 7,
+      "score": 53.99,
+      "team": "Van-Phuc Huynh & Tran M Tien"
+    },
+    {
+      "rank": 8,
+      "score": 53.22,
+      "team": "mtg"
+    },
+    {
+      "rank": 9,
+      "score": 53.21,
+      "team": "All your GPU are belong to us"
+    },
+    {
+      "rank": 10,
+      "score": 53.01,
+      "team": "artificialagencylab.com"
+    }
+  ]
+}

@@ -90,6 +90,15 @@ A candidate policy can be promoted only through a preregistered confirmation rec
 
 ## Other task adapters
 
+ARC-AGI-3 uses the public environments and the official toolkit in offline mode. The evaluation code passes the policy screen pixels and permitted actions. A separate scorecard supplies levels, scoring baselines and actions. Install the toolkit at the [registered commit](https://github.com/arcprize/arc-agi/tree/f2e6fee26aba92243cf768a01c8e9f08b8579a31) with `arcengine==0.9.3`. Use the toolkit in normal mode for the one-time public environment fetch. The registered full game IDs identify the versions to download with `Arcade.make`.
+
+```bash
+OPERATION_MODE=offline MPLBACKEND=Agg python -m ml_system.campaign.arc_interactive \
+  benchmarks/campaign/tasks/arc-agi-3-public.json /path/to/environment_files arc3-trials
+```
+
+Confirmation uses different game IDs from development. The development result is frozen before confirmation begins. The runner records every action-trace digest, measures the same action budget including resets for each arm, and uses the SDK's scoring on the public environment population. The [complete results](RESULTS.md#arc-agi-3-interactive-evaluation) report the final board separately.
+
 The [submission-deadline cohort](cohort-submission-deadline-20261210.json) and its [new anonymous briefs](briefs-submission-deadline-20261210.json) keep administrative dates out of cohort selection. The original Orbit Wars case remains a supplemental simulation benchmark.
 
 ```bash
