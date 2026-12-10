@@ -1,0 +1,54 @@
+{
+  "adapter": "retrieval",
+  "task": {
+    "name": "fiqa",
+    "metric": "ndcg10",
+    "split": "query"
+  },
+  "data": {
+    "corpus": {
+      "file": "fiqa/corpus-00000-of-00001.parquet",
+      "sha256": "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99",
+      "source": "BeIR/fiqa",
+      "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd"
+    },
+    "queries": {
+      "file": "fiqa/queries-00000-of-00001.parquet",
+      "sha256": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6",
+      "source": "BeIR/fiqa",
+      "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd"
+    },
+    "train": {
+      "file": "fiqa-qrels/train.tsv",
+      "sha256": "e46a99529aa61b12e086a5c057e4e0ecaeda9502e53d5fe855efce778f1ec59a",
+      "source": "BeIR/fiqa-qrels",
+      "revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a"
+    },
+    "test": {
+      "file": "fiqa-qrels/test.tsv",
+      "sha256": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44",
+      "source": "BeIR/fiqa-qrels",
+      "revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a"
+    }
+  },
+  "research": {
+    "provider": "beir",
+    "contest": "fiqa",
+    "description": "Rank search corpus documents by relevance. Compare a lexical baseline and supervised reranking with random, hard and mixed negative sampling."
+  },
+  "search": {
+    "seed": 41,
+    "max_fits": 4,
+    "pool_size": 50,
+    "word_weight": 0.5,
+    "negatives": 5,
+    "recipes": [
+      "random",
+      "hard",
+      "mixed"
+    ],
+    "development_fraction": 0.25,
+    "minimum_gain": 0.002,
+    "bootstrap_draws": 4000
+  }
+}

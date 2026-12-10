@@ -1,0 +1,54 @@
+{
+  "adapter": "retrieval",
+  "task": {
+    "name": "scifact",
+    "metric": "ndcg10",
+    "split": "query"
+  },
+  "data": {
+    "corpus": {
+      "file": "scifact/corpus-00000-of-00001.parquet",
+      "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45",
+      "source": "BeIR/scifact",
+      "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5"
+    },
+    "queries": {
+      "file": "scifact/queries-00000-of-00001.parquet",
+      "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034",
+      "source": "BeIR/scifact",
+      "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5"
+    },
+    "train": {
+      "file": "scifact-qrels/train.tsv",
+      "sha256": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+      "source": "BeIR/scifact-qrels",
+      "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029"
+    },
+    "test": {
+      "file": "scifact-qrels/test.tsv",
+      "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
+      "source": "BeIR/scifact-qrels",
+      "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029"
+    }
+  },
+  "research": {
+    "provider": "beir",
+    "contest": "scifact",
+    "description": "Rank search corpus documents by relevance. Compare a lexical baseline and supervised reranking with random, hard and mixed negative sampling."
+  },
+  "search": {
+    "seed": 41,
+    "max_fits": 4,
+    "pool_size": 50,
+    "word_weight": 0.5,
+    "negatives": 5,
+    "recipes": [
+      "random",
+      "hard",
+      "mixed"
+    ],
+    "development_fraction": 0.25,
+    "minimum_gain": 0.002,
+    "bootstrap_draws": 4000
+  }
+}
