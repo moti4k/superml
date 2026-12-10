@@ -368,3 +368,16 @@ python -m benchmarks.campaign.oof_stack_trial "$protocol" report runs/stack-data
 For a single binary task, `search.policy = "oof_stack"` takes two or three distinct compatible `search.members` in fixed order. The attempt cap must cover `members * (folds + 1) + 1` for all base fits, full-development refits and the logistic head. This opt-in path evaluates one fixed learned ensemble and two fixed means. The outer report does not select or refit methods from held labels.
 
 The study additionally checks cached row IDs and class order, fold fingerprints and prediction equality for each exported member against its original refit. The post-hoc comparison with the single member chosen by pooled OOF AUC is recorded separately from the promotion gate. [C42 results](RESULTS.md#c42--evaluate-oof-logit-stacking-against-two-fixed-means)
+
+## Reproduce nested aggregation selection
+
+The [C43 protocol](tasks/aggregation-transfer-c43.json) fixes the data sources, split rules, three learners, four controls and promotion gate. Download the files under their registered names and use the benchmark environment. The study prepares labelled development and feature-only held data before fitting. macOS isolation probes denial of the original source files, held labels, other task panels and network access. Add `--hide-held-copy` for any existing local aliases of the labelled data or previously inspected results.
+
+```bash
+protocol=benchmarks/campaign/tasks/aggregation-transfer-c43.json
+python -m benchmarks.campaign.aggregation_transfer "$protocol" prepare /path/to/data runs/aggregation
+python -m benchmarks.campaign.aggregation_transfer "$protocol" run /path/to/data runs/aggregation
+python -m benchmarks.campaign.aggregation_transfer "$protocol" grade runs/aggregation runs/aggregation-report.json
+```
+
+All exported methods are reconstructed from the same three refits. Verification reloads trusted models without opening held outcomes. The final grader uses the frozen prediction file without loading the models. The Occupancy population uses the later provider test file with the provider training file and a chronological split within training. [C43 results](RESULTS.md#c43--select-aggregation-on-nested-development-splits)

@@ -340,3 +340,22 @@ A post-hoc diagnostic selected the strongest single member by pooled OOF AUC and
 For the Electricity comparisons, the grading interval resamples seven-date blocks. The opposite signs make this result unsuitable as authority for learned blending in chronological deployment. Transfer to another time series requires distinct training origins and a control chosen using past data alone.
 
 Independent preparation, isolated retraining and grading reproduced all 24 prediction streams, eight OOF head artifacts and 24 serialized refit checkpoints. The combined joblib model bundles were not byte-identical across processes. Held forecasts reproduced exactly from each bundle. The chronological full-prefix run also resumed with no new fits.
+
+## C43 — Select aggregation on nested development splits
+
+C42 found wins over two fixed blends that did not always beat an OOF-selected single model. C43 tests one fixed decision rule across four binary AUC sources. Within each development evaluation fold, the temporary head learns from a calibration partition inside the fold's training boundary. The base models predicting the evaluation rows are refit on the fold's complete training partition. The choice uses the mean of fold-level AUCs and prefers the simpler rule within 0.001 of the best. This keeps the fold being scored out of the entire fitted pipeline. The selected rule and the controls then use three shared full-development refits. The final head learns from all supported OOF predictions. [Protocol](tasks/aggregation-transfer-c43.json) · [Nested evaluation study](https://doi.org/10.1186/1471-2105-7-91)
+
+| Source | Held rows | Development choice | Best development single | Probability mean | Logit mean | OOF stack | Chosen AUC |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| MAGIC | 4,751 | Stack | .93858 | .93072 | .93243 | .93985 | **.93985** |
+| Spambase | 1,141 | Histogram boosting | .98481 | .98469 | .98448 | .98490 | **.98481** |
+| Electricity | 11,376 | Stack | .84066 | .85155 | .85296 | .84393 | **.84393** |
+| Occupancy | 9,752 | Probability mean | .99184 | .99542 | .99563 | .99658 | **.99542** |
+
+On the development benchmark, MAGIC improved by 0.00128 AUC over the selected single recipe (paired 95% interval [0.00005, 0.00232]). No confirmation family passed the preregistered gate. Electricity lost 0.00903 to the equal logit mean (interval [−0.01536, −0.00047]). The selected mean on Occupancy lost 0.00117 to the stack (interval [−0.00434, 0.00020]). The single tree booster on Spambase was close to all comparators. [Evaluation and reproduction receipt](reports/aggregation-transfer-c43.json)
+
+One Occupancy development window had a single class and could not score AUC. The earliest usable temporary head was calibrated on 360 rows with 280 positive examples, using base models fit on 729 earlier rows with 16 positive examples. Its two tree coefficients were negative in logit space. On the next development window, the temporary stack scored 0.07669 AUC. The later temporary head scored 0.99982. Its tree coefficients were positive, as were the corresponding weights of the final OOF head. The reversal identifies a failure mode of the calibration pipeline and leaves the benefit of coefficient constraints untested.
+
+The measured procedure used a maximum of 25 fits per source and 18 for Occupancy. The experiment evaluates the selector and four controls on fixed shared refits. The learning costs include the extra calibration fits. Each source contributes one held population. The Electricity source was previously studied in C42. Occupancy uses the later published test from the same setting, with eight calendar dates as bootstrap units. [Occupancy data and original split](https://doi.org/10.24432/C5X01N)
+
+A fresh isolated replay reproduced all 24 prediction streams bit-for-bit, the frozen choices and every held metric. The serialized model bundles had different bytes. Both sets of bundles reproduced their predictions exactly on reload. The learned selector remains a benchmark procedure.

@@ -27,9 +27,9 @@ The sealed CSV and retrieval workflows save references and the index SHA-256 in 
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 176 method guides and 54 experimental hypotheses | An implementable comparison or a research starting point |
+| Applicability and implementation | 176 method guides and 55 experimental hypotheses | An implementable comparison or a research starting point |
 | Ranked solution graphs | 46 solutions in 10 contests, with 177 pipeline dependencies | Documented pipeline steps, including 95 code anchors and 108 author-reported observations |
-| Scientific research | 29 paper analyses | Comparators, reported results and limits of each claim |
+| Scientific research | 30 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Ranked slots | 1,580 API placements plus 80 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
 | Frozen catalogue | 3,271 contests, 162 with a captured board in scope | Queryable coverage and known gaps |

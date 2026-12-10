@@ -1,0 +1,677 @@
+{
+  "experiment": "C43",
+  "protocol_sha256": "a5931e3e8d28e7051fdf4fc46b63dbf41869a9db2542507b3c5cb445317c0572",
+  "evaluator_sha256": "181e6e15baf9640975a2b16ea196fd5ba9597565948e1c98ae3955d4c98957dc",
+  "metric_implementation_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+  "cases": {
+    "magic": {
+      "role": "development",
+      "family": "particle-classification",
+      "held_rows": 4751,
+      "bootstrap_units": 4726,
+      "selection": {
+        "selected": "logit_stack",
+        "best_development_single": "hist_ordinal",
+        "selection_fold_scores": [
+          {
+            "fold": 0,
+            "scores": {
+              "linear_onehot": 0.8368773738794748,
+              "hist_ordinal": 0.934887380627637,
+              "extra_trees_ordinal": 0.9312910003001329,
+              "probability_mean": 0.9275567210652749,
+              "logit_mean": 0.9303367166849565,
+              "logit_stack": 0.9362999753172544
+            }
+          },
+          {
+            "fold": 1,
+            "scores": {
+              "linear_onehot": 0.8481827906263406,
+              "hist_ordinal": 0.9315855275546832,
+              "extra_trees_ordinal": 0.9297916144926354,
+              "probability_mean": 0.9271454446974684,
+              "logit_mean": 0.930119995418392,
+              "logit_stack": 0.9333403222268168
+            }
+          },
+          {
+            "fold": 2,
+            "scores": {
+              "linear_onehot": 0.8330131059539181,
+              "hist_ordinal": 0.9294139376719907,
+              "extra_trees_ordinal": 0.9247517018017991,
+              "probability_mean": 0.9205451543716815,
+              "logit_mean": 0.9245617995186575,
+              "logit_stack": 0.9308528422940503
+            }
+          }
+        ],
+        "mean_selection_auc": {
+          "linear_onehot": 0.8393577568199112,
+          "hist_ordinal": 0.9319622819514369,
+          "extra_trees_ordinal": 0.9286114388648558,
+          "probability_mean": 0.9250824400448082,
+          "logit_mean": 0.928339503874002,
+          "logit_stack": 0.9334977132793738
+        }
+      },
+      "held_auc": {
+        "linear_onehot": 0.8410259529761741,
+        "hist_ordinal": 0.9385788067046823,
+        "extra_trees_ordinal": 0.9342940931764041,
+        "probability_mean": 0.9307232532858203,
+        "logit_mean": 0.9324247371540029,
+        "logit_stack": 0.9398544780951859
+      },
+      "comparisons": {
+        "single": {
+          "method": "hist_ordinal",
+          "delta": 0.0012756713905035522,
+          "paired_95_interval": [
+            5.114707568195099e-05,
+            0.002315414064340254
+          ]
+        },
+        "mean": {
+          "method": "probability_mean",
+          "delta": 0.009131224809365568,
+          "paired_95_interval": [
+            0.0068696942371778095,
+            0.011895424711509112
+          ]
+        },
+        "logit_mean": {
+          "method": "logit_mean",
+          "delta": 0.007429740941182983,
+          "paired_95_interval": [
+            0.005436301080748235,
+            0.009932668394845365
+          ]
+        },
+        "stack": {
+          "method": "logit_stack",
+          "delta": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "export": {
+        "protocol_sha256": "a5931e3e8d28e7051fdf4fc46b63dbf41869a9db2542507b3c5cb445317c0572",
+        "implementation_sha256": "181e6e15baf9640975a2b16ea196fd5ba9597565948e1c98ae3955d4c98957dc",
+        "learner_implementation_sha256": "85a5089568940fd16f746eae9dc44dbcf1f18e4ba7ece4737e44b30574c5992b",
+        "preparation_sha256": "509fa7d85bed42fcee9d68ebc3ff6730c43ac26200c0657346ffbf65779f5c1e",
+        "prediction_sha256": "d33a0dcf1788e89a3bcdcb597d53082fbc4a42db49670ad2fc1790af882f2d65",
+        "models_sha256": "6ce792c9ba00ad82e780d758e33894f4b32584790b7b19a684f121f4e882b460",
+        "selection_sha256": "f0c022bab5a50199f9a990def8956303deddf953b83846786cca985cb98ecca0",
+        "ordered_oof_ids_sha256": "0d10cc98ee59c785600f01c32d3c5b5bd6ab9b5b6b5f14bf6628894dc593f6ed",
+        "oof_rows": 14269,
+        "prediction_seconds": 0.08661904197651893,
+        "attempts_sha256": "ec7df3df304729c0a0b0410c256a143d7e7ce1bbf468ad65432453810feef263",
+        "budget": {
+          "max_fits": 26,
+          "attempts": 25,
+          "development": {
+            "ok": 22,
+            "failed": 0,
+            "started": 0,
+            "seconds": 6.572503085015342
+          },
+          "refit": {
+            "ok": 3,
+            "failed": 0,
+            "started": 0,
+            "seconds": 1.77659800008405
+          }
+        }
+      },
+      "isolation": {
+        "mode": "macos",
+        "denials_probed": true,
+        "fit_seconds": 11.178990000043996,
+        "verify_seconds": 1.93570941593498
+      },
+      "verified": {
+        "predictions": "d33a0dcf1788e89a3bcdcb597d53082fbc4a42db49670ad2fc1790af882f2d65",
+        "recipes": [
+          "linear_onehot",
+          "hist_ordinal",
+          "extra_trees_ordinal",
+          "probability_mean",
+          "logit_mean",
+          "logit_stack"
+        ],
+        "held_rows": 4751,
+        "seal_sha256": "11c347667bbd06710d1f40600b094afbb3d6e556871bc077db86c5c49de0826e"
+      },
+      "split_sha256": "509fa7d85bed42fcee9d68ebc3ff6730c43ac26200c0657346ffbf65779f5c1e",
+      "targets_sha256": "5226a33c02a49add220d1dde86b825d770aba2ac08b8b087ba21a4dcd537df9c"
+    },
+    "spambase": {
+      "role": "confirmation",
+      "family": "email-classification",
+      "held_rows": 1141,
+      "bootstrap_units": 1042,
+      "selection": {
+        "selected": "hist_ordinal",
+        "best_development_single": "hist_ordinal",
+        "selection_fold_scores": [
+          {
+            "fold": 0,
+            "scores": {
+              "linear_onehot": 0.9716209716209717,
+              "hist_ordinal": 0.9872637944066516,
+              "extra_trees_ordinal": 0.9807204700061842,
+              "probability_mean": 0.9862468219611077,
+              "logit_mean": 0.9855871641585927,
+              "logit_stack": 0.9853294853294854
+            }
+          },
+          {
+            "fold": 1,
+            "scores": {
+              "linear_onehot": 0.9646891847217984,
+              "hist_ordinal": 0.988771170277693,
+              "extra_trees_ordinal": 0.9854653010883939,
+              "probability_mean": 0.9875219331705828,
+              "logit_mean": 0.9886026980978536,
+              "logit_stack": 0.9897756459159801
+            }
+          },
+          {
+            "fold": 2,
+            "scores": {
+              "linear_onehot": 0.9627978267951044,
+              "hist_ordinal": 0.9852889850621248,
+              "extra_trees_ordinal": 0.9810906161291824,
+              "probability_mean": 0.9857543394294757,
+              "logit_mean": 0.9834392014519056,
+              "logit_stack": 0.9845211503559961
+            }
+          }
+        ],
+        "mean_selection_auc": {
+          "linear_onehot": 0.9663693277126248,
+          "hist_ordinal": 0.9871079832488232,
+          "extra_trees_ordinal": 0.9824254624079202,
+          "probability_mean": 0.9865076981870553,
+          "logit_mean": 0.9858763545694506,
+          "logit_stack": 0.9865420938671537
+        }
+      },
+      "held_auc": {
+        "linear_onehot": 0.9634758541706432,
+        "hist_ordinal": 0.9848078513711269,
+        "extra_trees_ordinal": 0.9796939619520264,
+        "probability_mean": 0.9846853725265635,
+        "logit_mean": 0.9844754087930266,
+        "logit_stack": 0.9848985175287904
+      },
+      "comparisons": {
+        "single": {
+          "method": "hist_ordinal",
+          "delta": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "mean": {
+          "method": "probability_mean",
+          "delta": 0.00012247884456340064,
+          "paired_95_interval": [
+            -0.0032018416064229756,
+            0.0034328844662248888
+          ]
+        },
+        "logit_mean": {
+          "method": "logit_mean",
+          "delta": 0.0003324425781002782,
+          "paired_95_interval": [
+            -0.0018587125093011358,
+            0.0028895737230783705
+          ]
+        },
+        "stack": {
+          "method": "logit_stack",
+          "delta": -9.066615766351038e-05,
+          "paired_95_interval": [
+            -0.0014611199004644887,
+            0.0016569954008800723
+          ]
+        }
+      },
+      "export": {
+        "protocol_sha256": "a5931e3e8d28e7051fdf4fc46b63dbf41869a9db2542507b3c5cb445317c0572",
+        "implementation_sha256": "181e6e15baf9640975a2b16ea196fd5ba9597565948e1c98ae3955d4c98957dc",
+        "learner_implementation_sha256": "85a5089568940fd16f746eae9dc44dbcf1f18e4ba7ece4737e44b30574c5992b",
+        "preparation_sha256": "da2b917ca07e37543fcac79bb9fd75bed3334edf6c092eea6d406ecac49c24c8",
+        "prediction_sha256": "dbc7f18d40f6c3aa53e7cc26fb684e580bcb6ea0a3e092f4eb23e699705a8e00",
+        "models_sha256": "43670ac46cb4c470b6b580e986472597260307e200ec2d793864fc982ce61b19",
+        "selection_sha256": "fe8013678e2fde721a52f0551011d7e106e958266d1166c224fc4db284e56dd0",
+        "ordered_oof_ids_sha256": "6f61d80812d387d279843457faa4896c71cdc77dd82babd1cb08cb045520cf98",
+        "oof_rows": 3460,
+        "prediction_seconds": 0.028407708974555135,
+        "attempts_sha256": "b3df11731085ea44df31753d917cf06e4bb51f3313e635a2111da867a6659455",
+        "budget": {
+          "max_fits": 26,
+          "attempts": 25,
+          "development": {
+            "ok": 22,
+            "failed": 0,
+            "started": 0,
+            "seconds": 4.616555209737271
+          },
+          "refit": {
+            "ok": 3,
+            "failed": 0,
+            "started": 0,
+            "seconds": 1.1914337088819593
+          }
+        }
+      },
+      "isolation": {
+        "mode": "macos",
+        "denials_probed": true,
+        "fit_seconds": 7.782948125037365,
+        "verify_seconds": 1.52443004201632
+      },
+      "verified": {
+        "predictions": "dbc7f18d40f6c3aa53e7cc26fb684e580bcb6ea0a3e092f4eb23e699705a8e00",
+        "recipes": [
+          "linear_onehot",
+          "hist_ordinal",
+          "extra_trees_ordinal",
+          "probability_mean",
+          "logit_mean",
+          "logit_stack"
+        ],
+        "held_rows": 1141,
+        "seal_sha256": "0349ba6dfe83ea0ea7e473bdaa4359706d5ab0ea88fd4bf41cf92d0d0bf2f08b"
+      },
+      "split_sha256": "da2b917ca07e37543fcac79bb9fd75bed3334edf6c092eea6d406ecac49c24c8",
+      "targets_sha256": "c14cffc9b844fc44fe3390e5f30ff4c76a66011cd53cefb141b46d3d1af85a07"
+    },
+    "electricity": {
+      "role": "confirmation",
+      "family": "energy-market",
+      "held_rows": 11376,
+      "bootstrap_units": 34,
+      "selection": {
+        "selected": "logit_stack",
+        "best_development_single": "linear_onehot",
+        "selection_fold_scores": [
+          {
+            "fold": 0,
+            "scores": {
+              "linear_onehot": 0.888165882024823,
+              "hist_ordinal": 0.8678355104584783,
+              "extra_trees_ordinal": 0.8563568391321265,
+              "probability_mean": 0.8809935547174121,
+              "logit_mean": 0.8807602243547867,
+              "logit_stack": 0.8901968079598823
+            }
+          },
+          {
+            "fold": 1,
+            "scores": {
+              "linear_onehot": 0.7899628219662631,
+              "hist_ordinal": 0.7649613011979141,
+              "extra_trees_ordinal": 0.750804432992214,
+              "probability_mean": 0.7820553017905383,
+              "logit_mean": 0.7688148747302717,
+              "logit_stack": 0.7906385539964247
+            }
+          },
+          {
+            "fold": 2,
+            "scores": {
+              "linear_onehot": 0.776931908250588,
+              "hist_ordinal": 0.741506846497364,
+              "extra_trees_ordinal": 0.7372065512101635,
+              "probability_mean": 0.7699349465979989,
+              "logit_mean": 0.7754829622423145,
+              "logit_stack": 0.7852019020097806
+            }
+          }
+        ],
+        "mean_selection_auc": {
+          "linear_onehot": 0.8183535374138914,
+          "hist_ordinal": 0.7914345527179187,
+          "extra_trees_ordinal": 0.7814559411115013,
+          "probability_mean": 0.8109946010353165,
+          "logit_mean": 0.8083526871091243,
+          "logit_stack": 0.8220124213220292
+        }
+      },
+      "held_auc": {
+        "linear_onehot": 0.840661765633874,
+        "hist_ordinal": 0.8504474979491387,
+        "extra_trees_ordinal": 0.833264498012242,
+        "probability_mean": 0.8515484003281379,
+        "logit_mean": 0.8529635893229002,
+        "logit_stack": 0.8439343408847101
+      },
+      "comparisons": {
+        "single": {
+          "method": "linear_onehot",
+          "delta": 0.0032725752508361294,
+          "paired_95_interval": [
+            0.0018489212907656456,
+            0.00463897781646399
+          ]
+        },
+        "mean": {
+          "method": "probability_mean",
+          "delta": -0.007614059443427856,
+          "paired_95_interval": [
+            -0.01346763504578492,
+            0.001124360485854849
+          ]
+        },
+        "logit_mean": {
+          "method": "logit_mean",
+          "delta": -0.009029248438190085,
+          "paired_95_interval": [
+            -0.015363952185064561,
+            -0.0004733284092692157
+          ]
+        },
+        "stack": {
+          "method": "logit_stack",
+          "delta": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "export": {
+        "protocol_sha256": "a5931e3e8d28e7051fdf4fc46b63dbf41869a9db2542507b3c5cb445317c0572",
+        "implementation_sha256": "181e6e15baf9640975a2b16ea196fd5ba9597565948e1c98ae3955d4c98957dc",
+        "learner_implementation_sha256": "85a5089568940fd16f746eae9dc44dbcf1f18e4ba7ece4737e44b30574c5992b",
+        "preparation_sha256": "d20d86d16ab7d5c71593a1dde99fad3f039ef1fb5b0330f5507d2bca6ce68566",
+        "prediction_sha256": "35a65439d92043f32993cbc680c3e31fa2314db432165b4153746c8f7b9af5d2",
+        "models_sha256": "6c7aa058fc21c0a5b836b97cb18100cd9610b568ad2a1758fb6567a42626e2f1",
+        "selection_sha256": "70abe0870d3894c5be61a2d381dfb5154c70ede8b41c3fd85fd5fbb7439f456e",
+        "ordered_oof_ids_sha256": "282be4b38c606e4e2195438025cd03d198c50168c5816a1bc39c6d8c1296e5f1",
+        "oof_rows": 25392,
+        "prediction_seconds": 0.14875387493520975,
+        "attempts_sha256": "3a4f73eebd344479bda622db5f0dedc0faa43f65bc629c1730a69ef214811891",
+        "budget": {
+          "max_fits": 26,
+          "attempts": 25,
+          "development": {
+            "ok": 22,
+            "failed": 0,
+            "started": 0,
+            "seconds": 7.319900127127767
+          },
+          "refit": {
+            "ok": 3,
+            "failed": 0,
+            "started": 0,
+            "seconds": 3.1442110411589965
+          }
+        }
+      },
+      "isolation": {
+        "mode": "macos",
+        "denials_probed": true,
+        "fit_seconds": 14.04785087495111,
+        "verify_seconds": 1.8077667499892414
+      },
+      "verified": {
+        "predictions": "35a65439d92043f32993cbc680c3e31fa2314db432165b4153746c8f7b9af5d2",
+        "recipes": [
+          "linear_onehot",
+          "hist_ordinal",
+          "extra_trees_ordinal",
+          "probability_mean",
+          "logit_mean",
+          "logit_stack"
+        ],
+        "held_rows": 11376,
+        "seal_sha256": "f2b38da93baecd96e0150a85f20f929a776b450e9bcbd7f26b27d9567b90378e"
+      },
+      "split_sha256": "d20d86d16ab7d5c71593a1dde99fad3f039ef1fb5b0330f5507d2bca6ce68566",
+      "targets_sha256": "c52821f653332486bbf65b40ef06c2a12ac7e0a023001cc48df086719ba8c1ed"
+    },
+    "occupancy": {
+      "role": "confirmation",
+      "family": "environmental-sensing",
+      "held_rows": 9752,
+      "bootstrap_units": 8,
+      "selection": {
+        "selected": "probability_mean",
+        "best_development_single": "extra_trees_ordinal",
+        "selection_fold_scores": [
+          {
+            "fold": 0,
+            "scores": {
+              "linear_onehot": 0.9923793643290502,
+              "hist_ordinal": 0.9891978654847762,
+              "extra_trees_ordinal": 0.9923977952305163,
+              "probability_mean": 0.9973882328451674,
+              "logit_mean": 0.9961121639612994,
+              "logit_stack": 0.07668664431829517
+            }
+          },
+          {
+            "fold": 2,
+            "scores": {
+              "linear_onehot": 0.9961048935703314,
+              "hist_ordinal": 0.9996928996002327,
+              "extra_trees_ordinal": 0.9999254610680176,
+              "probability_mean": 0.9997328524677753,
+              "logit_mean": 0.9998473442673003,
+              "logit_stack": 0.999818721317419
+            }
+          }
+        ],
+        "mean_selection_auc": {
+          "linear_onehot": 0.9942421289496908,
+          "hist_ordinal": 0.9944453825425044,
+          "extra_trees_ordinal": 0.9961616281492669,
+          "probability_mean": 0.9985605426564714,
+          "logit_mean": 0.9979797541142998,
+          "logit_stack": 0.5382526828178571
+        }
+      },
+      "held_auc": {
+        "linear_onehot": 0.9954973713916866,
+        "hist_ordinal": 0.9896379732513437,
+        "extra_trees_ordinal": 0.991836067241839,
+        "probability_mean": 0.995415323408125,
+        "logit_mean": 0.995627000869962,
+        "logit_stack": 0.9965800246296009
+      },
+      "comparisons": {
+        "single": {
+          "method": "extra_trees_ordinal",
+          "delta": 0.00357925616628596,
+          "paired_95_interval": [
+            -0.0004936980597960327,
+            0.01292753977948797
+          ]
+        },
+        "mean": {
+          "method": "probability_mean",
+          "delta": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "logit_mean": {
+          "method": "logit_mean",
+          "delta": -0.00021167746183703429,
+          "paired_95_interval": [
+            -0.0017671253904392864,
+            0.0004736851964935032
+          ]
+        },
+        "stack": {
+          "method": "logit_stack",
+          "delta": -0.001164701221475939,
+          "paired_95_interval": [
+            -0.004339227270288459,
+            0.00020362980820679498
+          ]
+        }
+      },
+      "export": {
+        "protocol_sha256": "a5931e3e8d28e7051fdf4fc46b63dbf41869a9db2542507b3c5cb445317c0572",
+        "implementation_sha256": "181e6e15baf9640975a2b16ea196fd5ba9597565948e1c98ae3955d4c98957dc",
+        "learner_implementation_sha256": "85a5089568940fd16f746eae9dc44dbcf1f18e4ba7ece4737e44b30574c5992b",
+        "preparation_sha256": "d2f5feb061130b4d151fdf06dfd0902c3c5e350a7fdff99d1801ca6050e40ec9",
+        "prediction_sha256": "22b60092009cef125b47024e62863d99d1670e8b18be70f2e4572198b6597219",
+        "models_sha256": "61a5fa1f7bd525b1ee177db4ecd1ab8a25e1fc5dd8fce5a0ed6ef059f3470155",
+        "selection_sha256": "68373b2199a9822dcb1965b64d8181943cfb5c0c7e5987f2e9c7ab40dd1264be",
+        "ordered_oof_ids_sha256": "051ea45f998441670112a239ec6176952026402933a309ba298674cffe93cf25",
+        "oof_rows": 4174,
+        "prediction_seconds": 0.048836166970431805,
+        "attempts_sha256": "010dc7058b60f7d53f68cde60f5ad0824c5b6963ff6209746ee1a0a153919c80",
+        "budget": {
+          "max_fits": 26,
+          "attempts": 18,
+          "development": {
+            "ok": 15,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.7546240000519902
+          },
+          "refit": {
+            "ok": 3,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.32528370805084705
+          }
+        }
+      },
+      "isolation": {
+        "mode": "macos",
+        "denials_probed": true,
+        "fit_seconds": 2.782794625032693,
+        "verify_seconds": 1.4924858330050483
+      },
+      "verified": {
+        "predictions": "22b60092009cef125b47024e62863d99d1670e8b18be70f2e4572198b6597219",
+        "recipes": [
+          "linear_onehot",
+          "hist_ordinal",
+          "extra_trees_ordinal",
+          "probability_mean",
+          "logit_mean",
+          "logit_stack"
+        ],
+        "held_rows": 9752,
+        "seal_sha256": "1492a0f56df6a6cb502ac4d3e3bd6a65672dd3656f9fe28feac17d44cbc2c459"
+      },
+      "split_sha256": "d2f5feb061130b4d151fdf06dfd0902c3c5e350a7fdff99d1801ca6050e40ec9",
+      "targets_sha256": "22e3b9c432d834e0f06fdfea1e7c45026387b2c80e49ce9d55e0ace6dce855c2"
+    }
+  },
+  "confirmation_families_passing": 0,
+  "credible_regressions": 0,
+  "promote": false,
+  "scope": "Development and local held evaluation. Electricity data were previously used in C42; this is a new selector comparison on already investigated historical data. Grouping by identical features is not personal or device identity. Occupancy tests transfer across time within one setting.",
+  "diagnostic": {
+    "scope": "posthoc_inspection_of_frozen_occupancy_development_heads",
+    "heads": {
+      "0": {
+        "unscaled_logit_coefficients": {
+          "linear_onehot": 0.4471967536710397,
+          "hist_ordinal": -0.2777086392209061,
+          "extra_trees_ordinal": -0.26868837557114666
+        },
+        "head_artifact_sha256": "0ea041b632f912bc9c381169759d8b0adbc7a4b9294e6359fac0d6dc099d8782",
+        "calibration_fit": {
+          "rows": 729,
+          "positives": 16
+        },
+        "calibration_check": {
+          "rows": 360,
+          "positives": 280
+        },
+        "evaluate": {
+          "rows": 2160,
+          "positives": 586
+        }
+      },
+      "2": {
+        "unscaled_logit_coefficients": {
+          "linear_onehot": 0.27711139105711186,
+          "hist_ordinal": 0.3009917799121344,
+          "extra_trees_ordinal": 0.10681203125499805
+        },
+        "head_artifact_sha256": "c42c799a3d5c3ce1f0882dadf55d49b2971f4fd9ca9407c5ff572a143a4d489c",
+        "calibration_fit": {
+          "rows": 2529,
+          "positives": 803
+        },
+        "calibration_check": {
+          "rows": 1440,
+          "positives": 7
+        },
+        "evaluate": {
+          "rows": 2014,
+          "positives": 588
+        }
+      },
+      "final": {
+        "unscaled_logit_coefficients": {
+          "linear_onehot": 0.6592902479132584,
+          "hist_ordinal": 0.27614959253214616,
+          "extra_trees_ordinal": 0.5755970045532581
+        },
+        "head_artifact_sha256": "1d030d39ad0e4b9969e6b982d26e6a287c3a9b4c696e01a372bae7e9c766d155"
+      }
+    },
+    "excluded_window": {
+      "selection_fold": 1,
+      "rows": 2160,
+      "positives": 0
+    }
+  },
+  "replay": {
+    "receipts_compared": {
+      "magic": {
+        "prediction_sha256": "d33a0dcf1788e89a3bcdcb597d53082fbc4a42db49670ad2fc1790af882f2d65",
+        "model_bundle_bytes_identical": false,
+        "recipe_prediction_streams": 6,
+        "split_identity_exact": true,
+        "choices_and_metrics_exact": true,
+        "isolated_reattempts": 25
+      },
+      "spambase": {
+        "prediction_sha256": "dbc7f18d40f6c3aa53e7cc26fb684e580bcb6ea0a3e092f4eb23e699705a8e00",
+        "model_bundle_bytes_identical": false,
+        "recipe_prediction_streams": 6,
+        "split_identity_exact": true,
+        "choices_and_metrics_exact": true,
+        "isolated_reattempts": 25
+      },
+      "electricity": {
+        "prediction_sha256": "35a65439d92043f32993cbc680c3e31fa2314db432165b4153746c8f7b9af5d2",
+        "model_bundle_bytes_identical": false,
+        "recipe_prediction_streams": 6,
+        "split_identity_exact": true,
+        "choices_and_metrics_exact": true,
+        "isolated_reattempts": 25
+      },
+      "occupancy": {
+        "prediction_sha256": "22b60092009cef125b47024e62863d99d1670e8b18be70f2e4572198b6597219",
+        "model_bundle_bytes_identical": false,
+        "recipe_prediction_streams": 6,
+        "split_identity_exact": true,
+        "choices_and_metrics_exact": true,
+        "isolated_reattempts": 18
+      }
+    },
+    "second_report_sha256": "7c2c3c4eccc039c082f01acfe5eee9a441d8a9c27eada665bd68de88a1c6d3e0",
+    "method_predictions_exact": 24
+  }
+}

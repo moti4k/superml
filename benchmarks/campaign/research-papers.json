@@ -423,6 +423,20 @@
       "reported_finding": "Adaptive depth and width gave 1.45x mean speedup in the reported overlap experiment. The benefit ranged from 1.86x on easy pairs to 1.16x on hard ones. Precision fell in the no-matchability ablation.",
       "limitations": "Speed depends on hardware, keypoint count and overlap. Profile tail latency and check low-overlap pose quality rather than transferring thresholds.",
       "doi": "10.48550/arXiv.2306.13643"
+    },
+    {
+      "id": "nested-selection-varma",
+      "title": "Bias in error estimation when using cross-validation for model selection",
+      "authors": "Varma and Simon",
+      "year": 2006,
+      "venue": "BMC Bioinformatics",
+      "version": "Version of record",
+      "url": "https://doi.org/10.1186/1471-2105-7-91",
+      "doi": "10.1186/1471-2105-7-91",
+      "locator": "Results, Table 1 and independent-test comparisons",
+      "comparison": "Tune shrunken centroids or SVMs in simulations. Compare the tuning CV error, nested CV error and error on an independent test sample.",
+      "reported_finding": "Even with no class signal, the tuning estimate fell below 30 percent error in 18.5 percent of shrunken-centroid cases and 38 percent of SVM cases. Independent test performance stayed near chance. Nesting reduced the optimism.",
+      "limitations": "These are simulation results for the tested algorithms and data. Nested validation does not guarantee transfer under temporal drift or eliminate variance in model selection. Validate the whole decision rule on a held partition."
     }
   ]
 }

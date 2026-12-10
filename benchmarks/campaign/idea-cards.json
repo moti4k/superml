@@ -1380,6 +1380,27 @@
           "chains"
         ]
       ]
+    },
+    {
+      "id": "nested-aggregation-selection",
+      "stage": "ensemble",
+      "title": "Choose a probability aggregator with nested development fits",
+      "mechanism": "Compare single models, fixed means and a fitted combination on the same fit-excluded predictions, with a calibration partition strictly inside each selection fit.",
+      "keywords": "ensemble selection blending stacking nested development calibration weights chronological uplift выбор ансамбля вложенная валидация",
+      "requires": [
+        "matched-oof-predictions",
+        "independent-outer-holdout"
+      ],
+      "conflicts": [
+        "insufficient-calibration-support"
+      ],
+      "experiment": "Freeze the simplicity order and metric. Evaluate the selection rule against the best development single, the fixed means and the unconditional stack using identical full-development refits and paired group or time-block intervals.",
+      "scope": "C43 tested four binary AUC populations. Zero confirmation families passed the registered gate. The selector chose stacking on Electricity and lost 0.00903 AUC to the equal logit mean. One Occupancy calibration head reversed two tree logits and collapsed to 0.07669 on its next selection window. This supports checking rank stability and class support before selecting a trained mixture.",
+      "anchors": [],
+      "papers": [
+        "nested-selection-varma"
+      ],
+      "transfer_report": "reports/aggregation-transfer-c43.json"
     }
   ],
   "paper_catalog": "research-papers.json"

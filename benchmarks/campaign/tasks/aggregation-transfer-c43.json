@@ -1,0 +1,20 @@
+{
+  "experiment": "C43",
+  "metric": "auc",
+  "members": ["linear_onehot", "hist_ordinal", "extra_trees_ordinal"],
+  "seed": 6143,
+  "folds": 3,
+  "minimum_gain": 0.001,
+  "maximum_fit_attempts": 26,
+  "sources": [
+    {"name": "magic", "family": "particle-classification", "role": "development", "file": "1120.arff", "target": "class:", "drop": ["ID"], "url": "https://openml.org/datasets/0000/1120/dataset_1120.arff", "sha256": "ff35972a47140925b0b698b3f0de8471d3d2f0ede19a553b2d3c58ba7caa19ee"},
+    {"name": "spambase", "family": "email-classification", "role": "confirmation", "file": "44.arff", "target": "class", "drop": [], "url": "https://openml.org/datasets/0000/0044/dataset_44.arff", "sha256": "f0f6ccd8e8c6b1feeb09c0565ac691d7906cca5373959981512b9934ab4112a6"},
+    {"name": "electricity", "family": "energy-market", "role": "confirmation", "file": "151.arff", "target": "class", "drop": [], "time": "date", "gap": 2, "url": "https://openml.org/datasets/0000/0151/dataset_151.arff", "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2"},
+    {"name": "occupancy", "family": "environmental-sensing", "role": "confirmation", "file": "357.zip", "url": "https://archive.ics.uci.edu/static/public/357/occupancy+detection.zip", "sha256": "4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a"}
+  ],
+  "selection": "Evaluate each candidate on each selection fold. Train the temporary head on a separate calibration slice inside that fold's fitting partition, using predictions from models fit before or outside calibration. Refit those same three recipes on the entire selection fit partition for selection scoring. Require at least two valid selection folds. Choose the simplest candidate within 0.001 of the best mean per-fold AUC. The frozen order prefers single recipes, then probability mean, then logit mean, then stack. Retrain the final logistic head on fit-excluded predictions covering all supported development folds.",
+  "controls": "Best development single, equal probability mean, equal logit mean, unconditional OOF logit stack. Every comparator uses the same three full development refits. Score separately and record fit and inference costs.",
+  "population": "Group identical features for unordered sources. For Electricity use complete dates and a two-date gap. For Occupancy use only the UCI published training file and later official test2; split development by six-hour blocks with an omitted block. Resample whole occupied-room dates or seven consecutive observed dates for Electricity.",
+  "promotion_gate": "Require positive paired 95% lower bounds against the strongest preselected single and unconditional stack in at least two confirmation families, and no credible regression to either in confirmation. Score proximity alone is not promotion.",
+  "scope": "Development and local held evaluation. Electricity data were previously used in C42; this is a new selector comparison on already investigated historical data. Grouping by identical features is not personal or device identity. Occupancy tests transfer across time within one setting."
+}
