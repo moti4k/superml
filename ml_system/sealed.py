@@ -16,7 +16,7 @@ from .campaign.blind import digest
 from .campaign.ideas import load_catalog, search as search_ideas
 from .campaign.transfer import recommend
 from .fit_budget import FitBudget, sha as checksum
-from .recipes import build
+from .recipes import base_model_features, build
 from .runner import RECIPES, paired_interval, predict_file, run
 from .sealed_search import create_plan, implementation_sha256, manifest, select
 from .task import Task, digest_indices, feature_frame, make_splits, score
@@ -106,10 +106,17 @@ def prepared(location):
     return directory, registration
 
 
-def link_evidence(task, contract, code_index, archive_index, reports):
+def link_evidence(task, contract, code_index, archive_index, reports, train=None):
     profile = contract.get("research", {})
     traits = set(profile.get("traits", []))
     traits.add("text-input" if task.text else "tabular-input")
+    if train is not None and not task.text:
+        base = base_model_features(feature_frame(train, task), task)
+        categorical = base.select_dtypes(exclude=np.number)
+        # Bind executable category probes only to the observed, usable features.
+        traits.discard("high-cardinality-input")
+        if (categorical.nunique() >= 32).any():
+            traits.add("high-cardinality-input")
     if task.group:
         traits.add("repeated-entities")
     if task.time:
@@ -127,7 +134,8 @@ def link_evidence(task, contract, code_index, archive_index, reports):
                 "transfer_report_sha256": [checksum(path) for path in reports]}
     if "description" in profile:
         ideas, receipt = load_catalog()
-        suggestions = search_ideas(ideas, profile["description"], traits, profile.get("unavailable", []))
+        suggestions = search_ideas(ideas, profile["description"], traits, profile.get("unavailable", []),
+                                   exclude=(contest,))
         evidence["idea_lookup"] = {"catalog_sha256": receipt, **suggestions}
     return evidence
 
@@ -213,7 +221,7 @@ def fit_registered(location, public, registration, code_index, archive_index, re
     splits = read(public / "development-splits.json")
 
     def initialize(scratch):
-        research = link_evidence(task, contract, code_index, archive_index, reports)
+        research = link_evidence(task, contract, code_index, archive_index, reports, train)
         plan = create_plan(train, held, task, contract.get("search", {}), splits, registration, research, archive_index)
         scratch.mkdir()
         write(scratch / "research.json", research)
@@ -224,6 +232,9 @@ def fit_registered(location, public, registration, code_index, archive_index, re
         stage_directory(location, "search", initialize)
     research = read(search / "research.json")
     check_evidence(research, code_index, archive_index, reports)
+    if (location / "sealed").exists():
+        check_sealed(location, registration)
+        return
     plan = read(search / "plan.json")
     if (plan["registration_sha256"] != digest(registration)
             or plan["research_sha256"] != digest(research) or plan["splits_sha256"] != digest(splits)
@@ -234,10 +245,6 @@ def fit_registered(location, public, registration, code_index, archive_index, re
     budget = FitBudget(search / "attempts", plan["max_fits"])
     selected, baseline = choices["frozen_holdout_recipes"], choices["baseline"]
     seed = plan["options"]["seed"]
-
-    if (location / "sealed").exists():
-        check_sealed(location, registration)
-        return
 
     def export(scratch):
         scratch.mkdir()

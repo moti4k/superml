@@ -21,7 +21,7 @@ def implementation_sha256():
     root = Path(__file__).parent
     dependencies = (
         "sealed.py", "sealed_search.py", "fit_budget.py", "runner.py",
-        "recipes.py", "task.py", "planner.py", "evidence.json",
+        "recipes.py", "task.py", "planner.py", "evidence.json", "campaign/ideas.py",
     )
     return digest({name: sha(root / name) for name in dependencies})
 
@@ -32,6 +32,23 @@ def manifest(inner):
             for train, test in inner]
 
 
+def reserve_evidence_slot(proposal, research):
+    """Offer one local recipe that implements a ready idea, preserving the control."""
+    names = proposal["screen"]["guided"]
+    if len(names) < 2:
+        return names, {"status": "control_only"}
+    lookup = research.get("idea_lookup", {})
+    for card in lookup.get("ready", []):
+        binding = card.get("execution", {})
+        for recipe in binding.get("recipes", []):
+            if recipe in proposal["recipes"] and recipe not in names:
+                return [*names[:-1], recipe], {
+                    "status": "changed", "idea": card["id"], "recipe": recipe, "replaced": names[-1],
+                    "catalog_sha256": lookup["catalog_sha256"], "adaptation": binding["adaptation"],
+                }
+    return names, {"status": "no_distinct_compatible_recipe", "catalog_sha256": lookup.get("catalog_sha256")}
+
+
 def create_plan(train, held, task, raw_options, splits, registration, research, index):
     options = {
         "seed": 42, "folds": 3, "slots": 4, "finalists": 3, "policy": "neutral", "minimum_gain": .001,
@@ -40,7 +57,7 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     for key, minimum in (("folds", 2), ("slots", 1), ("finalists", 1)):
         if type(options[key]) is not int or options[key] < minimum:
             raise ValueError(f"Invalid search option {key!r}")
-    if options["policy"] not in {"guided", "diverse", "neutral"} or not options["minimum_gain"] >= 0:
+    if options["policy"] not in {"guided", "diverse", "neutral", "evidence"} or not options["minimum_gain"] >= 0:
         raise ValueError("Invalid search policy or blend margin")
 
     x = feature_frame(train, task)
@@ -53,7 +70,11 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     )
     proposal = plan(task, x, profile, options["slots"], index, (research["contest"],),
                     include_diverse=options["policy"] == "diverse")
-    names = proposal["screen"][options["policy"]]
+    rationale = None
+    if options["policy"] == "evidence":
+        names, rationale = reserve_evidence_slot(proposal, research)
+    else:
+        names = proposal["screen"][options["policy"]]
     finalists = min(options["finalists"], len(names))
     refit_allowance = min(3, finalists) + int(len(names) > 1)
     worst_case = len(names) + finalists * (len(splits) - 1) + refit_allowance
@@ -69,7 +90,7 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
         "task": asdict(task), "options": options, "profile": profile,
         "max_fits": maximum, "max_planned_fits_without_interruptions": worst_case, "refit_allowance": refit_allowance,
         "baseline": proposal["baseline"], "recipes": proposal["recipes"], "candidates": names,
-        "planner_reasons": proposal["reasons"],
+        "planner_reasons": proposal["reasons"], "evidence_slot": rationale,
     }
 
 

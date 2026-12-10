@@ -28,7 +28,13 @@
           "calendar"
         ]
       ],
-      "transfer_report": "reports/bike-calendar-c21-20261210.json"
+      "transfer_report": "reports/bike-calendar-c21-20261210.json",
+      "execution": {
+        "recipes": [
+          "linear_calendar"
+        ],
+        "adaptation": "Use sine/cosine calendar features in a regularized linear model. The M5 archive motivates checking known calendar information. It does not evaluate these basis functions."
+      }
     },
     {
       "id": "lag-features",
@@ -385,6 +391,60 @@
           "gate"
         ]
       ]
+    },
+    {
+      "id": "mixed-word-character-features",
+      "stage": "features",
+      "title": "Word and character representations",
+      "mechanism": "Combine word and character TF-IDF in one regularized linear classifier.",
+      "keywords": "short text noisy spelling messages character word grams классификация сообщений опечатки",
+      "requires": [
+        "text-input",
+        "short-text-variation"
+      ],
+      "conflicts": [],
+      "experiment": "Compare character-only and mixed features under identical entity splits and a common classifier.",
+      "scope": "Micro-text research motivates comparing word and character features. The registered sparse recipe is a separate adaptation.",
+      "anchors": [],
+      "references": [
+        {
+          "url": "https://aclanthology.org/R19-1062/",
+          "kind": "primary_research"
+        }
+      ],
+      "execution": {
+        "recipes": [
+          "text_word_char"
+        ],
+        "adaptation": "Append a word TF-IDF view to the character features of the same classifier."
+      }
+    },
+    {
+      "id": "pool-infrequent-categories",
+      "stage": "preprocessing",
+      "title": "Pool infrequent category levels",
+      "mechanism": "Group low-support categories in fit before one-hot encoding.",
+      "keywords": "high cardinality category rare levels categorical identifiers roles many categories редкие категории признаки",
+      "requires": [
+        "tabular-input",
+        "high-cardinality-input"
+      ],
+      "conflicts": [],
+      "experiment": "Screen pooled sparse linear and frequency-encoded boosting with the same fit and held groups.",
+      "scope": "The encoding study compares multiple encoders including reduced indicator encoding. Its strongest results on target encoding are separate from this label-free recipe.",
+      "anchors": [],
+      "references": [
+        {
+          "url": "https://doi.org/10.1007/s00180-022-01207-6",
+          "kind": "primary_research"
+        }
+      ],
+      "execution": {
+        "recipes": [
+          "linear_rare"
+        ],
+        "adaptation": "Pool values with fewer than five training observations before one-hot encoding."
+      }
     }
   ]
 }

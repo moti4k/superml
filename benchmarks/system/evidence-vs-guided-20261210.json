@@ -1,0 +1,29 @@
+{
+  "experiment": "C23",
+  "hypothesis": "Offering one compatible recipe from the idea catalog can improve selection over the current guided shortlist under the same screening and refit budgets.",
+  "search": {"slots": 2, "folds": 3, "finalists": 2, "max_fits": 8},
+  "seeds": [42, 137],
+  "modes": ["guided", "evidence"],
+  "cases": [
+    {"name": "bike", "family": "scheduled-demand",
+     "description": "Forecast bike demand from known calendar schedules, date and working day before the future horizon.",
+     "traits": ["multi-step-forecast", "known-future-covariates"], "calendar_only": true, "competitor": "bike-sharing-demand"},
+    {"name": "metro_traffic", "family": "scheduled-demand",
+     "description": "Forecast future traffic demand using the known calendar schedule, weekday and time of day.",
+     "traits": ["multi-step-forecast", "known-future-covariates"], "calendar_only": true, "competitor": "metro-interstate-traffic-volume"},
+    {"name": "spam", "family": "short-text",
+     "description": "Classify short text messages containing spelling variation with word and character features.",
+     "traits": ["short-text-variation"], "competitor": "sms-spam-collection-dataset"},
+    {"name": "disaster_tweets", "family": "short-text",
+     "description": "Classify short noisy public text messages. Try representations based on words and character variation.",
+     "traits": ["short-text-variation"], "competitor": "nlp-getting-started"},
+    {"name": "amazon_access", "family": "categorical-tabular",
+     "description": "Classify access requests with many high cardinality categorical roles and rare category levels.",
+     "traits": [], "competitor": "amazon-employee-access-challenge"},
+    {"name": "spaceship", "family": "categorical-tabular",
+     "description": "Classify passengers with several categorical fields. Check whether many rare category levels remain in the base feature frame.",
+     "traits": [], "competitor": "spaceship-titanic", "abstention_expected": true}
+  ],
+  "comparison": "Six screening and finalist CV fits per policy before export. A maximum of two final refits per policy. Both use the same local grouped or chronological holdout for each dataset and seed, identical registered features, metrics, and fit limits. The selected recipe and baseline are refit only if required. Each eligible idea can displace at most one non-control slot.",
+  "acceptance": "Promote only if at least two families consistently improve with all changed runs having positive paired lower bounds, no changed run has a negative paired upper bound, all unchanged runs preserve predictions, and the planned control count and caps hold. Keep families and every negative outcome in the public report. Quality on official final leaderboards is outside this protocol."
+}

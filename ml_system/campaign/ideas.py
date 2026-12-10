@@ -7,6 +7,7 @@ from hashlib import sha256
 from math import log, sqrt
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 from .method_graph import IDENTIFIER, STAGES, verify_graph
 
@@ -49,9 +50,14 @@ def load_catalog(path=CATALOG):
         if not all(card[name].strip() for name in ("title", "mechanism", "experiment", "scope")):
             raise ValueError(f"Incomplete idea: {key}")
         required, conflicts = tags(card["requires"]), tags(card["conflicts"])
-        if not required or required & conflicts or not card["anchors"]:
+        references = card.pop("references", [])
+        if any(ref["kind"] != "primary_research" or urlsplit(ref["url"]).scheme != "https"
+               or not urlsplit(ref["url"]).hostname for ref in references):
+            raise ValueError(f"Invalid research evidence: {key}")
+        anchors = card.pop("anchors")
+        if not required or required & conflicts or not (anchors or references):
             raise ValueError(f"Invalid capabilities or missing evidence: {key}")
-        card["evidence"] = [graphs[tuple(anchor)] for anchor in card.pop("anchors")]
+        card["evidence"] = [*(graphs[tuple(anchor)] for anchor in anchors), *references]
     # Include the resolved source nodes so a change to an evidence anchor changes the receipt.
     receipt = sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest()
     return catalog["cards"], receipt
@@ -61,13 +67,16 @@ def terms(value):
     return set(WORDS.findall(value.casefold()))
 
 
-def search(cards, description, available=(), unavailable=(), *, mode="context", limit=5):
+def search(cards, description, available=(), unavailable=(), *, mode="context", limit=5, exclude=()):
     """Return ready ideas and explain rejected or unverified requirements."""
     if mode not in {"context", "lexical"} or limit < 1:
         raise ValueError("Use context or lexical mode and a positive result limit")
     available, unavailable = tags(available), tags(unavailable)
     if available & unavailable:
         raise ValueError("A capability cannot be both available and unavailable")
+    cards = [{**card, "evidence": [item for item in card["evidence"] if item.get("competition") not in exclude]}
+             for card in cards]
+    cards = [card for card in cards if card["evidence"]]
     query = terms(description)
     documents = [terms(" ".join((c["id"], c["title"], c["mechanism"], c["keywords"]))) for c in cards]
     frequency = Counter(term for doc in documents for term in doc)
