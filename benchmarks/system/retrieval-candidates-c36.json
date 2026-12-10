@@ -1,0 +1,127 @@
+{
+  "experiment": "C36",
+  "hypothesis": "Dense retrieval and fixed sparse–dense rank fusion may improve the coverage of the candidate stage under the same output budget.",
+  "source": {
+    "scifact": {
+      "corpus": {
+        "file": "scifact/corpus-00000-of-00001.parquet",
+        "sha256": "243324b35f03d82bd6d98a5f575966876e86cad7ce16e5333a35b1b793dc4f45",
+        "source": "BeIR/scifact",
+        "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5"
+      },
+      "queries": {
+        "file": "scifact/queries-00000-of-00001.parquet",
+        "sha256": "1c37956c5dc8b810b60302323c24d1a9e79e26411ba8f5ad9d0888642e2a9034",
+        "source": "BeIR/scifact",
+        "revision": "b3b5335604bf5ee3c4447671af975ea25143d4f5"
+      },
+      "test": {
+        "file": "scifact-qrels/test.tsv",
+        "sha256": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c",
+        "source": "BeIR/scifact-qrels",
+        "revision": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029"
+      }
+    },
+    "fiqa": {
+      "corpus": {
+        "file": "fiqa/corpus-00000-of-00001.parquet",
+        "sha256": "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99",
+        "source": "BeIR/fiqa",
+        "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd"
+      },
+      "queries": {
+        "file": "fiqa/queries-00000-of-00001.parquet",
+        "sha256": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6",
+        "source": "BeIR/fiqa",
+        "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd"
+      },
+      "test": {
+        "file": "fiqa-qrels/test.tsv",
+        "sha256": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44",
+        "source": "BeIR/fiqa-qrels",
+        "revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a"
+      }
+    },
+    "arguana": {
+      "corpus": {
+        "file": "arguana/corpus-00000-of-00001.parquet",
+        "sha256": "18eedd19306ea9adbf83110d74a844dc9501a1bf084def48bfa5a8eab5600b86",
+        "source": "BeIR/arguana",
+        "revision": "9bcf8fc0320c4e3860e25b8b85fa205fcdd7078f"
+      },
+      "queries": {
+        "file": "arguana/queries-00000-of-00001.parquet",
+        "sha256": "6c08bf568afae82e10b5e93dcd6b589d55be1d2242c1ead8e5244608c6a1a1e7",
+        "source": "BeIR/arguana",
+        "revision": "9bcf8fc0320c4e3860e25b8b85fa205fcdd7078f"
+      },
+      "test": {
+        "file": "arguana-qrels/test.tsv",
+        "sha256": "0c47b481fa8b47fb9ca5e74bc8a017bdea14518c0e4a5d21345291180b3aca76",
+        "source": "BeIR/arguana-qrels",
+        "revision": "ae5468c6f1c198109a8af5f0d4dc58bd18b6fea7"
+      }
+    }
+  },
+  "recall_k": 50,
+  "arms": [
+    "tfidf",
+    "bm25",
+    "bge",
+    "bm25_bge_rrf"
+  ],
+  "metrics": {
+    "primary": "Mean query-level recall@50",
+    "secondary": [
+      "ndcg10",
+      "hit_rate",
+      "pool_oracle_ndcg10"
+    ],
+    "coverage": "All official test query IDs. Remove the identical document ID from every arm, as in the BEIR evaluator. The cutoff and candidate universe are fixed."
+  },
+  "sparse": {
+    "tfidf_word_weight": 0.5,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75
+  },
+  "dense": {
+    "source": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "license": "MIT",
+    "files": {
+      "config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+      "model.safetensors": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "max_length": 192,
+    "batch": 64,
+    "dtype": "float32",
+    "pooling": "normalized CLS",
+    "query_instruction": "",
+    "padding_order": "stable text-length sort within the document bank and query bank",
+    "device": "cuda"
+  },
+  "fusion": {
+    "depth": 100,
+    "rrf_k": 60,
+    "input_weights": [
+      1,
+      1
+    ]
+  },
+  "bootstrap": {
+    "seed": 313,
+    "draws": 4000,
+    "units": "normalized query text groups"
+  },
+  "budget": {
+    "ranking_wall_seconds": 900,
+    "one_gpu": true,
+    "returned_candidates_per_arm": 50
+  },
+  "gate": "Against TF-IDF, a candidate needs a positive lower recall bound on both FiQA and ArguAna, with no credible recall or nDCG regression on any collection, before it can enter a separate workflow comparison. Never switch the default based on this panel.",
+  "scope": "FiQA and SciFact were previously scored. ArguAna is a separately registered argumentative retrieval domain. The released checkpoint could have seen benchmark-related material during pretraining; no checkpoint data-isolation claim is made. These are local BEIR split metrics, not competition ranks."
+}
