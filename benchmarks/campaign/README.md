@@ -28,6 +28,7 @@ The Kaggle notebook collector rotates through year and competition category. Eac
 python -m ml_system.campaign.harvest plan catalog.sqlite3 harvest-plan.json \
   --as-of 2026-12-10T12:00:00+03:00
 python -m ml_system.campaign.harvest run harvest-plan.json harvest --limit 60 --interval 3
+python -m ml_system.campaign.harvest snapshot harvest-plan.json harvest --sources harvest-snapshot.json
 python -m ml_system.campaign.discovery codabench codabench-catalogue.json
 python -m ml_system.campaign.collect_sources benchmarks/campaign/source-repositories-drivendata-20261210.json \
   drivendata-cache drivendata-receipts.json --max-files-per-entry 2
@@ -87,6 +88,21 @@ The assessment module accepts a rank comparison only when the metric, evaluator 
 A candidate policy can be promoted only through a preregistered confirmation receipt on independent competition families. The gate rejects altered configurations, non-matching split and metric receipts, duplicate runs, insufficient independent wins and credible regressions. Use each round's archived receipt to propose the next version. The gate validates structure; provenance of external graders and held sets must be checked at collection.
 
 [Measured results and remaining coverage](RESULTS.md), [journal](../../experiments/journal.md)
+
+## MLE-bench replay
+
+The [Spaceship Titanic recipe](tasks/mle-spaceship.json) fixes the dataset source, official benchmark commit, published prepared checksums and model selection settings. The official preparation and grading Python modules require `py7zr` and `PyYAML` in the benchmark environment. The isolated fitting step receives the public directory and writes the prediction hashes before scoring.
+
+```bash
+python -m ml_system.campaign.mle_replay prepare benchmarks/campaign/tasks/mle-spaceship.json \
+  /path/to/mle-bench /path/to/train.csv prepared
+python -m ml_system.campaign.mle_replay fit benchmarks/campaign/tasks/mle-spaceship.json \
+  prepared/public frozen
+python -m ml_system.campaign.mle_replay grade benchmarks/campaign/tasks/mle-spaceship.json \
+  /path/to/mle-bench prepared frozen grade.json
+```
+
+In the recorded run, a macOS application sandbox blocked the fitting process from reading the private directory or original CSV and disabled networking. A separate process loaded the untouched official grader after the predictions were frozen. The prepared population matches one MLE-bench development case. Kaggle leaderboards and the 75-competition agent comparison use separate evaluation populations. [Experiment results](RESULTS.md#standardized-mle-bench-replay)
 
 ## Other task adapters
 

@@ -1,0 +1,119 @@
+{
+  "development_policy": {
+    "baseline": [
+      "linear_onehot"
+    ],
+    "neutral": [
+      "hist_frequency"
+    ],
+    "guided": [
+      "hist_spaceship"
+    ]
+  },
+  "seed": 42,
+  "registration_sha256": "198503e1469b709cf2608e6b71a9ae813d2bd1ad1192623d41e385aad1e6f9c5",
+  "public_files_sha256": {
+    "sample_submission.csv": "879640352922a43fafe213dc620f68db6299035b5d7d3d54a97e33440ed1406e",
+    "test.csv": "3419be13605ce69f7c7cac393e6ba21c01951364a140647c4782bf1da696df47",
+    "train.csv": "d852203bbc5e603b92a7cfc0b46e23277c43d7a910b1db8b0ad58b7c6e3f2baa"
+  },
+  "held_rows": 870,
+  "seen_group_rows": 355,
+  "predictions": {
+    "baseline": "e81cf90498afd190a684b0ad626492ef8c3ffea2352426dbe8d034271e1fd669",
+    "neutral": "1e2f93e201eb2dc404b31b59f8a1abd30cecd8e3b35fd8535d5e84aa73cba04e",
+    "guided": "9021270eb0fb79f9692e5e49dac8a0259720a31693b3d1a01af317422fc80212",
+    "guided_group_posterior": "5581574976f7f11c82ec964ddce7d773b658e26bd3b5ef6dbdc8a556cfc40cd7"
+  },
+  "evidence": "mlebench_standard_holdout",
+  "benchmark_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "grader_sha256": "51da3b6f4f29bfb6237b7aa9dd9749e725c59356d9d42f10e27cdc5f4c18a98e",
+  "private_files_sha256": {
+    "test.csv": "d2dc1d37f29c423a9c8f2d6b8675f57e207b7ec2588d2e064af64b761141ef20"
+  },
+  "held_groups": 827,
+  "subgroup_rows": {
+    "seen_group": 355,
+    "unseen_group": 515
+  },
+  "accuracy": {
+    "baseline": {
+      "all": 0.7758620689655172,
+      "seen_group": 0.7971830985915493,
+      "unseen_group": 0.7611650485436893
+    },
+    "neutral": {
+      "all": 0.7896551724137931,
+      "seen_group": 0.8140845070422535,
+      "unseen_group": 0.7728155339805826
+    },
+    "guided": {
+      "all": 0.8195402298850575,
+      "seen_group": 0.8169014084507042,
+      "unseen_group": 0.8213592233009709
+    },
+    "guided_group_posterior": {
+      "all": 0.8103448275862069,
+      "seen_group": 0.7943661971830986,
+      "unseen_group": 0.8213592233009709
+    }
+  },
+  "group_paired_intervals": {
+    "guided_vs_baseline": [
+      0.020712868536962838,
+      0.06782523510971793
+    ],
+    "guided_vs_neutral": [
+      0.009065948502364638,
+      0.05403236749680718
+    ],
+    "guided_group_posterior_vs_guided": [
+      -0.025346352962437292,
+      0.0057482918448076535
+    ]
+  },
+  "fit_replay": {
+    "same_prediction_sha256": true,
+    "arms_checked": 4,
+    "public_only": true,
+    "private_path_open_denied": true,
+    "network_denied_by_profile": true
+  },
+  "fit_sources_sha256": {
+    "ml_system/campaign/mle_replay.py": "91dcdf0cefeec212f5b14c2f956f941d969aecd2446bc0667c529bd4b9e52b8c",
+    "ml_system/runner.py": "abc238254a648b1d9b8c7b3baf4c48b7b8467ca2f534b7eb61c042c2083f7757",
+    "ml_system/recipes.py": "0fe68fcd50f4f79fe7be3b84817839d452741461ad09b560e468e12793e18e4e",
+    "ml_system/task.py": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0"
+  },
+  "environment": {
+    "scikit-learn": "1.7.2",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "py7zr": "1.1.0",
+    "PyYAML": "6.0.4"
+  },
+  "benchmark_scope": "MLE-bench development case, not an item in the published 75-competition ranking cohort",
+  "published_context": [
+    {
+      "system": "MESH",
+      "accuracy": 0.819,
+      "trials": 3,
+      "source": "https://arxiv.org/html/2612.00733v1#S5.T2",
+      "scope": "Public article reports the MLE-bench development case with 870 test rows and official grading. Per-row prediction files were not verified."
+    },
+    {
+      "system": "AIDE plus Thompson sampling",
+      "accuracy": 0.822,
+      "trials": 10,
+      "source": "https://arxiv.org/html/2608.10424#A3.T13",
+      "scope": "Published comparison on the task using the MLE-bench grader, reported under a two-hour 22-core experiment. Identical private-row membership was not independently verified."
+    },
+    {
+      "system": "MLE-STAR (Gemini 2.0 Flash)",
+      "accuracy": 0.8091,
+      "trials": 5,
+      "source": "https://arxiv.org/html/2506.15692v3#A7.T9",
+      "scope": "Published DS-Agent comparison on the task. Identical row population was not independently verified."
+    }
+  ]
+}

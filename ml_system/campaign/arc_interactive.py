@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter, defaultdict, deque
+from functools import lru_cache
 from hashlib import blake2b, file_digest, sha256
 from importlib.metadata import version
 import json
@@ -32,11 +33,32 @@ def legal_actions(allowed):
                  for action in (CLICK_GRID if kind == 6 else ((kind, None, None),)) if kind in range(1, 8))
 
 
+@lru_cache(maxsize=256)
+def component_clicks(pixels):
+    from scipy.ndimage import find_objects, label
+
+    frame = np.frombuffer(pixels, dtype="<i2").reshape(64, 64)
+    colors, counts = np.unique(frame, return_counts=True)
+    background = colors[counts.argmax()]
+    components = []
+    for color in colors[colors != background]:
+        regions, _ = label(frame == color)
+        for region, bounds in enumerate(find_objects(regions), 1):
+            y, x = np.where(regions[bounds] == region)
+            center = np.argmin((x - x.mean()) ** 2 + (y - y.mean()) ** 2)
+            components.append((len(x), int(x[center]) + bounds[1].start, int(y[center]) + bounds[0].start))
+    proposals = [(6, x, y) for size, x, y in sorted(components)[:48]]
+    return tuple(dict.fromkeys([*proposals, *CLICK_GRID]))[:len(CLICK_GRID)]
+
+
 class Explorer:
     def __init__(self, variant, seed):
         self.variant = variant
+        self.balanced = variant in {"balanced", "balanced-graph"}
+        self.routing = variant in {"graph", "balanced-graph"}
         self.rng = random.Random(seed)
         self.routes_taken = 0
+        self.route_queries = 0
         self.reset()
 
     def reset(self):
@@ -48,12 +70,22 @@ class Explorer:
     def key(self, screen, previous=None, action=None):
         return (screen, previous, action) if self.variant in {"history", "graph"} else (screen,)
 
+    def action_costs(self, node, actions):
+        counts = self.counts[node]
+        if not self.balanced:
+            return [(counts[action],) for action in actions]
+        per_type = Counter()
+        for action, count in counts.items():
+            per_type[action[0]] += count
+        return [(per_type[action[0]], counts[action]) for action in actions]
+
     def next_route(self, current):
         visited = {current}
         queue = deque([(current, None, 0)])
         while queue and len(visited) <= 64:
             node, first_action, depth = queue.popleft()
-            if first_action is not None and any(not self.counts[node][a] for a in self.actions.get(node, ())):
+            untried = any(not cost[0] for cost in self.action_costs(node, self.actions.get(node, ())))
+            if first_action is not None and untried:
                 return first_action
             if depth >= 4:
                 continue
@@ -67,18 +99,19 @@ class Explorer:
         self.actions[node] = actions
         if self.variant == "uniform":
             return self.rng.choice(actions)
-        counts = self.counts[node]
-        minimum = min(counts[action] for action in actions)
-        if minimum and self.variant == "graph":
+        costs = self.action_costs(node, actions)
+        minimum = min(costs)
+        if minimum[0] and self.routing:
+            self.route_queries += 1
             route = self.next_route(node)
             if route in actions:
                 self.routes_taken += 1
                 return route
-        return self.rng.choice([action for action in actions if counts[action] == minimum])
+        return self.rng.choice([action for action, cost in zip(actions, costs, strict=True) if cost == minimum])
 
     def observe(self, node, action, successor):
         self.counts[node][action] += 1
-        if self.variant == "graph":
+        if self.routing:
             previous = self.known_moves[node].setdefault(action, successor)
             if previous != successor:
                 self.unstable.add((node, action))
@@ -121,6 +154,9 @@ def rollout(arcade, game, variant, seed, cap):
         current, actions = screen(frame)
         if not actions:
             raise RuntimeError(f"No non-reset actions exposed by {game}")
+        if variant == "object-clicks" and 6 in frame.available_actions:
+            pixels = np.asarray(frame.frame[-1], dtype="<i2").tobytes()
+            actions = tuple(action for action in actions if action[0] != 6) + component_clicks(pixels)
         states.add(current)
         node = policy.key(current, last_screen, last_action)
         action = policy.choose(node, actions)
@@ -150,6 +186,7 @@ def rollout(arcade, game, variant, seed, cap):
             "calls": total, "reset_calls": resets, "official_actions": official.actions,
             "levels": official.levels_completed, "max_levels_reached": highest_level,
             "passed": official.completed, "frame_count": len(states), "route_calls": policy.routes_taken,
+            "route_queries": policy.route_queries,
             "level_actions": best.level_actions, "level_baselines": best.level_baseline_actions,
             "trace_sha256": trajectory.hexdigest(), "seconds": round(perf_counter() - started, 5)}
 
@@ -158,6 +195,7 @@ def summarize(trials):
     return {"runs": len(trials), "score": float(np.mean([row["score"] for row in trials])),
             "levels": sum(row["levels"] for row in trials), "completed_runs": sum(row["passed"] for row in trials),
             "calls": sum(row["calls"] for row in trials), "route_calls": sum(row["route_calls"] for row in trials),
+            "route_queries": sum(row["route_queries"] for row in trials),
             "seconds": round(sum(row["seconds"] for row in trials), 3)}
 
 
@@ -233,9 +271,12 @@ def run(registration, directory, output):
     dev_summary = {name: summarize(rows) for name, rows in development.items()}
     priority = [control] + [name for name in development if name != control]
     selected = max(priority, key=lambda variant: dev_summary[variant]["score"])
+    packages = ("arc-agi", "arcengine", "numpy")
+    if "object-clicks" in development:
+        packages += ("scipy",)
     frozen = {"registration_sha256": digest(registration), "implementation_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
               "selected": selected, "default_control": control, "development": dev_summary,
-              "environment_files": file_hashes, "packages": {name: version(name) for name in ("arc-agi", "arcengine", "numpy")}}
+              "environment_files": file_hashes, "packages": {name: version(name) for name in packages}}
     (output / "frozen.json").write_text(json.dumps(frozen, indent=2) + "\n")
     confirmation = panel(held, tuple(dict.fromkeys((control, selected))), output / "confirmation.jsonl")
     return {**frozen, "evidence": registration["evidence"], "held_games": len(held),

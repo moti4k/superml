@@ -18,7 +18,8 @@ from ml_system.campaign.assessment import promote, rank_evidence
 from ml_system.campaign.blind import audit_events, validate_brief
 from ml_system.campaign.blend_transfer import choose_weight, percentile
 from ml_system.campaign.catalog import freeze
-from ml_system.campaign.harvest import Throttled, collect
+from ml_system.campaign.harvest import Throttled, collect, snapshot
+from ml_system.campaign.mle_replay import group_posterior
 from ml_system.campaign.orbit import clear_sun, predict_position
 from ml_system.campaign.target_encoding import add_target_stats
 from ml_system.campaign.techniques import create_index, extract, search
@@ -96,6 +97,9 @@ class SourceTests(unittest.TestCase):
             resumed = collect(registration, directory, retry, 2, 1)
             self.assertEqual(retry.listed, ["second"])
             self.assertEqual(resumed["sources"], 2)
+            receipts, state = snapshot(directory, registration)
+            self.assertEqual(len(receipts), 2)
+            self.assertEqual(state["statuses"], {"covered": 2})
             dbfile = directory / "index.sqlite"
             summary = create_index(directory / "sources.json", directory / "code-cache", dbfile)
             self.assertEqual(summary["counts"]["declared_notebook_inputs"], 2)
@@ -138,6 +142,7 @@ class InteractiveExplorationTests(unittest.TestCase):
         explorer.observe(current, route, ("unexpected",))
         self.assertEqual(explorer.choose(current, (route, fallback)), fallback)
         self.assertEqual(explorer.routes_taken, 1)
+        self.assertEqual(explorer.route_queries, 2)
         explorer.reset()
         self.assertEqual(explorer.known_moves, {})
 
@@ -162,6 +167,13 @@ class TransferTests(unittest.TestCase):
         weights = [.75, .5, .25]
         self.assertEqual(choose_weight((prediction, prediction), target, weights, .005)[0], .75)
         self.assertEqual(choose_weight((1 - prediction, prediction), target, weights, .005)[0], .25)
+
+    def test_group_posterior_uses_training_labels_and_preserves_unseen_group(self):
+        train = pd.DataFrame({"PassengerGroup": ["g", "g"], "Transported": [True, False]})
+        test = pd.DataFrame({"PassengerGroup": ["g", "new", "g"]})
+        adjusted, overlap = group_posterior(np.array([.8, .8, .2]), train, test, 4)
+        np.testing.assert_allclose(adjusted, [.7, .8, .3])
+        np.testing.assert_array_equal(overlap, [True, False, True])
 
 
 class BlindTests(unittest.TestCase):

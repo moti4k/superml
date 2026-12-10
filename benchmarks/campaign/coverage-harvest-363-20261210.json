@@ -1,0 +1,48 @@
+{
+  "counts": {
+    "sources": 712,
+    "code_observations": 2625,
+    "contests": 341,
+    "ranked_entries": 144,
+    "distinct_techniques": 49,
+    "declared_notebook_inputs": 33
+  },
+  "providers": {
+    "drivendata": {
+      "sources": 351,
+      "contests": 49
+    },
+    "kaggle": {
+      "sources": 361,
+      "contests": 292
+    }
+  },
+  "observation_stages": {
+    "architecture": 141,
+    "ensemble": 10,
+    "features": 1263,
+    "model": 462,
+    "postprocessing": 115,
+    "preprocessing": 308,
+    "training": 80,
+    "validation": 246
+  },
+  "parse_issue_types": {
+    "parse_error": 32,
+    "ValueError": 2
+  },
+  "kaggle_harvest_snapshot": {
+    "registration_sha256": "0d4f9deacbceb717b2c4ae0819c4e43a3553a7c6dad4b4e6b62e3d6c23ddaf40",
+    "planned_contests": 3271,
+    "statuses": {
+      "covered": 287,
+      "no_eligible_source": 6,
+      "no_notebooks": 70
+    },
+    "sources": 287,
+    "requests": 677,
+    "captured_at": "2026-12-10T10:35:57.824344+00:00"
+  },
+  "new_notebook_receipts": 179,
+  "remaining_contests": 2908
+}

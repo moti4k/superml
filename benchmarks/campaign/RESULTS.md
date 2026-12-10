@@ -57,6 +57,8 @@ The expanded snapshot indexes **533 source files from 167 contests**. Kaggle sup
 
 The first broad Kaggle batch stopped on HTTP 429. Collection resumed at three-second request intervals and reached **108 notebook snapshots** from 123 inspected contests in the frozen 3,271-contest queue. Those snapshots are unranked and include 12 declared input references. The additional DrivenData archive supplied 206 files pinned to the organizers' archive commits. Its multi-contest practice repository was omitted to preserve contest identifiers. The Codabench catalogue contributed **1,654 metadata entries**. [Kaggle snapshot receipts](harvest-sources-20261210.json), [DrivenData commit list](source-repositories-drivendata-20261210.json), [Codabench API documentation](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/)
 
+The next 240 inspected Kaggle contests added **179** public notebooks. The combined index now covers **712 sources across 341 contests**, with **2,625 code observations** and **49** technique IDs. The 363 inspected Kaggle contests returned 287 notebook snapshots, 70 empty scoped searches and 6 searches without eligible code. The resumable ledger has 2,908 pending contests at this snapshot. [Merged coverage](coverage-harvest-363-20261210.json), [New snapshot receipts](harvest-next-20261210.json)
+
 ## Independent transfer checks
 
 | Policy | Held-out evidence | Decision |
@@ -68,6 +70,23 @@ Both experiments use pinned OpenML datasets from three families apiece. The firs
 
 ## ARC-AGI-3 interactive evaluation
 
-The anonymous plan proposed frame-history novelty and shallow transition routing. On 12 public development environments, plain frame novelty scored **0.03980** on the SDK's 0–100 scale and reached two levels in 24 runs. Uniform actions, history novelty and history with graph routing each scored **0.03841** and reached one level. The graph took **zero** routes because its trigger was never met. The comparison therefore measures the implemented exploration policy, with no evidence about the benefit of a route once taken.
+The anonymous plan proposed frame-history novelty and shallow transition routing. On 12 public development environments, plain frame novelty scored **0.03980** on the SDK's 0–100 scale and reached two levels in 24 runs. Uniform actions, history novelty and history with graph routing each scored **0.03841** and reached one level. The graph took **zero** routes. The comparison measures the implemented exploration policy. A separate diagnostic measures how often the search is called.
 
 Plain novelty stayed selected. On the other 13 public environment IDs it completed zero levels in 26 runs with 384 calls apiece. The full replay reproduced **122** action traces and scorecard results. Kaggle's verified final top-ten cutoff is **53.01** on the separate private competition population. The offline result is a baseline measured by the organizer's SDK on public environments. [Local scorecard receipt](reports/arc-agi-3-c12-20261210.json), [Kaggle final list](final-arc-agi-3-top10.json), [organizer's final results](https://arcprize.org/competitions/2026)
+
+A follow-up moved up to 48 grid clicks onto observed colored components without increasing the action budget. It improved development from **0.03980** to **0.29486**, with three levels instead of two. Both policies scored **0** on the reused confirmation panel. Counting action types before click coordinates enabled 739 graph searches, with zero usable frontier routes. The original graph made zero search calls. Neither change was accepted for transfer. [Follow-up receipts and diagnostics](reports/arc-agi-3-c13-20261210.json)
+
+## Standardized MLE-bench replay
+
+The official Spaceship Titanic preparation reproduced all four published file checksums. SuperML trained on 7,823 prepared public rows. The frozen CSVs were graded on **870** rows by the pinned MLE-bench accuracy function in a separate process. The fit sandbox denied access to the private labels and raw source file. A second fit reproduced the four prediction SHA256 values. [Reproducible report](reports/mle-spaceship-20261210.json), [official checksums](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/spaceship-titanic/checksums.yaml)
+
+| Recipe | Overall accuracy | 355 held passengers in seen groups | 515 held passengers in unseen groups |
+|---|---:|---:|---:|
+| One-hot logistic regression | 77.59% | 79.72% | 76.12% |
+| Neutral frequency-based boosting | 78.97% | 81.41% | 77.28% |
+| SuperML with selected domain features | **81.95%** | **81.69%** | **82.14%** |
+| Same model with training-group label correction | 81.03% | 79.44% | **82.14%** |
+
+The fitted domain-feature recipe improved over the neutral policy by **2.99 percentage points**. The group-paired 95% interval was **+0.91 to +5.40 points**. The group-label correction changed only rows with a known training group, where accuracy fell by 2.25 points. The measured difference covers the whole selected feature recipe on this task.
+
+Published reference results for this task include **81.9%** from MESH, **82.2%** from AIDE with Thompson sampling, and **80.91%** from MLE-STAR in its DS-Agent comparison. MESH reports the same development task and held-row count. Checksum verification covers our run. The reference reports contribute task-level figures under different trial counts and compute budgets. This comparison covers one development case. Kaggle returned 403 when fetching the archived Spooky Author Identification training file for a scored main-suite case. [MESH Table 2](https://arxiv.org/html/2612.00733v1), [AIDE comparison](https://arxiv.org/html/2608.10424), [MLE-STAR Table 9](https://arxiv.org/html/2506.15692v3)

@@ -168,6 +168,23 @@ def ledger(path, registration, per_contest):
         yield db
 
 
+def snapshot(directory, registration):
+    """Take a consistent, read-only view of committed work during an active harvest."""
+    location = (directory / "harvest.sqlite3").resolve()
+    with sqlite3.connect(location.as_uri() + "?mode=ro", uri=True) as db:
+        db.execute("begin")
+        settings = dict(db.execute("select key,value from config"))
+        fingerprint = digest(registration)
+        if settings.get("registration_sha256") != fingerprint:
+            raise ValueError("The ledger and registration differ")
+        manifests = [json.loads(row[0]) for row in db.execute("select receipt from source order by slug,ref")]
+        statuses = dict(db.execute("select status,count(*) from contest group by status"))
+        requests = db.execute("select coalesce(sum(requests),0) from contest").fetchone()[0]
+    return manifests, {"registration_sha256": fingerprint, "planned_contests": registration["competition_count"],
+                       "statuses": statuses, "sources": len(manifests), "requests": requests,
+                       "captured_at": datetime.now(timezone.utc).isoformat()}
+
+
 def collect(registration, directory, source, limit, per_contest):
     directory.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(directory / "run-lock.sqlite3", timeout=0) as lock:
@@ -257,6 +274,10 @@ def main():
     run.add_argument("--limit", type=int, default=120)
     run.add_argument("--per-contest", type=int, default=1)
     run.add_argument("--interval", type=float, default=.65)
+    review = commands.add_parser("snapshot")
+    review.add_argument("registration", type=Path)
+    review.add_argument("directory", type=Path)
+    review.add_argument("--sources", type=Path)
     args = parser.parse_args()
     if args.command == "plan":
         result = plan(args.catalogue, datetime.fromisoformat(args.as_of))
@@ -264,6 +285,14 @@ def main():
             json.dump(result, file, ensure_ascii=False, indent=2)
             file.write("\n")
         print(result["competition_count"])
+        return
+    if args.command == "snapshot":
+        sources, status = snapshot(args.directory, json.loads(args.registration.read_text()))
+        if args.sources:
+            with args.sources.open("x", encoding="utf-8") as file:
+                json.dump(sources, file, ensure_ascii=False, indent=2)
+                file.write("\n")
+        print(json.dumps(status, indent=2))
         return
     if args.limit < 1 or not 1 <= args.per_contest <= 4 or args.interval < .3:
         parser.error("Provide a positive batch size, one to four sources per contest, and a paced interval")

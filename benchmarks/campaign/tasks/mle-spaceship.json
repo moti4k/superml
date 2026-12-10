@@ -1,0 +1,22 @@
+{
+  "task": "spaceship-titanic",
+  "source": "https://raw.githubusercontent.com/imarranz/spaceship-titanic/fd6b1a2eef939c8e90bcb8cb5e1e520f5d4fbd4b/data/train.csv",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "minimum_gain": 0.001,
+  "seed": 42,
+  "folds": 3,
+  "slots": 4,
+  "finalists": 3,
+  "group_prior_strength": 4,
+  "bootstrap_trials": 1000,
+  "prepared_md5": {
+    "public": {
+      "sample_submission.csv": "5414b5da6ebcff454de1c9ed39b73774",
+      "test.csv": "8186bd4048aece25f1ed45708f8f34e1",
+      "train.csv": "564a1614ecef9d9611cec4efdce4c412"
+    },
+    "private": {
+      "test.csv": "1cb99c65efecaba968128577722a83ef"
+    }
+  }
+}
