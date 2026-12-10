@@ -173,3 +173,17 @@ The candidate keeps the character n-grams, document frequency threshold, 40,000-
 | Sentiment | 4.23 × 10⁻¹⁵ | 3.55 × 10⁻¹⁵ | F1 0.80857 |
 
 All three stable ordered vocabularies matched. On Sentiment, where 31,101 eligible terms fit under the cap, the held score was identical to the control and probability differences were below 10⁻¹⁵ within each host. The stable candidate scored slightly below the control on the capped SMS and Disaster Tweets panels, with both paired intervals crossing zero on each host. Keep it as an opt-in comparison when portability is an explicit requirement. [Implementation](../../ml_system/recipes.py)
+
+
+## C35 — One contract for document retrieval
+
+The shared workflow now prepares a frozen lexical candidate pool, screens supervised rerankers on development queries, verifies the export and grades held judgments independently. We compared random, hard and mixed negatives under a four-fit maximum per collection. A reranker had to beat the lexical control on development before it could be refitted and used for the held test. The Linux probe verified denial of the raw qrels, private grading labels and the host network namespace during fit and export verification. [SciFact contract](retrieval-scifact-c35.json) · [FiQA contract](retrieval-fiqa-c35.json) · [Execution receipts](sealed-retrieval-c35-results.json)
+
+| Held collection | Queries | Selected recipe | nDCG@10 | Lexical control | Fits |
+|---|---:|---|---:|---:|---:|
+| SciFact | 300 | Random negatives | 0.65751 | 0.61567 | 4 |
+| FiQA | 648 | Lexical | 0.18511 | 0.18511 | 3 |
+
+SciFact improved by 0.04184, with a paired interval of [0.02165, 0.06250]. All learned rerankers lost to the lexical control on FiQA development queries. In the held FiQA pool, 258 of 648 queries had no relevant candidate. This is a separate, post-hoc check on the candidate stage. Reranking can help the queries for which that stage retrieves relevant documents. [Per-panel development scores, candidate recall and oracle](sealed-retrieval-c35-results.json)
+
+Both runs resumed with the original result bytes and zero additional fits. The shared retrieval code also reproduced all ten ranking hashes and all numerical results from the earlier C16 ablation. The reported scores apply to these registered query splits. [Reproduction commands](README.md#run-a-document-retrieval-contract) · [Previous ablation](../campaign/RESULTS.md#c16--supervised-beir-reranking)

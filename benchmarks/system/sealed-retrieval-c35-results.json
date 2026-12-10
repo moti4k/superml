@@ -1,0 +1,257 @@
+{
+  "experiment": "C35",
+  "implementation_commit": "5bbfbea29d417e8c7425d8d814e00bdb3f59ca42",
+  "environment": {
+    "host": "Manjaro Linux x86_64",
+    "python": "3.11.15",
+    "bubblewrap": "0.11.0"
+  },
+  "panels": {
+    "scifact": {
+      "result_sha256": "b261ed461ccdc959bd16775d3db98351b03ec0a3b9512f0d602a00d9152b56d9",
+      "result": {
+        "inputs": {
+          "version": 1,
+          "source_sha256": "d33abdec2a915ed47897fc7e93f29adbad61da968dfb4e1c154735715300d902",
+          "contract_sha256": "a39587d2662f11f016b9cc8b1c0500843c4fd67e607c17066ef7fafa04a0beb5",
+          "isolation": "linux",
+          "code_index_sha256": "2fb18abd6a0487376df71b8a7adbb8d2e85fe26a83b936eb6b07863d483149c9",
+          "archive_index_sha256": null,
+          "transfer_report_sha256": []
+        },
+        "isolation": {
+          "mode": "linux",
+          "filesystem_and_network_denials_probed": true
+        },
+        "export": {
+          "registration_sha256": "2745a7230526ae7fa1cadecf9159b204266cfc87954faa26f70ac92e90b589ab",
+          "receipt_sha256": "b359dfae16a0da77ae4283a205af636c08cc4f481d60192247974d3089ac49fb",
+          "checks": {
+            "selected": "exact",
+            "baseline": "exact"
+          },
+          "rows": 300
+        },
+        "evaluation": {
+          "task": "scifact",
+          "metric": "ndcg10",
+          "metric_value": 0.6575083372190809,
+          "baseline_metric_value": 0.6156709043944062,
+          "gain": 0.04183743282467467,
+          "paired_95_interval": [
+            0.02164558602726169,
+            0.06250319201190961
+          ],
+          "candidate_recall": 0.9102222222222222,
+          "evaluation_scope": "registered_query_holdout",
+          "held_rows": 300,
+          "held_groups": 300,
+          "population_sha256": "5c5c09b09066643d4b5801f7c5f5d31ac733342cac725b4ea01f3f0f71340c1e",
+          "targets_sha256": "ba8d27a2575f622560f386b1d4c480a53e6f222575f8fcefe320ae3b082e2e2c",
+          "evaluator_sha256": "0c4ff5e77e1ad135576c3178bbded1c4af05969e1539f52c70c845204821ee2d",
+          "grader_sha256": "1fbe2da88e4d0a53f557e4cc6abf1f8d215d7394bfb1f66782037e613c976b9a",
+          "sealed": {
+            "registration_sha256": "2745a7230526ae7fa1cadecf9159b204266cfc87954faa26f70ac92e90b589ab",
+            "files": {
+              "model.joblib": "86c1e3eab7bbccaa3b77f3541579fd9edc35c82b9840b33e900bf56232123b8a",
+              "predictions.json": "36cbfc0abc4c1be382559a7d92549ab95a88b9f86cc5858f8973cffbb6c0c25c",
+              "predictions-baseline.json": "3181104bf4fe65b5328612ae79944a5420509e57ff1ff5353429d9e922a2c4aa"
+            },
+            "fit_budget": {
+              "max_fits": 4,
+              "attempts": 4,
+              "development": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.028173754923045635
+              },
+              "refit": {
+                "ok": 1,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.013332151807844639
+              }
+            },
+            "attempts_sha256": "bb46a4be164d9f716d6aae607db694820b01464d4fbbbbcf47be5a12095d3638",
+            "recipe": "random",
+            "plan_sha256": "09707f9cc42c74ff0a0919c84cc7b9d11d94fed859212aea2655ec314948293f",
+            "selection_sha256": "250c34e962cf5317f03a49f04f0369e40e82dd2857c9fdd4690d703d1019cc2c",
+            "research_sha256": "b8ff0b4d00b0f7daad0b3734c8ec3609ecb0b0114a8c35e5560a7eec3ce51f8a"
+          }
+        },
+        "workflow_sha256": "85f6468719c71b16fa077c7b4da9aefb7d4ed6b7ad6f8b95ca54ef0831715012",
+        "phase_wall_seconds": {
+          "prepare": 5.335569536313415,
+          "isolation_probe": 0.016280180774629116,
+          "fit": 0.7417387841269374,
+          "verify_export": 0.5576408645138144,
+          "grade": 0.5543162561953068
+        }
+      },
+      "development_selection": {
+        "plan_sha256": "09707f9cc42c74ff0a0919c84cc7b9d11d94fed859212aea2655ec314948293f",
+        "development_scores": {
+          "lexical": 0.6319562975772172,
+          "random": 0.6614605287829239,
+          "hard": 0.5952405850306114,
+          "mixed": 0.6238002406742682
+        },
+        "selected": "random"
+      },
+      "queries": {
+        "fit": 606,
+        "development": 201,
+        "held": 300,
+        "removed_train_duplicates": 2
+      },
+      "research": {
+        "traits": [
+          "judged-relevance",
+          "query-groups",
+          "ranking",
+          "retrieval",
+          "text-input"
+        ],
+        "mechanism_cards": 1
+      },
+      "preverification_predictions_reproduced": true,
+      "contract_sha256": "fd6ef067ea891694f4b6c025f86ae2ed6e0081c84c0a262dc74764669ee444a8",
+      "resume": {
+        "additional_fit_attempts": 0,
+        "result_file_identical": true
+      },
+      "post_hoc_candidate_oracle": {
+        "pool_oracle_ndcg10": 0.9119439217255071,
+        "queries_without_any_relevant_candidate": 25,
+        "queries": 300
+      }
+    },
+    "fiqa": {
+      "result_sha256": "ff17a17ced01b3a98eb69faef7076c41c36fc18d1299da9bad902d2390251186",
+      "result": {
+        "inputs": {
+          "version": 1,
+          "source_sha256": "98dc3e3eae706245b61a99ba56c8c907518b625ab6c481851440aa97d86becb0",
+          "contract_sha256": "a101547fe5f3064c6abfcfaf75222435b75b1bce52d9578a0b5a79596ad2e311",
+          "isolation": "linux",
+          "code_index_sha256": "2fb18abd6a0487376df71b8a7adbb8d2e85fe26a83b936eb6b07863d483149c9",
+          "archive_index_sha256": null,
+          "transfer_report_sha256": []
+        },
+        "isolation": {
+          "mode": "linux",
+          "filesystem_and_network_denials_probed": true
+        },
+        "export": {
+          "registration_sha256": "66204cd2613890491716c6237095a81af2a86d6f58c211129ed045943ac8aba8",
+          "receipt_sha256": "c292287f123c64b18c7bcc5b37f1e5a147507a3080e4e6b2cfd448d944aac941",
+          "checks": {
+            "selected": "exact",
+            "baseline": "exact"
+          },
+          "rows": 648
+        },
+        "evaluation": {
+          "task": "fiqa",
+          "metric": "ndcg10",
+          "metric_value": 0.18510773918273968,
+          "baseline_metric_value": 0.18510773918273968,
+          "gain": 0.0,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ],
+          "candidate_recall": 0.4027900554520925,
+          "evaluation_scope": "registered_query_holdout",
+          "held_rows": 648,
+          "held_groups": 648,
+          "population_sha256": "fa1003535a1f58a53250a333a074f045a3070fa7835ff080c5d9262b27339ad8",
+          "targets_sha256": "2a2a8fb6845c6d9565846aabc194320ff1b98f75544d095fd5aabe90feba0d92",
+          "evaluator_sha256": "0c4ff5e77e1ad135576c3178bbded1c4af05969e1539f52c70c845204821ee2d",
+          "grader_sha256": "1fbe2da88e4d0a53f557e4cc6abf1f8d215d7394bfb1f66782037e613c976b9a",
+          "sealed": {
+            "registration_sha256": "66204cd2613890491716c6237095a81af2a86d6f58c211129ed045943ac8aba8",
+            "files": {
+              "model.joblib": "2a3176cc1fbc10f1071e300e2acf5c77b7959f9a49202f0c2c657f84635f31a2",
+              "predictions.json": "feade5ccf4ab0519592f2c9935cb1bd33df70e9fcd33c6af6516e244c4124973",
+              "predictions-baseline.json": "feade5ccf4ab0519592f2c9935cb1bd33df70e9fcd33c6af6516e244c4124973"
+            },
+            "fit_budget": {
+              "max_fits": 4,
+              "attempts": 3,
+              "development": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.18283461406826973
+              },
+              "refit": {
+                "ok": 0,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0
+              }
+            },
+            "attempts_sha256": "ec20a3dc2fa21f9a6d8b7b28f71ee770651480c7f712efc8c005f16badb64f96",
+            "recipe": "lexical",
+            "plan_sha256": "e96c1fb02a6855b508fefdf93a0840e871edad8409b15f891b11826f022ce140",
+            "selection_sha256": "c7ae4550a7d509e6fd12501ea42ff53566add1dc8239d4b0913aee0ab37edf3b",
+            "research_sha256": "a17e19503fc7c8ca752a2cdbefdc7a419ed5bcbaae7773ff42fc57b700413502"
+          }
+        },
+        "workflow_sha256": "85f6468719c71b16fa077c7b4da9aefb7d4ed6b7ad6f8b95ca54ef0831715012",
+        "phase_wall_seconds": {
+          "prepare": 62.19804825074971,
+          "isolation_probe": 0.016301040537655354,
+          "fit": 1.8414153289049864,
+          "verify_export": 0.5644647916778922,
+          "grade": 0.6271684970706701
+        }
+      },
+      "development_selection": {
+        "plan_sha256": "e96c1fb02a6855b508fefdf93a0840e871edad8409b15f891b11826f022ce140",
+        "development_scores": {
+          "lexical": 0.17733584695986185,
+          "random": 0.05932732740915631,
+          "hard": 0.04722838076173307,
+          "mixed": 0.05381116249616624
+        },
+        "selected": "lexical"
+      },
+      "queries": {
+        "fit": 4125,
+        "development": 1375,
+        "held": 648,
+        "removed_train_duplicates": 0
+      },
+      "research": {
+        "traits": [
+          "judged-relevance",
+          "query-groups",
+          "ranking",
+          "retrieval",
+          "text-input"
+        ],
+        "mechanism_cards": 1
+      },
+      "preverification_predictions_reproduced": true,
+      "contract_sha256": "bdf85d6af8b9fb31829e5e3395c6a3828d5631aa5918f2d9fe54274c5d023c7b",
+      "resume": {
+        "additional_fit_attempts": 0,
+        "result_file_identical": true
+      },
+      "post_hoc_candidate_oracle": {
+        "pool_oracle_ndcg10": 0.44905721420896977,
+        "queries_without_any_relevant_candidate": 258,
+        "queries": 648
+      }
+    }
+  },
+  "c16_regression": {
+    "results_identical": true,
+    "ranking_hashes_matched": 10,
+    "reference": "../campaign/reports/beir-hard-negatives-c16-20261210.json",
+    "replay_sha256": "28adf392e439975e3bbfbc98146b02f4ed9ec317b5329d7e8ba3ffe2a0123659"
+  }
+}

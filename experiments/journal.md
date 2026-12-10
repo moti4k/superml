@@ -360,3 +360,8 @@ The new explicit Linux backend reproduced exports and resumed Electricity, Space
 Verified the same ordered stable vocabulary on Mac and Linux for three fixed text panels. Cross-host maximum probability differences for SMS and Disaster Tweets fell from about 0.026 to at most 1.9 × 10⁻¹². The uncapped panel retained its score. Both capped panels had slightly lower estimates with paired intervals spanning zero. Added an opt-in paired recipe and evidence card. [C34 comparison](../benchmarks/system/RESULTS.md#c34--break-character-vocabulary-ties-deterministically)
 
 The next collection batch checked 120 registered Kaggle contests. The verified index now contains 1,589 files across 1,194 competitions, with 26 independently sourced solution graphs in the detailed audit. [Coverage receipt](../benchmarks/campaign/coverage-c34-20261210.json)
+
+
+## C35 Shared contract workflow for retrieval
+
+Added a retrieval adapter to the same entry point as tabular, text and forecasting. On SciFact, development selected random-negative reranking and held nDCG@10 rose by 0.04184. On FiQA, development kept the lexical control. The held candidate pool lacked a relevant document for 258 queries. Linux isolation and exact export replay passed, and both completed runs resumed with zero fits. [C35 evaluation](../benchmarks/system/RESULTS.md#c35--one-contract-for-document-retrieval)
