@@ -11,6 +11,7 @@ import pandas as pd
 from ml_system.fit_budget import sha
 from ml_system.runner import paired_interval
 from ml_system.sealed import prepare, read, write
+from ml_system.task import feature_frame
 
 from .run import FILES, load_source
 from .sealed_replay import assert_isolation, run_command, sandbox
@@ -105,6 +106,10 @@ def run(protocol, cache, output, macos, workers):
         frame, task = load_source(name, cache)
         if case.get("calendar_only"):
             task = replace(task, features=task.calendar)
+        # Preserve feature dtypes from the pinned input when converting it to CSV.
+        categorical = feature_frame(frame, task).select_dtypes(include=["object", "string", "category"])
+        if not task.text:
+            task = replace(task, categorical=tuple(categorical.columns))
         directory = output / name
         directory.mkdir()
         csv = directory / "source.csv"

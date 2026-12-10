@@ -57,7 +57,8 @@ def stage_directory(location, name, produce):
 
 def prepare(contract, csv, location):
     task = task_from(contract)
-    frame = pd.read_csv(csv)
+    declared_strings = {col: "string" for col in (*task.categorical, task.text) if col is not None}
+    frame = pd.read_csv(csv, dtype=declared_strings)
     task.validate(frame)
     x = feature_frame(frame, task)
     development, holdout, inner = make_splits(frame, task, **splits_options(contract))

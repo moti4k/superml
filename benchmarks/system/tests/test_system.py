@@ -100,6 +100,18 @@ class ArtifactTests(unittest.TestCase):
 
 
 class SealedWorkflowTests(unittest.TestCase):
+    def test_csv_ingestion_preserves_explicitly_categorical_numeric_codes(self):
+        frame = pd.DataFrame({"role": ["001", "1"] * 20, "label": [0, 1] * 20})
+        contract = {"task": {"name": "roles", "target": "label", "metric": "accuracy",
+                             "split": "iid", "categorical": ["role"]}}
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            source, work = root / "data.csv", root / "run"
+            frame.to_csv(source, index=False)
+            sealed_prepare(contract, source, work)
+            train = pd.read_parquet(work / "public" / "train.parquet")
+            self.assertEqual(set(train["role"]), {"001", "1"})
+
     def test_artifact_resume_and_grade_with_independent_targets(self):
         rng = np.random.default_rng(42)
         samples = pd.DataFrame({"measurement": rng.normal(size=216), "person": np.repeat(np.arange(54), 4)})
