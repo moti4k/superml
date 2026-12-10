@@ -699,6 +699,41 @@
           "fallback"
         ]
       ]
+    },
+    {
+      "id": "deterministic-capped-text-vocabulary",
+      "stage": "preprocessing",
+      "title": "Compare deterministic tie-breaking in a capped character vocabulary",
+      "mechanism": "Sort equal-frequency terms lexicographically before applying a fixed vocabulary cap so refitting selects the same feature names across platforms.",
+      "keywords": "text classification TF-IDF character vocabulary max_features ties reproducibility portability stability текст словарь стабильность воспроизводимость",
+      "requires": [
+        "capped-character-vocabulary",
+        "cross-platform-refits"
+      ],
+      "conflicts": [
+        "fixed-external-vocabulary"
+      ],
+      "experiment": "Fit matched character vectorizers with the same cap, document threshold, model and held populations on both hosts. Compare ordered feature names, output drift, quality and fit time. Check parity on a panel that fits below the cap.",
+      "scope": "C34 reproduced the ordered stable vocabulary and metrics across Linux and macOS on three reused text panels. There were small negative point effects on the two capped tasks, with paired intervals including zero. This is a portability option, with no established quality improvement.",
+      "anchors": [],
+      "references": [
+        {
+          "kind": "primary_research",
+          "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/stable-char-c34-results.json"
+        }
+      ],
+      "execution": {
+        "paired_recipes": [
+          "text_char_stable"
+        ],
+        "paired_adaptation": "Use lexicographic ties at the character vocabulary cap while retaining the same char n-grams, TF-IDF and classifier.",
+        "paired_local_evaluation": {
+          "experiment": "C34",
+          "report": "benchmarks/system/stable-char-c34-results.json",
+          "promoted": false,
+          "scope": "Cross-host refits agreed on three ordered vocabularies. Held performance did not improve reliably."
+        }
+      }
     }
   ]
 }

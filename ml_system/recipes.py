@@ -8,7 +8,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.ensemble import ExtraTreesClassifier, ExtraTreesRegressor
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfTransformer, TfidfVectorizer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.pipeline import make_pipeline
@@ -71,12 +71,15 @@ PAIRED_BANK = (
     Recipe("text_char_word_downweighted", "linear", "char_word_light", "none",
            "A smaller word feature block can add lexical signal while preserving the character pathway.",
            "text_char", ("text-representation",)),
+    Recipe("text_char_stable", "linear", "char_stable", "none",
+           "A deterministic tie order preserves the capped character vocabulary across refits.",
+           "text_char", ("text-representation",)),
     Recipe("linear_rare_log_count", "linear", "rare_log_count", "none",
            "A fold-local log count adds rarity information to pooled category indicators.",
            "linear_onehot", ("category-encoding",)),
 )
 
-TEXT_ENCODINGS = {"word", "unigram", "char", "stem", "word_char", "char_word_light"}
+TEXT_ENCODINGS = {"word", "unigram", "char", "char_stable", "stem", "word_char", "char_word_light"}
 
 
 class RowFeatures(BaseEstimator, TransformerMixin):
@@ -152,7 +155,29 @@ def _stem_tokens(text, stemmer):
     return [stemmer.stem(token) for token in re.findall(r"(?u)\b\w\w+\b", text)]
 
 
+class StableCharCounts(CountVectorizer):
+    """Keep the most frequent terms, breaking frequency ties by term name."""
+
+    def __init__(self, feature_limit=40000):
+        super().__init__(analyzer="char", ngram_range=(3, 5), min_df=2)
+        self.feature_limit = feature_limit
+
+    def fit_transform(self, raw_documents, y=None):
+        if type(self.feature_limit) is not int or self.feature_limit < 1:
+            raise ValueError("The character vocabulary limit must be a positive integer")
+        counts = super().fit_transform(raw_documents, y)
+        if counts.shape[1] <= self.feature_limit:
+            return counts
+        terms = self.get_feature_names_out()
+        totals = np.asarray(counts.sum(axis=0)).ravel()
+        keep = np.sort(np.lexsort((terms, -totals))[:self.feature_limit])
+        self.vocabulary_ = {term: index for index, term in enumerate(terms[keep])}
+        return counts[:, keep].tocsr()
+
+
 def vectorizer(encoding):
+    if encoding == "char_stable":
+        return make_pipeline(StableCharCounts(), TfidfTransformer())
     if encoding == "char":
         return TfidfVectorizer(analyzer="char", ngram_range=(3, 5), min_df=2, max_features=40000)
     settings = {"ngram_range": (1, 1) if encoding == "unigram" else (1, 2), "min_df": 2}

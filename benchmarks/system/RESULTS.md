@@ -160,3 +160,16 @@ The Manjaro server used the single contract command to prepare data, fit, verify
 | Diabetes, offline regression demo | RMSE | 53.20424 | 53.20424 | 8 |
 
 Across the original macOS and Linux runs, all three C22 held populations and target values matched. Parquet bytes differed with different writer versions. Electricity and Spaceship retained their held scores. The SMS text recipe's average precision changed by +0.00015 and individual probabilities differed by up to 0.02628. On the same fitting rows, the two 40,000-term character vocabularies shared 36,715 terms. Each platform's 3,285 unique terms appeared exactly three times, at a cutoff shared by 10,461 eligible terms. This identifies a frequency tie at the vocabulary boundary. Exact replay of a saved model was verified on Linux. Exact equivalence of a fresh fit across these environments was not achieved. [C22 reference](sealed-v2-results.json) · [Cross-host audit](linux-isolation-c33-results.json)
+
+
+## C34 — Break character vocabulary ties deterministically
+
+The candidate keeps the character n-grams, document frequency threshold, 40,000-term cap, TF-IDF and logistic model. It orders equally frequent terms by name. Both hosts used the same six fits on identical prepared files. Independent grading checked held row order after the exported models had reproduced their predictions locally. [Frozen protocol](stable-char-c34.json) · [Cross-host report](stable-char-c34-results.json)
+
+| Fixed held panel | Legacy maximum cross-host probability difference | Stable maximum difference | Stable held metric on both hosts |
+|---|---:|---:|---:|
+| SMS | 0.02628 | 2.55 × 10⁻¹⁵ | AP 0.98382 |
+| Disaster Tweets | 0.02576 | 1.89 × 10⁻¹² | F1 0.74902 |
+| Sentiment | 4.23 × 10⁻¹⁵ | 3.55 × 10⁻¹⁵ | F1 0.80857 |
+
+All three stable ordered vocabularies matched. On Sentiment, where 31,101 eligible terms fit under the cap, the held score was identical to the control and probability differences were below 10⁻¹⁵ within each host. The stable candidate scored slightly below the control on the capped SMS and Disaster Tweets panels, with both paired intervals crossing zero on each host. Keep it as an opt-in comparison when portability is an explicit requirement. [Implementation](../../ml_system/recipes.py)

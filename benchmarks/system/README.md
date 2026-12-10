@@ -158,3 +158,16 @@ python -m benchmarks.system.paired_evidence benchmarks/system/paired-evidence-c2
 ```
 
 The comparison records first-fold scores for the candidate and matched parent, chosen models and blend, paired effects on held rows, actual fit counts and elapsed fit time. Two UCI confirmation archives are fetched and hash-checked in preparation. The Adult benchmark uses the historical `adult.data` file with exact-feature duplicate groups. The sentiment benchmark keeps normalized duplicate sentences together. On other hosts omit `--macos-sandbox` to reproduce the scores with separate phases. Use the recorded execution commit for the original catalog hash. [Frozen C29 protocol](paired-evidence-c29.json) · [Results and execution commit](paired-evidence-c29-results.json)
+
+## Reproduce the capped text vocabulary comparison
+
+Use the prepared SMS directory from C22 and the guided directories at seed 42 for Disaster Tweets and Sentiment from C29. Place each panel's `public` and `private` directories under its name in `/path/to/inputs`. C34 verifies the byte digests of the prepared partitions and runs two fits per panel.
+
+```bash
+python -m benchmarks.system.stable_char_trial fit \
+  benchmarks/system/stable-char-c34.json /path/to/inputs /path/to/output
+python -m benchmarks.system.stable_char_trial grade \
+  benchmarks/system/stable-char-c34.json /path/to/inputs /path/to/output
+```
+
+Run fit with the three private directories masked and network access disabled when verifying the isolation used in the published comparison. Repeat on the second host with identical inputs and compare each `fit.json` ordered vocabulary digest. [C22 preparation](#replay-the-budgeted-sealed-workflow) · [C29 outputs](#compare-a-protected-evidence-slot) · [C34 report](RESULTS.md#c34--break-character-vocabulary-ties-deterministically)

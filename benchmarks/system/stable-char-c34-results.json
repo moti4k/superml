@@ -1,0 +1,253 @@
+{
+  "experiment": "C34",
+  "protocol_sha256": "5e8201a2d1dbc56f7f063023b74fe6dfe98d7f96068c56864883843a35aab48e",
+  "fit_source_sha256": "e80457eac6a575552f3bf9ff47f52bb8b6d2effa48310ba2ac4071d9ffc254e3",
+  "recipe_source_sha256": "b797f84bed08c8e2ff9c20b8e54a88095dfcbed664edc4f94eec1c38f0682bdb",
+  "isolation": {
+    "macos": "sandbox-exec denied registered targets and network",
+    "linux": "Bubblewrap isolated the network namespace and masked registered targets"
+  },
+  "registered_fits_per_host": 6,
+  "cases": {
+    "spam": {
+      "cross_host": {
+        "text_char": {
+          "same_vocabulary": false,
+          "max_probability_delta": 0.026276292188878003
+        },
+        "text_char_stable": {
+          "same_vocabulary": true,
+          "max_probability_delta": 2.55351295663786e-15
+        }
+      },
+      "macos": {
+        "fit": {
+          "text_char": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "e152b7f66345345befa4f5c6b881ce28649e70baec9aa3eb91b03c1b5d04251a",
+            "export_sha256": "3870fab2e1bfc6d65fb793407a115b4bdc60f092cee8dd680fdc2d9e14648c43",
+            "predictions_sha256": "e531e28b6bc91d3a85556cb31b5b2b6e8646e6f1550e71cc396fad7953e0b88a",
+            "fit_and_export_seconds": 1.2279920829460025,
+            "export_matches": true
+          },
+          "text_char_stable": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "13f53ae00d23785292a342da1f16be11f1559f2ea88dfcd46706d945f591c86e",
+            "export_sha256": "ebca64a52e14c8b262d2bc45b4453c9d27124a55d682b8c9f032ee91d7592234",
+            "predictions_sha256": "91382c8942d761ee7354a04a4dc01f8ad84177690f7fa76b925299698fa70999",
+            "fit_and_export_seconds": 0.9100349169457331,
+            "export_matches": true
+          }
+        },
+        "grade": {
+          "metric": "average_precision",
+          "scores": {
+            "text_char": 0.9838358827466616,
+            "text_char_stable": 0.9838171883445963
+          },
+          "held_rows": 1410,
+          "paired_95_interval": [
+            -0.0002486001422513068,
+            0.00018111941869485557
+          ],
+          "within_host_prediction_max_difference": 0.042065306169467576
+        }
+      },
+      "linux": {
+        "fit": {
+          "text_char": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "5342fbb1cde42235048c76b72511c2e8d2e45f264bd67bc32c293c08c2257796",
+            "export_sha256": "910d03dee3745c41dadb544ccadba20d3c327e2bd88fc52ae80df70b020809df",
+            "predictions_sha256": "e8ce1e4d96ee105495b15a33a076a397633a566d9d8d0c87808f613fd1c782bd",
+            "fit_and_export_seconds": 0.8634218629449606,
+            "export_matches": true
+          },
+          "text_char_stable": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "13f53ae00d23785292a342da1f16be11f1559f2ea88dfcd46706d945f591c86e",
+            "export_sha256": "504622ed9d81013efef9168cb185007bfd564aa4fdb544c54c0331bf44b4236b",
+            "predictions_sha256": "2e7ec1a4bbc822b3dcf4dffb71be7ea2b8ebc1c356779ea402fed71bfd022f25",
+            "fit_and_export_seconds": 0.6097012432292104,
+            "export_matches": true
+          }
+        },
+        "grade": {
+          "metric": "average_precision",
+          "scores": {
+            "text_char": 0.9839873552122033,
+            "text_char_stable": 0.9838171883445963
+          },
+          "held_rows": 1410,
+          "paired_95_interval": [
+            -0.0004840343744346526,
+            6.188020888767129e-05
+          ],
+          "within_host_prediction_max_difference": 0.05875390686569315
+        }
+      }
+    },
+    "disaster_tweets": {
+      "cross_host": {
+        "text_char": {
+          "same_vocabulary": false,
+          "max_probability_delta": 0.02575950542580252
+        },
+        "text_char_stable": {
+          "same_vocabulary": true,
+          "max_probability_delta": 1.890376744029254e-12
+        }
+      },
+      "macos": {
+        "fit": {
+          "text_char": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "50cc239b8aee1bda7ffc08cc93696e91d956e5922e40a8a8cbf6747e6045cfed",
+            "export_sha256": "3b8698d9ea964ca67fc95a25da44b1a257b5cf1e55dd3e990b0011a1ea1c779c",
+            "predictions_sha256": "6204df23f9e101d16a54ae37ed5495adc55521b358bef6cf6bd98fe8648b02e9",
+            "fit_and_export_seconds": 1.867148166988045,
+            "export_matches": true
+          },
+          "text_char_stable": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "fe1dfb5c3b701fd1b45849145bb9d4e23d416ee9775248fca499cc1dadd8a761",
+            "export_sha256": "8752cda4100949d50e7dcc9d7ed2e0fa9676d8aa99ef4c3a55c1f164bf89d1cb",
+            "predictions_sha256": "833e5bf18efbd8bd84eb2067d257055e261774fe550728511e930d80f661fc64",
+            "fit_and_export_seconds": 1.4026413330575451,
+            "export_matches": true
+          }
+        },
+        "grade": {
+          "metric": "f1",
+          "scores": {
+            "text_char": 0.7517915309446254,
+            "text_char_stable": 0.7490196078431373
+          },
+          "held_rows": 1926,
+          "paired_95_interval": [
+            -0.00687923277353393,
+            0.0005149832897712089
+          ],
+          "within_host_prediction_max_difference": 0.027772968191789982
+        }
+      },
+      "linux": {
+        "fit": {
+          "text_char": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "1b5fd7ca5a782bf27d7db9c000102c55d41798540142e99d469bba1b298a60a6",
+            "export_sha256": "1ab260d05264b830945538d4fa6bef67eee36525581f1cab1db9d7b292cfcc3d",
+            "predictions_sha256": "3e63313d6ec26b02b8470c6c04ff798619b54e1a3a6b2ec72512d2a3a8a2bb61",
+            "fit_and_export_seconds": 1.321364376693964,
+            "export_matches": true
+          },
+          "text_char_stable": {
+            "feature_count": 40000,
+            "ordered_terms_sha256": "fe1dfb5c3b701fd1b45849145bb9d4e23d416ee9775248fca499cc1dadd8a761",
+            "export_sha256": "8b1de761d5422c03e681769534f29095606cb1900f54953878fa3b4fa04604c2",
+            "predictions_sha256": "d27922aa2a6593c146bc34340bf16c14b7d372a625ba88ddbda25867ecf61b32",
+            "fit_and_export_seconds": 0.9437639117240906,
+            "export_matches": true
+          }
+        },
+        "grade": {
+          "metric": "f1",
+          "scores": {
+            "text_char": 0.7514677103718199,
+            "text_char_stable": 0.7490196078431373
+          },
+          "held_rows": 1926,
+          "paired_95_interval": [
+            -0.006133586535205795,
+            0.0008985248926105235
+          ],
+          "within_host_prediction_max_difference": 0.032082327404123534
+        }
+      }
+    },
+    "sentiment": {
+      "cross_host": {
+        "text_char": {
+          "same_vocabulary": true,
+          "max_probability_delta": 4.232725281383409e-15
+        },
+        "text_char_stable": {
+          "same_vocabulary": true,
+          "max_probability_delta": 3.552713678800501e-15
+        }
+      },
+      "macos": {
+        "fit": {
+          "text_char": {
+            "feature_count": 31101,
+            "ordered_terms_sha256": "41d5f6fef208e0cb924a5a38431af321fd81b9825a810e22edf3b7a64dd0409b",
+            "export_sha256": "125119f21d987fd3623fcab7c22edc26c4492feeb4940a2d803e6d8c5ba06c52",
+            "predictions_sha256": "a4b295fe55be32480fa2fe74377c00dfd5e7d9450a452c24a9b7dff005bd2343",
+            "fit_and_export_seconds": 0.5883565830299631,
+            "export_matches": true
+          },
+          "text_char_stable": {
+            "feature_count": 31101,
+            "ordered_terms_sha256": "41d5f6fef208e0cb924a5a38431af321fd81b9825a810e22edf3b7a64dd0409b",
+            "export_sha256": "66877c1a4e072317b46b806547808e50cbaeffba0490afb4817570ea497d0c8d",
+            "predictions_sha256": "8662dd84260ff51f7c4bfe7b39204a8c2c81c7d6a6611f421727ab7da4144cfc",
+            "fit_and_export_seconds": 0.3703115420648828,
+            "export_matches": true
+          }
+        },
+        "grade": {
+          "metric": "f1",
+          "scores": {
+            "text_char": 0.8085714285714286,
+            "text_char_stable": 0.8085714285714286
+          },
+          "held_rows": 749,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ],
+          "within_host_prediction_max_difference": 8.881784197001252e-16
+        }
+      },
+      "linux": {
+        "fit": {
+          "text_char": {
+            "feature_count": 31101,
+            "ordered_terms_sha256": "41d5f6fef208e0cb924a5a38431af321fd81b9825a810e22edf3b7a64dd0409b",
+            "export_sha256": "49ef6f618235097daa764dacaa176ca307e24727bb310abcc1be3b75ee0a92fc",
+            "predictions_sha256": "9265a828cf0c3b147b94006d6c562ccd159ebfefcccaa980c66b489b449244d1",
+            "fit_and_export_seconds": 0.46014932822436094,
+            "export_matches": true
+          },
+          "text_char_stable": {
+            "feature_count": 31101,
+            "ordered_terms_sha256": "41d5f6fef208e0cb924a5a38431af321fd81b9825a810e22edf3b7a64dd0409b",
+            "export_sha256": "cf7b011427308527f698edec2b49fef7035aba104680a9b9310f537e7c039962",
+            "predictions_sha256": "8f21d084a13b4d64516c5c65ebc2b02acbbcdaeee8ed5e0bc78d2b690ec87daf",
+            "fit_and_export_seconds": 0.2736293328925967,
+            "export_matches": true
+          }
+        },
+        "grade": {
+          "metric": "f1",
+          "scores": {
+            "text_char": 0.8085714285714286,
+            "text_char_stable": 0.8085714285714286
+          },
+          "held_rows": 749,
+          "paired_95_interval": [
+            0.0,
+            0.0
+          ],
+          "within_host_prediction_max_difference": 6.661338147750939e-16
+        }
+      }
+    }
+  },
+  "decision": {
+    "stable_vocabulary_cross_host": true,
+    "exact_probability_bits_cross_host": false,
+    "quality_promotion": false,
+    "scope": "Same reused held partitions and seed. Stable vocabulary reproduces ordered features on all cases. Held score on the non-binding-cap panel is identical with numeric rounding below 1e-15. Scores for both binding cap cases have small negative estimates with paired intervals crossing zero."
+  }
+}

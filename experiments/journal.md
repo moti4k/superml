@@ -353,3 +353,8 @@ Evaluated the frozen Gemma plan's localization stage on 50 tasks from seven SWE-
 ## C33 Linux isolation for the single contract workflow
 
 The new explicit Linux backend reproduced exports and resumed Electricity, Spaceship, SMS and Diabetes with zero added fits. Cross-host inspection found one source of portability differences. The capped character vocabulary selected different terms from a shared frequency tie on SMS, even though datasets and recipe IDs matched. Record backend and package versions and validate stability of the selection rule before claiming equivalent refits. [C33 results](../benchmarks/system/RESULTS.md#c33--run-the-complete-workflow-under-linux-isolation)
+
+
+## C34 Stable ordering at the character feature cap
+
+Verified the same ordered stable vocabulary on Mac and Linux for three fixed text panels. Cross-host maximum probability differences for SMS and Disaster Tweets fell from about 0.026 to at most 1.9 × 10⁻¹². The uncapped panel retained its score. Both capped panels had slightly lower estimates with paired intervals spanning zero. Added an opt-in paired recipe and evidence card. [C34 comparison](../benchmarks/system/RESULTS.md#c34--break-character-vocabulary-ties-deterministically)

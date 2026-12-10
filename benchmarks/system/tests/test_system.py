@@ -13,7 +13,7 @@ import pandas as pd
 
 from ml_system.archive import SCHEMA, build, coverage, search, survey
 from ml_system.planner import plan
-from ml_system.recipes import FrequencyEncoder, base_model_features
+from ml_system.recipes import FrequencyEncoder, StableCharCounts, base_model_features, vectorizer
 from ml_system.runner import predict_file, run
 from ml_system.sealed import fit as sealed_fit, grade as sealed_grade, prepare as sealed_prepare
 from ml_system.sealed import verify_export
@@ -78,6 +78,16 @@ class SplitTests(unittest.TestCase):
 
 
 class ArtifactTests(unittest.TestCase):
+    def test_character_cap_breaks_frequency_ties_by_term_name(self):
+        documents = ["zzzz", "zzzz", "aaaa", "aaaa"]
+        fitted = StableCharCounts(feature_limit=1)
+        counts = fitted.fit_transform(documents)
+        self.assertEqual(fitted.get_feature_names_out().tolist(), ["aaa"])
+        np.testing.assert_array_equal(counts.toarray(), fitted.transform(documents).toarray())
+        self.assertEqual(StableCharCounts(1).fit(reversed(documents)).get_feature_names_out().tolist(), ["aaa"])
+        np.testing.assert_array_equal(vectorizer("char").fit_transform(documents).toarray(),
+                                      vectorizer("char_stable").fit_transform(documents).toarray())
+
     def test_frozen_selection_and_saved_prediction_model(self):
         rng = np.random.default_rng(42)
         frame = pd.DataFrame({"x": rng.normal(size=144), "group": np.repeat(np.arange(36), 4)})
