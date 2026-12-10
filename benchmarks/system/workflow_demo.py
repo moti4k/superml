@@ -12,6 +12,7 @@ from ml_system.workflow import run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--isolation", choices=("auto", "macos", "linux", "phases"), default="auto")
     args = parser.parse_args()
     directory = args.directory
     directory.mkdir(parents=True, exist_ok=True)
@@ -25,7 +26,7 @@ def main():
         with source.open("xb") as file:
             file.write(expected)
     location = directory / "run"
-    result = run(Path(__file__).with_name("workflow-demo.json"), source, location)
+    result = run(Path(__file__).with_name("workflow-demo.json"), source, location, isolation=args.isolation)
     score = result["evaluation"]
     print(json.dumps({"rmse": score["metric_value"], "baseline_rmse": score["baseline_metric_value"],
                       "fits": score["sealed"]["fit_budget"]["attempts"], "isolation": result["isolation"]["mode"],

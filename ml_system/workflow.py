@@ -1,10 +1,11 @@
 """Run or resume all registered phases of a local SuperML evaluation."""
 
 import argparse
-from contextlib import closing
+from contextlib import ExitStack, closing
 import json
 import os
 from pathlib import Path
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -38,13 +39,31 @@ else:
 """
 
 
+LINUX_PROBE = """
+import os
+from pathlib import Path
+import sys
+
+if os.readlink('/proc/self/ns/net') == sys.argv[1]:
+    raise RuntimeError('The child still shares the operator network namespace')
+for name in sys.argv[2:]:
+    try:
+        Path(name).open('rb').close()
+    except (PermissionError, FileNotFoundError):
+        continue
+    raise RuntimeError(f'Restricted input was readable: {name}')
+"""
+
+
 def isolation_mode(mode):
     macos_available = sys.platform == "darwin" and MACOS_SANDBOX.is_file()
     if mode == "auto":
         return "macos" if macos_available else "phases"
     if mode == "macos" and not macos_available:
         raise RuntimeError("The macOS sandbox is unavailable")
-    if mode not in {"phases", "macos"}:
+    if mode == "linux" and (sys.platform != "linux" or not shutil.which("bwrap")):
+        raise RuntimeError("The Linux Bubblewrap sandbox is unavailable")
+    if mode not in {"phases", "macos", "linux"}:
         raise ValueError(f"Unknown isolation mode: {mode}")
     return mode
 
@@ -54,6 +73,12 @@ def sandbox_command(paths):
     clauses.extend(f"(deny file-read* file-write* (subpath {json.dumps(str(path), ensure_ascii=False)}))"
                    for path in paths)
     return [str(MACOS_SANDBOX), "-p", "\n".join(clauses)]
+
+
+def linux_command(csv, private, location, mask):
+    return ["bwrap", "--ro-bind", "/", "/", "--proc", "/proc", "--dev", "/dev", "--unshare-net",
+            "--unshare-pid", "--die-with-parent", "--bind", str(location), str(location),
+            "--ro-bind", str(mask), str(csv), "--tmpfs", str(private), "--setenv", "TMPDIR", str(location), "--"]
 
 
 def command(arguments, *, prefix=(), capture=False):
@@ -90,7 +115,7 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
 
     location.parent.mkdir(parents=True, exist_ok=True)
     lock_path = location.parent / f".{location.name}-workflow-lock.sqlite3"
-    with closing(sqlite3.connect(lock_path, timeout=0)) as lock:
+    with closing(sqlite3.connect(lock_path, timeout=0)) as lock, ExitStack() as cleanup:
         lock.execute("begin immediate")
         seconds = {}
         if not location.exists():
@@ -122,6 +147,16 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
                                                 prefix=prefix)
             isolation_check = {"mode": "macos", "filesystem_and_network_denials_probed": True}
 
+        elif isolation == "linux":
+            temp = cleanup.enter_context(tempfile.TemporaryDirectory(prefix=".source-mask-", dir=location.parent))
+            mask = Path(temp) / "unreadable"
+            mask.touch(mode=0o000)
+            prefix = linux_command(csv, private, location, mask)
+            network = os.readlink("/proc/self/ns/net")
+            seconds["isolation_probe"] = command(("-c", LINUX_PROBE, network, csv, private / "targets.parquet"),
+                                                prefix=prefix)
+            isolation_check = {"mode": "linux", "filesystem_and_network_denials_probed": True}
+
         seconds["fit"] = command(("-m", "ml_system.sealed", "fit", location, *arguments), prefix=prefix)
         used_evidence = read(location / "search" / "research.json")
         if any(used_evidence[key] != value for key, value in evidence.items()):
@@ -148,7 +183,7 @@ def main():
     parser.add_argument("location", type=Path)
     parser.add_argument("--contract", type=Path, required=True)
     parser.add_argument("--csv", type=Path, required=True)
-    parser.add_argument("--isolation", choices=("auto", "macos", "phases"), default="auto")
+    parser.add_argument("--isolation", choices=("auto", "macos", "linux", "phases"), default="auto")
     parser.add_argument("--code-index", type=Path)
     parser.add_argument("--archive-index", type=Path)
     parser.add_argument("--transfer-report", type=Path, action="append", default=[])

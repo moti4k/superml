@@ -6,10 +6,19 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ml_system.workflow import command, run
+from ml_system.workflow import command, isolation_mode, run
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_explicit_linux_isolation_does_not_fall_back_to_separate_processes(self):
+        with patch("ml_system.workflow.sys.platform", "linux"), patch("ml_system.workflow.shutil.which") as which:
+            which.return_value = None
+            with self.assertRaisesRegex(RuntimeError, "Linux Bubblewrap sandbox is unavailable"):
+                isolation_mode("linux")
+            which.return_value = "/usr/bin/bwrap"
+            self.assertEqual(isolation_mode("linux"), "linux")
+            self.assertEqual(isolation_mode("auto"), "phases")
+
     def test_resume_keeps_the_receipt_and_rejects_rebound_source(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
