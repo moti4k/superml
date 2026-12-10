@@ -124,7 +124,11 @@ def link_evidence(task, contract, code_index, archive_index, reports, train=None
         traits.add("time-order")
     if task.metric == "auc":
         traits.add("auc-ranking-metric")
-    provider, contest = profile.get("provider", "local"), profile.get("contest", task.name)
+    return link_profile(profile, task.name, traits, code_index, archive_index, reports)
+
+
+def link_profile(profile, name, traits, code_index, archive_index, reports):
+    provider, contest = profile.get("provider", "local"), profile.get("contest", name)
     for path in (code_index, archive_index, *reports):
         if path is not None and not path.is_file():
             raise FileNotFoundError(path)

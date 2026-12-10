@@ -119,11 +119,11 @@ The workflow command calls preparation, fitting, export verification and grading
 python -m ml_system.workflow /tmp/superml-evaluation --contract task.json --csv input.csv
 ```
 
-The default `--isolation auto` uses the macOS sandbox when available. `--isolation macos` requires that backend. On Linux, `--isolation linux` requires Bubblewrap and support for user and network namespaces. It masks the raw CSV and private held labels and runs fit and export verification in a separate network namespace. Both backends probe their restrictions before fitting and stop on failure. Automatic mode on Linux and explicit `--isolation phases` use separate processes with the caller's permissions. The report records the selected protection.
+The default `--isolation auto` uses the macOS sandbox when available. `--isolation macos` requires that backend. On Linux, `--isolation linux` requires Bubblewrap and support for user and network namespaces. It masks the raw source and private held labels and runs fit and export verification in a separate network namespace. Both backends probe their restrictions before fitting and stop on failure. Automatic mode on Linux and explicit `--isolation phases` use separate processes with the caller's permissions. The report records the selected protection.
 
 The Linux run reproduced the results across a same-host resume on the four registered comparisons. The cross-host check exposed different tied character terms in the SMS vectorizer. [C33 execution and limits](RESULTS.md#c33--run-the-complete-workflow-under-linux-isolation)
 
-The directory can be resumed with the original contract, CSV, evidence files and isolation mode. A completed run replays export and grading without training any extra models. An interrupted attempt still counts toward `search.max_fits`. Leave headroom beyond the planned fits if you anticipate interruption. `result.json` joins the export and scoring receipts to the input fingerprints and phase timing. To inspect the decision path, open `search/research.json`, `search/plan.json`, `search/selection.json` and the receipts in `search/attempts`.
+The directory can be resumed with the original contract, source data, evidence files and isolation mode. A completed run replays export and grading without training any extra models. An interrupted attempt still counts toward `search.max_fits`. Leave headroom beyond the planned fits if you anticipate interruption. `result.json` joins the export and scoring receipts to the input fingerprints and phase timing. To inspect the decision path, open `search/research.json`, `search/plan.json`, `search/selection.json` and the receipts in `search/attempts`.
 
 The offline demonstration writes its CSV from the unscaled dataset included in scikit-learn. The fitted preprocessing handles scaling within training. The score demonstrates the workflow on a small benchmark dataset. [Dataset documentation](https://scikit-learn.org/1.7/modules/generated/sklearn.datasets.load_diabetes.html)
 
@@ -134,6 +134,20 @@ python -m benchmarks.system.workflow_demo /tmp/superml-demo-linux --isolation li
 ```
 
 To confirm the C27 replay, reuse the exact registered C22 CSVs and contracts. Compare `evaluation.population_sha256`, `evaluation.targets_sha256`, and the selected and baseline prediction digests with the `registered` entry for the same case in the C22 result. Read the resulting `evaluation.sealed.fit_budget` and rerun the same command. [Frozen C27 checks](workflow-c27-protocol.json) · [C22 reference results](sealed-v2-results.json)
+
+## Run a document retrieval contract
+
+The retrieval adapter accepts a pinned corpus and query table in Parquet and separate training and held qrels in TSV. Each entry in `data` gives a path relative to the data directory and its SHA256. The qrels have `query-id`, `corpus-id` and nonnegative integer `score` columns. Prepare the four files at the paths and release revisions in the example contracts. [SciFact contract](retrieval-scifact-c35.json) · [FiQA contract](retrieval-fiqa-c35.json)
+
+```bash
+python -m ml_system.workflow /tmp/superml-scifact \
+  --contract benchmarks/system/retrieval-scifact-c35.json \
+  --retrieval-data /path/to/beir-source --isolation linux
+```
+
+The command keeps the source directory separate from the run directory. It builds a fixed lexical candidate pool. It groups identical normalized query text before the development split and removes training queries that duplicate held query text. Development compares the lexical ranking with the registered rerankers. The search budget counts every attempted fit, including a refit on all visible queries when a reranker wins. `--code-index`, `--archive-index` and `--transfer-report` bind the research evidence used in the run record.
+
+The export contains a reranker or lexical selection, the prepared candidate features and the rankings. Export verification checks exact replay on those features. The independent grader checks query coverage, rejects repeated or out-of-pool documents, and computes nDCG@10 relative to the full held judgments. The report also shows candidate recall and a paired interval grouped by normalized query text. [C35 evaluation](RESULTS.md#c35--one-contract-for-document-retrieval)
 
 ## Isolate calendar features from the learner
 

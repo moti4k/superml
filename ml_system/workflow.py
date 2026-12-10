@@ -75,10 +75,11 @@ def sandbox_command(paths):
     return [str(MACOS_SANDBOX), "-p", "\n".join(clauses)]
 
 
-def linux_command(csv, private, location, mask):
+def linux_command(source, private, location, mask):
+    source_mask = ["--tmpfs", str(source)] if source.is_dir() else ["--ro-bind", str(mask), str(source)]
     return ["bwrap", "--ro-bind", "/", "/", "--proc", "/proc", "--dev", "/dev", "--unshare-net",
             "--unshare-pid", "--die-with-parent", "--bind", str(location), str(location),
-            "--ro-bind", str(mask), str(csv), "--tmpfs", str(private), "--setenv", "TMPDIR", str(location), "--"]
+            *source_mask, "--tmpfs", str(private), "--setenv", "TMPDIR", str(location), "--"]
 
 
 def command(arguments, *, prefix=(), capture=False):
@@ -90,7 +91,24 @@ def command(arguments, *, prefix=(), capture=False):
 
 
 def run(contract, csv, location, *, isolation="auto", code_index=None, archive_index=None, reports=()):
-    contract, csv, location = (Path(path).resolve() for path in (contract, csv, location))
+    contract, source, location = (Path(path).resolve() for path in (contract, csv, location))
+    payload = read(contract)
+    adapter = payload.get("adapter", "tabular")
+    if adapter == "retrieval":
+        from .sealed_retrieval import prepared as check_prepared, sources
+
+        if not source.is_dir() or location.is_relative_to(source) or source.is_relative_to(location):
+            raise ValueError("Keep the retrieval source directory and run directory separate")
+        files, source_fingerprint = sources(payload, source)
+        module, data_option = "ml_system.sealed_retrieval", "--retrieval-data"
+        source_probe, target_name = files["test"], "targets.json"
+    elif adapter == "tabular":
+        check_prepared = prepared
+        source_fingerprint = sha(source)
+        module, data_option = "ml_system.sealed", "--csv"
+        source_probe, target_name = source, "targets.parquet"
+    else:
+        raise ValueError(f"Unknown workflow adapter: {adapter}")
     code_index = Path(code_index).resolve() if code_index else None
     archive_index = Path(archive_index).resolve() if archive_index else None
     reports = [Path(path).resolve() for path in reports]
@@ -107,8 +125,8 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
     }
     inputs = {
         "version": 1,
-        "source_sha256": sha(csv),
-        "contract_sha256": digest(read(contract)),
+        "source_sha256": source_fingerprint,
+        "contract_sha256": digest(payload),
         "isolation": isolation,
         **evidence,
     }
@@ -121,8 +139,8 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
         if not location.exists():
             with tempfile.TemporaryDirectory(prefix=f".{location.name}-prepare-", dir=location.parent) as temp:
                 staging = Path(temp) / "prepared"
-                seconds["prepare"] = command(("-m", "ml_system.sealed", "prepare", staging,
-                                             "--contract", contract, "--csv", csv))
+                seconds["prepare"] = command(("-m", module, "prepare", staging,
+                                             "--contract", contract, data_option, source))
                 registration = read(staging / "public" / "registration.json")
                 if (registration["source_sha256"] != inputs["source_sha256"]
                         or registration["contract_sha256"] != inputs["contract_sha256"]):
@@ -132,7 +150,7 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
 
         if read(location / "workflow-inputs.json") != inputs:
             raise ValueError("Resume requires the original contract, data, evidence and isolation mode")
-        _, registration = prepared(location)
+        _, registration = check_prepared(location)
         if (registration["source_sha256"] != inputs["source_sha256"]
                 or registration["contract_sha256"] != inputs["contract_sha256"]):
             raise ValueError("The prepared run does not match these workflow inputs")
@@ -142,8 +160,8 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
         isolation_check = {"mode": "separate_processes", "filesystem_and_network_denials_probed": False}
         prefix = []
         if isolation == "macos":
-            prefix = sandbox_command((csv, private))
-            seconds["isolation_probe"] = command(("-c", ISOLATION_PROBE, csv, private / "targets.parquet"),
+            prefix = sandbox_command((source, private))
+            seconds["isolation_probe"] = command(("-c", ISOLATION_PROBE, source_probe, private / target_name),
                                                 prefix=prefix)
             isolation_check = {"mode": "macos", "filesystem_and_network_denials_probed": True}
 
@@ -151,22 +169,22 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
             temp = cleanup.enter_context(tempfile.TemporaryDirectory(prefix=".source-mask-", dir=location.parent))
             mask = Path(temp) / "unreadable"
             mask.touch(mode=0o000)
-            prefix = linux_command(csv, private, location, mask)
+            prefix = linux_command(source, private, location, mask)
             network = os.readlink("/proc/self/ns/net")
-            seconds["isolation_probe"] = command(("-c", LINUX_PROBE, network, csv, private / "targets.parquet"),
+            seconds["isolation_probe"] = command(("-c", LINUX_PROBE, network, source_probe, private / target_name),
                                                 prefix=prefix)
             isolation_check = {"mode": "linux", "filesystem_and_network_denials_probed": True}
 
-        seconds["fit"] = command(("-m", "ml_system.sealed", "fit", location, *arguments), prefix=prefix)
+        seconds["fit"] = command(("-m", module, "fit", location, *arguments), prefix=prefix)
         used_evidence = read(location / "search" / "research.json")
         if any(used_evidence[key] != value for key, value in evidence.items()):
             raise ValueError("The search used a different evidence snapshot")
         with tempfile.TemporaryDirectory(prefix=".evaluation-", dir=location) as temp:
             verification = Path(temp) / "export.json"
             grade = Path(temp) / "grade.json"
-            seconds["verify_export"] = command(("-m", "ml_system.sealed", "verify-export", location,
+            seconds["verify_export"] = command(("-m", module, "verify-export", location,
                                                "--out", verification), prefix=prefix)
-            seconds["grade"] = command(("-m", "ml_system.sealed", "grade", location, "--out", grade), capture=True)
+            seconds["grade"] = command(("-m", module, "grade", location, "--out", grade), capture=True)
             result = {"inputs": inputs, "isolation": isolation_check,
                       "export": read(verification), "evaluation": read(grade),
                       "workflow_sha256": sha(Path(__file__)), "phase_wall_seconds": seconds}
@@ -182,13 +200,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("location", type=Path)
     parser.add_argument("--contract", type=Path, required=True)
-    parser.add_argument("--csv", type=Path, required=True)
+    data = parser.add_mutually_exclusive_group(required=True)
+    data.add_argument("--csv", type=Path)
+    data.add_argument("--retrieval-data", type=Path)
     parser.add_argument("--isolation", choices=("auto", "macos", "linux", "phases"), default="auto")
     parser.add_argument("--code-index", type=Path)
     parser.add_argument("--archive-index", type=Path)
     parser.add_argument("--transfer-report", type=Path, action="append", default=[])
     args = parser.parse_args()
-    result = run(args.contract, args.csv, args.location, isolation=args.isolation, code_index=args.code_index,
+    retrieval = read(args.contract).get("adapter") == "retrieval"
+    if retrieval != bool(args.retrieval_data):
+        parser.error("Pass --retrieval-data for a retrieval contract and --csv for a tabular contract")
+    result = run(args.contract, args.retrieval_data or args.csv, args.location, isolation=args.isolation,
+                 code_index=args.code_index,
                  archive_index=args.archive_index, reports=args.transfer_report)
     evaluation = result["evaluation"]
     print(json.dumps({key: evaluation[key] for key in

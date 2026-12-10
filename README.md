@@ -55,6 +55,8 @@ For your own data, supply a [task contract](benchmarks/system/workflow-demo.json
 
 Open `result.json` in the run directory to see the held score, control, paired interval, fit budget, timing and export verification. Running the same command again checks the same artifacts and reuses finished fits. The macOS sandbox and the opt-in Linux Bubblewrap backend probe denial of source data, held targets and host network access during fit and export verification. On Linux, pass `--isolation linux`. Automatic mode on Linux uses separate processes. [Workflow and replay instructions](benchmarks/system/README.md#run-or-resume-from-one-contract)
 
+For document retrieval, the same command takes a contract that pins the corpus, queries and judgments. It screens rankers using development queries, verifies the exported rankings, then evaluates held queries with a lexical control. [Retrieval contract and commands](benchmarks/system/README.md#run-a-document-retrieval-contract)
+
 The [offline ML system](benchmarks/system/README.md) takes a task contract and CSV through profiling, hypothesis screening, fold-local preprocessing, model and ensemble selection, and held-out evaluation. It saves the selected model and an auditable record of how it was chosen. The [sealed workflow](benchmarks/campaign/README.md#sealed-execution-from-one-contract) adds a fit-attempt budget, checkpoint resume and a separate grader.
 
 The [decade-wide index](benchmarks/system/README.md#historical-competition-index) searches competition solutions by modality, stage, rank and reported outcome. See the [numerical benchmark](benchmarks/system/RESULTS.md) and [research notes](benchmarks/system/RESEARCH.md) for measured results and comparisons with other systems.

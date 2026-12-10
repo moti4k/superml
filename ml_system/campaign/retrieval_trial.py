@@ -48,62 +48,71 @@ def verify_sources(directory):
     return sources
 
 
-def design(directory, name, pool_size, word_weight):
+def table(path):
     import pyarrow.parquet as pq
 
-    docs, queries = (pq.read_table(directory / name / f"{split}-00000-of-00001.parquet").to_pylist()
-                     for split in ("corpus", "queries"))
-    names = [str(row["_id"]) for row in docs]
-    documents = [f'{row["title"] or ""} {row["text"] or ""}' for row in docs]
-    text_by_query = {str(row["_id"]): row["text"] or "" for row in queries}
-    position = {value: index for index, value in enumerate(names)}
-    if len(position) != len(names) or len(text_by_query) != len(queries):
-        raise ValueError(f"Duplicate document or query ID: {name}")
-    word = TfidfVectorizer(ngram_range=(1, 2), min_df=2, dtype=np.float32)
-    char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), min_df=3, dtype=np.float32)
-    word_index, char_index = (vectorizer.fit_transform(documents).T.tocsr()
-                              for vectorizer in (word, char))
-    tokenize = re.compile(r"\b\w+\b").findall
-    doc_tokens = [set(tokenize(document.lower())) for document in documents]
-    lengths = np.log1p([len(document) for document in documents])
+    return pq.read_table(path).to_pylist()
 
-    def build(qrels, training):
-        rows = {}
-        for query_id in sorted(qrels):
-            text = text_by_query[query_id]
-            positive = {position[doc] for doc, score in qrels[query_id].items() if score > 0}
-            if not positive:
+
+class LexicalPool:
+    def __init__(self, corpus, queries, pool_size, word_weight):
+        self.names = [str(row["_id"]) for row in corpus]
+        documents = [f'{row["title"] or ""} {row["text"] or ""}' for row in corpus]
+        self.queries = {str(row["_id"]): row["text"] or "" for row in queries}
+        self.position = {doc: index for index, doc in enumerate(self.names)}
+        if len(self.position) != len(corpus) or len(self.queries) != len(queries):
+            raise ValueError("Duplicate document or query ID")
+        self.word = TfidfVectorizer(ngram_range=(1, 2), min_df=2, dtype=np.float32)
+        self.char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), min_df=3, dtype=np.float32)
+        self.word_index, self.char_index = (vectorizer.fit_transform(documents).T.tocsr()
+                                            for vectorizer in (self.word, self.char))
+        self.tokenize = re.compile(r"\b\w+\b").findall
+        self.doc_tokens = [set(self.tokenize(document.lower())) for document in documents]
+        self.lengths = np.log1p([len(document) for document in documents])
+        self.pool_size = pool_size
+        self.word_weight = word_weight
+
+    def rows(self, query_ids, qrels=None, *, include_fit_positives=False):
+        for query_id in sorted(query_ids):
+            text = self.queries[query_id]
+            positive = {self.position[doc] for doc, score in (qrels or {}).get(query_id, {}).items() if score > 0}
+            if qrels is not None and not positive:
                 raise ValueError(f"No relevant judgments for query: {query_id}")
-            word_scores = (word.transform([text]) @ word_index).toarray().ravel()
-            char_scores = (char.transform([text]) @ char_index).toarray().ravel()
-            base = word_weight * word_scores + (1 - word_weight) * char_scores
+            word_scores = (self.word.transform([text]) @ self.word_index).toarray().ravel()
+            char_scores = (self.char.transform([text]) @ self.char_index).toarray().ravel()
+            base = self.word_weight * word_scores + (1 - self.word_weight) * char_scores
             # The frozen document order breaks exact lexical and learned ties.
-            pool = np.argsort(-base, kind="stable")[:pool_size]
-            pool_positive = len(set(pool) & positive)
+            pool = np.argsort(-base, kind="stable")[:self.pool_size]
+            recall = len(set(pool) & positive) / len(positive) if positive else None
             indices = list(pool)
-            if training:
+            if include_fit_positives:
                 indices.extend(sorted(positive - set(pool)))
-            tokens = set(tokenize(text.lower()))
-            overlap = [len(tokens & doc_tokens[i]) / max(len(tokens), 1) for i in indices]
-            features = np.column_stack([word_scores[indices], char_scores[indices], overlap, lengths[indices]])
-            rows[query_id] = (features, [names[i] for i in indices],
-                              np.array([i in positive for i in indices]), pool_positive / len(positive))
-        return rows
+            tokens = set(self.tokenize(text.lower()))
+            overlap = [len(tokens & self.doc_tokens[i]) / max(len(tokens), 1) for i in indices]
+            features = np.column_stack([word_scores[indices], char_scores[indices], overlap, self.lengths[indices]])
+            yield query_id, (features, [self.names[i] for i in indices],
+                             np.array([i in positive for i in indices]), recall)
 
-    fit, test = (read_qrels(directory / f"{name}-qrels" / f"{split}.tsv") for split in ("train", "test"))
+
+def design(directory, name, pool_size, word_weight):
+    docs, queries = (table(directory / name / f"{part}-00000-of-00001.parquet") for part in ("corpus", "queries"))
+    index = LexicalPool(docs, queries, pool_size, word_weight)
+    fit, test = (read_qrels(directory / f"{name}-qrels" / f"{part}.tsv") for part in ("train", "test"))
     if fit.keys() & test.keys():
         raise ValueError(f"BEIR fit and test queries intersect: {name}")
-    return build(fit, training=True), build(test, training=False), test, len(documents)
+    return (dict(index.rows(fit, fit, include_fit_positives=True)), dict(index.rows(test, test)), test, len(docs))
 
 
-def learn(fit, pool_size, negatives, seed, hard):
+def fit_ranker(fit, pool_size, negatives, seed, hard_count):
     rng = np.random.default_rng(seed)
     x, y = [], []
     for features, _, relevant, _ in fit.values():
         available = np.flatnonzero(~relevant[:pool_size])
         if len(available) < negatives:
             raise ValueError("Both arms require the same training negatives per query")
-        chosen = available[:negatives] if hard else rng.choice(available, size=negatives, replace=False)
+        chosen = available[:hard_count]
+        if hard_count < negatives:
+            chosen = np.r_[chosen, rng.choice(available[hard_count:], size=negatives - hard_count, replace=False)]
         indices = np.r_[np.flatnonzero(relevant), chosen]
         x.extend(features[indices])
         y.extend(relevant[indices])
@@ -111,12 +120,21 @@ def learn(fit, pool_size, negatives, seed, hard):
     return result.fit(x, y)
 
 
-def evaluate(model, test, qrels):
-    rankings, scores = {}, []
-    for query_id, (features, documents, _, _) in test.items():
+def learn(fit, pool_size, negatives, seed, hard):
+    return fit_ranker(fit, pool_size, negatives, seed, negatives if hard else 0)
+
+
+def rank_candidates(model, rows):
+    ranking = {}
+    for query_id, (features, documents, _, _) in rows.items():
         order = np.argsort(-model.predict_proba(features)[:, 1], kind="stable") if model is not None else range(len(documents))
-        rankings[query_id] = [documents[index] for index in order[:10]]
-        scores.append(ndcg10(rankings[query_id], qrels[query_id]))
+        ranking[query_id] = [documents[index] for index in order[:10]]
+    return ranking
+
+
+def evaluate(model, test, qrels):
+    rankings = rank_candidates(model, test)
+    scores = [ndcg10(documents, qrels[query]) for query, documents in rankings.items()]
     return np.array(scores), digest(rankings)
 
 
