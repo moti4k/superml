@@ -1,0 +1,17 @@
+{
+  "experiment": "C18",
+  "case": "arc-prize-2026-arc-agi-2",
+  "reference": "https://github.com/ncase/alexnot",
+  "reference_revision": "1dbeaf46a882b031f54f1c93ab7e24e07d47ba98",
+  "implementation_license": "CC0-1.0",
+  "dependency": "func_timeout==4.3.5",
+  "author_config": "default",
+  "author_max_wall_seconds_per_attempt": 30,
+  "process_timeout_seconds": 55,
+  "workers": 4,
+  "global_seed": 593,
+  "smoke_tasks_from_confirmation": 4,
+  "confirm_panel": "Every task on the exact frozen C17 ARC-AGI-2 organizer-public evaluation panel",
+  "selection": "No tuning and no choice among reference variants. Report exact two-attempt accuracy, runtime and failures. Contrast with the C17 solver on identical outputs and scope results to the open roster and different search budgets.",
+  "default_fallback": [[0]]
+}
