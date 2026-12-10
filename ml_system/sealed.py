@@ -1,9 +1,10 @@
 """Prepare, fit and grade a contract with independently stored holdout labels."""
 
 import argparse
-from hashlib import file_digest
 import json
+from importlib.metadata import version
 from pathlib import Path
+import sqlite3
 import tempfile
 
 import joblib
@@ -14,14 +15,11 @@ from threadpoolctl import threadpool_limits
 from .campaign.blind import digest
 from .campaign.ideas import load_catalog, search as search_ideas
 from .campaign.transfer import recommend
+from .fit_budget import FitBudget, sha as checksum
 from .recipes import build
-from .runner import RECIPES, predict_file, run
+from .runner import RECIPES, paired_interval, predict_file, run
+from .sealed_search import create_plan, implementation_sha256, manifest, select
 from .task import Task, digest_indices, feature_frame, make_splits, score
-
-
-def checksum(path):
-    with path.open("rb") as stream:
-        return file_digest(stream, "sha256").hexdigest()
 
 
 def read(path):
@@ -62,7 +60,10 @@ def prepare(contract, csv, location):
     frame = pd.read_csv(csv)
     task.validate(frame)
     x = feature_frame(frame, task)
-    development, holdout, _ = make_splits(frame, task, **splits_options(contract))
+    development, holdout, inner = make_splits(frame, task, **splits_options(contract))
+    local_row = np.full(len(frame), -1)
+    local_row[development] = np.arange(len(development))
+    development_splits = manifest([(local_row[fit], local_row[evaluate]) for fit, evaluate in inner])
     chunks = frame.iloc[holdout]
     if task.group:
         units = chunks[task.group].to_numpy()
@@ -84,7 +85,9 @@ def prepare(contract, csv, location):
         path = public / f"{name}.parquet"
         part.to_parquet(path)
         files[name] = {"sha256": checksum(path), "rows": len(part), "ids_sha256": digest_indices(part.index)}
-    write(public / "registration.json", {"contract": contract, "contract_sha256": digest(contract),
+    write(public / "development-splits.json", development_splits)
+    write(public / "registration.json", {"format_version": 2, "contract": contract, "contract_sha256": digest(contract),
+                                         "development_splits_sha256": checksum(public / "development-splits.json"),
                                          "source_sha256": checksum(csv), "targets_sha256": checksum(truth),
                                          "panels": files})
 
@@ -97,6 +100,9 @@ def prepared(location):
     for name, receipt in registration["panels"].items():
         if checksum(directory / f"{name}.parquet") != receipt["sha256"]:
             raise ValueError(f"Prepared {name} panel hash changed")
+    if registration.get("format_version") == 2:
+        if checksum(directory / "development-splits.json") != registration["development_splits_sha256"]:
+            raise ValueError("The prepared development splits changed")
     return directory, registration
 
 
@@ -127,7 +133,16 @@ def link_evidence(task, contract, code_index, archive_index, reports):
 
 
 def fit(location, code_index=None, archive_index=None, reports=()):
-    public, registration = prepared(location)
+    with sqlite3.connect(location / ".fit-lock.sqlite3", timeout=0) as lock:
+        lock.execute("begin immediate")
+        public, registration = prepared(location)
+        if registration.get("format_version") == 2:
+            fit_registered(location, public, registration, code_index, archive_index, reports)
+        else:
+            fit_legacy(location, public, registration, code_index, archive_index, reports)
+
+
+def fit_legacy(location, public, registration, code_index, archive_index, reports):
     contract = registration["contract"]
     task = task_from(contract)
     search_options = {
@@ -154,11 +169,7 @@ def fit(location, code_index=None, archive_index=None, reports=()):
             or fit_record["research_sha256"] != checksum(search / "research.json")):
         raise ValueError("The resumable search does not match the fixed contract or selection")
     research = read(search / "research.json")
-    for path, key in ((code_index, "code_index_sha256"), (archive_index, "archive_index_sha256")):
-        if path is not None and checksum(path) != research[key]:
-            raise ValueError("A resumed search must use the original evidence indexes")
-    if reports and [checksum(path) for path in reports] != research["transfer_report_sha256"]:
-        raise ValueError("A resumed search must use the original evidence reports")
+    check_evidence(research, code_index, archive_index, reports)
     choices = read(search / "selection.json")["frozen_holdout_recipes"]
 
     def export(scratch):
@@ -186,16 +197,139 @@ def fit(location, code_index=None, archive_index=None, reports=()):
     stage_directory(location, "sealed", export)
 
 
+def check_evidence(research, code_index, archive_index, reports):
+    for path, key in ((code_index, "code_index_sha256"), (archive_index, "archive_index_sha256")):
+        if path is not None and checksum(path) != research[key]:
+            raise ValueError("A resumed search must use the original evidence indexes")
+    if reports and [checksum(path) for path in reports] != research["transfer_report_sha256"]:
+        raise ValueError("A resumed search must use the original evidence reports")
+
+
+def fit_registered(location, public, registration, code_index, archive_index, reports):
+    contract = registration["contract"]
+    task = task_from(contract)
+    train = pd.read_parquet(public / "train.parquet")
+    held = pd.read_parquet(public / "holdout.parquet")
+    splits = read(public / "development-splits.json")
+
+    def initialize(scratch):
+        research = link_evidence(task, contract, code_index, archive_index, reports)
+        plan = create_plan(train, held, task, contract.get("search", {}), splits, registration, research, archive_index)
+        scratch.mkdir()
+        write(scratch / "research.json", research)
+        write(scratch / "plan.json", plan)
+
+    search = location / "search"
+    if not search.exists():
+        stage_directory(location, "search", initialize)
+    research = read(search / "research.json")
+    check_evidence(research, code_index, archive_index, reports)
+    plan = read(search / "plan.json")
+    if (plan["registration_sha256"] != digest(registration)
+            or plan["research_sha256"] != digest(research) or plan["splits_sha256"] != digest(splits)
+            or plan["implementation_sha256"] != implementation_sha256()
+            or any(version(package) != saved for package, saved in plan["versions"].items())):
+        raise ValueError("The search implementation, inputs, or dependencies changed")
+    choices, frozen = select(search, task, train, splits, plan)
+    budget = FitBudget(search / "attempts", plan["max_fits"])
+    selected, baseline = choices["frozen_holdout_recipes"], choices["baseline"]
+    seed = plan["options"]["seed"]
+
+    if (location / "sealed").exists():
+        check_sealed(location, registration)
+        return
+
+    def export(scratch):
+        scratch.mkdir()
+        target, features = train[task.target].to_numpy(), feature_frame(train, task)
+        labels = np.unique(target) if task.classification else None
+        fitted = {}
+        with threadpool_limits(limits=1):
+            for name in dict.fromkeys([*selected, baseline]):
+                def refit(path, recipe=name):
+                    joblib.dump(build(task, RECIPES[recipe], seed).fit(features, target), path, compress=3)
+
+                fit_path = budget.attempt(phase="refit", recipe=name, fold=None, suffix=".joblib", produce=refit)
+                if fit_path is None:
+                    raise RuntimeError(f"Refit failed for the frozen recipe {name}. See the attempt receipt.")
+                fitted[name] = joblib.load(fit_path)
+        exports = {}
+        for role, names in (("selected", selected), ("baseline", [baseline])):
+            suffix = "" if role == "selected" else "-baseline"
+            model_path = scratch / f"model{suffix}.joblib"
+            prediction_path = scratch / f"predictions{suffix}.parquet"
+            joblib.dump({"task": task, "models": [fitted[name] for name in names],
+                         "features": list(features.columns), "labels": labels}, model_path, compress=3)
+            pd.DataFrame(predict_file(held, model_path), index=held.index).to_parquet(prediction_path)
+            exports[role] = {"model_sha256": checksum(model_path), "predictions_sha256": checksum(prediction_path)}
+        write(scratch / "receipt.json", {
+            "format_version": 2, "registration_sha256": digest(registration),
+            "selection_sha256": frozen["selection_sha256"], "plan_sha256": frozen["plan_sha256"],
+            "research_sha256": checksum(search / "research.json"), **exports["selected"],
+            "baseline": {"recipe": baseline, **exports["baseline"]}, "policy": plan["options"]["policy"],
+            "recipes": selected, "refit_rows": len(train), "prediction_rows": len(held),
+            "class_order": labels.tolist() if labels is not None else None, "fit_budget": budget.summary(),
+            "attempts_sha256": digest(budget.records()),
+        })
+
+    stage_directory(location, "sealed", export)
+
+
+def check_sealed(location, registration):
+    sealed, search = location / "sealed", location / "search"
+    receipt = read(sealed / "receipt.json")
+    if (receipt["registration_sha256"] != digest(registration)
+            or receipt["predictions_sha256"] != checksum(sealed / "predictions.parquet")
+            or receipt["model_sha256"] != checksum(sealed / "model.joblib")):
+        raise ValueError("The sealed artifact or prediction hash differs from its receipt")
+    if registration.get("format_version") != 2:
+        return receipt
+    if receipt.get("format_version") != 2:
+        raise ValueError("Expected the registered format for this evaluation")
+    frozen = read(search / "seal.json")
+    if (receipt["plan_sha256"] != frozen["plan_sha256"] or receipt["plan_sha256"] != checksum(search / "plan.json")
+            or receipt["selection_sha256"] != frozen["selection_sha256"]
+            or receipt["selection_sha256"] != checksum(search / "selection.json")
+            or receipt["research_sha256"] != checksum(search / "research.json")):
+        raise ValueError("Export is not linked to the frozen search")
+    plan, selection = read(search / "plan.json"), read(search / "selection.json")
+    baseline = receipt["baseline"]
+    if (receipt["policy"] != plan["options"]["policy"] or receipt["recipes"] != selection["frozen_holdout_recipes"]
+            or baseline["recipe"] != selection["baseline"]
+            or baseline["model_sha256"] != checksum(sealed / "model-baseline.joblib")
+            or baseline["predictions_sha256"] != checksum(sealed / "predictions-baseline.parquet")):
+        raise ValueError("The selected recipe or its matched control changed after export")
+    budget = FitBudget(search / "attempts", plan["max_fits"])
+    if (receipt["attempts_sha256"] != digest(budget.records()) or receipt["fit_budget"] != budget.summary()
+            or receipt["fit_budget"]["attempts"] > plan["max_fits"]):
+        raise ValueError("The export does not match the recorded fit budget")
+    return receipt
+
+
+def verify_export(location, out):
+    """Reload locally fitted, trusted joblib models without opening the held labels."""
+    public, registration = prepared(location)
+    receipt = check_sealed(location, registration)
+    held = pd.read_parquet(public / "holdout.parquet")
+    roles = {"selected": ""}
+    if "baseline" in receipt:
+        roles["baseline"] = "-baseline"
+    for role, suffix in roles.items():
+        sealed = location / "sealed"
+        model_path = sealed / f"model{suffix}.joblib"
+        expected = pd.read_parquet(sealed / f"predictions{suffix}.parquet")
+        actual = pd.DataFrame(predict_file(held, model_path), index=held.index)
+        if not actual.equals(expected):
+            raise ValueError(f"{role} callback differs from frozen predictions")
+    write(out, {"registration_sha256": digest(registration), "receipt_sha256": checksum(location / "sealed/receipt.json"),
+                "checks": dict.fromkeys(roles, "exact"), "rows": len(held)})
+
 def grade(location, out):
     public, registration = prepared(location)
     holdout = registration["panels"]["holdout"]
     sealed = location / "sealed"
-    receipt = read(sealed / "receipt.json")
+    receipt = check_sealed(location, registration)
     predicted = sealed / "predictions.parquet"
-    if (receipt["registration_sha256"] != digest(registration)
-            or receipt["predictions_sha256"] != checksum(predicted)
-            or receipt["model_sha256"] != checksum(sealed / "model.joblib")):
-        raise ValueError("The sealed artifact or prediction hash differs from its receipt")
     task = task_from(registration["contract"])
     labels = receipt["class_order"]
     predictions = pd.read_parquet(predicted)
@@ -211,18 +345,35 @@ def grade(location, out):
     score_value = score(task, targets["target"].to_numpy(),
                         predictions.to_numpy() if task.classification else predictions.iloc[:, 0].to_numpy(),
                         np.array(labels) if labels is not None else None)
-    write(out, {"task": task.name, "metric": task.metric, "metric_value": score_value,
-                "higher_is_better": task.higher, "evaluation_scope": "independent_local_holdout",
+    result = {"task": task.name, "metric": task.metric, "metric_value": score_value,
+              "higher_is_better": task.higher, "evaluation_scope": "independent_local_holdout",
                 "held_rows": len(targets), "population_sha256": digest({
                     "source_sha256": registration["source_sha256"], "ids_sha256": holdout["ids_sha256"]}),
                 "targets_sha256": checksum(truth_file), "evaluator_sha256": checksum(Path(__file__).with_name("task.py")),
-                "sealed": receipt})
+                "sealed": receipt}
+    if "baseline" in receipt:
+        baseline = pd.read_parquet(sealed / "predictions-baseline.parquet")
+        if not baseline.index.equals(predictions.index) or list(baseline.columns) != expected_columns:
+            raise ValueError("Baseline predictions do not match the registered rows and columns")
+        y = targets["target"].to_numpy()
+        native_labels = np.array(labels) if labels is not None else None
+        chosen, control = (table.to_numpy() if task.classification else table.iloc[:, 0].to_numpy()
+                           for table in (predictions, baseline))
+        control_score = score(task, y, control, native_labels)
+        result["baseline_metric_value"] = control_score
+        result["gain"] = (score_value - control_score) * (1 if task.higher else -1)
+        result["paired_95_interval"] = paired_interval(
+            task, y, chosen, control, native_labels, targets["unit"].to_numpy(),
+            splits_options(registration["contract"])["seed"],
+        )
+        result["grader_sha256"] = checksum(Path(__file__))
+    write(out, result)
     return score_value
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "fit", "grade"))
+    parser.add_argument("command", choices=("prepare", "fit", "verify-export", "grade"))
     parser.add_argument("location", type=Path)
     parser.add_argument("--contract", type=Path)
     parser.add_argument("--csv", type=Path)
@@ -239,8 +390,11 @@ def main():
         fit(args.location, args.code_index, args.archive_index, args.transfer_report)
     else:
         if not args.out:
-            parser.error("Pass --out for the final report")
-        print(grade(args.location, args.out))
+            parser.error("Pass --out for the verification or grading receipt")
+        if args.command == "verify-export":
+            verify_export(args.location, args.out)
+        else:
+            print(grade(args.location, args.out))
 
 
 if __name__ == "__main__":

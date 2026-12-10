@@ -16,6 +16,8 @@ from ml_system.planner import plan
 from ml_system.recipes import FrequencyEncoder, base_model_features
 from ml_system.runner import predict_file, run
 from ml_system.sealed import fit as sealed_fit, grade as sealed_grade, prepare as sealed_prepare
+from ml_system.sealed import verify_export
+from ml_system import sealed_search
 from ml_system.task import Task, feature_frame, make_splits, score
 
 
@@ -115,8 +117,12 @@ class SealedWorkflowTests(unittest.TestCase):
             sealed_fit(work)
             first = (work / "sealed" / "predictions.parquet").read_bytes()
             (work / "sealed").rename(root / "first")
-            with patch("ml_system.sealed.run", side_effect=AssertionError("search repeated")):
+            with (patch("ml_system.sealed_search.build", side_effect=AssertionError("search repeated")),
+                  patch("ml_system.sealed.build", side_effect=AssertionError("refit repeated"))):
                 sealed_fit(work)
+            verify_export(work, root / "verify.json")
+            verification = json.loads((root / "verify.json").read_bytes())
+            self.assertEqual(verification["checks"], {"selected": "exact", "baseline": "exact"})
             self.assertEqual(first, (work / "sealed" / "predictions.parquet").read_bytes())
             with self.assertRaises(FileNotFoundError):
                 sealed_grade(work, root / "grade.json")
@@ -124,10 +130,57 @@ class SealedWorkflowTests(unittest.TestCase):
             self.assertGreater(sealed_grade(work, root / "grade.json"), 0)
             report = json.loads((root / "grade.json").read_text())
             self.assertEqual(report["held_rows"] + report["sealed"]["refit_rows"], len(samples))
+            self.assertLessEqual(report["sealed"]["fit_budget"]["attempts"], 6)
+            receipt_path = work / "sealed" / "receipt.json"
+            original = receipt_path.read_bytes()
+            receipt = json.loads(original)
+            receipt["recipes"] = ["altered"]
+            receipt_path.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "selected recipe"):
+                sealed_grade(work, root / "altered-recipe.json")
+            receipt_path.write_bytes(original)
             with (work / "private" / "targets.parquet").open("ab") as stream:
                 stream.write(b"altered")
             with self.assertRaisesRegex(ValueError, "Held targets were altered"):
                 sealed_grade(work, root / "corrupt.json")
+
+
+    def test_interruption_consumes_one_attempt_and_completed_fold_is_reused(self):
+        frames = pd.DataFrame({"offset": np.arange(144), "date": np.repeat(np.arange(72), 2)})
+        frames["value"] = np.sin(frames["offset"]) + frames["offset"] / 2
+        contract = {
+            "task": {"name": "time-demo", "target": "value", "metric": "rmse", "split": "time",
+                     "time": "date", "gap": 1},
+            "search": {"slots": 2, "finalists": 1, "max_fits": 7},
+        }
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            source, work = root / "data.csv", root / "run"
+            frames.to_csv(source, index=False)
+            sealed_prepare(contract, source, work)
+            real_build = sealed_search.build
+            calls = 0
+
+            def interrupt_second(*args):
+                nonlocal calls
+                calls += 1
+                if calls == 2:
+                    raise KeyboardInterrupt
+                return real_build(*args)
+
+            with (patch("ml_system.sealed_search.build", side_effect=interrupt_second),
+                  self.assertRaises(KeyboardInterrupt)):
+                sealed_fit(work)
+            ledger = work / "search" / "attempts"
+            first_receipt = (ledger / "00000001.json").read_bytes()
+            interrupted = json.loads((ledger / "00000002.json").read_bytes())
+            self.assertEqual(interrupted["status"], "started")
+            sealed_fit(work)
+            receipt = json.loads((work / "sealed" / "receipt.json").read_bytes())
+            self.assertEqual(receipt["fit_budget"]["development"]["started"], 1)
+            self.assertLessEqual(receipt["fit_budget"]["attempts"], 7)
+            self.assertEqual(first_receipt, (ledger / "00000001.json").read_bytes())
+            sealed_grade(work, root / "grade.json")
 
 
 class ArchiveTests(unittest.TestCase):

@@ -1,0 +1,112 @@
+"""Development-only selection for the sealed workflow."""
+
+from dataclasses import asdict
+from importlib.metadata import version
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from threadpoolctl import threadpool_limits
+
+from .campaign.blind import digest
+from .fit_budget import FitBudget, sha
+from .planner import plan
+from .recipes import base_model_features, build
+from .runner import RECIPES, predictions, select_policy, write_json
+from .task import audit, digest_indices, feature_frame, score
+
+
+def implementation_sha256():
+    root = Path(__file__).parent
+    dependencies = (
+        "sealed.py", "sealed_search.py", "fit_budget.py", "runner.py",
+        "recipes.py", "task.py", "planner.py", "evidence.json",
+    )
+    return digest({name: sha(root / name) for name in dependencies})
+
+
+def manifest(inner):
+    return [{"fit": train.tolist(), "evaluate": test.tolist(),
+             "fit_sha256": digest_indices(train), "evaluate_sha256": digest_indices(test)}
+            for train, test in inner]
+
+
+def create_plan(train, held, task, raw_options, splits, registration, research, index):
+    options = {
+        "seed": 42, "folds": 3, "slots": 4, "finalists": 3, "policy": "neutral", "minimum_gain": .001,
+        **raw_options,
+    }
+    for key, minimum in (("folds", 2), ("slots", 1), ("finalists", 1)):
+        if type(options[key]) is not int or options[key] < minimum:
+            raise ValueError(f"Invalid search option {key!r}")
+    if options["policy"] not in {"guided", "diverse", "neutral"} or not options["minimum_gain"] >= 0:
+        raise ValueError("Invalid search policy or blend margin")
+
+    x = feature_frame(train, task)
+    y = train[task.target].to_numpy()
+    joined = pd.concat([x, held], ignore_index=True)
+    profile = audit(joined, y, task, np.arange(len(train)), np.arange(len(train), len(joined)))
+    base_categories = base_model_features(x, task).select_dtypes(exclude=np.number)
+    profile["base_categorical_max_cardinality"] = (
+        int(base_categories.nunique().max()) if len(base_categories.columns) else 0
+    )
+    proposal = plan(task, x, profile, options["slots"], index, (research["contest"],),
+                    include_diverse=options["policy"] == "diverse")
+    names = proposal["screen"][options["policy"]]
+    finalists = min(options["finalists"], len(names))
+    refit_allowance = min(3, finalists) + int(len(names) > 1)
+    worst_case = len(names) + finalists * (len(splits) - 1) + refit_allowance
+    maximum = options.get("max_fits", worst_case)
+    if type(maximum) is not int or maximum < worst_case:
+        raise ValueError(f"max_fits must cover up to {worst_case} fits, including the control and export")
+    return {
+        "registration_sha256": digest(registration), "research_sha256": digest(research),
+        "splits_sha256": digest(splits),
+        "implementation_sha256": implementation_sha256(),
+        "versions": {package: version(package) for package in
+                     ("joblib", "numpy", "pandas", "pyarrow", "scikit-learn", "scipy", "threadpoolctl")},
+        "task": asdict(task), "options": options, "profile": profile,
+        "max_fits": maximum, "max_planned_fits_without_interruptions": worst_case, "refit_allowance": refit_allowance,
+        "baseline": proposal["baseline"], "recipes": proposal["recipes"], "candidates": names,
+        "planner_reasons": proposal["reasons"],
+    }
+
+
+def select(search, task, train, splits, plan_record):
+    selection = search / "selection.json"
+    frozen = search / "seal.json"
+    if frozen.is_file():
+        receipt = json.loads(frozen.read_bytes())
+        if receipt["plan_sha256"] != sha(search / "plan.json") or receipt["selection_sha256"] != sha(selection):
+            raise ValueError("The frozen development selection differs from its receipt")
+        return json.loads(selection.read_bytes()), receipt
+
+    x = feature_frame(train, task)
+    y = train[task.target].to_numpy()
+    labels = np.unique(y) if task.classification else None
+    inner = [(np.array(item["fit"]), np.array(item["evaluate"])) for item in splits]
+    budget = FitBudget(search / "attempts", plan_record["max_fits"])
+    options = plan_record["options"]
+    seed = options["seed"]
+
+    def run_fold(name, fold):
+        fit, evaluate = inner[fold]
+
+        def predict_to(path):
+            model = build(task, RECIPES[name], seed + fold).fit(x.iloc[fit], y[fit])
+            values = predictions(model, x.iloc[evaluate], task, labels)
+            score(task, y[evaluate], values, labels)
+            np.save(path, values, allow_pickle=False)
+
+        path = budget.attempt(phase="development", recipe=name, fold=fold, suffix=".npy", produce=predict_to)
+        return np.load(path, allow_pickle=False) if path is not None else None
+
+    with threadpool_limits(limits=1):
+        chosen = select_policy(plan_record["candidates"], run_fold, inner, task, y, labels,
+                               options["finalists"], options["minimum_gain"])
+    payload = {"development": chosen, "frozen_holdout_recipes": chosen["selected"], "baseline": plan_record["baseline"]}
+    write_json(selection, payload)
+    receipt = {"plan_sha256": sha(search / "plan.json"), "selection_sha256": sha(selection)}
+    write_json(frozen, receipt)
+    return payload, receipt
