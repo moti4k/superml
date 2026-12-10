@@ -122,3 +122,27 @@ On the two C23 panels, the cyclic features improved Ridge, while the paired inte
 The hour-by-working-day feature had a positive paired gain against raw Ridge on all three panels. The 95% block intervals were **0.50972 to 0.61124 RMSLE**, **1157.14 to 1323.06 RMSE**, and **0.02289 to 0.08771 RMSLE**, respectively. The I-94 hour-profile Ridge remained **59.86 RMSE** worse than the cyclic tree, with a paired loss interval of **28.62 to 90.32 RMSE**. Fit and serialization of the interaction branch took **0.010–0.034 seconds** per dataset, about **18–19× faster** than that tree on this host. The shortlist promotion criterion failed. The result supports keeping the interaction as a cheap experimental candidate against its own Ridge control.
 
 The evaluator resampled 26, 67, and 13 blocks of seven observed dates. Scores use the existing raw-row populations, so the measured uncertainty is scoped to these chronological panels. The receipt includes separate working-day and nonworking-day errors. Two verified processes reproduced prediction and model digests after incorporating the interaction into the exported pipeline. Fitting ran with real source archives, original CSVs, held labels, and network denied. [Reproduction](README.md#isolate-calendar-features-from-the-learner) · [UCI Capital Bikeshare](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) · [UCI I-94](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume) · [UCI Seoul](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand)
+
+## C29 — Keep the guided challengers when screening a matched idea
+
+The two policies shared three screening slots, three development folds and a ten-fit limit. The alternative kept the first two guided candidates and used the remaining slot for an applicable idea with its same-learner parent already in the kept prefix. The same final selector could choose any screened candidate or eligible blend in either arm. Both policies completed **126 development fits**. Export required **37** additional fits for guided and **35** for paired evidence. Fit and export verification ran with source files, held labels and network denied. [Protocol](paired-evidence-c29.json) · [Execution and reproduction](README.md#compare-a-protected-evidence-slot)
+
+| Local panel | Metric | Guided 42 / 137 | Paired evidence 42 / 137 |
+|---|---|---:|---:|
+| Capital Bikeshare | RMSLE ↓ | 0.59558 / 0.59558 | 0.59558 / 0.59558 |
+| I-94 traffic | RMSE ↓ | 496.03 / 496.03 | 496.03 / 496.03 |
+| Seoul Bike Sharing | RMSLE ↓ | 2.20177 / 2.20177 | 2.21287 / 2.21287 |
+| SMS spam | AP ↑ | 0.98384 / 0.98139 | 0.98337 / 0.98139 |
+| Disaster Tweets | F1 ↑ | 0.75128 / 0.75917 | 0.75662 / 0.76261 |
+| UCI labeled sentiment | F1 ↑ | 0.81766 / 0.82466 | 0.81831 / 0.82094 |
+| Amazon Access | AUC ↑ | 0.84262 / 0.85197 | 0.84262 / 0.85197 |
+| UCI Adult | AUC ↑ | 0.92552 / 0.92425 | 0.92552 / 0.92425 |
+| Spaceship Titanic | Accuracy ↑ | 0.81011 / 0.80277 | 0.81011 / 0.80277 |
+
+Paired evidence offered a distinct recipe in 16 of 18 comparisons. Eleven final prediction sets were identical, three point estimates improved and four declined. Every paired interval contained zero. The two abstention checks reproduced Spaceship predictions exactly. The promotion rule remained unmet. Seed repetitions share the chronological forecast populations. [Scores, exports and matched effects](paired-evidence-c29-results.json)
+
+On Seoul, the new hourly-profile Ridge beat its raw parent in the first fold and became the strongest individual finalist. Its blend with the guided tree improved pooled OOF RMSLE by **0.03955**. It lost to the single model on two of three development folds, so the unchanged blend rule selected the single. The guided arm kept its Ridge-and-tree blend, which had lower held error by **0.01110 RMSLE**. The preserved shortlist therefore leaves a separate selection and combination problem. [Seoul selection diagnostics](paired-evidence-c29-results.json)
+
+The second execution reproduced all 36 policy scores and all 72 selected or baseline prediction digests. Fifty-one exported model files matched byte for byte. The other 21 were text models. Their in-memory fingerprints agreed after removing scikit-learn's process-specific stop-word consistency cache from the inspection copies. The stored exports were kept as produced and each reproduced its frozen predictions exactly. [Replay receipt](paired-evidence-c29-results.json)
+
+The Sentiment Labelled Sentences benchmark uses the 3,000 sentences released by Kotzias et al. Adult uses the original training archive by Becker and Kohavi, with the published Adult test file outside this comparison. Both are grouped local holdouts. [UCI Sentiment Labelled Sentences](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences) · [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult)

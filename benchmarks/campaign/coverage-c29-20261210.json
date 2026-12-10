@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "sources": 1465,
+    "code_observations": 5341,
+    "contests": 1071,
+    "ranked_entries": 151,
+    "distinct_techniques": 49,
+    "declared_notebook_inputs": 102
+  },
+  "parse_issue_types": {
+    "parse_error": 81,
+    "ValueError": 3
+  },
+  "sqlite_integrity": "ok",
+  "kaggle_harvest_snapshot": {
+    "registration_sha256": "0d4f9deacbceb717b2c4ae0819c4e43a3553a7c6dad4b4e6b62e3d6c23ddaf40",
+    "planned_contests": 3271,
+    "statuses": {
+      "covered": 1021,
+      "no_eligible_source": 13,
+      "no_notebooks": 1264
+    },
+    "sources": 1021,
+    "requests": 3371,
+    "captured_at": "2026-12-10T13:54:46.884402+00:00"
+  },
+  "remaining_contests": 973
+}

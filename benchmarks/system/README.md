@@ -142,4 +142,15 @@ python -m benchmarks.system.calendar_factorial fit "$protocol" /tmp/superml-c28
 python -m benchmarks.system.calendar_factorial grade "$protocol" /tmp/superml-c28
 ```
 
-Independent grading writes `report.json` after checking row order, source identity, fit count and prediction hashes. The committed summary appends the measured fit-and-serialization times and replay results. [C28 results](RESULTS.md#c28--isolate-calendar-representation-from-learner)
+Independent grading writes `report.json` after checking row order, source identity, fit count and prediction hashes. The committed summary appends the measured fit-and-serialization times and replay results. [C28 results](RESULTS.md#c28--isolate-calendar-representation-from-learner-choice)
+
+## Compare a protected evidence slot
+
+The experimental `search.policy = "paired_evidence"` requires at least three screening slots to offer a candidate. It starts with the normal guided list and keeps all slots except the last. A catalog-bound candidate must satisfy the task's data requirements and name a same-learner control already in the kept prefix. In the fixed C29 setup that protects the linear or lexical control and the leading guided challenger. Both policies use the same fold budget and finalist rule.
+
+```bash
+python -m benchmarks.system.paired_evidence benchmarks/system/paired-evidence-c29.json \
+  /path/to/benchmark-cache /path/to/uci-cache /tmp/superml-c29 --macos-sandbox --workers 3
+```
+
+The comparison records first-fold scores for the candidate and matched parent, chosen models and blend, paired effects on held rows, actual fit counts and elapsed fit time. Two UCI confirmation archives are fetched and hash-checked in preparation. The Adult benchmark uses the historical `adult.data` file with exact-feature duplicate groups. The sentiment benchmark keeps normalized duplicate sentences together. On other hosts omit `--macos-sandbox` to reproduce the scores with separate phases. Use the recorded execution commit for the original catalog hash. [Frozen C29 protocol](paired-evidence-c29.json) · [Results and execution commit](paired-evidence-c29-results.json)

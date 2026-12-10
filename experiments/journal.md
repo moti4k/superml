@@ -322,3 +322,11 @@ The C22 Electricity, Spaceship and SMS replays preserved the scores, paired inte
 The two forecast regressions in C23 included a change from boosting to Ridge. The controlled replay matched those predictions and isolated feature effects. Cyclic calendar features improved Ridge on the two original panels. Both paired intervals crossed zero for their effect on boosting. A categorical hour-by-working-day interaction improved the same Ridge control on Capital Bikeshare, I-94 and Seoul. It remained worse than boosting on I-94. The catalog records a cheap candidate and preserves the tree comparison. Fifteen fits yielded identical digests on a repeat, with source, targets and network denied. [Protocol and results](../benchmarks/system/RESULTS.md#c28--isolate-calendar-representation-from-learner-choice)
 
 The verified code index now covers 1,005 competitions with 1,399 files and 5,183 static observations. [Coverage receipt](../benchmarks/campaign/coverage-c28-20261210.json)
+
+## C29 Protected evidence challenger
+
+Added an opt-in policy that preserves the guided shortlist prefix and binds the final candidate to a compatible same-learner control in that prefix. The forecast, text and high-cardinality data profiles propose separate changes. The controlled comparison used nine datasets and two seeds with 126 development fits in each policy.
+
+The two original forecast panels reproduced their guided predictions. The new shortlist changed 16 times and reproduced 11 final prediction sets across all 18 comparisons. Four estimates declined and three improved. Every paired interval included zero, so the promotion gate stayed closed. Seoul showed a separate failure mode. Its cheap hourly profile improved the first-fold score but changed which components could enter the final blend. [C29 results](../benchmarks/system/RESULTS.md#c29--keep-the-guided-challengers-when-screening-a-matched-idea)
+
+The repeat reproduced all 72 prediction hashes. The 21 binary differences in text model files were traced to the process-local stop-word cache. The verified source index now covers 1,071 competitions and 1,465 source files. [Replay receipt](../benchmarks/system/paired-evidence-c29-results.json) · [Coverage receipt](../benchmarks/campaign/coverage-c29-20261210.json)

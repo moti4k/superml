@@ -71,7 +71,12 @@
         "paired_recipes": [
           "linear_hour_profile"
         ],
-        "paired_adaptation": "Add the hour-by-working-day feature while retaining the same Ridge settings and the guided tree challenger."
+        "paired_adaptation": "Add the hour-by-working-day feature while retaining the same Ridge settings and the guided tree challenger.",
+        "paired_local_evaluation": {
+          "experiment": "C29",
+          "report": "benchmarks/system/paired-evidence-c29-results.json",
+          "scope": "A protected slot preserved both original forecast sets. The Seoul selector changed to a single model and increased held RMSLE by 0.01110. The paired intervals contained zero."
+        }
       }
     },
     {
@@ -458,6 +463,11 @@
           "text_char_word_downweighted"
         ],
         "paired_adaptation": "Use the character TF-IDF view at its original scale and add word TF-IDF at half its usual scale. Keep the character-only classifier for comparison.",
+        "paired_local_evaluation": {
+          "experiment": "C29",
+          "report": "benchmarks/system/paired-evidence-c29-results.json",
+          "scope": "Disaster Tweets improved slightly at both seeds. Sentiment moved in opposite directions and one SMS run declined. The paired intervals included zero."
+        },
         "adaptation": "Append a word TF-IDF view to the character features of the same classifier.",
         "local_evaluation": {
           "experiment": "C23",
@@ -495,6 +505,11 @@
           "linear_rare_log_count"
         ],
         "paired_adaptation": "Pool category counts below five and add standardized fold-local log counts beside the indicators. The plain linear model remains the comparison.",
+        "paired_local_evaluation": {
+          "experiment": "C29",
+          "report": "benchmarks/system/paired-evidence-c29-results.json",
+          "scope": "The selected predictions for Amazon Access and Adult were identical to guided on both seeds. The log-count candidate changed the shortlist but did not change the final model in those runs."
+        },
         "adaptation": "Pool values with fewer than five training observations before one-hot encoding.",
         "local_evaluation": {
           "experiment": "C23",
