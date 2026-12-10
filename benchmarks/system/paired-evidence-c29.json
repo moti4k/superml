@@ -1,0 +1,56 @@
+{
+  "experiment": "C29",
+  "hypothesis": "An evidence-directed ablation can compete for the last screening slot without displacing the baseline or the first guided challenger. Holdout improvement must transfer across task families.",
+  "source_manifest_sha256": "f86674ab7dd74b5375bf91ff2dba4e9ef3b415c97615da8389d139fea72f818e",
+  "search": {"slots": 3, "folds": 3, "finalists": 2, "max_fits": 10},
+  "seeds": [42, 137],
+  "modes": ["guided", "paired_evidence"],
+  "cases": [
+    {"name": "bike", "family": "forecast", "role": "reused", "calendar_only": true, "competitor": "bike-sharing-demand",
+     "description": "Forecast hourly bike demand using the known working-day calendar. Try different hourly profiles for workdays, weekends and rush hours.",
+     "traits": ["multi-step-forecast", "known-future-covariates", "hourly-forecast", "workingday-calendar"]},
+    {"name": "metro_traffic", "family": "forecast", "role": "reused", "calendar_only": true, "competitor": "metro-interstate-traffic-volume",
+     "description": "Forecast hourly traffic with separate working-day and weekend calendar profiles during rush hour.",
+     "traits": ["multi-step-forecast", "known-future-covariates", "hourly-forecast", "workingday-calendar"]},
+    {"name": "seoul_bike", "family": "forecast", "role": "transfer", "calendar_only": true, "competitor": "seoul-bike-sharing-demand",
+     "description": "Predict hourly bike rentals from the known working-day calendar and rush-hour schedule.",
+     "traits": ["multi-step-forecast", "known-future-covariates", "hourly-forecast", "workingday-calendar"]},
+    {"name": "spam", "family": "text", "role": "reused", "competitor": "sms-spam-collection-dataset",
+     "description": "Classify very short noisy SMS with spelling variation. Compare character features against combined word and character features.",
+     "traits": ["short-text-variation"]},
+    {"name": "disaster_tweets", "family": "text", "role": "reused", "competitor": "nlp-getting-started",
+     "description": "Classify short disaster posts with spelling variation and compare word and character TF-IDF features.",
+     "traits": ["short-text-variation"]},
+    {"name": "sentiment", "family": "text", "role": "transfer", "competitor": "uci-sentiment-labelled-sentences",
+     "description": "Classify sentiment in short product, movie and restaurant reviews. Compare character features and word features on spelling and phrasing variations.",
+     "traits": ["short-text-variation"]},
+    {"name": "amazon_access", "family": "categorical", "role": "reused", "competitor": "amazon-employee-access-challenge",
+     "description": "Predict access with high cardinality rare category levels. Compare pooled categorical indicators and frequency counts.",
+     "traits": []},
+    {"name": "adult", "family": "categorical", "role": "transfer", "competitor": "uci-adult",
+     "description": "Classify historical income bands with high cardinality occupation and native country categories. Test rare category pooling and frequency counts.",
+     "traits": []},
+    {"name": "spaceship", "family": "categorical", "role": "abstention", "competitor": "spaceship-titanic",
+     "description": "Classify passenger outcomes and check whether rare categorical levels remain after reserving IDs for feature construction.",
+     "abstention_expected": true, "traits": []}
+  ],
+  "external": {
+    "sentiment": {
+      "url": "https://archive.ics.uci.edu/static/public/331/sentiment%2Blabelled%2Bsentences.zip",
+      "filename": "sentiment.zip",
+      "sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343",
+      "rows": 3000,
+      "source": "https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences"
+    },
+    "adult": {
+      "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+      "filename": "adult.zip",
+      "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+      "rows": 32561,
+      "source": "https://archive.ics.uci.edu/dataset/2/adult"
+    }
+  },
+  "planned_recipes": {"forecast": "linear_hour_profile", "text": "text_char_word_downweighted", "categorical": "linear_rare_log_count"},
+  "comparability": "Hold each outer population, development folds, seed, first two screening candidates, candidate count and seven development fits fixed. Maximum ten attempts per arm include distinct export refits. Keep the existing finalist and blend rules. Use the same fit-only holdout separation as C23. Record the direct matched parent score on the first development fold and report all paired held effects.",
+  "acceptance": "Promote only if at least two transfer families have positive lower paired bounds at both seeds, no evaluated case has a negative upper bound, planned active recipes and prefix preservation are verified, and the abstention case reproduces predictions. A transfer family means a separate evaluation dataset for this policy, with Seoul retaining previously used outcomes from the C28 analysis. Report local metrics and all failures without leaderboard comparisons."
+}

@@ -49,6 +49,30 @@ def reserve_evidence_slot(proposal, research):
     return names, {"status": "no_distinct_compatible_recipe", "catalog_sha256": lookup.get("catalog_sha256")}
 
 
+def reserve_paired_slot(proposal, research):
+    """Keep the guided prefix and screen an idea next to its same-learner control."""
+    names = proposal["screen"]["guided"]
+    lookup = research.get("idea_lookup", {})
+    receipt = {"catalog_sha256": lookup.get("catalog_sha256"), "protected": names[:-1]}
+    if len(names) < 3:
+        return names, {**receipt, "status": "no_exploratory_slot", "protected": names}
+    recipes = proposal["recipes"]
+    for card in lookup.get("ready", []):
+        binding = card.get("execution", {})
+        for name in binding.get("paired_recipes", []):
+            candidate = recipes.get(name)
+            if candidate is None or name in names:
+                continue
+            control = candidate["control"]
+            if control in names[:-1] and recipes[control]["model"] == candidate["model"]:
+                return [*names[:-1], name], {
+                    **receipt, "status": "changed", "idea": card["id"], "recipe": name,
+                    "matched_control": control, "replaced": names[-1],
+                    "adaptation": binding["paired_adaptation"],
+                }
+    return names, {**receipt, "status": "no_applicable_matched_recipe"}
+
+
 def create_plan(train, held, task, raw_options, splits, registration, research, index):
     options = {
         "seed": 42, "folds": 3, "slots": 4, "finalists": 3, "policy": "neutral", "minimum_gain": .001,
@@ -57,7 +81,8 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     for key, minimum in (("folds", 2), ("slots", 1), ("finalists", 1)):
         if type(options[key]) is not int or options[key] < minimum:
             raise ValueError(f"Invalid search option {key!r}")
-    if options["policy"] not in {"guided", "diverse", "neutral", "evidence"} or not options["minimum_gain"] >= 0:
+    if (options["policy"] not in {"guided", "diverse", "neutral", "evidence", "paired_evidence"}
+            or not options["minimum_gain"] >= 0):
         raise ValueError("Invalid search policy or blend margin")
 
     x = feature_frame(train, task)
@@ -69,10 +94,12 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
         int(base_categories.nunique().max()) if len(base_categories.columns) else 0
     )
     proposal = plan(task, x, profile, options["slots"], index, (research["contest"],),
-                    include_diverse=options["policy"] == "diverse")
+                    include_diverse=options["policy"] == "diverse", include_paired=options["policy"] == "paired_evidence")
     rationale = None
     if options["policy"] == "evidence":
         names, rationale = reserve_evidence_slot(proposal, research)
+    elif options["policy"] == "paired_evidence":
+        names, rationale = reserve_paired_slot(proposal, research)
     else:
         names = proposal["screen"][options["policy"]]
     finalists = min(options["finalists"], len(names))
@@ -126,6 +153,12 @@ def select(search, task, train, splits, plan_record):
     with threadpool_limits(limits=1):
         chosen = select_policy(plan_record["candidates"], run_fold, inner, task, y, labels,
                                options["finalists"], options["minimum_gain"])
+    reservation = plan_record.get("evidence_slot") or {}
+    if "matched_control" in reservation:
+        screen = chosen["screen"]
+        candidate, control = reservation["recipe"], reservation["matched_control"]
+        chosen["paired_screen"] = {"recipe": candidate, "control": control,
+                                   "recipe_score": screen.get(candidate), "control_score": screen.get(control)}
     payload = {"development": chosen, "frozen_holdout_recipes": chosen["selected"], "baseline": plan_record["baseline"]}
     write_json(selection, payload)
     receipt = {"plan_sha256": sha(search / "plan.json"), "selection_sha256": sha(selection)}

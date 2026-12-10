@@ -4,7 +4,7 @@ import unittest
 
 from ml_system.campaign.ideas import CATALOG, load_catalog, search
 from ml_system.sealed import link_evidence, task_from
-from ml_system.sealed_search import reserve_evidence_slot
+from ml_system.sealed_search import reserve_evidence_slot, reserve_paired_slot
 
 
 def measure(catalog_path, probes_path):
@@ -65,6 +65,27 @@ class IdeaTests(unittest.TestCase):
             names, evidence = reserve_evidence_slot(proposal, {"idea_lookup": {"catalog_sha256": "pinned", **matches}})
             self.assertEqual(names, ["linear_onehot", expected])
             self.assertEqual(evidence["status"] == "changed", expected == "linear_calendar")
+
+    def test_paired_evidence_preserves_the_guided_prefix_and_matches_its_parent(self):
+        baseline = {"screen": {"guided": ["linear_onehot", "hist_calendar", "linear_calendar"]},
+                    "recipes": {
+                        "linear_onehot": {"model": "linear", "control": None},
+                        "linear_hour_profile": {"model": "linear", "control": "linear_onehot"},
+                        "hist_ordinal": {"model": "hist", "control": "linear_onehot"},
+                    }}
+        profile = {"catalog_sha256": "pinned", "ready": [
+            {"id": "wrong-family", "execution": {"paired_recipes": ["hist_ordinal"], "paired_adaptation": "skip"}},
+            {"id": "hour-profile", "execution": {"paired_recipes": ["linear_hour_profile"],
+                                              "paired_adaptation": "add interaction"}},
+        ]}
+        names, decision = reserve_paired_slot(baseline, {"idea_lookup": profile})
+        self.assertEqual(names, ["linear_onehot", "hist_calendar", "linear_hour_profile"])
+        self.assertEqual(decision["matched_control"], "linear_onehot")
+        self.assertEqual(decision["protected"], ["linear_onehot", "hist_calendar"])
+        baseline["screen"]["guided"].pop()
+        names, decision = reserve_paired_slot(baseline, {"idea_lookup": profile})
+        self.assertEqual(names, ["linear_onehot", "hist_calendar"])
+        self.assertEqual(decision["status"], "no_exploratory_slot")
 
     def test_unrelated_text_does_not_propose_catalog_cards(self):
         self.assertFalse(any(search(self.cards, "xyzzy quux").values()))

@@ -66,7 +66,13 @@
           "calendar"
         ]
       ],
-      "transfer_report": "../system/calendar-factorial-c28-results.json"
+      "transfer_report": "../system/calendar-factorial-c28-results.json",
+      "execution": {
+        "paired_recipes": [
+          "linear_hour_profile"
+        ],
+        "paired_adaptation": "Add the hour-by-working-day feature while retaining the same Ridge settings and the guided tree challenger."
+      }
     },
     {
       "id": "lag-features",
@@ -448,6 +454,10 @@
         "recipes": [
           "text_word_char"
         ],
+        "paired_recipes": [
+          "text_char_word_downweighted"
+        ],
+        "paired_adaptation": "Use the character TF-IDF view at its original scale and add word TF-IDF at half its usual scale. Keep the character-only classifier for comparison.",
         "adaptation": "Append a word TF-IDF view to the character features of the same classifier.",
         "local_evaluation": {
           "experiment": "C23",
@@ -481,6 +491,10 @@
         "recipes": [
           "linear_rare"
         ],
+        "paired_recipes": [
+          "linear_rare_log_count"
+        ],
+        "paired_adaptation": "Pool category counts below five and add standardized fold-local log counts beside the indicators. The plain linear model remains the comparison.",
         "adaptation": "Pool values with fewer than five training observations before one-hot encoding.",
         "local_evaluation": {
           "experiment": "C23",

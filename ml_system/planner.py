@@ -11,7 +11,8 @@ from .recipes import compatible
 EVIDENCE = Path(__file__).with_name("evidence.json")
 
 
-def plan(task, x, profile, slots, index=None, exclude=(), include_diverse=False, profile_scope="base"):
+def plan(task, x, profile, slots, index=None, exclude=(), include_diverse=False, profile_scope="base",
+         include_paired=False):
     if slots < 1:
         raise ValueError("The screening budget must be positive")
     bank = compatible(task, x)
@@ -58,10 +59,11 @@ def plan(task, x, profile, slots, index=None, exclude=(), include_diverse=False,
             modality = "text" if task.text else "tabular"
             for stage in ("preprocessing", "feature-engineering", "validation", "modeling", "ensemble"):
                 archive_hits.extend(search(db, modality, None, stage, None, exclude, 5))
+    available = compatible(task, x, include_paired=True) if include_paired else bank
     return {
         "baseline": control.name,
         "screen": screen,
-        "recipes": {r.name: asdict(r) for r in bank},
+        "recipes": {r.name: asdict(r) for r in available},
         "priority_profile_scope": profile_scope, "reasons": reasons, "evidence_cards": citations, "archive_leads": archive_hits,
         "archive_leads_role": "review only; unverified archive tags do not change executable priorities",
     }

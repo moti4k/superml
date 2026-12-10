@@ -24,9 +24,11 @@ def fit_and_grade(output, isolate):
     run_command(("verify-export", output, "--out", receipt), isolate)
     run_command(("grade", output, "--out", grade))
     plan = read(output / "search" / "plan.json")
+    selection = read(output / "search" / "selection.json")["development"]
     return {
         **read(grade), "export_check": read(receipt), "fit_seconds_wall": elapsed,
         "plan": {key: plan[key] for key in ("candidates", "evidence_slot", "implementation_sha256", "versions")},
+        "paired_screen": selection.get("paired_screen"),
     }
 
 
@@ -44,7 +46,7 @@ def compare(job):
     isolate = sandbox(output, [*sources, *private]) if macos else ()
     assert_isolation(isolate, [*sources, *(path / "targets.parquet" for path in private)])
     reports = {mode: fit_and_grade(roots[mode], isolate) for mode in modes}
-    control, candidate = reports["guided"], reports["evidence"]
+    control, candidate = (reports[mode] for mode in modes)
     if (control["population_sha256"] != candidate["population_sha256"]
             or control["targets_sha256"] != candidate["targets_sha256"]):
         raise ValueError("The two policies were scored on different holdouts")
@@ -52,7 +54,7 @@ def compare(job):
     if len(set(public_hashes)) != 1:
         raise ValueError("The two policies trained on different development splits")
     tables = [pd.read_parquet(roots[mode] / "sealed/predictions.parquet") for mode in modes]
-    truth = pd.read_parquet(roots["guided"] / "private/targets.parquet")
+    truth = pd.read_parquet(roots[modes[0]] / "private/targets.parquet")
     if not all(table.index.equals(truth.index) and table.columns.equals(tables[0].columns) for table in tables):
         raise ValueError("The two prediction files do not have matching row and column order")
     reference, selected = (table.to_numpy() if task.classification else table.iloc[:, 0].to_numpy()
@@ -66,7 +68,9 @@ def compare(job):
         raise ValueError("The policy offered a recipe without its required evidence in the abstention control")
     for mode, report in reports.items():
         budget = report["sealed"]["fit_budget"]
-        if (budget["attempts"] > options["max_fits"] or budget["development"]["ok"] != 6
+        candidates = len(report["plan"]["candidates"])
+        expected = candidates + min(candidates, options["finalists"]) * (options["folds"] - 1)
+        if (budget["attempts"] > options["max_fits"] or budget["development"]["ok"] != expected
                 or budget["development"]["failed"] or budget["development"]["started"]):
             raise ValueError(f"{mode} did not complete the registered common fit budget")
     outcome = {

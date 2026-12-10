@@ -64,6 +64,21 @@ BANK = (
 )
 
 
+PAIRED_BANK = (
+    Recipe("linear_hour_profile", "linear", "onehot", "hour_profile",
+           "A separate hourly profile per working-day status captures sharp peaks.",
+           "linear_onehot", ("calendar",)),
+    Recipe("text_char_word_downweighted", "linear", "char_word_light", "none",
+           "A smaller word feature block can add lexical signal while preserving the character pathway.",
+           "text_char", ("text-representation",)),
+    Recipe("linear_rare_log_count", "linear", "rare_log_count", "none",
+           "A fold-local log count adds rarity information to pooled category indicators.",
+           "linear_onehot", ("category-encoding",)),
+)
+
+TEXT_ENCODINGS = {"word", "unigram", "char", "stem", "word_char", "char_word_light"}
+
+
 class RowFeatures(BaseEstimator, TransformerMixin):
     def __init__(self, kind, calendar=(), titanic=False, spaceship=False):
         self.kind = kind
@@ -121,6 +136,12 @@ class FrequencyEncoder(BaseEstimator, TransformerMixin):
         return np.column_stack([x[col].map(freq).fillna(0.0) for col, freq in self.frequencies_.items()])
 
 
+class LogCountEncoder(FrequencyEncoder):
+    def fit(self, x, y=None):
+        self.frequencies_ = {col: np.log1p(x[col].value_counts()) for col in x.columns}
+        return self
+
+
 def stem_tokens(text):
     from nltk.stem.snowball import EnglishStemmer
     return _stem_tokens(text, EnglishStemmer())
@@ -154,20 +175,21 @@ def base_model_features(x, task):
 
 def build(task, recipe, seed):
     if task.text:
-        encodings = ("word", "char") if recipe.encoding == "word_char" else (recipe.encoding,)
+        encodings = ("word", "char") if recipe.encoding in {"word_char", "char_word_light"} else (recipe.encoding,)
+        weights = {"word": .5} if recipe.encoding == "char_word_light" else None
         return make_pipeline(
             ColumnTransformer([(encoding, vectorizer(encoding), task.text) for encoding in encodings],
-                              sparse_threshold=1.0),
+                              sparse_threshold=1.0, transformer_weights=weights),
             LogisticRegression(C=3, max_iter=500, random_state=seed),
         )
 
     engineering = RowFeatures(recipe.engineering, tuple(task.calendar), task.titanic, task.spaceship)
     encoding = recipe.encoding
-    is_sparse = encoding in {"onehot", "rare"}
+    is_sparse = encoding in {"onehot", "rare", "rare_log_count"}
     if is_sparse:
         categoricals = make_pipeline(
             SimpleImputer(strategy="constant", fill_value="__missing__", keep_empty_features=True),
-            OneHotEncoder(handle_unknown="ignore", min_frequency=5 if encoding == "rare" else None),
+            OneHotEncoder(handle_unknown="ignore", min_frequency=5 if encoding in {"rare", "rare_log_count"} else None),
         )
         numerics = make_pipeline(SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
                                  StandardScaler())
@@ -178,6 +200,9 @@ def build(task, recipe, seed):
     branches = [("num", numerics, numeric_columns), ("cat", categoricals, categorical_columns)]
     if encoding == "frequency":
         branches.append(("frequency", FrequencyEncoder(), categorical_columns))
+    if encoding == "rare_log_count":
+        branches.append(("count", make_pipeline(LogCountEncoder(), StandardScaler()),
+                         categorical_columns))
     processors = ColumnTransformer(branches, sparse_threshold=1.0 if is_sparse else 0.0)
 
     if recipe.model == "hist":
@@ -198,11 +223,12 @@ def build(task, recipe, seed):
     return model
 
 
-def compatible(task, x):
-    categories = categorical_columns(base_model_features(x, task))
+def compatible(task, x, *, include_paired=False):
+    base = base_model_features(x, task)
+    categories = categorical_columns(base)
     recipes = []
-    for recipe in BANK:
-        if (recipe.encoding in {"word", "unigram", "char", "stem", "word_char"}) != bool(task.text):
+    for recipe in (*BANK, *PAIRED_BANK) if include_paired else BANK:
+        if (recipe.encoding in TEXT_ENCODINGS) != bool(task.text):
             continue
         if recipe.engineering == "calendar" and not task.calendar:
             continue
@@ -210,7 +236,9 @@ def compatible(task, x):
             continue
         if recipe.engineering == "spaceship" and not task.spaceship:
             continue
-        if recipe.encoding in {"frequency", "rare"} and not categories:
+        if recipe.encoding in {"frequency", "rare", "rare_log_count"} and not categories:
+            continue
+        if recipe.engineering == "hour_profile" and not {"hour", "workingday"} <= set(task.calendar) & set(base):
             continue
         recipes.append(recipe)
     return recipes

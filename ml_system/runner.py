@@ -11,10 +11,10 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from .planner import plan
-from .recipes import BANK, base_model_features, build
+from .recipes import BANK, PAIRED_BANK, base_model_features, build
 from .task import audit, digest_indices, feature_frame, make_splits, score
 
-RECIPES = {recipe.name: recipe for recipe in BANK}
+RECIPES = {recipe.name: recipe for recipe in (*BANK, *PAIRED_BANK)}
 
 
 def write_json(path, data):
