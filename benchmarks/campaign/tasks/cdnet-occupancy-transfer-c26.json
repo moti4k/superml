@@ -1,0 +1,23 @@
+{
+  "experiment": "C26",
+  "case": "build-with-ai-smart-automation-robotics-and-vision",
+  "evaluation_scope": "external_cdnet_motion_component",
+  "dataset": "https://changedetection.net/dataset2014/",
+  "synthetic_protocol_sha256": "7974888189950abbe59ba70c4cd09a55bf463c12ed5f887cffafd0469a7476a0",
+  "synthetic_model_sha256": "afd460983e0a172dfe85830e99e4bfee0f1349ee31690adf40cd35334ed6255a",
+  "sources": {
+    "office": {"url": "https://changedetection.net/static/dataset/baseline/office.zip", "bytes": 29397702, "sha256": "5ef03b2d19ff6f070149ad812ed6963280771ab07028a2f47b07511089028f10"},
+    "pedestrians": {"url": "https://changedetection.net/static/dataset/baseline/pedestrians.zip", "bytes": 16169008, "sha256": "4a8a3d86bbabe78c1dc89e8923dfbe89bb1f9f397d2b4ffbc7e321acee1ecff2"},
+    "backdoor": {"url": "https://changedetection.net/static/dataset/shadow/backdoor.zip", "bytes": 31814212, "sha256": "9e222ff8cadb1833384ddc8f6be15a2a20aa56a602d372d9ea091aad90a29538"}
+  },
+  "reference_prefix_frames": 128,
+  "min_annotated_fraction": 0.9,
+  "foreground_fraction": 0.025,
+  "occupied_frames": 3,
+  "min_annotated_frames": 12,
+  "candidate_names": ["baseline", "normalized", "normalized_shape"],
+  "rules": "Grayscale and bilinearly resize image inputs to the frozen canvas shape. Score foreground on the central crop inside the spatial ROI. Ground-truth masks use nearest-neighbor resize. Shadow is background, and unknown or out-of-ROI pixels are excluded. Use consecutive nonoverlapping 16-frame clips in the official temporal ROI after the reference prefix. Clip is positive with at least three annotated positive frames.",
+  "adaptation": "Recompute raw and brightness-normalized reference medians from the same first 128 unlabeled frames in each sequence. Retain all synthetic-trained thresholds, shape weights and clip aggregation settings.",
+  "decision": "Report matched results for all three videos and the pooled panel. Require improvement over the raw baseline on all three videos to claim consistent transfer on these recorded scenes.",
+  "scope": "External validation on annotated motion clips from CDnet 2014, with fixed synthetic-model thresholds and unsupervised camera initialization. This differs from official CDnet pixel scoring and requires no competition submissions or operation of hardware."
+}
