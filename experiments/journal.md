@@ -358,3 +358,5 @@ The new explicit Linux backend reproduced exports and resumed Electricity, Space
 ## C34 Stable ordering at the character feature cap
 
 Verified the same ordered stable vocabulary on Mac and Linux for three fixed text panels. Cross-host maximum probability differences for SMS and Disaster Tweets fell from about 0.026 to at most 1.9 × 10⁻¹². The uncapped panel retained its score. Both capped panels had slightly lower estimates with paired intervals spanning zero. Added an opt-in paired recipe and evidence card. [C34 comparison](../benchmarks/system/RESULTS.md#c34--break-character-vocabulary-ties-deterministically)
+
+The next collection batch checked 120 registered Kaggle contests. The verified index now contains 1,589 files across 1,194 competitions, with 26 independently sourced solution graphs in the detailed audit. [Coverage receipt](../benchmarks/campaign/coverage-c34-20261210.json)

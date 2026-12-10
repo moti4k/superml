@@ -54,7 +54,7 @@ python -m ml_system.campaign.techniques inputs expanded.sqlite3 owner/notebook
 
 Kaggle harvesting uses the locally authenticated official Python SDK. The experiment ran with `kaggle==2.2.5`. The [DrivenData registration](source-repositories-drivendata-20261210.json) pins archive submodules to their recorded commits. Rows from the [Codabench public API](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/) carry public metadata and participant counts. They enter discovery without an inferred final rank, task score or claim that code was reviewed.
 
-The latest verified index contains 1,548 source files from 1,153 competitions and 5,559 code observations. Observations were found in 922 files from 769 competitions. The index includes 153 entries with an attributed placement. The separate method audit contains 26 ranked solution graphs from 5 competitions. 19 graphs link to specific code. The Kaggle harvest had visited 2,559 of 3,271 registered competitions when the index was built. [Coverage receipt](coverage-c33-20261210.json)
+The latest verified index contains 1,589 source files from 1,194 competitions and 5,653 code observations. Observations were found in 949 files from 796 competitions. The index includes 153 entries with an attributed placement. The separate method audit contains 26 ranked solution graphs from 5 competitions. 19 graphs link to specific code. The Kaggle harvest had visited 2,658 of 3,271 registered competitions when the index was built. [Coverage receipt](coverage-c34-20261210.json)
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
