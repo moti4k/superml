@@ -65,6 +65,8 @@ The [decade-wide index](benchmarks/system/README.md#historical-competition-index
 
 The [competition campaign](benchmarks/campaign/README.md) freezes recent tasks before reviewing participant solutions, indexes notebook and repository evidence, runs staged model searches, and verifies that score and rank comparisons use compatible tests.
 
+The [market evaluation track](benchmarks/system/MARKET-REPLAY.md) uses held chronological windows. It checks crypto return forecasts, hypothetical execution and binary market calibration with venue-specific controls. The [MLE-bench experiments](benchmarks/campaign/MLE-BENCH.md) report results on verified official task splits.
+
 ## Competition research
 
 Use the [idea lookup](benchmarks/campaign/IDEA-LOOKUP.md) to turn a task brief and data capabilities into experiments with explicit prerequisites and source evidence. See [six M5 solution graphs](benchmarks/campaign/M5-NOTEBOOK-AUDIT.md) and a controlled transfer test on bike demand.

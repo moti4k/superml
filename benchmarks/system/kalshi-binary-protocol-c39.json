@@ -1,0 +1,9 @@
+{
+  "first_day": "2026-07-15",
+  "days": 24,
+  "utc_hours": [0, 4, 8, 12, 16, 20],
+  "observation_minutes": 5,
+  "probability_clip": 0.001,
+  "search": {"seed": 42, "folds": 3, "slots": 1, "finalists": 1, "max_fits": 4, "policy": "neutral"},
+  "comparison": "For one fixed-horizon KXBTC15M market per scheduled time, compare the pre-resolution YES midpoint, logistic recalibration and the same learner with quote context. Exact minute ends only. Report proper probability scores on the last quarter of UTC days, keeping the recipes and cutoff fixed."
+}

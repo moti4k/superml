@@ -58,3 +58,33 @@ python -m benchmarks.campaign.mle_spooky_trial "$protocol" grade \
   /path/to/mle-bench /path/to/prepared /path/to/fits /path/to/report.json \
   --leaderboard /path/to/leaderboard.csv
 ```
+
+## Leaf Classification descriptor transfer
+
+The second task uses the official low-complexity split, with 891 training leaves, 99 held leaves and 99 classes. The [frozen protocol](tasks/mle-leaf-c39.json) identifies the raw data mirror and checks all four official prepared-file MD5 values. Preparation reads the original descriptors and images. Training only uses the provided shape, margin and texture descriptors.
+
+The controlled comparison uses RBF kernel ridge on standardized descriptors and on three separately L1-normalized, square-rooted blocks. The latter is a histogram representation experiment motivated by work on additive kernels. A standardized multinomial logistic control uses the same development split. Each seed spends three screening fits and one full refit. [Vedaldi and Zisserman](https://ora.ox.ac.uk/objects/uuid%3A53814ad8-d66c-47db-82e5-fe493c15d358)
+
+| Seed | Selected using development only | Held official log loss | Medal |
+| --- | --- | ---: | --- |
+| 41 | Standardized logistic regression | 0.06297 | None |
+| 42 | Standardized logistic regression | 0.06297 | None |
+| 43 | Standardized logistic regression | 0.06297 | None |
+
+The bronze threshold is 0.01526 and the median threshold is 0.108345. Both kernel recipes lost to the linear control on every development split. The same full-data refit produced identical submission bytes in all seeds and their repeated runs. This pilot therefore measures one held forecast, with repeatability across three independent development selections. Two official tasks have been measured so far, each without a medal. [Leaf report](reports/mle-leaf-c39.json)
+
+Use the same pinned upstream checkout and environment as above. Fetch the raw archive URL from the frozen protocol and fetch the corresponding Git LFS leaderboard CSV. Create the parent fit directory before running the three fit commands. The measured fits used the macOS sandbox to deny the prepared private split, raw archive, leaderboard and network. Fit and grade use separate command invocations.
+
+```bash
+protocol=benchmarks/campaign/tasks/mle-leaf-c39.json
+python -m benchmarks.campaign.mle_leaf_trial "$protocol" prepare \
+  /path/to/mle-bench /path/to/source.tar.gz /path/to/prepared
+mkdir -p /path/to/fits
+for seed in 41 42 43; do
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+    python -m benchmarks.campaign.mle_leaf_trial "$protocol" fit \
+      /path/to/prepared/public "/path/to/fits/$seed" --seed "$seed"
+done
+python -m benchmarks.campaign.mle_leaf_trial "$protocol" grade \
+  /path/to/mle-bench /path/to/prepared /path/to/fits /path/to/report.json /path/to/leaderboard.csv
+```

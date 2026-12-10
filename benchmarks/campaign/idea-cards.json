@@ -1086,6 +1086,65 @@
         "mlevolve",
         "hma"
       ]
+    },
+    {
+      "id": "pre-resolution-probability-calibration",
+      "stage": "evaluation",
+      "title": "Compare against the observable quote probability",
+      "mechanism": "Measure Brier and logarithmic loss on resolved event groups using quotes observable at a fixed decision time.",
+      "keywords": "polymarket kalshi event contracts probabilities quote midpoint calibration prediction market odds",
+      "requires": [
+        "resolved-binary-markets",
+        "pre-resolution-quotes"
+      ],
+      "conflicts": [
+        "settlement-price-only"
+      ],
+      "experiment": "Compare raw midpoint, monotone recalibration and a feature model on a chronological split. Keep all contracts from the same event together and report quote and resolution coverage.",
+      "scope": "A probability score and a fee-aware order fill answer different questions.",
+      "anchors": [],
+      "papers": [
+        "proper-probability-scores"
+      ]
+    },
+    {
+      "id": "lagged-cost-market-replay",
+      "stage": "evaluation",
+      "title": "Reprice the same frozen forecasts under delay and cost",
+      "mechanism": "Assess forecast error separately from a research simulation with explicit observable decision times and round trips.",
+      "keywords": "crypto spot hft financial trading leakage bar latency spread fee cost transaction replay backtest",
+      "requires": [
+        "ordered-window-input",
+        "lagged-cost-replay"
+      ],
+      "conflicts": [],
+      "experiment": "Compare a fixed forecast baseline and replay all preregistered delay and cost scenarios. Keep unpriced exits visible and separate them from completed round trips.",
+      "scope": "Bar or trade proxies do not establish fills, capacity or profitability. Queue-sensitive simulation needs book updates.",
+      "anchors": [],
+      "papers": [
+        "deep-lob-forecasting",
+        "probability-backtest-overfitting"
+      ]
+    },
+    {
+      "id": "separate-prints-and-book-imbalance",
+      "stage": "features",
+      "title": "Separate trade-flow features from book-event features",
+      "mechanism": "Compare signed executed flow with a quote and depth based representation of order additions and cancellations.",
+      "keywords": "order book order flow imbalance trades depth bids asks crypto hft market microstructure",
+      "requires": [
+        "time-order",
+        "order-book-events"
+      ],
+      "conflicts": [
+        "trade-prints-only"
+      ],
+      "experiment": "Ablate trade prints, best-quote order flow and their combination on the same horizons. Timestamp on exchange and receipt clocks and fit only across permitted time windows.",
+      "scope": "Trade bars alone support only the prints comparison. Queue-aware validation needs historical book messages.",
+      "anchors": [],
+      "papers": [
+        "order-book-event-imbalance"
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"

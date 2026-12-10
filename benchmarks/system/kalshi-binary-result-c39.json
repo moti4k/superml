@@ -1,0 +1,165 @@
+{
+  "evaluation": {
+    "market_midpoint": {
+      "log_loss": 0.5929232467932019,
+      "brier": 0.20130339285714285
+    },
+    "calibration": {
+      "log_loss": 0.5851734346581043,
+      "brier": 0.1997731228918706,
+      "rows": 35,
+      "yes_rate": 0.5142857142857142,
+      "daily_log_loss_delta_vs_midpoint": {
+        "2026-08-02": 0.028680200152946023,
+        "2026-08-03": -0.04397051859758644,
+        "2026-08-04": -0.05169603052038884,
+        "2026-08-05": 0.0339899202147679,
+        "2026-08-06": -0.01716952777134289,
+        "2026-08-07": 0.002097131104978736
+      },
+      "prediction_sha256": "68faa12f45efc1d1ecd7c7c49fe780b282b2f7e57b2e97c693a1e851381584b5",
+      "evaluation_sha256": "bf1aa2867c0d275446c20975726d5d43a1de71893f4071d169a7caf6f8e96db3",
+      "budget": {
+        "max_fits": 4,
+        "attempts": 4,
+        "development": {
+          "ok": 3,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.01272945897653699
+        },
+        "refit": {
+          "ok": 1,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.0037463330663740635
+        }
+      },
+      "isolation": {
+        "mode": "macos",
+        "filesystem_and_network_denials_probed": true,
+        "additional_held_denials_probed": 140
+      },
+      "export": {
+        "registration_sha256": "4f3d50f7cd2fda70428dfae9040b210d3f85139139c6203a2b05bffe3ef22e2e",
+        "receipt_sha256": "ad4d0edfa707a0a7e696524ebc50a2c526d5d8200bf2a90da9cb69626e805f23",
+        "checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "rows": 35
+      },
+      "selected_recipes": [
+        "linear_onehot"
+      ],
+      "isolated_repeat_prediction_sha256": "68faa12f45efc1d1ecd7c7c49fe780b282b2f7e57b2e97c693a1e851381584b5"
+    },
+    "context": {
+      "log_loss": 0.593915847466531,
+      "brier": 0.20343759789256324,
+      "rows": 35,
+      "yes_rate": 0.5142857142857142,
+      "daily_log_loss_delta_vs_midpoint": {
+        "2026-08-02": -0.025140229250216365,
+        "2026-08-03": 0.19199081873962495,
+        "2026-08-04": -0.12340999033546064,
+        "2026-08-05": -0.0005654315620185757,
+        "2026-08-06": -0.06066131757277182,
+        "2026-08-07": 0.013466100979801518
+      },
+      "prediction_sha256": "62bf8bcd19d704e4d1ce1bb3062db339656f813f0105e24b02ca1bcbc996e439",
+      "evaluation_sha256": "38a8293b0dc076eafe8675bea13da0b2f2fc219c9337e574ab32a3eda53dc042",
+      "budget": {
+        "max_fits": 4,
+        "attempts": 4,
+        "development": {
+          "ok": 3,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.014155249926261604
+        },
+        "refit": {
+          "ok": 1,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.003687000018544495
+        }
+      },
+      "isolation": {
+        "mode": "macos",
+        "filesystem_and_network_denials_probed": true,
+        "additional_held_denials_probed": 140
+      },
+      "export": {
+        "registration_sha256": "60f18abd67aea32a278820603bb99b7b335829642e29cb38f9d5b122e3e83fc8",
+        "receipt_sha256": "05e96f43e1351ebd0bb41596ecad74bee6ebf4eba64edb27ee720c448a0800f4",
+        "checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "rows": 35
+      },
+      "selected_recipes": [
+        "linear_onehot"
+      ],
+      "isolated_repeat_prediction_sha256": "62bf8bcd19d704e4d1ce1bb3062db339656f813f0105e24b02ca1bcbc996e439"
+    }
+  },
+  "prepared": {
+    "protocol_sha256": "7daa2e22981b37367c02cb792293d428a2e1bba1c1241976d35c27438125743c",
+    "source_sha256": "82f67df96490303751521c209727620c0783a751510cf9593f10c375069957c3",
+    "panel_sha256": "bef624c58332bdd9083107097400ac4707593e99fa5e7ea777230a7f5a5a0429",
+    "contracts": {
+      "calibration": "c12a2abde19daf65075606734c1fbd5319595961acdeb7684aa9bbf733b51b48",
+      "context": "293a31371573ac783a80e2683b9010b4ad4c048358f9303eb4c6a661188c588f"
+    },
+    "held_days": [
+      "2026-08-02",
+      "2026-08-03",
+      "2026-08-04",
+      "2026-08-05",
+      "2026-08-06",
+      "2026-08-07"
+    ],
+    "scheduled": 144,
+    "rows": 140,
+    "skipped": {
+      "HTTP 404": 4
+    },
+    "rows_by_day": {
+      "2026-07-15": 6,
+      "2026-07-16": 5,
+      "2026-07-17": 6,
+      "2026-07-18": 6,
+      "2026-07-19": 6,
+      "2026-07-20": 6,
+      "2026-07-21": 6,
+      "2026-07-22": 6,
+      "2026-07-23": 5,
+      "2026-07-24": 6,
+      "2026-07-25": 6,
+      "2026-07-26": 6,
+      "2026-07-27": 6,
+      "2026-07-28": 6,
+      "2026-07-29": 6,
+      "2026-07-30": 5,
+      "2026-07-31": 6,
+      "2026-08-01": 6,
+      "2026-08-02": 6,
+      "2026-08-03": 6,
+      "2026-08-04": 6,
+      "2026-08-05": 6,
+      "2026-08-06": 5,
+      "2026-08-07": 6
+    }
+  },
+  "evaluator_sha256": "07e87c512d9629d25a96a9b9c1461cd8c014e01a237bcedb4c80e176c7fa6961",
+  "scope": "Kalshi 15-minute BTC contracts, held calendar days, probability scores only",
+  "environment": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  }
+}

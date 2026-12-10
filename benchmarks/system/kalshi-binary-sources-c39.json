@@ -1,0 +1,1985 @@
+{
+  "protocol_sha256": "7daa2e22981b37367c02cb792293d428a2e1bba1c1241976d35c27438125743c",
+  "records": [
+    {
+      "ticker": "KXBTC15M-26JUL142015-15",
+      "start_ts": 1784073600,
+      "market": {
+        "file": "KXBTC15M-26JUL142015-15-market.json",
+        "sha256": "2acfe63166f302844ec977b124d2985919cd74ce277c7f67b5bc0fd46f9f947c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL142015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL142015-15-candles.json",
+        "sha256": "ac4b3a53911899d36a211e7952ce1d9ad05377a3149f74d5eddd8e3e635b41cf",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL142015-15/candlesticks?start_ts=1784073660&end_ts=1784073900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL150015-15",
+      "start_ts": 1784088000,
+      "market": {
+        "file": "KXBTC15M-26JUL150015-15-market.json",
+        "sha256": "453e2359abfb3add52af586ab2da4e29241b7e4aad4daacd118395fcbce53028",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL150015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL150015-15-candles.json",
+        "sha256": "2ec1f029863147d41db215f85d8eefd2c30bec08128081a9eb4a93ce08ae2c55",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL150015-15/candlesticks?start_ts=1784088060&end_ts=1784088300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL150415-15",
+      "start_ts": 1784102400,
+      "market": {
+        "file": "KXBTC15M-26JUL150415-15-market.json",
+        "sha256": "da99ae8eabb2f2141d2afe3abc0af7ab56690c19668f25f91e8922e3c0136e94",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL150415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL150415-15-candles.json",
+        "sha256": "175047e9559d2e7f143f797925f5917836bddccc0a1ba6a2f2bfbbf471ea6125",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL150415-15/candlesticks?start_ts=1784102460&end_ts=1784102700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL150815-15",
+      "start_ts": 1784116800,
+      "market": {
+        "file": "KXBTC15M-26JUL150815-15-market.json",
+        "sha256": "3d439f715166d283c5d00ca96bd3161c3481f180cd308c001c06da021484e609",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL150815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL150815-15-candles.json",
+        "sha256": "f0abd7d3b99be8b0b3bf8e985a2011c5b2f8f9c355b444573d1c126fe86bb59a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL150815-15/candlesticks?start_ts=1784116860&end_ts=1784117100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL151215-15",
+      "start_ts": 1784131200,
+      "market": {
+        "file": "KXBTC15M-26JUL151215-15-market.json",
+        "sha256": "2c258fb1b8f06e89544ad2edd7167e232d97de6b4032c5b061eeedbcb6faa22c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL151215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL151215-15-candles.json",
+        "sha256": "38b07216230563e1aa0ea98b39b5398fc3e69265a62f9c841a810f1572e7d7a1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL151215-15/candlesticks?start_ts=1784131260&end_ts=1784131500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL151615-15",
+      "start_ts": 1784145600,
+      "market": {
+        "file": "KXBTC15M-26JUL151615-15-market.json",
+        "sha256": "38b1ce04041cb84e891d054ec61f53f8cc7171827edcd69d954de069eb756d27",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL151615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL151615-15-candles.json",
+        "sha256": "5a3e4aa00428f86d72b4af19b412152a33d2d6eacb7e07bff6d3b53a1784ebff",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL151615-15/candlesticks?start_ts=1784145660&end_ts=1784145900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL152015-15",
+      "start_ts": 1784160000,
+      "market": {
+        "file": "KXBTC15M-26JUL152015-15-market.json",
+        "sha256": "5262caeb605aa93155cf60a286516c87a11bd1e6cdf18353391689d9c6da4bc4",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL152015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL152015-15-candles.json",
+        "sha256": "0a97087dbe20ba6c24f5bb65397ac7fc40aaaedf40efb11d5311b3e74b51ec0a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL152015-15/candlesticks?start_ts=1784160060&end_ts=1784160300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL160015-15",
+      "start_ts": 1784174400,
+      "market": {
+        "file": "KXBTC15M-26JUL160015-15-market.json",
+        "sha256": "77ec9719e5cb4af53e8f4a9e283274e302500d33e097ebe8f6ad76387057908f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL160015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL160015-15-candles.json",
+        "sha256": "88c71d31acda198837b188f976f8452cbc357de056f3fe4c54eec1e99f79b0ad",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL160015-15/candlesticks?start_ts=1784174460&end_ts=1784174700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL160415-15",
+      "start_ts": 1784188800,
+      "unavailable": "HTTP 404"
+    },
+    {
+      "ticker": "KXBTC15M-26JUL160815-15",
+      "start_ts": 1784203200,
+      "market": {
+        "file": "KXBTC15M-26JUL160815-15-market.json",
+        "sha256": "5e3bdfb63bd19b0b56cafecbb873f442b6eaf89bdb04854b80005f7741a91c89",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL160815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL160815-15-candles.json",
+        "sha256": "77e0ace87c2a9f57fa0b884f484d6e49801a536574db742e5dd1444b721248a1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL160815-15/candlesticks?start_ts=1784203260&end_ts=1784203500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL161215-15",
+      "start_ts": 1784217600,
+      "market": {
+        "file": "KXBTC15M-26JUL161215-15-market.json",
+        "sha256": "46220c69f9fd08d7f7bad4855ff4b9abfeaf4173d43543097b938f8851797699",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL161215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL161215-15-candles.json",
+        "sha256": "2b56def625813c08bcb875fc0627001df24497c7091dfaac2376798da8ca5c63",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL161215-15/candlesticks?start_ts=1784217660&end_ts=1784217900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL161615-15",
+      "start_ts": 1784232000,
+      "market": {
+        "file": "KXBTC15M-26JUL161615-15-market.json",
+        "sha256": "96769a8d1af153ca3085ea15a745b4de417339267e21eaa9cf778c55db255e5f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL161615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL161615-15-candles.json",
+        "sha256": "379d374ed3e0a6f64c9d1d4c3bd09fa3edd1517621d84fdb38249e2149851e0c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL161615-15/candlesticks?start_ts=1784232060&end_ts=1784232300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL162015-15",
+      "start_ts": 1784246400,
+      "market": {
+        "file": "KXBTC15M-26JUL162015-15-market.json",
+        "sha256": "d7cd7f12c7d2a8b72012d27e22ba8356c4a9cbac53354cdf33961ee53928f614",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL162015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL162015-15-candles.json",
+        "sha256": "f2d6309db272d428d20fb50db84aa7dbf79a7298601e84d488c7ea6a03220c53",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL162015-15/candlesticks?start_ts=1784246460&end_ts=1784246700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL170015-15",
+      "start_ts": 1784260800,
+      "market": {
+        "file": "KXBTC15M-26JUL170015-15-market.json",
+        "sha256": "261a399501113014a8df5bbffcf0b6fbefa3d8ee256bd96a2019d35e075919e4",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL170015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL170015-15-candles.json",
+        "sha256": "7f49ac6a42a3d18464fa14a0eef7c0877dce6e78e720d42709eac35909c87ff6",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL170015-15/candlesticks?start_ts=1784260860&end_ts=1784261100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL170415-15",
+      "start_ts": 1784275200,
+      "market": {
+        "file": "KXBTC15M-26JUL170415-15-market.json",
+        "sha256": "1b2bbe4640b8277806c161eadc6278f14a090ce6dd4ad32fb2f5a87c7dfb16fd",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL170415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL170415-15-candles.json",
+        "sha256": "08e67ace457264634136cf26f378ee4624da2be499d4fdd4f1f0ea3b1e1233b9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL170415-15/candlesticks?start_ts=1784275260&end_ts=1784275500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL170815-15",
+      "start_ts": 1784289600,
+      "market": {
+        "file": "KXBTC15M-26JUL170815-15-market.json",
+        "sha256": "2a96d3e86a83801f1d3d0ba5010bd3542261d062c70b9d7103794e0dc51ffd94",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL170815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL170815-15-candles.json",
+        "sha256": "1eba5e37185d57edbc2121ac87a79ae5e9505c79587b471a0ea4bfa68fa0ee70",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL170815-15/candlesticks?start_ts=1784289660&end_ts=1784289900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL171215-15",
+      "start_ts": 1784304000,
+      "market": {
+        "file": "KXBTC15M-26JUL171215-15-market.json",
+        "sha256": "d2f93c92855daca78be9492854f7c8041d35f643f0fcaec62877fb3584bf6871",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL171215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL171215-15-candles.json",
+        "sha256": "8e1b241a226645026ed923ab37e141de833f27bb48008c50f8c0afcf3a5f9a28",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL171215-15/candlesticks?start_ts=1784304060&end_ts=1784304300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL171615-15",
+      "start_ts": 1784318400,
+      "market": {
+        "file": "KXBTC15M-26JUL171615-15-market.json",
+        "sha256": "11b69b55ae98d8a8cd366f88112cd77087f21fc770c604ddcc6d9f1bc3853c3c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL171615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL171615-15-candles.json",
+        "sha256": "9cdf7ecf03d425cb5b4e878cbba83d38cab1e3ff22a5dad875392d4681aed926",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL171615-15/candlesticks?start_ts=1784318460&end_ts=1784318700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL172015-15",
+      "start_ts": 1784332800,
+      "market": {
+        "file": "KXBTC15M-26JUL172015-15-market.json",
+        "sha256": "372d939df4bf3a2bcf84873ea7f43c1763561a60d7c0c651dd0b190295b01e8f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL172015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL172015-15-candles.json",
+        "sha256": "c2b41bb7f80a448f96280249a0446269c3462fd00bff6f090e4e0979865eb891",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL172015-15/candlesticks?start_ts=1784332860&end_ts=1784333100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL180015-15",
+      "start_ts": 1784347200,
+      "market": {
+        "file": "KXBTC15M-26JUL180015-15-market.json",
+        "sha256": "138cf0826d174f9e5cccda4de29e66c80001e44cbf2cc0212ec5f9d57cfa6527",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL180015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL180015-15-candles.json",
+        "sha256": "51a9fe04d6ae0b197f400771909f4e8cc7d114da4f7fc0853349768a651732e3",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL180015-15/candlesticks?start_ts=1784347260&end_ts=1784347500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL180415-15",
+      "start_ts": 1784361600,
+      "market": {
+        "file": "KXBTC15M-26JUL180415-15-market.json",
+        "sha256": "458fe16f94c278bb73f1001cfe9e7bd6c391adfb9aeec3c8cd4c38634f6eb759",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL180415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL180415-15-candles.json",
+        "sha256": "26e2b7d76151de9b0566c227f6748408ed45f35a77fd0913551a6d3eee7bf4b7",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL180415-15/candlesticks?start_ts=1784361660&end_ts=1784361900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL180815-15",
+      "start_ts": 1784376000,
+      "market": {
+        "file": "KXBTC15M-26JUL180815-15-market.json",
+        "sha256": "58f0586e7a5898a3742d0c3acfe521b2f780126d02053c8d2d21b20cbd0f47ff",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL180815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL180815-15-candles.json",
+        "sha256": "e4bb0fd7d33f2a06fa0f713723d5decf75f17a77ed868c561527cacfcd469cd7",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL180815-15/candlesticks?start_ts=1784376060&end_ts=1784376300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL181215-15",
+      "start_ts": 1784390400,
+      "market": {
+        "file": "KXBTC15M-26JUL181215-15-market.json",
+        "sha256": "3663a377f8e45a64c5ef1d5ba3a9ff6f76c4d63898654cf838df9519576a7374",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL181215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL181215-15-candles.json",
+        "sha256": "16a2f8f0f7b87543081c76d5f5a4d5412d53a2b0ff5fa6c4df667ac76d832b53",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL181215-15/candlesticks?start_ts=1784390460&end_ts=1784390700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL181615-15",
+      "start_ts": 1784404800,
+      "market": {
+        "file": "KXBTC15M-26JUL181615-15-market.json",
+        "sha256": "1f5dc8f61aee70a8f5f78bfa819b7eec61d020eb7041c4c8f4a8abd77250a433",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL181615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL181615-15-candles.json",
+        "sha256": "3700f2f6dcfdd301e5f1571b2ad6d45b5de34b466e6bbbceca1e23f8ec3b1685",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL181615-15/candlesticks?start_ts=1784404860&end_ts=1784405100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL182015-15",
+      "start_ts": 1784419200,
+      "market": {
+        "file": "KXBTC15M-26JUL182015-15-market.json",
+        "sha256": "5ddf689e45b81c705a9653abde57cdb42a9af2f4c3dbf45b22d6ac22d9a7ae2c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL182015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL182015-15-candles.json",
+        "sha256": "21d28407c16cadcb937a3268e7a6e7ace6bcd0cc8f76d545abc5a3f8e25f494a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL182015-15/candlesticks?start_ts=1784419260&end_ts=1784419500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL190015-15",
+      "start_ts": 1784433600,
+      "market": {
+        "file": "KXBTC15M-26JUL190015-15-market.json",
+        "sha256": "eba25104e4c4e349364155ebfa03ce6ef4ba4fca3bc9762b66341cc80cb2c718",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL190015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL190015-15-candles.json",
+        "sha256": "d3ec77aff7306907d3b198697af13353aec0843347c6589b9cc302980dbadb9b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL190015-15/candlesticks?start_ts=1784433660&end_ts=1784433900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL190415-15",
+      "start_ts": 1784448000,
+      "market": {
+        "file": "KXBTC15M-26JUL190415-15-market.json",
+        "sha256": "78c389ee94c7b031988db1f02635727893ad0536ea08d6f89ad16cb29282ab54",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL190415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL190415-15-candles.json",
+        "sha256": "0118f548287a1c9a4186cb28123d09483a2927325e35fad53923e1ec7175673a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL190415-15/candlesticks?start_ts=1784448060&end_ts=1784448300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL190815-15",
+      "start_ts": 1784462400,
+      "market": {
+        "file": "KXBTC15M-26JUL190815-15-market.json",
+        "sha256": "a83de9192eea21edc119c41427195ed162751dc598d44bd047c9a413a3a83e42",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL190815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL190815-15-candles.json",
+        "sha256": "23d881bc2e7c065532c4895b8a0c2c524d16fa0b1c39da1ab1e25ed6f6cec117",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL190815-15/candlesticks?start_ts=1784462460&end_ts=1784462700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL191215-15",
+      "start_ts": 1784476800,
+      "market": {
+        "file": "KXBTC15M-26JUL191215-15-market.json",
+        "sha256": "638c3748ef9db9f3c117314eaac23aea878c727af7a24749c61058414c2df98a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL191215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL191215-15-candles.json",
+        "sha256": "a11fd670d4a5e9002cb9781a9ed8efd3ac69f379998d3c560e54e7cda0cb918a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL191215-15/candlesticks?start_ts=1784476860&end_ts=1784477100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL191615-15",
+      "start_ts": 1784491200,
+      "market": {
+        "file": "KXBTC15M-26JUL191615-15-market.json",
+        "sha256": "8a9af715d9e9458294ff3097522e1a2a7c11cda5f343e61df0809f93027185aa",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL191615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL191615-15-candles.json",
+        "sha256": "7f48f2ea4d8391702ad92b904109da73d887569019fa5330acdec067eaa11d23",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL191615-15/candlesticks?start_ts=1784491260&end_ts=1784491500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL192015-15",
+      "start_ts": 1784505600,
+      "market": {
+        "file": "KXBTC15M-26JUL192015-15-market.json",
+        "sha256": "b4c5f44eb55f13aeb40c85b8237f50b83f314436e65fa313f8560fd4941f992e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL192015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL192015-15-candles.json",
+        "sha256": "79a9cf66283fe700a3c95d019c035487cd678149bce75e70cbf89838fd388134",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL192015-15/candlesticks?start_ts=1784505660&end_ts=1784505900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL200015-15",
+      "start_ts": 1784520000,
+      "market": {
+        "file": "KXBTC15M-26JUL200015-15-market.json",
+        "sha256": "22ec03293e549faef0c10a258fe41e8d375bd16f3d16f6a108e1f2bdf881b501",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL200015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL200015-15-candles.json",
+        "sha256": "759f20ba9af2fb64b710bbaa1894c6bf5dae57109cffd718d48ab164922e44b0",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL200015-15/candlesticks?start_ts=1784520060&end_ts=1784520300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL200415-15",
+      "start_ts": 1784534400,
+      "market": {
+        "file": "KXBTC15M-26JUL200415-15-market.json",
+        "sha256": "5827d4879106ba56d7b3331f8b8bcd3254ddb0fcc2c782a4298462c1a7407821",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL200415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL200415-15-candles.json",
+        "sha256": "1f26125e9bb9ac094b361e77c09d4f88e87143a62cfd138960f927ecc39fb2df",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL200415-15/candlesticks?start_ts=1784534460&end_ts=1784534700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL200815-15",
+      "start_ts": 1784548800,
+      "market": {
+        "file": "KXBTC15M-26JUL200815-15-market.json",
+        "sha256": "2d69fd55005267431ad482e96ccafdbbc34ef74f826254007420036a81e7c43c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL200815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL200815-15-candles.json",
+        "sha256": "101f672c0314f1244b35dfd68d64187cd9b231e2bc47ba7c63ad435e3cc33502",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL200815-15/candlesticks?start_ts=1784548860&end_ts=1784549100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL201215-15",
+      "start_ts": 1784563200,
+      "market": {
+        "file": "KXBTC15M-26JUL201215-15-market.json",
+        "sha256": "b51a781215c9e5aa24a3211fae85165b6751ee285e2aa4b3deec27aabaa08b9d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL201215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL201215-15-candles.json",
+        "sha256": "6fb62c550355222d174b745ff7a1012cdb7f21b726b0b2c781388fa0940bd916",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL201215-15/candlesticks?start_ts=1784563260&end_ts=1784563500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL201615-15",
+      "start_ts": 1784577600,
+      "market": {
+        "file": "KXBTC15M-26JUL201615-15-market.json",
+        "sha256": "90beed2d2345de26f956fbddcf9a75ff0d312a0999a8c13833ca4bb02d361f76",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL201615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL201615-15-candles.json",
+        "sha256": "a952e26c78ffc485b78c3ebc00b7692a42d0a2c8e27c351e058f192f1c3c476f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL201615-15/candlesticks?start_ts=1784577660&end_ts=1784577900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL202015-15",
+      "start_ts": 1784592000,
+      "market": {
+        "file": "KXBTC15M-26JUL202015-15-market.json",
+        "sha256": "a43cad81094d3aa0260ba2accd9c0d28181fb4bd9149faaea421bd68ee8641bd",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL202015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL202015-15-candles.json",
+        "sha256": "eb0be68ded69de8c1a296bbc2fa97c7f56978b27bbe1944929f98e327e2a0b51",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL202015-15/candlesticks?start_ts=1784592060&end_ts=1784592300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL210015-15",
+      "start_ts": 1784606400,
+      "market": {
+        "file": "KXBTC15M-26JUL210015-15-market.json",
+        "sha256": "1ea61d248d69e2d3555155241b465af57a4a18102b1cf964281fdfd74fccdc26",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL210015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL210015-15-candles.json",
+        "sha256": "2299b4cfaecd13fafcaabe143afa708961e8f2303d37c8ec9a747502034c7a71",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL210015-15/candlesticks?start_ts=1784606460&end_ts=1784606700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL210415-15",
+      "start_ts": 1784620800,
+      "market": {
+        "file": "KXBTC15M-26JUL210415-15-market.json",
+        "sha256": "eee5cbf5d8ef435e32d4350c7d832f10a05a12a96571dde7ff19f76b1521f810",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL210415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL210415-15-candles.json",
+        "sha256": "b74aa7a55e3aeaeb41dc916fb66ac0db4cbb0b4b3e141a1777220e1f4e273bde",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL210415-15/candlesticks?start_ts=1784620860&end_ts=1784621100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL210815-15",
+      "start_ts": 1784635200,
+      "market": {
+        "file": "KXBTC15M-26JUL210815-15-market.json",
+        "sha256": "6f22ffc6bc300cdd765cc4282104759b02b15ddbaca5dc666e18920ebbd0c81c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL210815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL210815-15-candles.json",
+        "sha256": "ba6a3d928ade348d98836ce382ad8394aae319f7330611639441844a4bf4c4db",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL210815-15/candlesticks?start_ts=1784635260&end_ts=1784635500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL211215-15",
+      "start_ts": 1784649600,
+      "market": {
+        "file": "KXBTC15M-26JUL211215-15-market.json",
+        "sha256": "6e0b167ceaa6c97bdb154e73a337dd23511de4f8b039b4743e6d84297c2cecd3",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL211215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL211215-15-candles.json",
+        "sha256": "9f8703b2965a938556f1718a68d878ccf1bbe6a6a9f8317b034498d7f97d8076",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL211215-15/candlesticks?start_ts=1784649660&end_ts=1784649900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL211615-15",
+      "start_ts": 1784664000,
+      "market": {
+        "file": "KXBTC15M-26JUL211615-15-market.json",
+        "sha256": "24301c2197cfac6587bfed1bc7cf863cd58823caa84b47e0140c2b7d7664cd71",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL211615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL211615-15-candles.json",
+        "sha256": "27fb202276afa93ecff6c1acce00b899f5958f231d3d3665b5f439e875e35fea",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL211615-15/candlesticks?start_ts=1784664060&end_ts=1784664300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL212015-15",
+      "start_ts": 1784678400,
+      "market": {
+        "file": "KXBTC15M-26JUL212015-15-market.json",
+        "sha256": "525ca0f43bb8115edbd05344437dea4fcb7052a557c8d4a27687e9acb26ad406",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL212015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL212015-15-candles.json",
+        "sha256": "0964ce8dad403be8c628ad3464719561014349f8bdd96516685535db057a7ff2",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL212015-15/candlesticks?start_ts=1784678460&end_ts=1784678700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL220015-15",
+      "start_ts": 1784692800,
+      "market": {
+        "file": "KXBTC15M-26JUL220015-15-market.json",
+        "sha256": "0d23f536ba76d6bf25558836a7fa3749ee7eea64c0b85026f913d36b2d473dbb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL220015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL220015-15-candles.json",
+        "sha256": "c3af69b3aff87f8f2a7168ee3247411527779d766b9fa158fcd2c90b09a21284",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL220015-15/candlesticks?start_ts=1784692860&end_ts=1784693100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL220415-15",
+      "start_ts": 1784707200,
+      "market": {
+        "file": "KXBTC15M-26JUL220415-15-market.json",
+        "sha256": "e9085edb7abf6c4d5842b704040fdaa3a2a79821145801b08179758cccb006c5",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL220415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL220415-15-candles.json",
+        "sha256": "64030764ab0c920814292cb9ded51f63828c4cb06836e1635a5e98e6b7036f4c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL220415-15/candlesticks?start_ts=1784707260&end_ts=1784707500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL220815-15",
+      "start_ts": 1784721600,
+      "market": {
+        "file": "KXBTC15M-26JUL220815-15-market.json",
+        "sha256": "1453c486f98447a603899bf345fa8e7ca8d687acbf7ac0b0ccecb9e1d1afdaca",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL220815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL220815-15-candles.json",
+        "sha256": "c47dd7dbb703c51c75ae91138b9c79f368a7db91649f7ac233607a4445ff435e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL220815-15/candlesticks?start_ts=1784721660&end_ts=1784721900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL221215-15",
+      "start_ts": 1784736000,
+      "market": {
+        "file": "KXBTC15M-26JUL221215-15-market.json",
+        "sha256": "9b6809d0f53e30483be5f83315b1b4263140050b45a81319430e794e7a5147f3",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL221215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL221215-15-candles.json",
+        "sha256": "0ca756c47302f1c4c04d63ff8584a176b42ddcd3704d16767c7dd2e58545e297",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL221215-15/candlesticks?start_ts=1784736060&end_ts=1784736300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL221615-15",
+      "start_ts": 1784750400,
+      "market": {
+        "file": "KXBTC15M-26JUL221615-15-market.json",
+        "sha256": "aa7b0bdf8d1583ccd6b1f91b4a9ef562afa9861a5080246e50cf2e1c30edf1cd",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL221615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL221615-15-candles.json",
+        "sha256": "1b1000f47a7d925dc406736f43c008f906df8c6e4938b167b3015d61bab18f66",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL221615-15/candlesticks?start_ts=1784750460&end_ts=1784750700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL222015-15",
+      "start_ts": 1784764800,
+      "market": {
+        "file": "KXBTC15M-26JUL222015-15-market.json",
+        "sha256": "ac50573ee38eac804f5449125cf8f9e244ebb9987f166f72de8cb21ea7fd4b83",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL222015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL222015-15-candles.json",
+        "sha256": "b114515d7cc7674279f6c66e34bb0bc99bcc05e90291cbca432c902d7177927a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL222015-15/candlesticks?start_ts=1784764860&end_ts=1784765100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL230015-15",
+      "start_ts": 1784779200,
+      "market": {
+        "file": "KXBTC15M-26JUL230015-15-market.json",
+        "sha256": "0fc3c7706996fe31727c931dbbc6c152f7dfb0c5a7d56837c39944ef7680cbdb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL230015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL230015-15-candles.json",
+        "sha256": "4aea31eda3b643309f4f00c6b126aaa4342a0a131eee57473ae4e40e71238a58",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL230015-15/candlesticks?start_ts=1784779260&end_ts=1784779500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL230415-15",
+      "start_ts": 1784793600,
+      "unavailable": "HTTP 404"
+    },
+    {
+      "ticker": "KXBTC15M-26JUL230815-15",
+      "start_ts": 1784808000,
+      "market": {
+        "file": "KXBTC15M-26JUL230815-15-market.json",
+        "sha256": "b3dd4a4296be9438f260a783af2e840c3dae77220cf9791dbb96f84aa53e9a6f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL230815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL230815-15-candles.json",
+        "sha256": "c875e0c66a9d0c5e321536a572cbcc9eb442bdbaea7078f903cfa2a9308ab67c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL230815-15/candlesticks?start_ts=1784808060&end_ts=1784808300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL231215-15",
+      "start_ts": 1784822400,
+      "market": {
+        "file": "KXBTC15M-26JUL231215-15-market.json",
+        "sha256": "f948b93318165cf917479fd3a0afbbdbb3c12ef2935a77b2d183c9105d2e7803",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL231215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL231215-15-candles.json",
+        "sha256": "b0724dca3f3bd22e2d0f482b8ee470b1c61e4e83842e1eccb56eaabfcc61559b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL231215-15/candlesticks?start_ts=1784822460&end_ts=1784822700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL231615-15",
+      "start_ts": 1784836800,
+      "market": {
+        "file": "KXBTC15M-26JUL231615-15-market.json",
+        "sha256": "4a20aa870e64114510899a80b70344f7c365f650d622346e5cb62e7af199d67e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL231615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL231615-15-candles.json",
+        "sha256": "db707d087f4f04363711e78e4b1eeb274a1a91b4372f303f40c2ba51426a98d7",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL231615-15/candlesticks?start_ts=1784836860&end_ts=1784837100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL232015-15",
+      "start_ts": 1784851200,
+      "market": {
+        "file": "KXBTC15M-26JUL232015-15-market.json",
+        "sha256": "20f3025adb587275d8953a0db54cfd80e63cb2a2247514af86d5a970abd63837",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL232015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL232015-15-candles.json",
+        "sha256": "e3f15345aa29f58b6fe6ad301810e5c97d954321e3bef2e778350ebac635cd85",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL232015-15/candlesticks?start_ts=1784851260&end_ts=1784851500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL240015-15",
+      "start_ts": 1784865600,
+      "market": {
+        "file": "KXBTC15M-26JUL240015-15-market.json",
+        "sha256": "61fa2fea3205fc5be2b4ab76aea68d7dbdba4feca26fcc2eb5d0a2bb94ca5478",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL240015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL240015-15-candles.json",
+        "sha256": "bfd853c1c2e3e2e1b5a2a8d3caed4c4b7e93a1cf4c2f1990b14a2bac68319827",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL240015-15/candlesticks?start_ts=1784865660&end_ts=1784865900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL240415-15",
+      "start_ts": 1784880000,
+      "market": {
+        "file": "KXBTC15M-26JUL240415-15-market.json",
+        "sha256": "f49d1d8b389c465cf00b15200a139577cf90370a7750cac62b7e4584e47b668b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL240415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL240415-15-candles.json",
+        "sha256": "c23546434ecab18257e4e51118fd898626006ee091a554b52707cde5eff40d72",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL240415-15/candlesticks?start_ts=1784880060&end_ts=1784880300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL240815-15",
+      "start_ts": 1784894400,
+      "market": {
+        "file": "KXBTC15M-26JUL240815-15-market.json",
+        "sha256": "c8bba6e8cd0c6f5c10a7dbfb002145408be2691d845effb90e15db046b2ee9ed",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL240815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL240815-15-candles.json",
+        "sha256": "3b285d14a4857b251b0f6ad61a46860289b1011c2be2f210e6439d972d367ed5",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL240815-15/candlesticks?start_ts=1784894460&end_ts=1784894700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL241215-15",
+      "start_ts": 1784908800,
+      "market": {
+        "file": "KXBTC15M-26JUL241215-15-market.json",
+        "sha256": "c8cde5dc80dbfe6b88334f84c71376cb996365c2e50bd5fd42397b9466a8d27c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL241215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL241215-15-candles.json",
+        "sha256": "3329d098cc519145470a3a82d0a6cb64712ef462d81d972f8a7ccc3dc33a1e3f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL241215-15/candlesticks?start_ts=1784908860&end_ts=1784909100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL241615-15",
+      "start_ts": 1784923200,
+      "market": {
+        "file": "KXBTC15M-26JUL241615-15-market.json",
+        "sha256": "a2f6fc00c06765ee59d37c633b0d46d0bae7f395dba66b87e2d183f64c52be5d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL241615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL241615-15-candles.json",
+        "sha256": "540c46a7a11dc43aa7457663f99dabf9a8d02cf44608916c9b00734e5cc79a7a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL241615-15/candlesticks?start_ts=1784923260&end_ts=1784923500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL242015-15",
+      "start_ts": 1784937600,
+      "market": {
+        "file": "KXBTC15M-26JUL242015-15-market.json",
+        "sha256": "58075d2602e0cc89b9ca0d8599657346ad95ec9d0dc77ef007ba0a8d0a8b7d38",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL242015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL242015-15-candles.json",
+        "sha256": "9ed7524f97bf9587bc91eec1718ad631845466ced4cbc3cdeaf4498758a088c1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL242015-15/candlesticks?start_ts=1784937660&end_ts=1784937900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL250015-15",
+      "start_ts": 1784952000,
+      "market": {
+        "file": "KXBTC15M-26JUL250015-15-market.json",
+        "sha256": "736f598d6ce487bef64eb877350cdbddb405e0b1b61bca9a9e14ec3ffbb6f3c9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL250015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL250015-15-candles.json",
+        "sha256": "25e48fa48fd7cb0274266edcd9d688c39d187e9adc36971ea5558cf1be7bf71a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL250015-15/candlesticks?start_ts=1784952060&end_ts=1784952300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL250415-15",
+      "start_ts": 1784966400,
+      "market": {
+        "file": "KXBTC15M-26JUL250415-15-market.json",
+        "sha256": "b83efb330a654623571344d9d4d2b8a69f7ed119f98a86e5e79d1683129195c5",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL250415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL250415-15-candles.json",
+        "sha256": "df7632538719bfd38c89847783dcd1edd48ddebc91fc71f30599538251370a06",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL250415-15/candlesticks?start_ts=1784966460&end_ts=1784966700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL250815-15",
+      "start_ts": 1784980800,
+      "market": {
+        "file": "KXBTC15M-26JUL250815-15-market.json",
+        "sha256": "827c974c8332dab5a9d67e0b92a8ed858d833e6f41e9771d84324820a8e29f71",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL250815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL250815-15-candles.json",
+        "sha256": "30495c7815b60ca4034ac44c81c94b9fa141587099777cc339ebf73dfb90c879",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL250815-15/candlesticks?start_ts=1784980860&end_ts=1784981100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL251215-15",
+      "start_ts": 1784995200,
+      "market": {
+        "file": "KXBTC15M-26JUL251215-15-market.json",
+        "sha256": "f5bd4e18d0842e3d22d22cdb1dee239f2355e1c1cd3d4b1961056a94b3bbb1a1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL251215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL251215-15-candles.json",
+        "sha256": "d3251a5703926e2bf1035ed95c8a9c96ab626e0372e0e23242c6c28d7cf2e960",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL251215-15/candlesticks?start_ts=1784995260&end_ts=1784995500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL251615-15",
+      "start_ts": 1785009600,
+      "market": {
+        "file": "KXBTC15M-26JUL251615-15-market.json",
+        "sha256": "46886c27e4cdf4b6b67cc9a6b4146eaf0b436f730acb58fb248d2e10b8d9f817",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL251615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL251615-15-candles.json",
+        "sha256": "b5f04d838e8f31965d1eb4a1558da5bc8ee2ef9f5ca010d54f30b1a93532c5b8",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL251615-15/candlesticks?start_ts=1785009660&end_ts=1785009900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL252015-15",
+      "start_ts": 1785024000,
+      "market": {
+        "file": "KXBTC15M-26JUL252015-15-market.json",
+        "sha256": "24494ceeae6524fec591b737d9ddb1d667e4470bac13baac47e0393f1986019d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL252015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL252015-15-candles.json",
+        "sha256": "2f4f96f7e84077fa55ce04ffc5e167c8becb1e72d2ef4a7228b74ff3d17fd12e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL252015-15/candlesticks?start_ts=1785024060&end_ts=1785024300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL260015-15",
+      "start_ts": 1785038400,
+      "market": {
+        "file": "KXBTC15M-26JUL260015-15-market.json",
+        "sha256": "d9518cbc368cf546daf8e5262d65d5b24381552ea72724849ecc139d4fe0f23a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL260015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL260015-15-candles.json",
+        "sha256": "bda671e0850159d016a0e6073e27a7966d654386fc188b911927249dbf17fe81",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL260015-15/candlesticks?start_ts=1785038460&end_ts=1785038700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL260415-15",
+      "start_ts": 1785052800,
+      "market": {
+        "file": "KXBTC15M-26JUL260415-15-market.json",
+        "sha256": "4bf528481a538f091949b5f8b9ba8ca4e57ce032b2871760b5b90748f3a610ee",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL260415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL260415-15-candles.json",
+        "sha256": "f4b383123e57a9e7abbf1d0f866d8146f0084d7ab919aca79a76be6b775f3bdc",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL260415-15/candlesticks?start_ts=1785052860&end_ts=1785053100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL260815-15",
+      "start_ts": 1785067200,
+      "market": {
+        "file": "KXBTC15M-26JUL260815-15-market.json",
+        "sha256": "a86fd0117adee669cd5db5a3c03fee409d99983f24775baf9a043222e50e2816",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL260815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL260815-15-candles.json",
+        "sha256": "405d9a89f95cb57f2101ddb24835b32dde4f3621749d60db95ba9b4a4a434ae7",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL260815-15/candlesticks?start_ts=1785067260&end_ts=1785067500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL261215-15",
+      "start_ts": 1785081600,
+      "market": {
+        "file": "KXBTC15M-26JUL261215-15-market.json",
+        "sha256": "f9079bcfc0f2e5c4de5405bc0a71aca8c28a4c769905ba466c2fad32d576c134",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL261215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL261215-15-candles.json",
+        "sha256": "dd326136d1d7ba05e0ee06d42d00e35ec6f61ca895a1c338e547fbacc8a280d9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL261215-15/candlesticks?start_ts=1785081660&end_ts=1785081900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL261615-15",
+      "start_ts": 1785096000,
+      "market": {
+        "file": "KXBTC15M-26JUL261615-15-market.json",
+        "sha256": "11c6abe46d17143f6415debede156cc204e23beb58c2e8a5ee4e34337ce904d5",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL261615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL261615-15-candles.json",
+        "sha256": "b7bd9437cbf9de5fde87a99fe9ccdee85ca0e7857a430de0703ca49027a3827c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL261615-15/candlesticks?start_ts=1785096060&end_ts=1785096300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL262015-15",
+      "start_ts": 1785110400,
+      "market": {
+        "file": "KXBTC15M-26JUL262015-15-market.json",
+        "sha256": "63f349c03eccee26ec7329dc8e231976a832fb92ee4e7813cb3b61e437098e09",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL262015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL262015-15-candles.json",
+        "sha256": "456641ee67d298b52aa7ed90c131de9ef1238f125c7dfdfec830a0ac43f51ac1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL262015-15/candlesticks?start_ts=1785110460&end_ts=1785110700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL270015-15",
+      "start_ts": 1785124800,
+      "market": {
+        "file": "KXBTC15M-26JUL270015-15-market.json",
+        "sha256": "08f719369ae717103a7b856557616305a4ccc09efa269d06a222185314bf1384",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL270015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL270015-15-candles.json",
+        "sha256": "e3fc91166bdf276c97c996d4a4314fea2655bde9056eab637f42edd720e73ee5",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL270015-15/candlesticks?start_ts=1785124860&end_ts=1785125100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL270415-15",
+      "start_ts": 1785139200,
+      "market": {
+        "file": "KXBTC15M-26JUL270415-15-market.json",
+        "sha256": "567149f41e9bd8f171f5eda0282895eca96ab2be1dade6e234c4045b57ec2e42",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL270415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL270415-15-candles.json",
+        "sha256": "1310da0d478ed7ba693b39b14da875ea92e195f11322786a70895ad546015894",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL270415-15/candlesticks?start_ts=1785139260&end_ts=1785139500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL270815-15",
+      "start_ts": 1785153600,
+      "market": {
+        "file": "KXBTC15M-26JUL270815-15-market.json",
+        "sha256": "ee5a04dd2a44197db6f0a731a2747ba21f4691baa63af84de9b9df83172bae0d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL270815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL270815-15-candles.json",
+        "sha256": "9c548420e0cbe036e7311b689fd9697150a05651196311e8ebead0589cf9d741",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL270815-15/candlesticks?start_ts=1785153660&end_ts=1785153900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL271215-15",
+      "start_ts": 1785168000,
+      "market": {
+        "file": "KXBTC15M-26JUL271215-15-market.json",
+        "sha256": "c19284092ba2a6751fe7ff9a64f48a497cb6871fd0139fa0fe2a48b7446f0620",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL271215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL271215-15-candles.json",
+        "sha256": "cb0d9514986368e11d0ea7c86077cdd00985407780a0007d28eb4780859688f1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL271215-15/candlesticks?start_ts=1785168060&end_ts=1785168300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL271615-15",
+      "start_ts": 1785182400,
+      "market": {
+        "file": "KXBTC15M-26JUL271615-15-market.json",
+        "sha256": "39f1b26c1398aa6d7038590762701863eefcbcdafbdf2dfb90cbda99f34173d6",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL271615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL271615-15-candles.json",
+        "sha256": "0da43c1630cf45ac3053b6e8c04cb6313ce5c70fd82eccc70975ed9bd94bfc2b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL271615-15/candlesticks?start_ts=1785182460&end_ts=1785182700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL272015-15",
+      "start_ts": 1785196800,
+      "market": {
+        "file": "KXBTC15M-26JUL272015-15-market.json",
+        "sha256": "38e9802c1ddbaf509dbc25d33854b682407d1351b4d32d7fe85152e6d89ddb9d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL272015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL272015-15-candles.json",
+        "sha256": "98f17d2c8af07da98ec7ee84887782c0c5bb122201a37ca8b3ec33d2cd66166b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL272015-15/candlesticks?start_ts=1785196860&end_ts=1785197100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL280015-15",
+      "start_ts": 1785211200,
+      "market": {
+        "file": "KXBTC15M-26JUL280015-15-market.json",
+        "sha256": "5df1eddaa76a2e54d1116101a08ee8ee5f7e888d6a596b22b99ec682f409cd74",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL280015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL280015-15-candles.json",
+        "sha256": "1c3109c61205832127de31a9d55a6114b521dd46e1e16c3cf0eb71e8a9d23fc9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL280015-15/candlesticks?start_ts=1785211260&end_ts=1785211500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL280415-15",
+      "start_ts": 1785225600,
+      "market": {
+        "file": "KXBTC15M-26JUL280415-15-market.json",
+        "sha256": "58f53b979ac524db1a8ac39f906e2c8614e3b327f269303bd5b8ea46a4ed08bb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL280415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL280415-15-candles.json",
+        "sha256": "2fbcbee4da81baf5f381b58222149ead1bc7da10a268c4463c1ec22a828a9906",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL280415-15/candlesticks?start_ts=1785225660&end_ts=1785225900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL280815-15",
+      "start_ts": 1785240000,
+      "market": {
+        "file": "KXBTC15M-26JUL280815-15-market.json",
+        "sha256": "36644d6e040e0c56072a5c9c3d688b933e28e5de4b382486507ac8843631c9aa",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL280815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL280815-15-candles.json",
+        "sha256": "5141445ce093214378e15d776764f709c941491e9d790d12bd2a4a7f632981b0",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL280815-15/candlesticks?start_ts=1785240060&end_ts=1785240300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL281215-15",
+      "start_ts": 1785254400,
+      "market": {
+        "file": "KXBTC15M-26JUL281215-15-market.json",
+        "sha256": "a63256ac78635d71e51a8084705010f629774fb82a0df7a9c5354133bfd6e60f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL281215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL281215-15-candles.json",
+        "sha256": "106890b81712e1c7a802e8eb868cb66e399a09df6dd52c99de9dfbe8e88d06bb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL281215-15/candlesticks?start_ts=1785254460&end_ts=1785254700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL281615-15",
+      "start_ts": 1785268800,
+      "market": {
+        "file": "KXBTC15M-26JUL281615-15-market.json",
+        "sha256": "1e40acac561bc42c7ddc455845f74dc9a4c1dbba15d322626f18345ef131d81e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL281615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL281615-15-candles.json",
+        "sha256": "c4679826a04c2ef366d890f088d12f1de4c3f3815f9a4a6b8ae910beba4ae1ed",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL281615-15/candlesticks?start_ts=1785268860&end_ts=1785269100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL282015-15",
+      "start_ts": 1785283200,
+      "market": {
+        "file": "KXBTC15M-26JUL282015-15-market.json",
+        "sha256": "4119bfad4b99b6c0f5ed1053ab419f5874a7817bb5e6d88f8858b83f618eba38",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL282015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL282015-15-candles.json",
+        "sha256": "18d5da1eb2e6446f7e77727adb7dcae6d09d4183a7a2ab4f281c2b19e82bef5b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL282015-15/candlesticks?start_ts=1785283260&end_ts=1785283500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL290015-15",
+      "start_ts": 1785297600,
+      "market": {
+        "file": "KXBTC15M-26JUL290015-15-market.json",
+        "sha256": "879a3ea7c9c23dd1560a93711be2a3576ee35a4c172735e50e1ff7cdf5cad306",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL290015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL290015-15-candles.json",
+        "sha256": "ae7d9b754a6ac82e766874449c6d68890565f036f40c92ff560e1caf5b0a254c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL290015-15/candlesticks?start_ts=1785297660&end_ts=1785297900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL290415-15",
+      "start_ts": 1785312000,
+      "market": {
+        "file": "KXBTC15M-26JUL290415-15-market.json",
+        "sha256": "2bf1be3758e6c5f543d68587726aef2b4a4c4d403e8007a7a77ceae8192c1200",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL290415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL290415-15-candles.json",
+        "sha256": "9d8c6856a80d1dabea70f801f6f7a6709a1338d3b01d1b9990197d5835bedbf4",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL290415-15/candlesticks?start_ts=1785312060&end_ts=1785312300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL290815-15",
+      "start_ts": 1785326400,
+      "market": {
+        "file": "KXBTC15M-26JUL290815-15-market.json",
+        "sha256": "54cda13089ccf78a59231a2b4c1da783ba01770b93d3e5c16983aea71a97536e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL290815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL290815-15-candles.json",
+        "sha256": "214e14d069e2c6919b42f764d965f37c71643b41cbf92befbf5c40234ad52627",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL290815-15/candlesticks?start_ts=1785326460&end_ts=1785326700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL291215-15",
+      "start_ts": 1785340800,
+      "market": {
+        "file": "KXBTC15M-26JUL291215-15-market.json",
+        "sha256": "f42a605a6d05cc14aaaf150e30fbe66ad573f65c23c4d7f110582d14a7e0768c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL291215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL291215-15-candles.json",
+        "sha256": "ef569e859e898a61dfe19b7ed301915a53ae50983be020856a1ecaa22e387b78",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL291215-15/candlesticks?start_ts=1785340860&end_ts=1785341100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL291615-15",
+      "start_ts": 1785355200,
+      "market": {
+        "file": "KXBTC15M-26JUL291615-15-market.json",
+        "sha256": "a24f8d2b66f369882d09bfaf480b94b4d45321eb176fcccc8e3c76f130c95fa9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL291615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL291615-15-candles.json",
+        "sha256": "2846eca14a5c37680b540abdd91872b028e5cf602cab81018aa2c390ba924408",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL291615-15/candlesticks?start_ts=1785355260&end_ts=1785355500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL292015-15",
+      "start_ts": 1785369600,
+      "market": {
+        "file": "KXBTC15M-26JUL292015-15-market.json",
+        "sha256": "264e6d6e534d4e0cf2e5b57a4a5385d8ed851456e8529027ea816338af99c670",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL292015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL292015-15-candles.json",
+        "sha256": "51fc610ee0bc15b128d6251d0f0b6ab7a19c866db8b6668a703871d6daf5c627",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL292015-15/candlesticks?start_ts=1785369660&end_ts=1785369900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL300015-15",
+      "start_ts": 1785384000,
+      "market": {
+        "file": "KXBTC15M-26JUL300015-15-market.json",
+        "sha256": "76e0a7c5aa4cb3e9a5c6c01d3cd712731774bab9a06dd82b8e6b4e7b98384054",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL300015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL300015-15-candles.json",
+        "sha256": "c6727e73ec901bbdbd0d26c9482267da65916f0dfa4916cbd50014cbaa386dcb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL300015-15/candlesticks?start_ts=1785384060&end_ts=1785384300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL300415-15",
+      "start_ts": 1785398400,
+      "unavailable": "HTTP 404"
+    },
+    {
+      "ticker": "KXBTC15M-26JUL300815-15",
+      "start_ts": 1785412800,
+      "market": {
+        "file": "KXBTC15M-26JUL300815-15-market.json",
+        "sha256": "8214e85dc7c05b5c009fc89df9361a6a6d6b2dce07b2c3b5ba495369bf177605",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL300815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL300815-15-candles.json",
+        "sha256": "eff71bbe90d9d7d4ca1d14ff395208b99fb94560eeeebeb3f208e6678c1b9cba",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL300815-15/candlesticks?start_ts=1785412860&end_ts=1785413100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL301215-15",
+      "start_ts": 1785427200,
+      "market": {
+        "file": "KXBTC15M-26JUL301215-15-market.json",
+        "sha256": "d6a174eb71262fbbc2f35a0b3e62016c9019e48be8d43312b32c1b13d486bfdb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL301215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL301215-15-candles.json",
+        "sha256": "8bc2019e111411ad541b0b9134123769266c3b68a0d3f4570628952c1bff4647",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL301215-15/candlesticks?start_ts=1785427260&end_ts=1785427500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL301615-15",
+      "start_ts": 1785441600,
+      "market": {
+        "file": "KXBTC15M-26JUL301615-15-market.json",
+        "sha256": "cc9ab0fca36fefaefa74039641aab2bc48af684dab5e5635d933e3d63271d07e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL301615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL301615-15-candles.json",
+        "sha256": "b0d3fcb258dd687c06da27af23601b0a8a83da57e5fcdbab1a1a724268eff1ca",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL301615-15/candlesticks?start_ts=1785441660&end_ts=1785441900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL302015-15",
+      "start_ts": 1785456000,
+      "market": {
+        "file": "KXBTC15M-26JUL302015-15-market.json",
+        "sha256": "630f3684675fb502b8a4c3ddd878a024f26f53f92d453a42866a033c14e595ac",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL302015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL302015-15-candles.json",
+        "sha256": "c7904ac298fe65dbbaf2e28683b95889860c649fbc83a005b897fbcf8b64efac",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL302015-15/candlesticks?start_ts=1785456060&end_ts=1785456300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL310015-15",
+      "start_ts": 1785470400,
+      "market": {
+        "file": "KXBTC15M-26JUL310015-15-market.json",
+        "sha256": "e7396f46fb211a6c5bef76ab431a770cec8157a970c7100d77a87970cf1fb915",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL310015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL310015-15-candles.json",
+        "sha256": "a3977ac7c06d898037c4af0b057f78fc8ce70c2354c0260dee6c3628a3662019",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL310015-15/candlesticks?start_ts=1785470460&end_ts=1785470700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL310415-15",
+      "start_ts": 1785484800,
+      "market": {
+        "file": "KXBTC15M-26JUL310415-15-market.json",
+        "sha256": "a72028041742db26c5fb28b117351e601a202a71bf3626189420dabc97d35a8b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL310415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL310415-15-candles.json",
+        "sha256": "a013ade5b9884b7db6cbed6cb5cade90e39a6df4cd16521e0c8ea30b8f96d28d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL310415-15/candlesticks?start_ts=1785484860&end_ts=1785485100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL310815-15",
+      "start_ts": 1785499200,
+      "market": {
+        "file": "KXBTC15M-26JUL310815-15-market.json",
+        "sha256": "4e96f33b7eab1b4fb4d4e6c5a884023599c623e33cfb041b87dcb1412fecaa6d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL310815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL310815-15-candles.json",
+        "sha256": "a823533fdd93769ed8f6717fc2e5481affd4f5bd94ca360392f3e922efa02e1f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL310815-15/candlesticks?start_ts=1785499260&end_ts=1785499500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL311215-15",
+      "start_ts": 1785513600,
+      "market": {
+        "file": "KXBTC15M-26JUL311215-15-market.json",
+        "sha256": "b8874ea17b652be66e8d9ecbbd9f9e66507cf05e006e406a3141aad64ebc1b83",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL311215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL311215-15-candles.json",
+        "sha256": "ce9acc87a5376e9275a16de0682240cfb241f3277640419c252874bcb01ed740",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL311215-15/candlesticks?start_ts=1785513660&end_ts=1785513900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL311615-15",
+      "start_ts": 1785528000,
+      "market": {
+        "file": "KXBTC15M-26JUL311615-15-market.json",
+        "sha256": "ac89f9aa188a30b0bcd5bf0369eb183e30283ea51ee18195e392397ab39c7446",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL311615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL311615-15-candles.json",
+        "sha256": "43e2fdceedda73b5ce4b76723408b4b23996aa3cffdccdec0dca182bbf700b01",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL311615-15/candlesticks?start_ts=1785528060&end_ts=1785528300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26JUL312015-15",
+      "start_ts": 1785542400,
+      "market": {
+        "file": "KXBTC15M-26JUL312015-15-market.json",
+        "sha256": "efb1237309ae8fae995d55dae27384068730e0645ee2152eb8fcde4caac91f3e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL312015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26JUL312015-15-candles.json",
+        "sha256": "0e507234f4042e015ed7ca0a4bb6e7f04d038836898bb3bd73fc284deb95f355",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26JUL312015-15/candlesticks?start_ts=1785542460&end_ts=1785542700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG010015-15",
+      "start_ts": 1785556800,
+      "market": {
+        "file": "KXBTC15M-26AUG010015-15-market.json",
+        "sha256": "c355d334d506b533aa990a8e2f09cd72399b0255cdfb4380d0b51dcdc85e2372",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG010015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG010015-15-candles.json",
+        "sha256": "fedee3790aa614fd2ae2f73330a4b5df2931d9d5760d07c0940e31765a9a5ee8",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG010015-15/candlesticks?start_ts=1785556860&end_ts=1785557100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG010415-15",
+      "start_ts": 1785571200,
+      "market": {
+        "file": "KXBTC15M-26AUG010415-15-market.json",
+        "sha256": "8b9a6e864cb80066dcf8c3ddf502c4a913d6a10822e6761f33eda2eff847c195",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG010415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG010415-15-candles.json",
+        "sha256": "cd28c151efdf81cdf88ef52e620de8cb72b018c0a297190a14abd93469567561",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG010415-15/candlesticks?start_ts=1785571260&end_ts=1785571500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG010815-15",
+      "start_ts": 1785585600,
+      "market": {
+        "file": "KXBTC15M-26AUG010815-15-market.json",
+        "sha256": "43d0fa41b6debb7b1c710b0a046ba49e5e62cd20307091e0d6c5ba4272c5a9b1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG010815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG010815-15-candles.json",
+        "sha256": "de7306a84dba9071a13fa303017949d716590ac82be67dde1b95c92292f74844",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG010815-15/candlesticks?start_ts=1785585660&end_ts=1785585900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG011215-15",
+      "start_ts": 1785600000,
+      "market": {
+        "file": "KXBTC15M-26AUG011215-15-market.json",
+        "sha256": "da839ce1c9a2b230849d57e9d5f2c841ae7e550e4ff2843aad313e856cb852b2",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG011215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG011215-15-candles.json",
+        "sha256": "b3a9392935ceadb4d8abeb5ac163d5150ecf653b9b131c07b1012059f156570c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG011215-15/candlesticks?start_ts=1785600060&end_ts=1785600300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG011615-15",
+      "start_ts": 1785614400,
+      "market": {
+        "file": "KXBTC15M-26AUG011615-15-market.json",
+        "sha256": "c28ea8d22bbd87a74f33d53acc0222dd99507ac6d95998f05c15313f786aff26",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG011615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG011615-15-candles.json",
+        "sha256": "542452409dbb6afc11603c6e58a71dd621198bbe770c66be23ff92bfec042ce6",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG011615-15/candlesticks?start_ts=1785614460&end_ts=1785614700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG012015-15",
+      "start_ts": 1785628800,
+      "market": {
+        "file": "KXBTC15M-26AUG012015-15-market.json",
+        "sha256": "c603cb336fd0abfe95cd40b57dd2ccfad3c8ec37f27d1c8c4772d8b0089ff795",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG012015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG012015-15-candles.json",
+        "sha256": "1e30c0b28bc186cbfa1c84b816c71050f19c280141dda56c0b4e2c0c6ce887a1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG012015-15/candlesticks?start_ts=1785628860&end_ts=1785629100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG020015-15",
+      "start_ts": 1785643200,
+      "market": {
+        "file": "KXBTC15M-26AUG020015-15-market.json",
+        "sha256": "a48045d4ea5fe1008f1dd4b153a43e43064515085c6564ff465dadee726bccf9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG020015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG020015-15-candles.json",
+        "sha256": "cd884502e89fa8071468990790302ae1d90461adfca5a42ffc5ddb192aded246",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG020015-15/candlesticks?start_ts=1785643260&end_ts=1785643500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG020415-15",
+      "start_ts": 1785657600,
+      "market": {
+        "file": "KXBTC15M-26AUG020415-15-market.json",
+        "sha256": "4377db59d0c3243039751ccba194745ffa15f92cd67e5b628a72c81f8327f71c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG020415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG020415-15-candles.json",
+        "sha256": "dedaf4a29ce61e179a92e6982e31e95d5d8341801afda3c3a02180c9a837aa1a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG020415-15/candlesticks?start_ts=1785657660&end_ts=1785657900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG020815-15",
+      "start_ts": 1785672000,
+      "market": {
+        "file": "KXBTC15M-26AUG020815-15-market.json",
+        "sha256": "884361b5896c490c1a96ec24b1d6fa116bac521bbe6d5af81f3705e5ca1c4fa8",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG020815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG020815-15-candles.json",
+        "sha256": "2433058bbea35552d0ac359a9b73ab2e254cb3afcc4afc905f5ef49d8fff9eb0",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG020815-15/candlesticks?start_ts=1785672060&end_ts=1785672300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG021215-15",
+      "start_ts": 1785686400,
+      "market": {
+        "file": "KXBTC15M-26AUG021215-15-market.json",
+        "sha256": "c24a4aefc64c3cf5255cb7cc8493899191c874cd0d5dc9169ffca24e9c4382cb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG021215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG021215-15-candles.json",
+        "sha256": "8e648052c032d52e5bc36092f4cd4fff964d137b18bff79fd05c4dbaad9466d2",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG021215-15/candlesticks?start_ts=1785686460&end_ts=1785686700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG021615-15",
+      "start_ts": 1785700800,
+      "market": {
+        "file": "KXBTC15M-26AUG021615-15-market.json",
+        "sha256": "7b61cc4becee55b766fe7a9ffb418df00c08a61e4e39500d02fe4b84d0901ec6",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG021615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG021615-15-candles.json",
+        "sha256": "43b79edca38c650df569da89e18c6a11abfb3ef30fd460a18f2bce2aa7fe4389",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG021615-15/candlesticks?start_ts=1785700860&end_ts=1785701100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG022015-15",
+      "start_ts": 1785715200,
+      "market": {
+        "file": "KXBTC15M-26AUG022015-15-market.json",
+        "sha256": "da7d2408cec35d7a052935f2dec2aab45954e7665b69b781b9e50c808f20c41d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG022015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG022015-15-candles.json",
+        "sha256": "c5640240361c67999f7c9ce906ee5928a2f8bc1fc94581a63028c12838f52d98",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG022015-15/candlesticks?start_ts=1785715260&end_ts=1785715500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG030015-15",
+      "start_ts": 1785729600,
+      "market": {
+        "file": "KXBTC15M-26AUG030015-15-market.json",
+        "sha256": "1531d45adc9df92a624adec2c960d4829e4d981fc9de20f84ce984ccd1eca5cf",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG030015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG030015-15-candles.json",
+        "sha256": "28068250e610fc2a21ea9fe45fc72230f081c3aded3dd0f7ab8f55b080750b12",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG030015-15/candlesticks?start_ts=1785729660&end_ts=1785729900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG030415-15",
+      "start_ts": 1785744000,
+      "market": {
+        "file": "KXBTC15M-26AUG030415-15-market.json",
+        "sha256": "241efbfe47c21586f4aabfbfc3756a31cbfe3acb29264f7981ada8f40071a9c9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG030415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG030415-15-candles.json",
+        "sha256": "9479e648e29e7dc16156db09d003cb1e8eb2cef2cfada080c376251ba244617f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG030415-15/candlesticks?start_ts=1785744060&end_ts=1785744300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG030815-15",
+      "start_ts": 1785758400,
+      "market": {
+        "file": "KXBTC15M-26AUG030815-15-market.json",
+        "sha256": "4d98e71a6347ac8dc6c85d2fa0fa7c9b7ecfe5a894f123c5cae6cf801f5b4134",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG030815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG030815-15-candles.json",
+        "sha256": "9fd659c12bd9335c98cd80e4f04c4cff117e0ae67b755c0e9dcb0320d90f65e8",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG030815-15/candlesticks?start_ts=1785758460&end_ts=1785758700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG031215-15",
+      "start_ts": 1785772800,
+      "market": {
+        "file": "KXBTC15M-26AUG031215-15-market.json",
+        "sha256": "eb9916ce34b3b80de8bde0a8a596305eb4a5cfd573a67386398dda72aeba8f51",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG031215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG031215-15-candles.json",
+        "sha256": "a42d858b569770dc45e6911ab0af3ebbe3c95758579ce9f65b84e90941683828",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG031215-15/candlesticks?start_ts=1785772860&end_ts=1785773100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG031615-15",
+      "start_ts": 1785787200,
+      "market": {
+        "file": "KXBTC15M-26AUG031615-15-market.json",
+        "sha256": "5657569794b5d07650c4b5c56755274c16bd00ad7c20fd381a85f1f823592e43",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG031615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG031615-15-candles.json",
+        "sha256": "9d8e8a56ce950481ae88186369735fbb5bd6635a43a1d90cff09719432b8f862",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG031615-15/candlesticks?start_ts=1785787260&end_ts=1785787500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG032015-15",
+      "start_ts": 1785801600,
+      "market": {
+        "file": "KXBTC15M-26AUG032015-15-market.json",
+        "sha256": "9956ac00d496ebc5e35a2fbc1a2f00dca2ab20bc58ed020065d05315c0a6690c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG032015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG032015-15-candles.json",
+        "sha256": "717c9e52699a8b2adbe5d9cbdc3d32eba32161602fafaeff1b1562581c18a8dc",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG032015-15/candlesticks?start_ts=1785801660&end_ts=1785801900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG040015-15",
+      "start_ts": 1785816000,
+      "market": {
+        "file": "KXBTC15M-26AUG040015-15-market.json",
+        "sha256": "a6016f3bc4ff01454eca77a01a6b6a603750bb0fe8fd2fa8d20f72d5ba400db9",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG040015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG040015-15-candles.json",
+        "sha256": "ac9b1fc6d8920951745ab22efdcdb381abea3973b091203333888fd755268f89",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG040015-15/candlesticks?start_ts=1785816060&end_ts=1785816300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG040415-15",
+      "start_ts": 1785830400,
+      "market": {
+        "file": "KXBTC15M-26AUG040415-15-market.json",
+        "sha256": "1960a2ed3fd1e237169e3e7a3cbe7fe7ea22e80b05425f472cfb77c3f13c9a08",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG040415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG040415-15-candles.json",
+        "sha256": "525dc1378be79ef4b71b3315e07a04bf10c2e52479128045dd129368da02cf61",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG040415-15/candlesticks?start_ts=1785830460&end_ts=1785830700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG040815-15",
+      "start_ts": 1785844800,
+      "market": {
+        "file": "KXBTC15M-26AUG040815-15-market.json",
+        "sha256": "6176161153c37d14d3e649f31c8a5273a636f485d06b86b11b9a3deffe4b9e06",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG040815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG040815-15-candles.json",
+        "sha256": "0b4e8b3a8a5791914a0682d1cbcae50110774de7a801116905f9e51eca0436c0",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG040815-15/candlesticks?start_ts=1785844860&end_ts=1785845100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG041215-15",
+      "start_ts": 1785859200,
+      "market": {
+        "file": "KXBTC15M-26AUG041215-15-market.json",
+        "sha256": "da0a834a7658085948b016a4667f7e03d793129eb19762a186031260059e4e8f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG041215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG041215-15-candles.json",
+        "sha256": "896065df2cfdb6155c201faaa6fc59fd2a5b70c8cfd4bfddadf685dd36a3509d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG041215-15/candlesticks?start_ts=1785859260&end_ts=1785859500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG041615-15",
+      "start_ts": 1785873600,
+      "market": {
+        "file": "KXBTC15M-26AUG041615-15-market.json",
+        "sha256": "26ee01a23c44c42e4f74a2514f5fc30bb7c13133a79a0a7437954b56fe0eab79",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG041615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG041615-15-candles.json",
+        "sha256": "ebdab21fbfc31d456df1090f6f1b4bcf4b637f294c916f10b0dc0e239ea3d175",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG041615-15/candlesticks?start_ts=1785873660&end_ts=1785873900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG042015-15",
+      "start_ts": 1785888000,
+      "market": {
+        "file": "KXBTC15M-26AUG042015-15-market.json",
+        "sha256": "f7a8442b9454d4148bd74bd1eec2c09a480fb25b8b0ec423c6bf19e37812fc90",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG042015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG042015-15-candles.json",
+        "sha256": "db940599ef5c1e75fef8e8d7ca9026bc463335e6b0593006e586e82085cd7d40",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG042015-15/candlesticks?start_ts=1785888060&end_ts=1785888300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG050015-15",
+      "start_ts": 1785902400,
+      "market": {
+        "file": "KXBTC15M-26AUG050015-15-market.json",
+        "sha256": "b778d4fa1b61bc7b172559783d25bdb37d9b0e2c2101adac683e4563218780c8",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG050015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG050015-15-candles.json",
+        "sha256": "bde259decc821f7ff90ef7165d70550f153abf4f9260381dd4571eea814185f5",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG050015-15/candlesticks?start_ts=1785902460&end_ts=1785902700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG050415-15",
+      "start_ts": 1785916800,
+      "market": {
+        "file": "KXBTC15M-26AUG050415-15-market.json",
+        "sha256": "35edc9fd71292eb2f00bf284adcb1d369b7eb6481c0a9145c188d8496f28c15e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG050415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG050415-15-candles.json",
+        "sha256": "19d4fbbb9fe9611280935dadf69719f6ca375c338034fe3cf1cefa46e1c0b60e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG050415-15/candlesticks?start_ts=1785916860&end_ts=1785917100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG050815-15",
+      "start_ts": 1785931200,
+      "market": {
+        "file": "KXBTC15M-26AUG050815-15-market.json",
+        "sha256": "3adb808fe56d098e33630610cebcccb8aed1590f9407c8658881cd3b51984d12",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG050815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG050815-15-candles.json",
+        "sha256": "10805db2e20968a70c928418a01b6b80507ded8dbf0a0bf6995d695c694b509b",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG050815-15/candlesticks?start_ts=1785931260&end_ts=1785931500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG051215-15",
+      "start_ts": 1785945600,
+      "market": {
+        "file": "KXBTC15M-26AUG051215-15-market.json",
+        "sha256": "a3886a1eeb7064923be83c31caaf6c2ded43b125ad9184ecfb36797cd387d54f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG051215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG051215-15-candles.json",
+        "sha256": "07f06dd03fec94f93060761644b14266e46a94364545f4a1c91325525eabc04c",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG051215-15/candlesticks?start_ts=1785945660&end_ts=1785945900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG051615-15",
+      "start_ts": 1785960000,
+      "market": {
+        "file": "KXBTC15M-26AUG051615-15-market.json",
+        "sha256": "34619406039f95014be855e506614ddfab9ae05b1ef8f16222dfba6bd8bbbb4f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG051615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG051615-15-candles.json",
+        "sha256": "2d44c4f36b6288212277fb6339607c44e7d38946ade4abf06e54a045b48b12c7",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG051615-15/candlesticks?start_ts=1785960060&end_ts=1785960300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG052015-15",
+      "start_ts": 1785974400,
+      "market": {
+        "file": "KXBTC15M-26AUG052015-15-market.json",
+        "sha256": "d0b1e2f16206dfff6c01ae4b93db872a6f8991515343462276b700a5276e8772",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG052015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG052015-15-candles.json",
+        "sha256": "0807fe3b91cbdb1ad21b222ef0b324ea0158c7bd0b170bdf2d3aa3da64f11be1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG052015-15/candlesticks?start_ts=1785974460&end_ts=1785974700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG060015-15",
+      "start_ts": 1785988800,
+      "market": {
+        "file": "KXBTC15M-26AUG060015-15-market.json",
+        "sha256": "73cbc3de6ec56c4df164404094c859f4208f8f761ea9a45e48d4781081b9014d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG060015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG060015-15-candles.json",
+        "sha256": "b3cfa055662198a58c9b2c5123574bf0d3de73e561188369920db82df214a5ff",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG060015-15/candlesticks?start_ts=1785988860&end_ts=1785989100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG060415-15",
+      "start_ts": 1786003200,
+      "unavailable": "HTTP 404"
+    },
+    {
+      "ticker": "KXBTC15M-26AUG060815-15",
+      "start_ts": 1786017600,
+      "market": {
+        "file": "KXBTC15M-26AUG060815-15-market.json",
+        "sha256": "234c6904be467b5f909ac39bee9c6840355e5a76e926faa6805585b3b016b28e",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG060815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG060815-15-candles.json",
+        "sha256": "9d914cabfe8ed20a1a73d4603f3c44e616fa0bdaf49dd62128c9bd0d1efbbd5d",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG060815-15/candlesticks?start_ts=1786017660&end_ts=1786017900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG061215-15",
+      "start_ts": 1786032000,
+      "market": {
+        "file": "KXBTC15M-26AUG061215-15-market.json",
+        "sha256": "49f95f14c9a85b7c9b578d874f7a9bbfead487385b64772b414f2d297c67d65a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG061215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG061215-15-candles.json",
+        "sha256": "6db42a4edd9fa1645fc2f2053d8d4f9886ae78d1665662442f1ee4225f1b9cdf",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG061215-15/candlesticks?start_ts=1786032060&end_ts=1786032300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG061615-15",
+      "start_ts": 1786046400,
+      "market": {
+        "file": "KXBTC15M-26AUG061615-15-market.json",
+        "sha256": "dc368124bf069967bfca548b8281b3b534ed3d12f17ba673c34095fc0b32f7d8",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG061615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG061615-15-candles.json",
+        "sha256": "e86dc4e1a43aaa85e27dc7df2426fd354de6be35eea86f6f50301c7097dc432a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG061615-15/candlesticks?start_ts=1786046460&end_ts=1786046700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG062015-15",
+      "start_ts": 1786060800,
+      "market": {
+        "file": "KXBTC15M-26AUG062015-15-market.json",
+        "sha256": "0d979c274ec1830d8780dd0d0d7e451937c23e3d15a95c60e0bdf81840a2f9fb",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG062015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG062015-15-candles.json",
+        "sha256": "b61a676a45d3a4f3ebdf0c89b7c91c61e4aa1994424f486aefa5b7c8f9c6c05a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG062015-15/candlesticks?start_ts=1786060860&end_ts=1786061100&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG070015-15",
+      "start_ts": 1786075200,
+      "market": {
+        "file": "KXBTC15M-26AUG070015-15-market.json",
+        "sha256": "36d8d6e3f599de0f9b00cfe625ab919255c81efc40f24e5c64fd4f31c7beb02a",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG070015-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG070015-15-candles.json",
+        "sha256": "a1d493f113addf7f8168cb1d4a748ed723acd3fe7e4a56a8edb334bd4847cd40",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG070015-15/candlesticks?start_ts=1786075260&end_ts=1786075500&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG070415-15",
+      "start_ts": 1786089600,
+      "market": {
+        "file": "KXBTC15M-26AUG070415-15-market.json",
+        "sha256": "53980f83e9e82600ce7f05cd34149f5f148d9e64ab160fa79b3bd060f19dfedc",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG070415-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG070415-15-candles.json",
+        "sha256": "8d2ef9635532fd301c953f22a182d4f7ff484ab0369a6305873e216459f659fa",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG070415-15/candlesticks?start_ts=1786089660&end_ts=1786089900&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG070815-15",
+      "start_ts": 1786104000,
+      "market": {
+        "file": "KXBTC15M-26AUG070815-15-market.json",
+        "sha256": "38a765609e2442b1b51ba49b886d55520a74a47ca79853ad9fc10ae20bf51b2f",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG070815-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG070815-15-candles.json",
+        "sha256": "341fbed9ab8061845aee486dac5c4eca7091f260c4570fcd886ac5139ee2da07",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG070815-15/candlesticks?start_ts=1786104060&end_ts=1786104300&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG071215-15",
+      "start_ts": 1786118400,
+      "market": {
+        "file": "KXBTC15M-26AUG071215-15-market.json",
+        "sha256": "b820fd0f1c5231d299838c8b16942dcaf92861094f1ebf04952e855e83df45d6",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG071215-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG071215-15-candles.json",
+        "sha256": "d7383418427ef14dbddce760d37fb81b7327b6e6c7d6e0cb4347c6c395e72bb6",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG071215-15/candlesticks?start_ts=1786118460&end_ts=1786118700&period_interval=1"
+      }
+    },
+    {
+      "ticker": "KXBTC15M-26AUG071615-15",
+      "start_ts": 1786132800,
+      "market": {
+        "file": "KXBTC15M-26AUG071615-15-market.json",
+        "sha256": "15b3d1cb73fccd4f370603658b59f17293f0a612a44a207788d4f4e9511df3d1",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG071615-15"
+      },
+      "candles": {
+        "file": "KXBTC15M-26AUG071615-15-candles.json",
+        "sha256": "18c42fd7776b3468fedb031e980d87f2164876b243aeba9a6bc57c6fdbf1d936",
+        "url": "https://external-api.kalshi.com/trade-api/v2/historical/markets/KXBTC15M-26AUG071615-15/candlesticks?start_ts=1786132860&end_ts=1786133100&period_interval=1"
+      }
+    }
+  ]
+}

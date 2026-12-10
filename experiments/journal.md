@@ -382,3 +382,9 @@ Rebuilt the verified source index at 1,806 files and 1,408 competitions. The reg
 The catalog now links 19 reviewed papers to 42 ideas. Sealed workflows record a capability-filtered paper shortlist. Crossref discovery generates metadata leads for uncovered topics. The catalog hashes the resolved analyses alongside the ranked solution evidence. [Paper lookup](../benchmarks/campaign/IDEA-LOOKUP.md#find-and-audit-scientific-papers)
 
 Inventory confirmed the exact MLE-bench v1 split of 75 tasks. The Spooky Author Identification preparation reproduced all four upstream checksums. Three isolated seed runs picked among binary logits, TF-IDF and a supervised NB log-ratio adaptation. The official grader scored 0.44091, 0.40848 and 0.40848 log loss. The bronze cutoff is 0.29381. The replay matched all three frozen submissions and development choices exactly. [Benchmark protocol and results](../benchmarks/campaign/MLE-BENCH.md)
+
+## C39 Separate probability quality and execution in the market track
+
+On six held days each for BTCUSDT and DOGEUSDT, trade-flow features improved BTC RMSE from 5.04297 to 5.03869 bps and worsened DOGE RMSE from 7.67210 to 7.67706 bps. All four spot arms lost after the headline simulated costs. The quote midpoint was a strong baseline on 35 held Kalshi markets. Recalibration changed log loss from 0.59292 to 0.58517, while adding quote context raised it to 0.59392. Both binary probability exports repeated exactly. [Predefined contracts and results](../benchmarks/system/MARKET-REPLAY.md)
+
+Four market papers and three hypotheses entered the scientific evidence index. A second official MLE-bench task reproduced the upstream Leaf Classification checksums. The linear control won all three development selections and achieved 0.06297 held log loss versus a 0.01526 bronze cutoff. All repeated submissions matched their original hashes. [Leaf evaluation](../benchmarks/campaign/MLE-BENCH.md#leaf-classification-descriptor-transfer)

@@ -1,0 +1,2017 @@
+{
+  "schema": 1,
+  "panels": {
+    "BTCUSDT": {
+      "price": {
+        "forecast_rmse_bps": 5.042974281602548,
+        "zero_forecast_rmse_bps": 5.06829783275516,
+        "daily_mse_delta_vs_price": {
+          "2025-11-19": 0.0,
+          "2025-11-20": 0.0,
+          "2025-11-21": 0.0,
+          "2025-11-22": 0.0,
+          "2025-11-23": 0.0,
+          "2025-11-24": 0.0
+        },
+        "held_rows": 17262,
+        "budget": {
+          "max_fits": 8,
+          "attempts": 7,
+          "development": {
+            "ok": 6,
+            "failed": 0,
+            "started": 0,
+            "seconds": 11.389035251107998
+          },
+          "refit": {
+            "ok": 1,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.057533832965418696
+          }
+        },
+        "prediction_sha256": "1c0f21c5e6861003bdac9e47137161967317b9b3671b26acec1e774e47b5e129",
+        "evaluation_sha256": "19fdb81a83174131e96f789a1fc15de8ebb7c395bebe40c401704a6187bd318d",
+        "phase_wall_seconds": {
+          "prepare": 1.59831250004936,
+          "isolation_probe": 0.05162708298303187,
+          "fit": 13.096724750008434,
+          "verify_export": 1.5548654170706868,
+          "grade": 1.2732146669877693
+        },
+        "execution": [
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.25616570833636715,
+            "net_bps_per_resolved_round_trip": 0.25616570833636715,
+            "net_bps_per_opportunity": 0.0980024526621115
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.25616570833636715,
+            "net_bps_per_resolved_round_trip": -3.7438342916636325,
+            "net_bps_per_opportunity": -1.4322953112122947
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.25616570833636715,
+            "net_bps_per_resolved_round_trip": -9.743834291663633,
+            "net_bps_per_opportunity": -3.727741957023904
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.25616570833636715,
+            "net_bps_per_resolved_round_trip": -19.743834291663635,
+            "net_bps_per_opportunity": -7.553486366709921
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.5368684822342593,
+            "net_bps_per_resolved_round_trip": 3.5368684822342593,
+            "net_bps_per_opportunity": 0.01536699896695455
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.5368684822342593,
+            "net_bps_per_resolved_round_trip": -0.46313151776574074,
+            "net_bps_per_opportunity": -0.0020122154925518803
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.5368684822342593,
+            "net_bps_per_resolved_round_trip": -6.463131517765742,
+            "net_bps_per_opportunity": -0.02808103718181153
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.5368684822342593,
+            "net_bps_per_resolved_round_trip": -16.463131517765742,
+            "net_bps_per_opportunity": -0.0715290733305776
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 17.871538315090575,
+            "net_bps_per_resolved_round_trip": 17.871538315090575,
+            "net_bps_per_opportunity": 0.006211865941984906
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 17.871538315090575,
+            "net_bps_per_resolved_round_trip": 13.871538315090577,
+            "net_bps_per_opportunity": 0.004821528785224393
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 17.871538315090575,
+            "net_bps_per_resolved_round_trip": 7.871538315090578,
+            "net_bps_per_opportunity": 0.002736023050083621
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 17.871538315090575,
+            "net_bps_per_resolved_round_trip": -2.1284616849094222,
+            "net_bps_per_opportunity": -0.000739819841817665
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.18156269994805482,
+            "net_bps_per_resolved_round_trip": 0.18156269994805482,
+            "net_bps_per_opportunity": 0.06946124843337702
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.18156269994805482,
+            "net_bps_per_resolved_round_trip": -3.818437300051945,
+            "net_bps_per_opportunity": -1.4608365154410292
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.18156269994805482,
+            "net_bps_per_resolved_round_trip": -9.818437300051945,
+            "net_bps_per_opportunity": -3.7562831612526386
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.18156269994805482,
+            "net_bps_per_resolved_round_trip": -19.818437300051947,
+            "net_bps_per_opportunity": -7.582027570938655
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 2.5100896440400438,
+            "net_bps_per_resolved_round_trip": 2.5100896440400438,
+            "net_bps_per_opportunity": 0.01090584655908952
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 2.5100896440400438,
+            "net_bps_per_resolved_round_trip": -1.4899103559599558,
+            "net_bps_per_opportunity": -0.006473367900416909
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 2.5100896440400438,
+            "net_bps_per_resolved_round_trip": -7.489910355959955,
+            "net_bps_per_opportunity": -0.03254218958967655
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 2.5100896440400438,
+            "net_bps_per_resolved_round_trip": -17.489910355959957,
+            "net_bps_per_opportunity": -0.07599022573844263
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 5.107756628401931,
+            "net_bps_per_resolved_round_trip": 5.107756628401931,
+            "net_bps_per_opportunity": 0.0017753759570392528
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 5.107756628401931,
+            "net_bps_per_resolved_round_trip": 1.1077566284019305,
+            "net_bps_per_opportunity": 0.0003850388002787384
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 5.107756628401931,
+            "net_bps_per_resolved_round_trip": -4.892243371598072,
+            "net_bps_per_opportunity": -0.001700466934862034
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 5.107756628401931,
+            "net_bps_per_resolved_round_trip": -14.892243371598072,
+            "net_bps_per_opportunity": -0.005176309826763321
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.09248203519014626,
+            "net_bps_per_resolved_round_trip": 0.09248203519014626,
+            "net_bps_per_opportunity": 0.03538126291250874
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.09248203519014626,
+            "net_bps_per_resolved_round_trip": -3.9075179648098537,
+            "net_bps_per_opportunity": -1.4949165009618974
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.09248203519014626,
+            "net_bps_per_resolved_round_trip": -9.907517964809855,
+            "net_bps_per_opportunity": -3.7903631467735073
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 6604,
+            "entry_proxy": 6604,
+            "round_trips": 6604,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.09248203519014626,
+            "net_bps_per_resolved_round_trip": -19.907517964809852,
+            "net_bps_per_opportunity": -7.616107556459521
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.3674506384678141,
+            "net_bps_per_resolved_round_trip": 0.3674506384678141,
+            "net_bps_per_opportunity": 0.0015965008623036762
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.3674506384678141,
+            "net_bps_per_resolved_round_trip": -3.632549361532185,
+            "net_bps_per_opportunity": -0.015782713597202753
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.3674506384678141,
+            "net_bps_per_resolved_round_trip": -9.632549361532188,
+            "net_bps_per_opportunity": -0.041851535286462405
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 75,
+            "entry_proxy": 75,
+            "round_trips": 75,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.3674506384678141,
+            "net_bps_per_resolved_round_trip": -19.632549361532185,
+            "net_bps_per_opportunity": -0.08529957143522847
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -8.538368570834551,
+            "net_bps_per_resolved_round_trip": -8.538368570834551,
+            "net_bps_per_opportunity": -0.0029678027705368616
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -8.538368570834551,
+            "net_bps_per_resolved_round_trip": -12.53836857083455,
+            "net_bps_per_opportunity": -0.004358139927297376
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -8.538368570834551,
+            "net_bps_per_resolved_round_trip": -18.53836857083455,
+            "net_bps_per_opportunity": -0.006443645662438147
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 6,
+            "entry_proxy": 6,
+            "round_trips": 6,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -8.538368570834551,
+            "net_bps_per_resolved_round_trip": -28.53836857083455,
+            "net_bps_per_opportunity": -0.009919488554339433
+          }
+        ],
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 51
+        },
+        "export": {
+          "registration_sha256": "e5c190bc4bbec288275ce0e45c33e49c6aad28d330ebf2646863239a80c1559e",
+          "receipt_sha256": "3d706e78c589fef4e05afaab7cbd98112faf37638346ddbe05cbb95a4c831282",
+          "checks": {
+            "selected": "exact",
+            "baseline": "exact"
+          },
+          "rows": 17262
+        },
+        "selected_recipes": [
+          "linear_onehot"
+        ]
+      },
+      "trade-flow": {
+        "forecast_rmse_bps": 5.038689994495687,
+        "zero_forecast_rmse_bps": 5.06829783275516,
+        "daily_mse_delta_vs_price": {
+          "2025-11-19": -0.06496427458253418,
+          "2025-11-20": -0.025240898185482585,
+          "2025-11-21": -0.13272376123806498,
+          "2025-11-22": -0.012081182277006547,
+          "2025-11-23": -0.009960479516649903,
+          "2025-11-24": -0.014185869842934871
+        },
+        "held_rows": 17262,
+        "budget": {
+          "max_fits": 8,
+          "attempts": 7,
+          "development": {
+            "ok": 6,
+            "failed": 0,
+            "started": 0,
+            "seconds": 19.41581150086131
+          },
+          "refit": {
+            "ok": 1,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.09310529101639986
+          }
+        },
+        "prediction_sha256": "5a195c6986ecf96e141e2546eb206b07370c2f8ff78f5265988d4e1394cdd981",
+        "evaluation_sha256": "de986ff25460881d61801979c7ac9e912d5f5bbf465a59133104cb20ceb69714",
+        "phase_wall_seconds": {
+          "prepare": 1.5402112499577925,
+          "isolation_probe": 0.04401241696905345,
+          "fit": 20.98821479093749,
+          "verify_export": 1.5542712920578197,
+          "grade": 1.329094500048086
+        },
+        "execution": [
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.24240804245702663,
+            "net_bps_per_resolved_round_trip": 0.24240804245702663,
+            "net_bps_per_opportunity": 0.1178618178856346
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.24240804245702663,
+            "net_bps_per_resolved_round_trip": -3.757591957542974,
+            "net_bps_per_opportunity": -1.8269881415628653
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.24240804245702663,
+            "net_bps_per_resolved_round_trip": -9.757591957542973,
+            "net_bps_per_opportunity": -4.744263080735614
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.24240804245702663,
+            "net_bps_per_resolved_round_trip": -19.757591957542974,
+            "net_bps_per_opportunity": -9.606387979356864
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 4.1767483789547,
+            "net_bps_per_resolved_round_trip": 4.1767483789547,
+            "net_bps_per_opportunity": 0.023470315882204027
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 4.1767483789547,
+            "net_bps_per_resolved_round_trip": 0.17674837895470047,
+            "net_bps_per_opportunity": 0.0009931985145757124
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 4.1767483789547,
+            "net_bps_per_resolved_round_trip": -5.8232516210453005,
+            "net_bps_per_opportunity": -0.032722477536866766
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 4.1767483789547,
+            "net_bps_per_resolved_round_trip": -15.823251621045301,
+            "net_bps_per_opportunity": -0.08891527095593757
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 16.65119219721087,
+            "net_bps_per_resolved_round_trip": 16.65119219721087,
+            "net_bps_per_opportunity": 0.009646154673392929
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 16.65119219721087,
+            "net_bps_per_resolved_round_trip": 12.651192197210873,
+            "net_bps_per_opportunity": 0.007328926078792071
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 16.65119219721087,
+            "net_bps_per_resolved_round_trip": 6.651192197210873,
+            "net_bps_per_opportunity": 0.0038530831868907856
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 16.65119219721087,
+            "net_bps_per_resolved_round_trip": -3.3488078027891257,
+            "net_bps_per_opportunity": -0.0019399882996113576
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8392,
+            "round_trips": 8392,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.14747451384568042,
+            "net_bps_per_resolved_round_trip": 0.14747451384568042,
+            "net_bps_per_opportunity": 0.07169540726410324
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8392,
+            "round_trips": 8392,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.14747451384568042,
+            "net_bps_per_resolved_round_trip": -3.85252548615432,
+            "net_bps_per_opportunity": -1.8729228293249365
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8392,
+            "round_trips": 8392,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.14747451384568042,
+            "net_bps_per_resolved_round_trip": -9.85252548615432,
+            "net_bps_per_opportunity": -4.789850184208496
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8392,
+            "round_trips": 8392,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.14747451384568042,
+            "net_bps_per_resolved_round_trip": -19.852525486154317,
+            "net_bps_per_opportunity": -9.651395775681094
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.290809444894498,
+            "net_bps_per_resolved_round_trip": 3.290809444894498,
+            "net_bps_per_opportunity": 0.018491977531848353
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.290809444894498,
+            "net_bps_per_resolved_round_trip": -0.7091905551055021,
+            "net_bps_per_opportunity": -0.003985139835779962
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.290809444894498,
+            "net_bps_per_resolved_round_trip": -6.7091905551055016,
+            "net_bps_per_opportunity": -0.03770081588722243
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 3.290809444894498,
+            "net_bps_per_resolved_round_trip": -16.709190555105504,
+            "net_bps_per_opportunity": -0.09389360930629324
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 9.726650874439505,
+            "net_bps_per_resolved_round_trip": 9.726650874439505,
+            "net_bps_per_opportunity": 0.005634718383987664
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 9.726650874439505,
+            "net_bps_per_resolved_round_trip": 5.726650874439505,
+            "net_bps_per_opportunity": 0.003317489789386806
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 9.726650874439505,
+            "net_bps_per_resolved_round_trip": -0.2733491255604946,
+            "net_bps_per_opportunity": -0.00015835310251447954
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 9.726650874439505,
+            "net_bps_per_resolved_round_trip": -10.273349125560495,
+            "net_bps_per_opportunity": -0.005951424589016623
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.11925285595488448,
+            "net_bps_per_resolved_round_trip": 0.11925285595488448,
+            "net_bps_per_opportunity": 0.05798222801699371
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.11925285595488448,
+            "net_bps_per_resolved_round_trip": -3.880747144045116,
+            "net_bps_per_opportunity": -1.8868677314315059
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.11925285595488448,
+            "net_bps_per_resolved_round_trip": -9.880747144045115,
+            "net_bps_per_opportunity": -4.804142670604255
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 8393,
+            "entry_proxy": 8393,
+            "round_trips": 8393,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.11925285595488448,
+            "net_bps_per_resolved_round_trip": -19.880747144045117,
+            "net_bps_per_opportunity": -9.666267569225504
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 1.0970486611317631,
+            "net_bps_per_resolved_round_trip": 1.0970486611317631,
+            "net_bps_per_opportunity": 0.006164622878564536
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 1.0970486611317631,
+            "net_bps_per_resolved_round_trip": -2.9029513388682373,
+            "net_bps_per_opportunity": -0.016312494489063783
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 1.0970486611317631,
+            "net_bps_per_resolved_round_trip": -8.902951338868236,
+            "net_bps_per_opportunity": -0.050028170540506255
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 97,
+            "entry_proxy": 97,
+            "round_trips": 97,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 1.0970486611317631,
+            "net_bps_per_resolved_round_trip": -18.902951338868238,
+            "net_bps_per_opportunity": -0.10622096395957704
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -3.954900620547086,
+            "net_bps_per_resolved_round_trip": -3.954900620547086,
+            "net_bps_per_opportunity": -0.002291102201684096
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -3.954900620547086,
+            "net_bps_per_resolved_round_trip": -7.954900620547088,
+            "net_bps_per_opportunity": -0.004608330796284954
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -3.954900620547086,
+            "net_bps_per_resolved_round_trip": -13.954900620547084,
+            "net_bps_per_opportunity": -0.008084173688186239
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 10,
+            "entry_proxy": 10,
+            "round_trips": 10,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -3.954900620547086,
+            "net_bps_per_resolved_round_trip": -23.954900620547086,
+            "net_bps_per_opportunity": -0.013877245174688383
+          }
+        ],
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 51
+        },
+        "export": {
+          "registration_sha256": "ef11cd14c40649b26dc8b50ba6a7fba0ee551c2c98d18816121e8050481e8d8c",
+          "receipt_sha256": "070cb98f855856769187a3e36f47a952ab4ed34ca41a1431ef5ca079cb9f83b1",
+          "checks": {
+            "selected": "exact",
+            "baseline": "exact"
+          },
+          "rows": 17262
+        },
+        "selected_recipes": [
+          "linear_onehot"
+        ]
+      }
+    },
+    "DOGEUSDT": {
+      "price": {
+        "forecast_rmse_bps": 7.672102444266588,
+        "zero_forecast_rmse_bps": 7.6691850356332685,
+        "daily_mse_delta_vs_price": {
+          "2025-11-19": 0.0,
+          "2025-11-20": 0.0,
+          "2025-11-21": 0.0,
+          "2025-11-22": 0.0,
+          "2025-11-23": 0.0,
+          "2025-11-24": 0.0
+        },
+        "held_rows": 17262,
+        "budget": {
+          "max_fits": 8,
+          "attempts": 7,
+          "development": {
+            "ok": 6,
+            "failed": 0,
+            "started": 0,
+            "seconds": 11.915647457004525
+          },
+          "refit": {
+            "ok": 1,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.05265654204413295
+          }
+        },
+        "prediction_sha256": "ff1bc896b68628a962104e1bb1e9e9132450b14b0f50369b38f7f861e4baa9d9",
+        "evaluation_sha256": "f11f6d0b449aa91697e2d097312f140d10ba74013abb4f25d2084823010c75aa",
+        "phase_wall_seconds": {
+          "prepare": 1.6254735420225188,
+          "isolation_probe": 0.04459666693583131,
+          "fit": 13.435468333074823,
+          "verify_export": 1.6043547090375796,
+          "grade": 1.3516590830404311
+        },
+        "execution": [
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6398,
+            "round_trips": 6337,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.06394793524177052,
+            "net_bps_per_resolved_round_trip": 0.06394793524177052,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6398,
+            "round_trips": 6337,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.06394793524177052,
+            "net_bps_per_resolved_round_trip": -3.9360520647582296,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6398,
+            "round_trips": 6337,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.06394793524177052,
+            "net_bps_per_resolved_round_trip": -9.936052064758229,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6398,
+            "round_trips": 6337,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.06394793524177052,
+            "net_bps_per_resolved_round_trip": -19.93605206475823,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 683,
+            "round_trips": 682,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.06801995619045667,
+            "net_bps_per_resolved_round_trip": -0.06801995619045667,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 683,
+            "round_trips": 682,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.06801995619045667,
+            "net_bps_per_resolved_round_trip": -4.068019956190456,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 683,
+            "round_trips": 682,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.06801995619045667,
+            "net_bps_per_resolved_round_trip": -10.068019956190456,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 683,
+            "round_trips": 682,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.06801995619045667,
+            "net_bps_per_resolved_round_trip": -20.068019956190458,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.018164713005107247,
+            "net_bps_per_resolved_round_trip": 0.018164713005107247,
+            "net_bps_per_opportunity": 0.00013469373564208825
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.018164713005107247,
+            "net_bps_per_resolved_round_trip": -3.981835286994893,
+            "net_bps_per_opportunity": -0.029525832275248888
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.018164713005107247,
+            "net_bps_per_resolved_round_trip": -9.981835286994892,
+            "net_bps_per_opportunity": -0.07401662129158534
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.018164713005107247,
+            "net_bps_per_resolved_round_trip": -19.981835286994894,
+            "net_bps_per_opportunity": -0.14816793631881278
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6378,
+            "round_trips": 6317,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.029370492971108355,
+            "net_bps_per_resolved_round_trip": 0.029370492971108355,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6378,
+            "round_trips": 6317,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.029370492971108355,
+            "net_bps_per_resolved_round_trip": -3.970629507028892,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6378,
+            "round_trips": 6317,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.029370492971108355,
+            "net_bps_per_resolved_round_trip": -9.970629507028892,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6378,
+            "round_trips": 6317,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.029370492971108355,
+            "net_bps_per_resolved_round_trip": -19.97062950702889,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 682,
+            "round_trips": 681,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.07423186652348407,
+            "net_bps_per_resolved_round_trip": -0.07423186652348407,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 682,
+            "round_trips": 681,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.07423186652348407,
+            "net_bps_per_resolved_round_trip": -4.074231866523484,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 682,
+            "round_trips": 681,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.07423186652348407,
+            "net_bps_per_resolved_round_trip": -10.074231866523483,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 682,
+            "round_trips": 681,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": -0.07423186652348407,
+            "net_bps_per_resolved_round_trip": -20.074231866523483,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.1973380509566976,
+            "net_bps_per_resolved_round_trip": 0.1973380509566976,
+            "net_bps_per_opportunity": 0.0014632875983349143
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.1973380509566976,
+            "net_bps_per_resolved_round_trip": -3.8026619490433013,
+            "net_bps_per_opportunity": -0.02819723841255605
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.1973380509566976,
+            "net_bps_per_resolved_round_trip": -9.802661949043301,
+            "net_bps_per_opportunity": -0.07268802742889251
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": 0.1973380509566976,
+            "net_bps_per_resolved_round_trip": -19.802661949043305,
+            "net_bps_per_opportunity": -0.14683934245612
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6355,
+            "round_trips": 6294,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.005811584572058505,
+            "net_bps_per_resolved_round_trip": 0.005811584572058505,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6355,
+            "round_trips": 6294,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.005811584572058505,
+            "net_bps_per_resolved_round_trip": -3.9941884154279417,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6355,
+            "round_trips": 6294,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.005811584572058505,
+            "net_bps_per_resolved_round_trip": -9.994188415427942,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 6522,
+            "entry_proxy": 6355,
+            "round_trips": 6294,
+            "unpriced_exits": 61,
+            "gross_bps_per_round_trip": 0.005811584572058505,
+            "net_bps_per_resolved_round_trip": -19.994188415427942,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 681,
+            "round_trips": 680,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.05789319286595299,
+            "net_bps_per_resolved_round_trip": 0.05789319286595299,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 681,
+            "round_trips": 680,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.05789319286595299,
+            "net_bps_per_resolved_round_trip": -3.9421068071340475,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 681,
+            "round_trips": 680,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.05789319286595299,
+            "net_bps_per_resolved_round_trip": -9.942106807134047,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 683,
+            "entry_proxy": 681,
+            "round_trips": 680,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.05789319286595299,
+            "net_bps_per_resolved_round_trip": -19.942106807134046,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -0.8867030075612296,
+            "net_bps_per_resolved_round_trip": -0.8867030075612296,
+            "net_bps_per_opportunity": -0.006575019404926276
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -0.8867030075612296,
+            "net_bps_per_resolved_round_trip": -4.8867030075612305,
+            "net_bps_per_opportunity": -0.03623554541581726
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -0.8867030075612296,
+            "net_bps_per_resolved_round_trip": -10.886703007561229,
+            "net_bps_per_opportunity": -0.08072633443215371
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 128,
+            "entry_proxy": 128,
+            "round_trips": 128,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -0.8867030075612296,
+            "net_bps_per_resolved_round_trip": -20.88670300756123,
+            "net_bps_per_opportunity": -0.15487764945938115
+          }
+        ],
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 51
+        },
+        "export": {
+          "registration_sha256": "18c39f8f99a5211071fdbbb3154c2e729a0dad0459ac3b5886bd82af2b259f89",
+          "receipt_sha256": "8aac4cefb98bc6e531efa9d8351f25a434e5f9a4bb4380583a22f723bbe8d87b",
+          "checks": {
+            "selected": "exact",
+            "baseline": "exact"
+          },
+          "rows": 17262
+        },
+        "selected_recipes": [
+          "linear_onehot"
+        ]
+      },
+      "trade-flow": {
+        "forecast_rmse_bps": 7.677057188398771,
+        "zero_forecast_rmse_bps": 7.6691850356332685,
+        "daily_mse_delta_vs_price": {
+          "2025-11-19": 0.07882305294789796,
+          "2025-11-20": 0.09043851649121658,
+          "2025-11-21": 0.2094518189145678,
+          "2025-11-22": 0.0281576178727959,
+          "2025-11-23": 0.006935615284978847,
+          "2025-11-24": 0.04250033023187605
+        },
+        "held_rows": 17262,
+        "budget": {
+          "max_fits": 8,
+          "attempts": 7,
+          "development": {
+            "ok": 6,
+            "failed": 0,
+            "started": 0,
+            "seconds": 21.107767083100043
+          },
+          "refit": {
+            "ok": 1,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.09141162491869181
+          }
+        },
+        "prediction_sha256": "9f5bbbd30ab7a19cb5e3ef15ab075d2599048bbf211015aface856c35c7e2ebd",
+        "evaluation_sha256": "075b3f198f26f1ad7a1fa1ef0327e865dca7618dfa0f3208f44bfc55f4f0c4aa",
+        "phase_wall_seconds": {
+          "prepare": 1.696018125046976,
+          "isolation_probe": 0.04818583303131163,
+          "fit": 22.744928291998804,
+          "verify_export": 1.5872306670062244,
+          "grade": 1.2675337499240413
+        },
+        "execution": [
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7503,
+            "round_trips": 7390,
+            "unpriced_exits": 113,
+            "gross_bps_per_round_trip": 0.051412944236239294,
+            "net_bps_per_resolved_round_trip": 0.051412944236239294,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7503,
+            "round_trips": 7390,
+            "unpriced_exits": 113,
+            "gross_bps_per_round_trip": 0.051412944236239294,
+            "net_bps_per_resolved_round_trip": -3.9485870557637606,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7503,
+            "round_trips": 7390,
+            "unpriced_exits": 113,
+            "gross_bps_per_round_trip": 0.051412944236239294,
+            "net_bps_per_resolved_round_trip": -9.94858705576376,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7503,
+            "round_trips": 7390,
+            "unpriced_exits": 113,
+            "gross_bps_per_round_trip": 0.051412944236239294,
+            "net_bps_per_resolved_round_trip": -19.94858705576376,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 713,
+            "round_trips": 712,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.32254682385863825,
+            "net_bps_per_resolved_round_trip": 0.32254682385863825,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 713,
+            "round_trips": 712,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.32254682385863825,
+            "net_bps_per_resolved_round_trip": -3.677453176141362,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 713,
+            "round_trips": 712,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.32254682385863825,
+            "net_bps_per_resolved_round_trip": -9.677453176141361,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 713,
+            "round_trips": 712,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.32254682385863825,
+            "net_bps_per_resolved_round_trip": -19.67745317614136,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.0951088807751574,
+            "net_bps_per_resolved_round_trip": -1.0951088807751574,
+            "net_bps_per_opportunity": -0.010404232212207497
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.0951088807751574,
+            "net_bps_per_resolved_round_trip": -5.0951088807751574,
+            "net_bps_per_opportunity": -0.04840678116366156
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.0951088807751574,
+            "net_bps_per_resolved_round_trip": -11.095108880775157,
+            "net_bps_per_opportunity": -0.10541060459084266
+          },
+          {
+            "delay_seconds": 0,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.0951088807751574,
+            "net_bps_per_resolved_round_trip": -21.095108880775154,
+            "net_bps_per_opportunity": -0.20041697696947777
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7472,
+            "round_trips": 7361,
+            "unpriced_exits": 111,
+            "gross_bps_per_round_trip": 0.009713073450915113,
+            "net_bps_per_resolved_round_trip": 0.009713073450915113,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7472,
+            "round_trips": 7361,
+            "unpriced_exits": 111,
+            "gross_bps_per_round_trip": 0.009713073450915113,
+            "net_bps_per_resolved_round_trip": -3.990286926549085,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7472,
+            "round_trips": 7361,
+            "unpriced_exits": 111,
+            "gross_bps_per_round_trip": 0.009713073450915113,
+            "net_bps_per_resolved_round_trip": -9.990286926549084,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7472,
+            "round_trips": 7361,
+            "unpriced_exits": 111,
+            "gross_bps_per_round_trip": 0.009713073450915113,
+            "net_bps_per_resolved_round_trip": -19.990286926549086,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 712,
+            "round_trips": 710,
+            "unpriced_exits": 2,
+            "gross_bps_per_round_trip": 0.20552201668108733,
+            "net_bps_per_resolved_round_trip": 0.20552201668108733,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 712,
+            "round_trips": 710,
+            "unpriced_exits": 2,
+            "gross_bps_per_round_trip": 0.20552201668108733,
+            "net_bps_per_resolved_round_trip": -3.794477983318913,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 712,
+            "round_trips": 710,
+            "unpriced_exits": 2,
+            "gross_bps_per_round_trip": 0.20552201668108733,
+            "net_bps_per_resolved_round_trip": -9.794477983318913,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 712,
+            "round_trips": 710,
+            "unpriced_exits": 2,
+            "gross_bps_per_round_trip": 0.20552201668108733,
+            "net_bps_per_resolved_round_trip": -19.794477983318913,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.5929805695400008,
+            "net_bps_per_resolved_round_trip": -1.5929805695400008,
+            "net_bps_per_opportunity": -0.01513433051816476
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.5929805695400008,
+            "net_bps_per_resolved_round_trip": -5.592980569540001,
+            "net_bps_per_opportunity": -0.05313687946961882
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.5929805695400008,
+            "net_bps_per_resolved_round_trip": -11.59298056954,
+            "net_bps_per_opportunity": -0.1101407028967999
+          },
+          {
+            "delay_seconds": 1,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 164,
+            "round_trips": 164,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -1.5929805695400008,
+            "net_bps_per_resolved_round_trip": -21.59298056954,
+            "net_bps_per_opportunity": -0.20514707527543505
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7441,
+            "round_trips": 7329,
+            "unpriced_exits": 112,
+            "gross_bps_per_round_trip": 0.02056874386762658,
+            "net_bps_per_resolved_round_trip": 0.02056874386762658,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7441,
+            "round_trips": 7329,
+            "unpriced_exits": 112,
+            "gross_bps_per_round_trip": 0.02056874386762658,
+            "net_bps_per_resolved_round_trip": -3.9794312561323735,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7441,
+            "round_trips": 7329,
+            "unpriced_exits": 112,
+            "gross_bps_per_round_trip": 0.02056874386762658,
+            "net_bps_per_resolved_round_trip": -9.979431256132374,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 0,
+            "signals": 7763,
+            "entry_proxy": 7441,
+            "round_trips": 7329,
+            "unpriced_exits": 112,
+            "gross_bps_per_round_trip": 0.02056874386762658,
+            "net_bps_per_resolved_round_trip": -19.979431256132372,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 708,
+            "round_trips": 707,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.38994194826117884,
+            "net_bps_per_resolved_round_trip": 0.38994194826117884,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 708,
+            "round_trips": 707,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.38994194826117884,
+            "net_bps_per_resolved_round_trip": -3.610058051738821,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 708,
+            "round_trips": 707,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.38994194826117884,
+            "net_bps_per_resolved_round_trip": -9.610058051738822,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 1,
+            "signals": 714,
+            "entry_proxy": 708,
+            "round_trips": 707,
+            "unpriced_exits": 1,
+            "gross_bps_per_round_trip": 0.38994194826117884,
+            "net_bps_per_resolved_round_trip": -19.61005805173882,
+            "net_bps_per_opportunity": null
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 0,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 163,
+            "round_trips": 163,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -2.0484422605878216,
+            "net_bps_per_resolved_round_trip": -2.0484422605878216,
+            "net_bps_per_opportunity": -0.019342839096038407
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 2,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 163,
+            "round_trips": 163,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -2.0484422605878216,
+            "net_bps_per_resolved_round_trip": -6.048442260587823,
+            "net_bps_per_opportunity": -0.05711366518803239
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 5,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 163,
+            "round_trips": 163,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -2.0484422605878216,
+            "net_bps_per_resolved_round_trip": -12.048442260587825,
+            "net_bps_per_opportunity": -0.11376990432602337
+          },
+          {
+            "delay_seconds": 3,
+            "one_way_cost_bps": 10,
+            "threshold_bps": 2,
+            "signals": 164,
+            "entry_proxy": 163,
+            "round_trips": 163,
+            "unpriced_exits": 0,
+            "gross_bps_per_round_trip": -2.0484422605878216,
+            "net_bps_per_resolved_round_trip": -22.048442260587823,
+            "net_bps_per_opportunity": -0.2081969695560083
+          }
+        ],
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 51
+        },
+        "export": {
+          "registration_sha256": "bbeb62ccbb28d81f1abfbb5e6ab3e98172f0a23f2d4a724d952c419f7a14d29e",
+          "receipt_sha256": "d6510f0cb4c5f49f0fe54eba21a3d1fae3357ea0e34905b73132e6f53c2d347d",
+          "checks": {
+            "selected": "exact",
+            "baseline": "exact"
+          },
+          "rows": 17262
+        },
+        "selected_recipes": [
+          "linear_onehot"
+        ]
+      }
+    }
+  },
+  "protocol_sha256": "e031f2500795b0cafd709ef135ff4945dcc2cf83b0b96c2645d57cd824afb42f",
+  "prepared_sha256": "777976c00778e4b6e6f2b733b41cad85374a17ed871c6bc71b6834314d2d8399",
+  "evaluator_sha256": "7facfd660aaf7559674a10ead0da3edfac5eb6872037f2ed2cf7d36a0718931e",
+  "scope": "Offline one-second Binance spot bar proxy. Independently fit one model per instrument. Freeze the final six UTC days and use earlier days for rolling development. Predict forward log-return in basis points. Compare matched price-only and trade-flow feature sets. Use nonoverlapping, unit-notional, long-or-flat simulated trades. This feed has no historical bid/ask, depth, queue, routing, partial fills or observed venue fees.",
+  "prepared": {
+    "protocol_sha256": "e031f2500795b0cafd709ef135ff4945dcc2cf83b0b96c2645d57cd824afb42f",
+    "sources_sha256": "02c6f024994f514d9f97d399b72384cd42a2a691e8ed58102c7ac3138b6de860",
+    "panels": {
+      "BTCUSDT": {
+        "csv_sha256": "e17ded422b657a74d37794ad281c4fc543c2d3f1c6c7ad4bc40c4043667c5116",
+        "execution_marks_sha256": "c7ec9598ffbd08c319874025b740f2838eb2b757aa0a38d83a085650dad1b0b1",
+        "contracts": {
+          "price": "5ba9fbfdeb764e7fa060a261801493bd623d2a8010210951d4b356f45a1d9b9c",
+          "trade-flow": "05fc7236f0e79562e083305669111d9d9ee8e24f6ae7e2046e8e239841204e69"
+        },
+        "rows": 69048,
+        "held_days": [
+          "2025-11-19",
+          "2025-11-20",
+          "2025-11-21",
+          "2025-11-22",
+          "2025-11-23",
+          "2025-11-24"
+        ]
+      },
+      "DOGEUSDT": {
+        "csv_sha256": "b6deb0a5309e2bb9af246c47e639a650049fa66ce12ef0cd41a857d47fb6ff9d",
+        "execution_marks_sha256": "df05d0dd765d46c14184f713e600cc3e0c0dfaf84e03c3eea409b64afe3cd031",
+        "contracts": {
+          "price": "d68d39bd3ad69f089ef55229d7ce823140c9ff790ae855b99717abe74487ed27",
+          "trade-flow": "21793aceee8f91fee4371d39d17a7ca244d9e04d4e91915bd376615fb131352a"
+        },
+        "rows": 69048,
+        "held_days": [
+          "2025-11-19",
+          "2025-11-20",
+          "2025-11-21",
+          "2025-11-22",
+          "2025-11-23",
+          "2025-11-24"
+        ]
+      }
+    },
+    "preparer_sha256": "7facfd660aaf7559674a10ead0da3edfac5eb6872037f2ed2cf7d36a0718931e"
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  }
+}

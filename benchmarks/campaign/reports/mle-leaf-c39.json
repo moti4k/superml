@@ -1,0 +1,127 @@
+{
+  "competition": "leaf-classification",
+  "split": "low",
+  "seeds": {
+    "41": {
+      "seed": 41,
+      "selected": "standard-logit",
+      "development_log_loss": {
+        "standard-logit": 0.06442599151549686,
+        "standard-rbf": 0.15999937631777048,
+        "root-rbf": 0.2371976439624601
+      },
+      "fits": 4,
+      "public_files_sha256": {
+        "sample_submission.csv": "eda4dbc07a075c2bc5441e151e20927a7a06a16bdc03abe0d95a031e4f19079c",
+        "test.csv": "0b5165de0f0fcae712900e2a4fae491ec8cd1d1a38b691cbaa59ee6d0b030f39",
+        "train.csv": "14a1f3f49692d0843d556f802b798b089e0d090752526d8a4b4fc476fa7429c3"
+      },
+      "submission_sha256": "a55f2202f50bf4efd957834764dcd6236e143c65e7247f971d53631dae53acd5",
+      "protocol_sha256": "50fc946ec7c3f073cae86052a81c28cc6d1c694bb593fe0853cfcb16fbe42c0c",
+      "seconds": 0.24589850008487701,
+      "training_rows": 891,
+      "held_rows": 99,
+      "log_loss": 0.06297,
+      "gold_medal": false,
+      "silver_medal": false,
+      "bronze_medal": false,
+      "above_median": true,
+      "gold_threshold": 0.0,
+      "silver_threshold": 0.00791,
+      "bronze_threshold": 0.01526,
+      "median_threshold": 0.108345,
+      "any_medal": false
+    },
+    "42": {
+      "seed": 42,
+      "selected": "standard-logit",
+      "development_log_loss": {
+        "standard-logit": 0.05081344361176122,
+        "standard-rbf": 0.20113537385208008,
+        "root-rbf": 0.28709706828529646
+      },
+      "fits": 4,
+      "public_files_sha256": {
+        "sample_submission.csv": "eda4dbc07a075c2bc5441e151e20927a7a06a16bdc03abe0d95a031e4f19079c",
+        "test.csv": "0b5165de0f0fcae712900e2a4fae491ec8cd1d1a38b691cbaa59ee6d0b030f39",
+        "train.csv": "14a1f3f49692d0843d556f802b798b089e0d090752526d8a4b4fc476fa7429c3"
+      },
+      "submission_sha256": "a55f2202f50bf4efd957834764dcd6236e143c65e7247f971d53631dae53acd5",
+      "protocol_sha256": "50fc946ec7c3f073cae86052a81c28cc6d1c694bb593fe0853cfcb16fbe42c0c",
+      "seconds": 0.2389082080917433,
+      "training_rows": 891,
+      "held_rows": 99,
+      "log_loss": 0.06297,
+      "gold_medal": false,
+      "silver_medal": false,
+      "bronze_medal": false,
+      "above_median": true,
+      "gold_threshold": 0.0,
+      "silver_threshold": 0.00791,
+      "bronze_threshold": 0.01526,
+      "median_threshold": 0.108345,
+      "any_medal": false
+    },
+    "43": {
+      "seed": 43,
+      "selected": "standard-logit",
+      "development_log_loss": {
+        "standard-logit": 0.05618774694204318,
+        "standard-rbf": 0.1808237656025864,
+        "root-rbf": 0.2111374667884994
+      },
+      "fits": 4,
+      "public_files_sha256": {
+        "sample_submission.csv": "eda4dbc07a075c2bc5441e151e20927a7a06a16bdc03abe0d95a031e4f19079c",
+        "test.csv": "0b5165de0f0fcae712900e2a4fae491ec8cd1d1a38b691cbaa59ee6d0b030f39",
+        "train.csv": "14a1f3f49692d0843d556f802b798b089e0d090752526d8a4b4fc476fa7429c3"
+      },
+      "submission_sha256": "a55f2202f50bf4efd957834764dcd6236e143c65e7247f971d53631dae53acd5",
+      "protocol_sha256": "50fc946ec7c3f073cae86052a81c28cc6d1c694bb593fe0853cfcb16fbe42c0c",
+      "seconds": 0.23927516699768603,
+      "training_rows": 891,
+      "held_rows": 99,
+      "log_loss": 0.06297,
+      "gold_medal": false,
+      "silver_medal": false,
+      "bronze_medal": false,
+      "above_median": true,
+      "gold_threshold": 0.0,
+      "silver_threshold": 0.00791,
+      "bronze_threshold": 0.01526,
+      "median_threshold": 0.108345,
+      "any_medal": false
+    }
+  },
+  "prepared": {
+    "protocol_sha256": "50fc946ec7c3f073cae86052a81c28cc6d1c694bb593fe0853cfcb16fbe42c0c",
+    "files": {
+      "private": {
+        "test.csv": "1637ed876ed80d00411eeb031e3321ae84d0dc3f2137e2ed7ee630a162eed362"
+      },
+      "public": {
+        "sample_submission.csv": "eda4dbc07a075c2bc5441e151e20927a7a06a16bdc03abe0d95a031e4f19079c",
+        "test.csv": "0b5165de0f0fcae712900e2a4fae491ec8cd1d1a38b691cbaa59ee6d0b030f39",
+        "train.csv": "14a1f3f49692d0843d556f802b798b089e0d090752526d8a4b4fc476fa7429c3"
+      }
+    },
+    "prepare_sha256": "4d01691b606a88f401548b71dae4e989c7cd5711b802d57227fc501449c24116"
+  },
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "grader_sha256": "d251a4ec05f978c2b809784f87b66d613cb1073791d003e7a58f9808c53ea3ce",
+  "board_sha256": "d5f3dc57f971ea476f1e43ea68ec5f184f0ecb41f56528335d0a1add5eeb19a9",
+  "scope": "Four CPU recipe fits per seed. Compare a standardized logistic control and the same RBF kernel ridge learner on standardized descriptors versus block-wise L1 normalization and a square-root map. Validate on one of five stratified folds of the official training split, then score one finalist. Participant code and model weights are excluded.",
+  "environment": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.3",
+    "pyarrow": "22.0.0"
+  },
+  "trial_sha256": "f0a24d92d95298981301b3142b9f0b0bd876d5dc0325c96cfd31ccffc3610ded",
+  "isolation": {
+    "backend": "macos",
+    "held_labels_raw_archive_leaderboard_network_denied": true,
+    "exact_held_forecasts_in_repeated_fit": 3
+  }
+}

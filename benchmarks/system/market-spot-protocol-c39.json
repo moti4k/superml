@@ -1,0 +1,18 @@
+{
+  "assets": ["BTCUSDT", "DOGEUSDT"],
+  "first_day": "2025-11-01",
+  "days": 24,
+  "window_seconds": [5, 15, 60],
+  "stride_seconds": 30,
+  "horizon_seconds": 15,
+  "max_entry_wait_seconds": 3,
+  "max_exit_wait_seconds": 5,
+  "execution_delay_seconds": [0, 1, 3],
+  "one_way_cost_bps": [0, 2, 5, 10],
+  "threshold_bps": [0, 1, 2],
+  "headline_scenario": {"delay_seconds": 1, "one_way_cost_bps": 2, "threshold_bps": 1},
+  "scope": "Offline one-second Binance spot bar proxy. Independently fit one model per instrument. Freeze the final six UTC days and use earlier days for rolling development. Predict forward log-return in basis points. Compare matched price-only and trade-flow feature sets. Use nonoverlapping, unit-notional, long-or-flat simulated trades. This feed has no historical bid/ask, depth, queue, routing, partial fills or observed venue fees.",
+  "search": {
+    "seed": 42, "folds": 3, "slots": 2, "finalists": 2, "max_fits": 8, "policy": "neutral"
+  }
+}

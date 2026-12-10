@@ -13,7 +13,7 @@ The lookup returns ideas in three groups. `ready` means the task profile states 
 
 Pass `--profile` with a JSON object containing `description`, `available` and `unavailable`. In a sealed training contract, use `research.description`, `research.traits` and `research.unavailable`. The sealed run adds the catalog digest and recommendations to `search/research.json`. The default policies use the lookup as supporting evidence. The experimental `evidence` policy can offer one compatible recipe from a ready card within the same fit budget. Availability that depends on the real deployment clock, licenses or data joins must be established separately from the column names.
 
-The catalog has 42 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding, video change detection and ordered measurement windows. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
+The catalog has 45 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding, video change detection and ordered measurement windows. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
 
 ## First check of retrieval
 
@@ -67,7 +67,7 @@ The Optiver audits added cards for a past-only target scale, a capacity-matched 
 
 ## Find and audit scientific papers
 
-The [paper catalog](research-papers.json) has 19 analyses. Each entry identifies the source version and section or table, describes the authors' control and data, and separates the reported result from limitations. When a PDF was downloaded, the entry pins the exact copy and its SHA256. The idea links state the capabilities needed to apply the mechanism and propose a local test. Some ideas link both papers and ranked competition code.
+The [paper catalog](research-papers.json) has 23 analyses. Each entry identifies the source version and section or table, describes the authors' control and data, and separates the reported result from limitations. When a PDF was downloaded, the entry pins the exact copy and its SHA256. The idea links state the capabilities needed to apply the mechanism and propose a local test. Some ideas link both papers and ranked competition code.
 
 ```bash
 python -m ml_system.campaign.ideas --source paper \

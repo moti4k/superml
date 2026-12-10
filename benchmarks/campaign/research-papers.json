@@ -287,6 +287,59 @@
       "limitations": "This is a preprint result on that protocol and model pair. It does not establish an official leaderboard position or isolate reset, heterogeneity and alternate review from one another.",
       "snapshot_url": "https://arxiv.org/pdf/2610.13494",
       "source_sha256": "fe90a189dc48bd026e65f0a9112f184556facc282b4935e7736bbd5534b73040"
+    },
+    {
+      "id": "proper-probability-scores",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "authors": "Gneiting and Raftery",
+      "year": 2007,
+      "venue": "Journal of the American Statistical Association",
+      "version": "Published article",
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "doi": "10.1198/016214506000001437",
+      "locator": "Sections 1 and 3.2 and Table 1",
+      "comparison": "The paper reviews the mathematical guarantees of scoring rules and gives categorical logarithmic and quadratic examples.",
+      "reported_finding": "The binary logarithmic and quadratic scores reward honest probabilities in expectation under the stated distribution.",
+      "limitations": "Proper scoring evaluates probabilities and does not establish a trading edge. Settlement rules, availability and economic execution require separate checks."
+    },
+    {
+      "id": "order-book-event-imbalance",
+      "title": "The Price Impact of Order Book Events",
+      "authors": "Cont, Kukanov, and Stoikov",
+      "year": 2014,
+      "venue": "Journal of Financial Econometrics",
+      "version": "Published article; open author manuscript",
+      "url": "https://arxiv.org/abs/1011.6402",
+      "locator": "Abstract and Sections 2–3",
+      "comparison": "The authors compare short-horizon price changes with order flow imbalance at the best quotes and with trade volume using NYSE data for 50 stocks.",
+      "reported_finding": "Best-quote order flow imbalance shows a more stable relationship with short-interval price changes than trade volume. The estimated slope depends on depth.",
+      "limitations": "This is a relationship at the studied venue and horizons. Signed trade prints omit limit-order additions and cancellations. A same-interval relationship is not an executable forward forecast."
+    },
+    {
+      "id": "deep-lob-forecasting",
+      "title": "Deep Limit Order Book Forecasting",
+      "authors": "Briola, Bartolucci, and Aste",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "version": "arXiv v4, June 2024",
+      "url": "https://arxiv.org/abs/2403.09267v4",
+      "locator": "Abstract and evaluation of actionable forecasts",
+      "comparison": "LOBFrame studies forecasters across order-book environments and relates predictive performance to the complete sequence of opening and closing decisions.",
+      "reported_finding": "Good classification performance on short-horizon price changes does not guarantee that predictions translate to actionable complete trades.",
+      "limitations": "Test decision time, venue data access, position state and execution separately. A one-second last-trade bar proxy lacks historical depth and queue position."
+    },
+    {
+      "id": "probability-backtest-overfitting",
+      "title": "The Probability of Backtest Overfitting",
+      "authors": "Bailey, Borwein, López de Prado, and Zhu",
+      "year": 2017,
+      "venue": "Journal of Computational Finance",
+      "version": "Published article and institutional copy",
+      "url": "https://escholarship.org/uc/item/4w1110bb",
+      "locator": "Abstract and sections defining PBO and combinatorially symmetric cross-validation",
+      "comparison": "The authors study the ranking of selected strategies across in-sample and out-of-sample partitions and introduce a measure of backtest overfitting.",
+      "reported_finding": "Selecting over many strategies can yield an exceptional backtest whose out-of-sample rank is mediocre. Tracking all tried configurations makes the search burden visible.",
+      "limitations": "This is an assessment framework and its resampling assumptions need examination. It is not a reason to randomly shuffle individual observations in a chronological market forecast."
     }
   ]
 }

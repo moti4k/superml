@@ -1,0 +1,196 @@
+{
+  "archives": {
+    "BTCUSDT-1s-2025-11-01.zip": {
+      "sha256": "adeb10db78222d55b9121b0963347dcbf0048386a607faf1b1e985aaf9438639",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-01.zip"
+    },
+    "BTCUSDT-1s-2025-11-02.zip": {
+      "sha256": "ff1fdfaa8c767e3812d401beeedede404eff856e0803339f74ac87ee03b456a7",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-02.zip"
+    },
+    "BTCUSDT-1s-2025-11-03.zip": {
+      "sha256": "b30f35e7bddfcba832ae4c302001d39955c6f9e5f65913b936e2866e206dff1c",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-03.zip"
+    },
+    "BTCUSDT-1s-2025-11-04.zip": {
+      "sha256": "d7f8656e2017ade6d9f04b1c97c4e78e0d296b0bfdec6634021c2c9db753c8fe",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-04.zip"
+    },
+    "BTCUSDT-1s-2025-11-05.zip": {
+      "sha256": "eb241158f3031144d429e0bd0169a110f6350cd53f6839cf4c0b19ed022761df",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-05.zip"
+    },
+    "BTCUSDT-1s-2025-11-06.zip": {
+      "sha256": "88bcc729ca2045b1e56940a1246de1fad7c2ab3c796da6dd451a99336aa3dde2",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-06.zip"
+    },
+    "BTCUSDT-1s-2025-11-07.zip": {
+      "sha256": "7c06c5b3940ab716476352d787c06ac6193032f2d415eecf296d04de84224832",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-07.zip"
+    },
+    "BTCUSDT-1s-2025-11-08.zip": {
+      "sha256": "90c0f88487358cadda09f883d69877be42cc5e249df942ced88b07ca3ddd607d",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-08.zip"
+    },
+    "BTCUSDT-1s-2025-11-09.zip": {
+      "sha256": "585f9aff0e9401d1d97ef17f3f0436a540bfcb6e98a18366306f1d0adbe84496",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-09.zip"
+    },
+    "BTCUSDT-1s-2025-11-10.zip": {
+      "sha256": "c0dba21e797608a5a30a2caf91c350461372d17f050cb00ca5e9bfd7ea847f4e",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-10.zip"
+    },
+    "BTCUSDT-1s-2025-11-11.zip": {
+      "sha256": "27514ed635fb75c608a4fab263eea92685c460da9c0e589e1b5d38c26fba570e",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-11.zip"
+    },
+    "BTCUSDT-1s-2025-11-12.zip": {
+      "sha256": "371455e1cabb799fed47d06b5341fa5ed5220767875b1002ba088a91d8f4c285",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-12.zip"
+    },
+    "BTCUSDT-1s-2025-11-13.zip": {
+      "sha256": "34bb71837632ea17bf273b6c32e8b4f518385dda301395da5eecdc44f84ceada",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-13.zip"
+    },
+    "BTCUSDT-1s-2025-11-14.zip": {
+      "sha256": "77266f1fa54e76d9c58259dbf0cfdfb11bc2eb9e4a6d91356f1eb152f79fd110",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-14.zip"
+    },
+    "BTCUSDT-1s-2025-11-15.zip": {
+      "sha256": "cb25ca371ac8d45f44ab2db1d6d320e118b1eb2ac3812dadb22924111a5c311a",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-15.zip"
+    },
+    "BTCUSDT-1s-2025-11-16.zip": {
+      "sha256": "1bd987a63d511bf5e68e1513d8a79a8fe53b9173e3415ab2cd98fb9160f799ca",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-16.zip"
+    },
+    "BTCUSDT-1s-2025-11-17.zip": {
+      "sha256": "28f049f6b2c255aae3c9674e804a7a5eb2b87e8c09e3110311e0355726d0205c",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-17.zip"
+    },
+    "BTCUSDT-1s-2025-11-18.zip": {
+      "sha256": "f35560b0d2095fa7838264741c0838fe278d9f43d1cb5dcb2db83bbc5a297c0d",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-18.zip"
+    },
+    "BTCUSDT-1s-2025-11-19.zip": {
+      "sha256": "b32154e536c32bd9451c428e38e0379ec31fa23f7a5ece95efc68bce36539b75",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-19.zip"
+    },
+    "BTCUSDT-1s-2025-11-20.zip": {
+      "sha256": "355bad608ec21f1da9ed115e7e263527b0df40ba5f783dbcb0034f749c63a895",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-20.zip"
+    },
+    "BTCUSDT-1s-2025-11-21.zip": {
+      "sha256": "f08e029a8c072be275462b742bb872daf89d609c0fdeea7b3bd12c889c8fee63",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-21.zip"
+    },
+    "BTCUSDT-1s-2025-11-22.zip": {
+      "sha256": "7e81c6e8ad6781226a50194f4870671a3b0b82bdf6d764760d1dc65c5ff1e7e4",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-22.zip"
+    },
+    "BTCUSDT-1s-2025-11-23.zip": {
+      "sha256": "ee562943c3fd3d3cc7c70b1847101228a54da7364b6024dbb09d19ce77ee6f88",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-23.zip"
+    },
+    "BTCUSDT-1s-2025-11-24.zip": {
+      "sha256": "ca28c94a561b3bd11f2c3b76f151e8dad42bb36f4a46b70a32b7e19b40dce78c",
+      "url": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1s/BTCUSDT-1s-2025-11-24.zip"
+    },
+    "DOGEUSDT-1s-2025-11-01.zip": {
+      "sha256": "614059c3fbc75c683ac2283f6f6edbcd183d15994914f2cc8adf661e2dbf7313",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-01.zip"
+    },
+    "DOGEUSDT-1s-2025-11-02.zip": {
+      "sha256": "62a610409b088055fbc2b66d597bff6391929444afb162c9f591cf1569e74b52",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-02.zip"
+    },
+    "DOGEUSDT-1s-2025-11-03.zip": {
+      "sha256": "fca367c2b16b7467005aa8b9f35c143185b5522ab997a6cfce39120dd128e512",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-03.zip"
+    },
+    "DOGEUSDT-1s-2025-11-04.zip": {
+      "sha256": "9e3fa33a49f77df85e911988d1393f531175b239fb4814f872b01a423cd74590",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-04.zip"
+    },
+    "DOGEUSDT-1s-2025-11-05.zip": {
+      "sha256": "f84c6b574108b7d61bff788790bfeab3f5d74013e1da5dc406b10400c148258b",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-05.zip"
+    },
+    "DOGEUSDT-1s-2025-11-06.zip": {
+      "sha256": "ae3f05f76dd369e5c4eeaf04d7f4bd4031dda91ffe80206199a7c19a8b709547",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-06.zip"
+    },
+    "DOGEUSDT-1s-2025-11-07.zip": {
+      "sha256": "55988b8d71c5ff316dc4ec05a6f3ee949805239432fe0fb18f68754c732d88ae",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-07.zip"
+    },
+    "DOGEUSDT-1s-2025-11-08.zip": {
+      "sha256": "0d51dfcc7c95a485ac9086fa596d8dce6131aaa27b142a272c51c9a80fc5d990",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-08.zip"
+    },
+    "DOGEUSDT-1s-2025-11-09.zip": {
+      "sha256": "7a381b6a6c8d6b2658c51a9d54ccbdfb81e3097ffd39f75986bca2330ed2200e",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-09.zip"
+    },
+    "DOGEUSDT-1s-2025-11-10.zip": {
+      "sha256": "ea9edbf1fc3ff6cc9aa5b335ae9dad99a100734d92f0dfa9de1b1b85e649667b",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-10.zip"
+    },
+    "DOGEUSDT-1s-2025-11-11.zip": {
+      "sha256": "8c4314083bfa0176fb1c5921f6ee8b01f8a4606750a797e40838dcbd29e92f28",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-11.zip"
+    },
+    "DOGEUSDT-1s-2025-11-12.zip": {
+      "sha256": "63f68fbb3873d747edbee344e740f646487c2d1136d12cce85186e2fb2ba11dc",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-12.zip"
+    },
+    "DOGEUSDT-1s-2025-11-13.zip": {
+      "sha256": "8550d1e11a9c5ff3639880347667712953b84d5bc1259081d3d724fa2002cfa7",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-13.zip"
+    },
+    "DOGEUSDT-1s-2025-11-14.zip": {
+      "sha256": "86c0460736f85dc8343ddabcc78da5d9107d2251baf6a19bb3db870c248f898f",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-14.zip"
+    },
+    "DOGEUSDT-1s-2025-11-15.zip": {
+      "sha256": "f30c062a3003e0f57eea8b20bbe7d6a9642de725dde986739b9c6f91ea8407bb",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-15.zip"
+    },
+    "DOGEUSDT-1s-2025-11-16.zip": {
+      "sha256": "8968e060bd3620e47fc8b42b04f15e4443e8d7c29dbf9cafa03eb59ce84aefc8",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-16.zip"
+    },
+    "DOGEUSDT-1s-2025-11-17.zip": {
+      "sha256": "034129dbe5d2c9445b6506fbb669bd7e28446db80cac8068e5f58465b8753a88",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-17.zip"
+    },
+    "DOGEUSDT-1s-2025-11-18.zip": {
+      "sha256": "fc0b2c334466f025d66b6b81687f00794188044e9f2ebfa1cc04a5ef3d8623f9",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-18.zip"
+    },
+    "DOGEUSDT-1s-2025-11-19.zip": {
+      "sha256": "8579c9107ea64e4d7bdc0992a8caec70342252467603ee8cffcb2d31dcfbf92b",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-19.zip"
+    },
+    "DOGEUSDT-1s-2025-11-20.zip": {
+      "sha256": "70eccfb83aa99be0650cca8a110bf1d039d07479f5ce2027995f0322c22c2ec3",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-20.zip"
+    },
+    "DOGEUSDT-1s-2025-11-21.zip": {
+      "sha256": "00a1df9028f9bd376f570cc8f40186fc5431b75b5390b368e749709f2bdb98e6",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-21.zip"
+    },
+    "DOGEUSDT-1s-2025-11-22.zip": {
+      "sha256": "5f34006e9c122c0fba50b44038c3ebd43df0973344711c55dd1e5d4eac100e5d",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-22.zip"
+    },
+    "DOGEUSDT-1s-2025-11-23.zip": {
+      "sha256": "bbafd8543ba2ac4ece17dfe9e4d766548b2a93289a6d53f7c594af190f82bb65",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-23.zip"
+    },
+    "DOGEUSDT-1s-2025-11-24.zip": {
+      "sha256": "9fc51a5aba26aef23d1770d53ae30e7a879589ea5eda39468c3e748ad3dbacc6",
+      "url": "https://data.binance.vision/data/spot/daily/klines/DOGEUSDT/1s/DOGEUSDT-1s-2025-11-24.zip"
+    }
+  }
+}
