@@ -1,0 +1,90 @@
+{
+  "experiment": "C34",
+  "hypothesis": "Break frequency ties at the character vocabulary cap by lexicographic term order. Keep normalization, learner, cap and split fixed. Exact selected terms should agree across the Linux and macOS installations even if numeric solvers differ.",
+  "seed": 42,
+  "recipes": [
+    "text_char",
+    "text_char_stable"
+  ],
+  "arms_fit_per_host": 6,
+  "fit_budget": "Exactly two final classifier fits per reused held panel per platform. No tuning.",
+  "cases": {
+    "spam": {
+      "files": {
+        "public/train.parquet": "c1b1bacf7184eec745b9a578547fb24eb0c62f6856501130cc9baea5302ed4ba",
+        "public/holdout.parquet": "560b8e784766f1ceb65adbf86ffb6778d935b6c27014c9622866069527e5d373",
+        "private/targets.parquet": "d702cb73f7b9f365d892f0b23784304b527ee2de5e3e6c18e003d8829dba5e87",
+        "public/registration.json": "afdf5ee31f20117fe8cc4c02815e2665ad878b3bbf64d1409601e1a4a8867dfe"
+      },
+      "task": {
+        "name": "spam",
+        "target": "label",
+        "metric": "average_precision",
+        "split": "group",
+        "drop": [],
+        "group": "MessageGroup",
+        "time": null,
+        "features": [],
+        "categorical": [],
+        "text": "message",
+        "calendar": [],
+        "titanic": false,
+        "spaceship": false,
+        "gap": 0
+      }
+    },
+    "disaster_tweets": {
+      "files": {
+        "public/train.parquet": "8876935f1283c2ed1fc96a59f1f1c11ca062d10ab1b7de0f2e70b3b6dd8a9f8f",
+        "public/holdout.parquet": "f910f2a07899499d37c9d2b352fa903c7f003675c9d9b567b70caa1a58fbb1ff",
+        "private/targets.parquet": "f830181b8a54fcae245f9cf74773ea40d9d7b2e93fbbfb15fe855327cc5a14e6",
+        "public/registration.json": "2cb97ffb64679c99edeaad52874bf272044e918e7c80b62aa770b0e7c8838c7a"
+      },
+      "task": {
+        "name": "disaster_tweets",
+        "target": "target",
+        "metric": "f1",
+        "split": "group",
+        "drop": [
+          "id",
+          "keyword",
+          "location"
+        ],
+        "group": "TextGroup",
+        "time": null,
+        "features": [],
+        "categorical": [],
+        "text": "text",
+        "calendar": [],
+        "titanic": false,
+        "spaceship": false,
+        "gap": 0
+      }
+    },
+    "sentiment": {
+      "files": {
+        "public/train.parquet": "76812f1b23282608859085edc72002b92881ce97caeba2689cb5aa09a462f0f6",
+        "public/holdout.parquet": "7628b705599656c30c8672acfee68e7d0b1309546de39189f802982a2b9235f3",
+        "private/targets.parquet": "f74cb93bcfa93cd7144b3994d64db90721e219b0ef2c021d47b4d1bbb45923ef",
+        "public/registration.json": "5cd9b19d7aad6d67faad4b25f5b0412d96f46832b6b6b548fc244bf2fe7e3af0"
+      },
+      "task": {
+        "name": "sentiment",
+        "target": "target",
+        "metric": "f1",
+        "split": "group",
+        "drop": [],
+        "group": "text_group",
+        "time": null,
+        "features": [],
+        "categorical": [],
+        "text": "text",
+        "calendar": [],
+        "titanic": false,
+        "spaceship": false,
+        "gap": 0
+      }
+    }
+  },
+  "decision": "Require equal stable vocabulary hashes between hosts and strict no-difference against the control when the cap does not bind. Report outside-fit score changes and maximum cross-host probability distance. Keep the challenger opt-in until independent quality evaluation."
+}
