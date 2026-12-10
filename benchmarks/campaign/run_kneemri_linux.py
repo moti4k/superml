@@ -39,7 +39,8 @@ def run(protocol, archive, metadata, output, workers):
               "--unshare-net", "--unshare-pid", "--die-with-parent")
     python = sys.executable
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
-    prepare = (*prefix, "--bind", str(output.parent), str(output.parent), "--", python)
+    prepare = (*prefix, "--bind", str(output.parent), str(output.parent),
+               "--setenv", "TMPDIR", str(output.parent), "--", python)
     subprocess.run([*prepare, "-c", PROBE, original_net], check=True, env=env)
     started = perf_counter()
     subprocess.run([*prepare, "-m", "ml_system.campaign.kneemri", str(protocol), str(archive),
@@ -58,7 +59,7 @@ def run(protocol, archive, metadata, output, workers):
         others = [path for path in folds if path != fold]
         private = fold / "private"
         mounts = tuple(piece for path in (private, *sorted(sources), *others) for piece in ("--tmpfs", str(path)))
-        child = (*prefix, "--bind", str(fold), str(fold), *mounts, "--", python)
+        child = (*prefix, "--bind", str(fold), str(fold), "--setenv", "TMPDIR", str(fold), *mounts, "--", python)
         deny = [archive, metadata, private / "targets.npz", *(path / "train.npz" for path in others)]
         subprocess.run([*child, "-c", PROBE, original_net, *map(str, deny)], check=True, env=env)
         start = perf_counter()
