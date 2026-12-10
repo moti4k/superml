@@ -277,3 +277,6 @@ The Electricity contract passed the full workflow with held labels and the sourc
 - On 16 authored profiles, adding declared data prerequisites improved mean nDCG@3 from 0.747 to 0.945 where a relevant idea existed. Incompatible suggestions in the top three went from 12 to 0. These are lookup results.
 - C21 compared the same weekly HistGradientBoosting forecaster on 13 UCI Bike Sharing origins. Calendar features changed MAE from 61.28 to 60.93. The paired origin interval of −2.23 to +1.31 did not meet the registered confirmation threshold. The 47 holiday hours warrant a larger follow-up.
 - [Lookup and reproduction](../benchmarks/campaign/IDEA-LOOKUP.md), [M5 audit](../benchmarks/campaign/M5-NOTEBOOK-AUDIT.md), [coverage receipt](../benchmarks/campaign/coverage-idea-catalog-20261210.json).
+
+
+The public notebook collector resumed from its existing ledger after a transient connection failure. The rebuilt code index verified 1,220 files across 826 competitions and 4,654 static observations, including nine code files audited for M5. One 14.4 MB M5 notebook remains covered by the manually-reviewed graph and is above the static index file cap. [Coverage receipt](../benchmarks/campaign/coverage-post-c20-20261210.json)

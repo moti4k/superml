@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "sources": 1220,
+    "code_observations": 4654,
+    "contests": 826,
+    "ranked_entries": 151,
+    "distinct_techniques": 49,
+    "declared_notebook_inputs": 102
+  },
+  "parse_issue_types": {
+    "parse_error": 66,
+    "ValueError": 3
+  },
+  "sqlite_integrity": "ok",
+  "m5_indexed_by_rank": [
+    {
+      "rank": 1,
+      "sources": 4,
+      "code_observations": 38
+    },
+    {
+      "rank": 2,
+      "sources": 3,
+      "code_observations": 9
+    },
+    {
+      "rank": 4,
+      "sources": 1,
+      "code_observations": 33
+    },
+    {
+      "rank": 5,
+      "sources": 1,
+      "code_observations": 2
+    }
+  ],
+  "kaggle_harvest_snapshot": {
+    "registration_sha256": "0d4f9deacbceb717b2c4ae0819c4e43a3553a7c6dad4b4e6b62e3d6c23ddaf40",
+    "planned_contests": 3271,
+    "statuses": {
+      "covered": 776,
+      "no_eligible_source": 11,
+      "no_notebooks": 551
+    },
+    "sources": 776,
+    "requests": 2161,
+    "captured_at": "2026-12-10T12:43:46.763644+00:00"
+  },
+  "remaining_contests": 1933,
+  "m5_source_index_omissions": [
+    {
+      "rank": 5,
+      "path": "Code of Winning Methods/A5/4-compute-mean-error-factors.ipynb",
+      "reason": "Notebook is 14,408,072 bytes, above the 2 MiB static-index file limit. The manually reviewed cell anchors remain in m5-author-graphs.json."
+    }
+  ]
+}

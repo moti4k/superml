@@ -1,0 +1,92 @@
+[
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 1,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A1/3. code/1. preprocessing/1. preprocessing.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 1,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A1/3. code/3. predict/1-1. recursive_store_PREDICT.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 1,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A1/3. code/2. train/2-1. nonrecursive_store_TRAIN.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 1,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A1/3. code/3. predict/3-1. Final ensemble.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 2,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A2/m5-alignandsubmit.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 2,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A2/M5_NBEATS_TopLevel.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 2,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A2/m5-final-XX.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 4,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A4/kaggle-m5a-4th/m5a_main.py"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 5,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A5/4-compute-mean-error-factors.ipynb"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "m5-forecasting-accuracy",
+    "repository": "Mcompetitions/M5-methods",
+    "commit": "18e4e776cfa1ded3b387fabe008c6c2c44922007",
+    "rank": 5,
+    "rank_source": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Scores%20and%20Ranks.xlsx",
+    "path_prefix": "Code of Winning Methods/A5/5-apply-factors-m5.ipynb"
+  }
+]

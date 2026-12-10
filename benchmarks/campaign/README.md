@@ -30,6 +30,8 @@ python -m ml_system.campaign.techniques search techniques.sqlite3 --stage valida
 
 The pinned [historical repositories](source-repositories.json), [recent repositories](source-repositories-recent.json) and [public notebooks](notebook-sources-20261210.json) contain author code from several placements and platforms. The collector checks GitHub blob digests, and notebook snapshots record the digest of the downloaded source. Source execution is outside the collector's scope. Temporary cache files stay outside Git. Repository and notebook licenses remain with their sources.
 
+The [M5 source registration](source-repositories-m5-20261210.json) pins the code reviewed for ranks 1, 2, 4 and 5. Use it with `collect_sources` and add the resulting manifest and cache to the index with `--additional`. Nine files fit the 2 MiB static index. The rank-five factor notebook exceeds that cap and has manually verified cell anchors in the [M5 graph](m5-author-graphs.json). [Coverage after the C20 replay](coverage-post-c20-20261210.json)
+
 The parser recognizes Python calls, captures relevant parameters, and anchors them to a file line or notebook cell. Generic receiver calls such as `df.merge` remain heuristic. A source may be incomplete, and conditional branches may be unused. Compare actual implementations and keep stage-specific claims at the appropriate evidence level. For a transfer experiment, use a small observable assumption, a matching control and a preregistered rejection condition. [Code coverage](code-coverage-20261210.json)
 
 ### Expand coverage across platforms
