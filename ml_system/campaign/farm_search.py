@@ -136,7 +136,7 @@ class CropPolicy:
         return (["PLANT", crop], None) if private["seeds"][crop] else (["PASS"], crop)
 
 
-def trial(job):
+def trial(job, *, policy_factory=CropPolicy, action_budget=None):
     root, spec, seed, seat, policy, opponent = job
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
@@ -152,9 +152,12 @@ def trial(job):
         raise ValueError("The engine exposed its random seed")
     labels = [opponent, opponent]
     labels[seat] = policy
-    hooks = [engine.starter_agent if label == "starter" else CropPolicy(label, engine, spec) for label in labels]
+    hooks = [engine.starter_agent if label == "starter" else policy_factory(label, engine, spec) for label in labels]
     latency, price_trace = [], []
     counts = Counter()
+    orders = Counter()
+    hand_actions = Counter()
+    over_budget = 0
     trace = sha256()
     for step in range(configuration["episodeSteps"] - 1):
         if state[0].observation.hour == 0:
@@ -163,9 +166,16 @@ def trial(job):
             row.observation.step = step
             start = perf_counter()
             row.action = hooks[index](vars(row.observation))
+            elapsed = perf_counter() - start
+            if action_budget is not None and elapsed > action_budget:
+                row.action = {"farmer": ["PASS"], "hands": [], "market": []}
+                over_budget += index == seat
             if index == seat:
-                latency.append(perf_counter() - start)
+                latency.append(elapsed)
                 counts[row.action["farmer"][0]] += 1
+                if action_budget is not None:
+                    hand_actions.update(action[0] for action in row.action["hands"])
+                    orders.update(order[0] for order in row.action["market"])
         trace.update(json.dumps([row.action for row in state], sort_keys=True).encode())
         state = engine.interpreter(state, env)
     if not all(row.status == "DONE" for row in state):
@@ -174,10 +184,13 @@ def trial(job):
     if banks != [farm["money"] for farm in state[0].observation.farms] or not np.isfinite(banks).all():
         raise ValueError("The terminal rewards differ from final bank balances")
     margin = banks[seat] - banks[1 - seat]
-    return {"seed": seed, "seat": seat, "policy": policy, "opponent": opponent, "result": int(np.sign(margin)),
+    record = {"seed": seed, "seat": seat, "policy": policy, "opponent": opponent, "result": int(np.sign(margin)),
             "margin": margin, "banks": banks, "calls": len(latency), "operation_counts": dict(counts),
             "median_seconds": float(np.median(latency)), "p95_seconds": float(np.quantile(latency, .95)),
-            "max_seconds": max(latency), "trace_sha256": trace.hexdigest(), "daily_prices": price_trace}
+              "max_seconds": max(latency), "trace_sha256": trace.hexdigest(), "daily_prices": price_trace}
+    if action_budget is not None:
+        record.update(over_budget_calls=over_budget, hand_operation_counts=dict(hand_actions), market_orders=dict(orders))
+    return record
 
 
 def panel(executor, root, spec, seeds, candidates, opponents):
