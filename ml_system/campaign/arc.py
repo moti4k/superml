@@ -88,7 +88,7 @@ def dynamic_shapes(inps, targets):
     return {}
 
 
-def solve(examples, queries, generation):
+def program_candidates(examples, queries, generation):
     x, y = zip(*examples, strict=True)
     vocab = dict(SHAPE)
     if generation != "geometry":
@@ -126,6 +126,11 @@ def solve(examples, queries, generation):
         if signature not in seen:
             consistent.append(predicted)
             seen.add(signature)
+    return consistent, tried
+
+
+def solve(examples, queries, generation):
+    consistent, tried = program_candidates(examples, queries, generation)
     result = []
     for index, query in enumerate(queries):
         plausible = [candidate[index] for candidate in consistent] + [query, np.fliplr(query)]
