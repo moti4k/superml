@@ -105,3 +105,14 @@ flowchart LR
 ```
 
 Источники по порядку узлов. [1](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 10, строка 62), [2](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 11, строка 43), [3](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 11, строка 67), [4](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 20, строка 130), [5](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 20, строка 122), [6](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 20, строка 131), [7](https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb) (ячейка 20, строка 218)
+
+## Matched transfer tests
+
+| Mechanism | Closest comparison | Required evidence before use |
+|---|---|---|
+| Forecast relative to recent scale | Raw target with the same scale feature, then normalized target with the same learner | Scale exists at the prediction cutoff. Score after inverting the target transform. Include the low-scale regime. |
+| Separate finite-difference stream | Raw-window CNN with matched parameter count and identical lookback | Exact prefix and reset behavior. Compare width and compute separately from the added representation. |
+| Context across entities | History-only model, observed-peer aggregates, then an encoder on the same peers | The production callback actually supplies aligned peers. Replay partial and delayed arrivals. |
+| Updating on delayed labels | Frozen model with and without the update policy under the same time budget | Training labels are explicitly released before each update. Replay the release schedule and count inference cost. |
+
+These comparisons are registered as ideas. The ranked sources establish which mechanisms were present. They leave the increments from individual mechanisms open.

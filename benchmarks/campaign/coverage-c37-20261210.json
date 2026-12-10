@@ -1,17 +1,17 @@
 {
   "counts": {
-    "sources": 1745,
-    "code_observations": 6260,
-    "contests": 1347,
+    "sources": 1806,
+    "code_observations": 6455,
+    "contests": 1408,
     "ranked_entries": 155,
     "distinct_techniques": 49,
-    "declared_notebook_inputs": 104
+    "declared_notebook_inputs": 105
   },
-  "files_with_observations": 1059,
-  "competitions_with_observations": 904,
+  "files_with_observations": 1101,
+  "competitions_with_observations": 946,
   "competitions_with_ranked_sources": 56,
   "parse_issue_types": {
-    "parse_error": 117,
+    "parse_error": 122,
     "ValueError": 3
   },
   "sqlite_integrity": "ok",
@@ -19,15 +19,15 @@
     "registration_sha256": "0d4f9deacbceb717b2c4ae0819c4e43a3553a7c6dad4b4e6b62e3d6c23ddaf40",
     "planned_contests": 3271,
     "statuses": {
-      "covered": 1296,
+      "covered": 1357,
       "no_eligible_source": 13,
-      "no_notebooks": 1805
+      "no_notebooks": 1901
     },
-    "sources": 1296,
-    "requests": 4463,
-    "captured_at": "2026-12-10T15:42:24.267796+00:00"
+    "sources": 1357,
+    "requests": 4681,
+    "captured_at": "2026-12-10T15:53:22.928380+00:00"
   },
-  "remaining_contests": 157,
+  "remaining_contests": 0,
   "ranked_method_graphs": {
     "references": 30,
     "competitions": 7,

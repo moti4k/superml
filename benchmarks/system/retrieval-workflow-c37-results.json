@@ -467,5 +467,27 @@
   "qualified_for_independent_test": [
     "bm25_bge_rrf"
   ],
-  "scope": "Development follow-up on BEIR splits already observed in C35 and C36."
+  "scope": "Development follow-up on BEIR splits already observed in C35 and C36.",
+  "candidate_export_isolation": {
+    "registered": {
+      "network_namespace_probed": true,
+      "held_file_denials_probed": 18
+    },
+    "replay": {
+      "network_namespace_probed": true,
+      "held_file_denials_probed": 24
+    }
+  },
+  "candidate_export_replay": {
+    "snapshots_byte_identical": true,
+    "per_panel_query_counts": {
+      "scifact": 1109,
+      "fiqa": 6648
+    },
+    "wall_seconds": 89.97072239592671
+  },
+  "c35_control_reproduced": [
+    "scifact",
+    "fiqa"
+  ]
 }
