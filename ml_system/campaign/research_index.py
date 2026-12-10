@@ -443,7 +443,7 @@ def review_queue(db, limit):
     """, (limit,))]
 
 
-def graph_backlog(db, *, batch, size):
+def graph_backlog(db, *, batch, size, primary=None):
     """Batch rank slots without counting alternative writeups as extra solutions."""
     if batch < 1 or size < 1:
         raise ValueError("Batch and size must be positive")
@@ -456,19 +456,35 @@ def graph_backlog(db, *, batch, size):
             select contest,rank from lead union
             select contest,rank from placement union
             select contest,rank from ranked
-        ), backlog as (
-            select s.contest,s.rank,coalesce(r.evidence_nodes,0) as evidence_nodes,
-                   exists(select 1 from lead l where l.contest=s.contest and l.rank=s.rank) as has_lead,
-                   exists(select 1 from placement p where p.contest=s.contest and p.rank=s.rank
-                          and p.scope='verified_final_reference') as has_final_reference
-            from slots s left join ranked r using(contest,rank)
         )
-        select * from backlog order by has_lead desc,has_final_reference desc,rank,contest
-    """).fetchall()
-    queue = [r for r in rows if not r["evidence_nodes"]]
+        select s.contest,s.rank,coalesce(r.evidence_nodes,0) as evidence_nodes,
+               exists(select 1 from lead l where l.contest=s.contest and l.rank=s.rank) as has_lead,
+               exists(select 1 from placement p where p.contest=s.contest and p.rank=s.rank
+                      and p.scope='verified_final_reference') as has_final_reference
+        from slots s left join ranked r using(contest,rank)
+    """)
+    slots = {(row["contest"], row["rank"]): dict(row) for row in rows}
+    linked = {}
+    if primary is not None:
+        primary.row_factory = sqlite3.Row
+        rows = primary.execute("""
+            select contest,rank,team_id,team,topic,url,topic_status,first_post,body_sha256
+            from writeup order by contest,rank,team_id
+        """)
+        for row in rows:
+            key = row["contest"], row["rank"]
+            linked.setdefault(key, []).append(dict(row))
+            slots.setdefault(key, {"has_lead": False, "has_final_reference": False, "evidence_nodes": 0})
+
+    def priority(key):
+        slot, links = slots[key], linked.get(key, [])
+        available = any(link["topic_status"] == "primary_text_available" for link in links)
+        return (not available, not bool(links), not slot["has_lead"], not slot["has_final_reference"],
+                key[1], key[0])
+
+    queue = sorted((key for key, row in slots.items() if not row["evidence_nodes"]), key=priority)
     result = []
-    for row in queue[(batch - 1) * size:batch * size]:
-        key = (row["contest"], row["rank"])
+    for key in queue[(batch - 1) * size:batch * size]:
         writeups = [dict(item) for item in db.execute("""
             select writeup,count(*) as annotations from lead where contest=? and rank=?
             group by writeup order by writeup
@@ -477,12 +493,21 @@ def graph_backlog(db, *, batch, size):
             select team,score,source,scope from placement where contest=? and rank=?
             order by scope,team
         """, key)]
-        result.append({"contest": key[0], "rank": key[1],
-                       "needs": "review_primary_solution" if row["has_final_reference"] else "verify_final_placement",
-                       "writeup_leads": writeups, "placements": placements})
-    return {"batch": batch, "batch_size": size, "rank_slots": len(rows),
-            "contests": len({row["contest"] for row in rows}),
-            "reviewed_graphs": len(rows) - len(queue), "queued": len(queue),
+        links = linked.get(key, [])
+        if len(links) > 1:
+            next_step = "resolve_rank_tie"
+        elif links or slots[key]["has_final_reference"]:
+            next_step = "review_primary_solution"
+        else:
+            next_step = "verify_final_placement"
+        item = {"contest": key[0], "rank": key[1], "needs": next_step,
+                "writeup_leads": writeups, "placements": placements}
+        if primary is not None:
+            item["official_topic_links"] = links
+        result.append(item)
+    return {"batch": batch, "batch_size": size, "rank_slots": len(slots),
+            "contests": len({key[0] for key in slots}),
+            "reviewed_graphs": len(slots) - len(queue), "queued": len(queue),
             "batches": (len(queue) + size - 1) // size, "items": result}
 
 
@@ -564,6 +589,7 @@ def main():
     bulk = commands.add_parser("graph-backlog")
     bulk.add_argument("--batch", type=int, default=1)
     bulk.add_argument("--size", type=int, default=50)
+    bulk.add_argument("--primary-writeups", type=Path)
     missing = commands.add_parser("gaps")
     missing.add_argument("contest")
     args = parser.parse_args()
@@ -581,7 +607,13 @@ def main():
         elif args.action == "queue":
             value = review_queue(db, args.limit)
         elif args.action == "graph-backlog":
-            value = {"snapshot_sha256": sha(args.db), **graph_backlog(db, batch=args.batch, size=args.size)}
+            if args.primary_writeups:
+                with closing(connect(args.primary_writeups)) as primary:
+                    value = graph_backlog(db, batch=args.batch, size=args.size, primary=primary)
+                value["primary_writeups_sha256"] = sha(args.primary_writeups)
+            else:
+                value = graph_backlog(db, batch=args.batch, size=args.size)
+            value["snapshot_sha256"] = sha(args.db)
         elif args.action == "method":
             value = details(db, args.id)
         elif args.action == "pipeline":

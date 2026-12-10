@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "manifest": {
+    "files": {
+      "Competitions": "79a2a13ed3e4016f0b025289053fcbced8ec3335cf2504be5bb83d4a64abc2fa",
+      "ForumMessages": "c2bc849c366ffd44705af63e7d81152f3b3be1af29bc465bc2f1df47bd97423b",
+      "ForumTopics": "a06a19952f50e5110dc380969a45506c587bfb4272b5b6d41abef5119202ee5a",
+      "Teams": "4002e459cc3b6cbc8f0acbccbe8924ebb0fa843ff7fe22b613530c75e1e923ca"
+    },
+    "mirror": "https://huggingface.co/datasets/Yarina/Meta_Kaggle_Dataset_Archive_2026-03-12",
+    "provider": "Meta Kaggle",
+    "revision": "315266ea0d3fb31ce3ca576b394af442a766f99d"
+  },
+  "observations": {
+    "ambiguous_topic_links": 0,
+    "candidate_edges": 3,
+    "candidate_mentions": 5507,
+    "drafts_with_edges": 3,
+    "writeups_with_code_links": 1353,
+    "writeups_with_mentions": 1231,
+    "writeups_with_ordered_pipeline_steps": 4,
+    "writeups_with_sections": 1376
+  },
+  "topics_only": false,
+  "states": {
+    "missing_opener": 2,
+    "primary_text_available": 2495
+  },
+  "ranked_scopes": 540,
+  "team_links": 2497,
+  "verification": {
+    "joined_snapshot_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "review_index_sha256": "3e690be8eab4a97436cd2c54cc0543b31837f1091e7712542aa4789164be32b8",
+    "rank_slots_in_merged_queue": 3879,
+    "ranked_scopes": 643,
+    "reviewed_graphs": 76,
+    "queued": 3803,
+    "queued_with_readable_primary_post": 2450,
+    "same_contest_rank_topic_as_historical_archive": 2165,
+    "direct_topic_links_absent_from_historical_archive": 332,
+    "historical_archive_topic_links_without_exact_match_in_this_snapshot": 209,
+    "overlap_with_pinned_final_boards": 16,
+    "pinned_final_boards_exact_team_agreement": 16,
+    "missing_first_post": [
+      [
+        "afsis-soil-properties",
+        2,
+        10839
+      ],
+      [
+        "yelp-restaurant-photo-classification",
+        3,
+        20127
+      ]
+    ],
+    "byte_exact_catalogue_replay": true
+  },
+  "implementation_sha256": "d24ad35081a9a578131727101755b82fb988bdb98687a3c243a11113f750489d",
+  "normalization_notes": "Automatic mentions and relations are review drafts. Source texts are local."
+}

@@ -1909,6 +1909,41 @@
           "jury"
         ]
       ]
+    },
+    {
+      "id": "measure-position-bias-with-top-window-permutations",
+      "stage": "inference",
+      "title": "Test reranker order sensitivity using the same top-candidate window",
+      "mechanism": "A second scoring pass with reversed candidate positions can expose whether a listwise reranker retains retriever ordering. Align logits by candidate ID before averaging.",
+      "keywords": "listwise reranking position bias permutation order sensitivity top two symmetric inference MAP unseen misconceptions",
+      "requires": [
+        "multiple-ranking-candidates",
+        "observable-candidate-order",
+        "fixed-reranker",
+        "bounded-inference-budget"
+      ],
+      "conflicts": [
+        "single-pass-inference-required"
+      ],
+      "experiment": "Freeze the query, candidate set and upstream ordering. Measure rank flips under reversal. Compare one canonical pass, equal-cost repeated canonical position, and two opposite orders with scores aligned by ID. Report recall ceiling, MAP on seen and unseen labels, and inference cost.",
+      "scope": "The sixth-place Eedi author reports averaging both orders of the top two shortlisted misconceptions. Seventh place used overlapping lists and reciprocal-rank voting, while ninth used a pointwise scorer. These full-pipeline rankings cannot isolate position averaging.",
+      "anchors": [
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          6,
+          "top-two"
+        ],
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          7,
+          "list"
+        ],
+        [
+          "eedi-mining-misconceptions-in-mathematics",
+          9,
+          "rank"
+        ]
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"

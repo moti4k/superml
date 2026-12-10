@@ -1,0 +1,11 @@
+{
+  "provider": "Meta Kaggle",
+  "mirror": "https://huggingface.co/datasets/Yarina/Meta_Kaggle_Dataset_Archive_2026-03-12",
+  "revision": "315266ea0d3fb31ce3ca576b394af442a766f99d",
+  "files": {
+    "Competitions": "79a2a13ed3e4016f0b025289053fcbced8ec3335cf2504be5bb83d4a64abc2fa",
+    "Teams": "4002e459cc3b6cbc8f0acbccbe8924ebb0fa843ff7fe22b613530c75e1e923ca",
+    "ForumTopics": "a06a19952f50e5110dc380969a45506c587bfb4272b5b6d41abef5119202ee5a",
+    "ForumMessages": "c2bc849c366ffd44705af63e7d81152f3b3be1af29bc465bc2f1df47bd97423b"
+  }
+}

@@ -1,11 +1,11 @@
 {
   "portable": {
-    "sha256": "6b7856b40bbfbb3071978b3d6ed1070400dbcf321a9a7297e61f780418616c67",
+    "sha256": "3539d5f433da0b27328b1f1a46ce77d9d0faecdb02f1e24732abdc430451f8fb",
     "manifest": {
       "archive": null,
-      "builder_sha256": "d05f555ec26040168d56d98e085f1c16510a7eb0e691a657a6b45a618f60d8dc",
-      "catalog_sha256": "4501e223b9bf0e71a71764f8201991af8cb11e7c1c3472e4170ae1f8f14169b0",
-      "guides_sha256": "593a094442102892ce9cdf1385b51f2d0cea11d8f572afe893ce0ab4b45c09b8",
+      "builder_sha256": "2d3788f36fed7b36546d298e985208332c23729ff7655d882812496625f0918c",
+      "catalog_sha256": "692c298667513e7036726fae6dfc73ac851df190a91742b45007618f5ecfe39f",
+      "guides_sha256": "6659cd2844fc2667e2ee77b14f3a06edb360e820bf4eaccdb3046eb121de96d1",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -14,20 +14,20 @@
       },
       "version": 1
     },
-    "method_guides": 244,
-    "curated_experiments": 70,
+    "method_guides": 255,
+    "curated_experiments": 71,
     "evidence_by_kind": {
       "independent_experiment": 15,
       "paper_analysis": 39,
       "primary_research": 9,
-      "ranked_author_report": 188,
+      "ranked_author_report": 211,
       "ranked_code": 123,
       "static_code_call": 3388,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 266,
-    "hypothesis_links": 74,
-    "reviewed_ranked_solutions": 72,
+    "pipeline_transitions": 290,
+    "hypothesis_links": 77,
+    "reviewed_ranked_solutions": 76,
     "reviewed_ranked_contests": 19,
     "registered_with_board": 162,
     "registered_with_reviewed_graph": 11,
@@ -43,15 +43,15 @@
     "graph_review_backlog": {
       "rank_slots": 1672,
       "ranked_scopes": 173,
-      "reviewed": 72,
-      "pending": 1600,
+      "reviewed": 76,
+      "pending": 1596,
       "pending_with_writeup_leads": 0,
       "pending_with_confirmed_placement_and_writeup": 0,
       "pending_needing_placement_verification": 1542
     }
   },
   "with_local_archive": {
-    "sha256": "d4d2afe38a32fecf43e73e7827893fa49bfe781f329446f199492a3435840d50",
+    "sha256": "3e690be8eab4a97436cd2c54cc0543b31837f1091e7712542aa4789164be32b8",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -62,9 +62,9 @@
           2026
         ]
       },
-      "builder_sha256": "d05f555ec26040168d56d98e085f1c16510a7eb0e691a657a6b45a618f60d8dc",
-      "catalog_sha256": "4501e223b9bf0e71a71764f8201991af8cb11e7c1c3472e4170ae1f8f14169b0",
-      "guides_sha256": "593a094442102892ce9cdf1385b51f2d0cea11d8f572afe893ce0ab4b45c09b8",
+      "builder_sha256": "2d3788f36fed7b36546d298e985208332c23729ff7655d882812496625f0918c",
+      "catalog_sha256": "692c298667513e7036726fae6dfc73ac851df190a91742b45007618f5ecfe39f",
+      "guides_sha256": "6659cd2844fc2667e2ee77b14f3a06edb360e820bf4eaccdb3046eb121de96d1",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -73,20 +73,20 @@
       },
       "version": 1
     },
-    "method_guides": 244,
-    "curated_experiments": 70,
+    "method_guides": 255,
+    "curated_experiments": 71,
     "evidence_by_kind": {
       "independent_experiment": 15,
       "paper_analysis": 39,
       "primary_research": 9,
-      "ranked_author_report": 188,
+      "ranked_author_report": 211,
       "ranked_code": 123,
       "static_code_call": 3388,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 266,
-    "hypothesis_links": 74,
-    "reviewed_ranked_solutions": 72,
+    "pipeline_transitions": 290,
+    "hypothesis_links": 77,
+    "reviewed_ranked_solutions": 76,
     "reviewed_ranked_contests": 19,
     "registered_with_board": 162,
     "registered_with_reviewed_graph": 11,
@@ -102,10 +102,10 @@
     "graph_review_backlog": {
       "rank_slots": 3613,
       "ranked_scopes": 526,
-      "reviewed": 72,
-      "pending": 3541,
-      "pending_with_writeup_leads": 2333,
-      "pending_with_confirmed_placement_and_writeup": 5,
+      "reviewed": 76,
+      "pending": 3537,
+      "pending_with_writeup_leads": 2329,
+      "pending_with_confirmed_placement_and_writeup": 1,
       "pending_needing_placement_verification": 3483
     }
   },
@@ -115,5 +115,31 @@
     "no_board_response": 3,
     "pause": "HTTP 429",
     "resume_at": "happy-whale-and-dolphin"
+  },
+  "primary_writeup_crosscheck": {
+    "joined_snapshot_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "review_index_sha256": "3e690be8eab4a97436cd2c54cc0543b31837f1091e7712542aa4789164be32b8",
+    "rank_slots_in_merged_queue": 3879,
+    "ranked_scopes": 643,
+    "reviewed_graphs": 76,
+    "queued": 3803,
+    "queued_with_readable_primary_post": 2450,
+    "same_contest_rank_topic_as_historical_archive": 2165,
+    "direct_topic_links_absent_from_historical_archive": 332,
+    "historical_archive_topic_links_without_exact_match_in_this_snapshot": 209,
+    "overlap_with_pinned_final_boards": 16,
+    "pinned_final_boards_exact_team_agreement": 16,
+    "missing_first_post": [
+      [
+        "afsis-soil-properties",
+        2,
+        10839
+      ],
+      [
+        "yelp-restaurant-photo-classification",
+        3,
+        20127
+      ]
+    ]
   }
 }

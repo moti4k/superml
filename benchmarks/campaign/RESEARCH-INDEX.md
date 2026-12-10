@@ -54,8 +54,8 @@ python -m ml_system.campaign.research_index method idea:dihedral-augmentation-fo
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 244 method guides and 70 experimental hypotheses | An implementable comparison or a research starting point |
-| Ranked solution graphs | 72 solutions in 19 ranked evaluation scopes, with 266 pipeline dependencies | Documented pipeline steps, including 123 code anchors and 188 author-reported observations |
+| Applicability and implementation | 255 method guides and 71 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 76 solutions in 19 ranked evaluation scopes, with 290 pipeline dependencies | Documented pipeline steps, including 123 code anchors and 211 author-reported observations |
 | Scientific research | 39 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Ranked slots | 1,580 API placements plus 95 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
@@ -68,12 +68,15 @@ The expanded graph batch covers speech recognition, raster segmentation and poly
 
 ### Review thousands of placements in batches
 
-Run the following command using the private index built with the historical archive. The current snapshot has **3,613 distinct rank slots in 526 ranked scopes**, including **3,541 pending slots**. Those pending slots include unverified historical leads and placements without accessible implementations. A result includes all candidate writeups for one slot, observed placements and the next verification step. The snapshot digest pins batch numbering while the queue is being worked. Publishing a reviewed graph removes its slot on the next snapshot. Retain the snapshot digest and contest/rank key for any work in progress. [Coverage receipt](research-index-coverage-20261210.json)
+Use the private index with the historical archive and the optional verified Meta Kaggle writeup catalogue. The combined queue has **3,879 distinct rank slots in 643 ranked scopes**, with **76 reviewed graphs**. The Meta Kaggle join recovers **2,495 original first posts** using the direct team and topic IDs. Candidate text and code links help triage source review. Method mentions and proposed edges need verification before they enter the graph index. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
 
 ```bash
 python -m ml_system.campaign.research_index \
-  --db /path/to/research-index-with-archive.sqlite3 graph-backlog --batch 1 --size 50
+  --db /path/to/research-index-with-archive.sqlite3 graph-backlog \
+  --primary-writeups /path/to/primary-writeups.sqlite3 --batch 1 --size 50
 ```
+
+Each result contains the alternative writeups for one rank, observed placements and the next review step. Keep the listed database digests with pending work. Publishing a reviewed graph removes that slot on the next research snapshot.
 
 ## Build or extend the snapshot
 

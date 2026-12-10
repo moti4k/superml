@@ -342,7 +342,8 @@
         "label": "Косинусный поиск кандидатов",
         "requires": [],
         "evidence": "https://github.com/yannan90/kaggle-2024-Eedi-8th-place-training-code/blob/ff93ef0c8a39964eacf26a6072d1954207fba425/train/get_data.py#L267-L301",
-        "evidence_kind": "code"
+        "evidence_kind": "code",
+        "snapshot_sha256": "b98e2287319dc9a461cf9289e57c0d744e7c319b46d9e75e87e9a49a7f255b2a"
       },
       {
         "id": "neg",
@@ -353,7 +354,8 @@
           "dense"
         ],
         "evidence": "https://github.com/yannan90/kaggle-2024-Eedi-8th-place-training-code/blob/ff93ef0c8a39964eacf26a6072d1954207fba425/train/get_data.py#L296-L312",
-        "evidence_kind": "code"
+        "evidence_kind": "code",
+        "snapshot_sha256": "b98e2287319dc9a461cf9289e57c0d744e7c319b46d9e75e87e9a49a7f255b2a"
       },
       {
         "id": "point",
@@ -364,7 +366,37 @@
           "neg"
         ],
         "evidence": "https://github.com/yannan90/kaggle-2024-Eedi-8th-place-training-code/blob/ff93ef0c8a39964eacf26a6072d1954207fba425/train/get_data.py#L320-L332",
-        "evidence_kind": "code"
+        "evidence_kind": "code",
+        "snapshot_sha256": "b98e2287319dc9a461cf9289e57c0d744e7c319b46d9e75e87e9a49a7f255b2a"
+      },
+      {
+        "id": "recall-blend",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Weight four retriever score streams to obtain 40 candidates",
+        "requires": [
+          "dense"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551412",
+        "evidence_kind": "author_report",
+        "locator": "Inference pipeline and Quantization & Inference",
+        "snapshot_sha256": "193992649f186775b60aa1f6d1d79f50426e66a8ba334cf881550cb2ed138222",
+        "normalized_text_sha256": "9ce6d6a0dd78316e55c863b958317f98592b6a9cb4762a10fc938d02105e3ae3"
+      },
+      {
+        "id": "final-rank",
+        "stage": "ranking",
+        "method": "llm-pointwise-reranker",
+        "label": "Rerank 40 pairs with one 32B Yes-token scorer",
+        "requires": [
+          "recall-blend",
+          "point"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551412",
+        "evidence_kind": "author_report",
+        "locator": "Inference pipeline and Reranker",
+        "snapshot_sha256": "193992649f186775b60aa1f6d1d79f50426e66a8ba334cf881550cb2ed138222",
+        "normalized_text_sha256": "9ce6d6a0dd78316e55c863b958317f98592b6a9cb4762a10fc938d02105e3ae3"
       }
     ]
   },
@@ -612,6 +644,334 @@
         ],
         "evidence": "https://github.com/fuumin621/Kaggle-NFL-PlayerContactDetection/blob/ecf1db1f1f878fdba2607beb74732949b1bf41a4/code/postprocess.py#L148-L176",
         "evidence_kind": "code"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 6,
+    "team": "Nikita Babich",
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "nodes": [
+      {
+        "id": "valid",
+        "stage": "validation",
+        "method": "seen-unseen-label-macro-mrr",
+        "label": "Monitor seen and unseen misconception MRR at equal weight",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551565",
+        "evidence_kind": "author_report",
+        "locator": "Validation strategy",
+        "snapshot_sha256": "2eff2a5723d179fe6d93991b99e483e6274993e3203fb117292f480f6e3b7488",
+        "normalized_text_sha256": "ff7d4551f96f92177033f2ab26485b3d4e82d1c3ae8baf72991be7f0b7efd9bd"
+      },
+      {
+        "id": "synthetic",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Generate distractor examples for unseen labels with few-shot prompts",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551565",
+        "evidence_kind": "author_report",
+        "locator": "Synthetic data generation",
+        "snapshot_sha256": "2eff2a5723d179fe6d93991b99e483e6274993e3203fb117292f480f6e3b7488",
+        "normalized_text_sha256": "ff7d4551f96f92177033f2ab26485b3d4e82d1c3ae8baf72991be7f0b7efd9bd"
+      },
+      {
+        "id": "retrieve",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Combine multiple retrievers including versions with raw and simplified LaTeX",
+        "requires": [
+          "synthetic",
+          "valid"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551565",
+        "evidence_kind": "author_report",
+        "locator": "Retrievers",
+        "snapshot_sha256": "2eff2a5723d179fe6d93991b99e483e6274993e3203fb117292f480f6e3b7488",
+        "normalized_text_sha256": "ff7d4551f96f92177033f2ab26485b3d4e82d1c3ae8baf72991be7f0b7efd9bd"
+      },
+      {
+        "id": "teacher",
+        "stage": "training",
+        "method": "reordered-candidate-self-distillation",
+        "label": "Resample negatives and answer positions then train with soft teacher logits and cross-entropy",
+        "requires": [
+          "retrieve"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551565",
+        "evidence_kind": "author_report",
+        "locator": "Distillation",
+        "snapshot_sha256": "2eff2a5723d179fe6d93991b99e483e6274993e3203fb117292f480f6e3b7488",
+        "normalized_text_sha256": "ff7d4551f96f92177033f2ab26485b3d4e82d1c3ae8baf72991be7f0b7efd9bd"
+      },
+      {
+        "id": "first",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Reorder a list of 50 labels and average logits over original and rephrased labels",
+        "requires": [
+          "teacher"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551565",
+        "evidence_kind": "author_report",
+        "locator": "First-stage reranker and Misconception rephrasing",
+        "snapshot_sha256": "2eff2a5723d179fe6d93991b99e483e6274993e3203fb117292f480f6e3b7488",
+        "normalized_text_sha256": "ff7d4551f96f92177033f2ab26485b3d4e82d1c3ae8baf72991be7f0b7efd9bd"
+      },
+      {
+        "id": "top-two",
+        "stage": "inference",
+        "method": "top-window-order-averaging",
+        "label": "Score both orders of the top two misconceptions and average aligned logits",
+        "requires": [
+          "first"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551565",
+        "evidence_kind": "author_report",
+        "locator": "Second stage reranker",
+        "snapshot_sha256": "2eff2a5723d179fe6d93991b99e483e6274993e3203fb117292f480f6e3b7488",
+        "normalized_text_sha256": "ff7d4551f96f92177033f2ab26485b3d4e82d1c3ae8baf72991be7f0b7efd9bd"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 7,
+    "team": "terekaerumasahmet",
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "nodes": [
+      {
+        "id": "retrieve",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Retrieve candidates with different embedding pipelines and hard-negative samples",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551388",
+        "evidence_kind": "author_report",
+        "locator": "Pipeline 1 and Pipeline 2, Retriever",
+        "snapshot_sha256": "3feac0554c0883e1128421bb42795b4cb199408a3ac7cfe0b8c46d65f726c0f0",
+        "normalized_text_sha256": "e121ffb2f3c2195acd0e2de381abe8dc2298657e22e8c51e854350872e9ab7cc"
+      },
+      {
+        "id": "list",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Rerank candidates in overlapping multiple-choice windows",
+        "requires": [
+          "retrieve"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551388",
+        "evidence_kind": "author_report",
+        "locator": "Pipeline 1, Reranker",
+        "snapshot_sha256": "3feac0554c0883e1128421bb42795b4cb199408a3ac7cfe0b8c46d65f726c0f0",
+        "normalized_text_sha256": "e121ffb2f3c2195acd0e2de381abe8dc2298657e22e8c51e854350872e9ab7cc"
+      },
+      {
+        "id": "pointwise",
+        "stage": "ranking",
+        "method": "llm-pointwise-reranker",
+        "label": "Score each pair in the pointwise branch",
+        "requires": [
+          "retrieve"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551388",
+        "evidence_kind": "author_report",
+        "locator": "Pipeline 2, Reranker",
+        "snapshot_sha256": "3feac0554c0883e1128421bb42795b4cb199408a3ac7cfe0b8c46d65f726c0f0",
+        "normalized_text_sha256": "e121ffb2f3c2195acd0e2de381abe8dc2298657e22e8c51e854350872e9ab7cc"
+      },
+      {
+        "id": "short",
+        "stage": "ranking",
+        "method": "rerank-earlier-shortlist",
+        "label": "Use previous top-nine candidates for an extra multiple-choice scorer",
+        "requires": [
+          "list",
+          "pointwise"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551388",
+        "evidence_kind": "author_report",
+        "locator": "Pipeline 3",
+        "snapshot_sha256": "3feac0554c0883e1128421bb42795b4cb199408a3ac7cfe0b8c46d65f726c0f0",
+        "normalized_text_sha256": "e121ffb2f3c2195acd0e2de381abe8dc2298657e22e8c51e854350872e9ab7cc"
+      },
+      {
+        "id": "vote",
+        "stage": "ensemble",
+        "method": "rank-reciprocal-vote",
+        "label": "Aggregate lists by sums of reciprocal ranks",
+        "requires": [
+          "list",
+          "pointwise",
+          "short"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551388",
+        "evidence_kind": "author_report",
+        "locator": "Ensembling, inline code",
+        "snapshot_sha256": "3feac0554c0883e1128421bb42795b4cb199408a3ac7cfe0b8c46d65f726c0f0",
+        "normalized_text_sha256": "e121ffb2f3c2195acd0e2de381abe8dc2298657e22e8c51e854350872e9ab7cc"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 9,
+    "team": "Study Hard",
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "nodes": [
+      {
+        "id": "generate",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Generate labelled incorrect answers and questions from misconception descriptions",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551420",
+        "evidence_kind": "author_report",
+        "locator": "Synthetic data generation",
+        "snapshot_sha256": "7b9112618e7f64524451d41c4e7ecf959297f4250c9e5a3f2850c07ce11c839b",
+        "normalized_text_sha256": "d35d0ac564612e74b8963384dd10ca14c834f4268ab71ace870e3ccd17cac2cc"
+      },
+      {
+        "id": "filter",
+        "stage": "data",
+        "method": "filter-synthetic-by-retrieval",
+        "label": "Screen synthetic examples for previously seen labels with a trained base retriever",
+        "requires": [
+          "generate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551420",
+        "evidence_kind": "author_report",
+        "locator": "Synthetic data generation, filtering",
+        "snapshot_sha256": "7b9112618e7f64524451d41c4e7ecf959297f4250c9e5a3f2850c07ce11c839b",
+        "normalized_text_sha256": "d35d0ac564612e74b8963384dd10ca14c834f4268ab71ace870e3ccd17cac2cc"
+      },
+      {
+        "id": "rationale",
+        "stage": "features",
+        "method": "short-distractor-rationale",
+        "label": "Generate a short explanation of the wrong answer as extra query text",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551420",
+        "evidence_kind": "author_report",
+        "locator": "Overview and Rationale generation",
+        "snapshot_sha256": "7b9112618e7f64524451d41c4e7ecf959297f4250c9e5a3f2850c07ce11c839b",
+        "normalized_text_sha256": "d35d0ac564612e74b8963384dd10ca14c834f4268ab71ace870e3ccd17cac2cc"
+      },
+      {
+        "id": "candidate",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Use a contrastive retriever with hard-negative samples",
+        "requires": [
+          "filter",
+          "rationale"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551420",
+        "evidence_kind": "author_report",
+        "locator": "Overview and Retriever",
+        "snapshot_sha256": "7b9112618e7f64524451d41c4e7ecf959297f4250c9e5a3f2850c07ce11c839b",
+        "normalized_text_sha256": "d35d0ac564612e74b8963384dd10ca14c834f4268ab71ace870e3ccd17cac2cc"
+      },
+      {
+        "id": "rank",
+        "stage": "ranking",
+        "method": "llm-pointwise-reranker",
+        "label": "Score query and misconception pairs using the Yes-token logit",
+        "requires": [
+          "candidate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551420",
+        "evidence_kind": "author_report",
+        "locator": "Reranker and score table",
+        "snapshot_sha256": "7b9112618e7f64524451d41c4e7ecf959297f4250c9e5a3f2850c07ce11c839b",
+        "normalized_text_sha256": "d35d0ac564612e74b8963384dd10ca14c834f4268ab71ace870e3ccd17cac2cc"
+      }
+    ]
+  },
+  {
+    "case": "case-201",
+    "slug": "eedi-mining-misconceptions-in-mathematics",
+    "role": "ranked_reference",
+    "rank": 10,
+    "team": "sayoulala",
+    "rank_evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/leaderboard",
+    "nodes": [
+      {
+        "id": "generate",
+        "stage": "data",
+        "method": "label-conditioned-synthesis",
+        "label": "Generate extra training data for retriever and reranker learning",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551722",
+        "evidence_kind": "author_report",
+        "locator": "External data",
+        "snapshot_sha256": "41c90c97bc29da84f7e3cea4b87406726a90bc8603428df86e2cd70f20bb1591",
+        "normalized_text_sha256": "600ba70df38e8f6904988c3036cf01260f427ec5113dedbd9698627216ae0b21"
+      },
+      {
+        "id": "adapt",
+        "stage": "training",
+        "method": "synthetic-then-original-adapters",
+        "label": "Fit adapters on generated examples and then continue on competition training rows",
+        "requires": [
+          "generate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551722",
+        "evidence_kind": "author_report",
+        "locator": "Retrievers, Train detail",
+        "snapshot_sha256": "41c90c97bc29da84f7e3cea4b87406726a90bc8603428df86e2cd70f20bb1591",
+        "normalized_text_sha256": "600ba70df38e8f6904988c3036cf01260f427ec5113dedbd9698627216ae0b21"
+      },
+      {
+        "id": "merge",
+        "stage": "ensemble",
+        "method": "fold-adapter-fusion",
+        "label": "Combine adapters trained on five folds from the same pretrained family",
+        "requires": [
+          "adapt"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551722",
+        "evidence_kind": "author_report",
+        "locator": "Retrievers and Rerankers",
+        "snapshot_sha256": "41c90c97bc29da84f7e3cea4b87406726a90bc8603428df86e2cd70f20bb1591",
+        "normalized_text_sha256": "600ba70df38e8f6904988c3036cf01260f427ec5113dedbd9698627216ae0b21"
+      },
+      {
+        "id": "retrieve",
+        "stage": "retrieval",
+        "method": "dense-catalogue-retrieval",
+        "label": "Combine three recall systems to build a 25-candidate list",
+        "requires": [
+          "merge"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551722",
+        "evidence_kind": "author_report",
+        "locator": "Retrievers and Rerankers input",
+        "snapshot_sha256": "41c90c97bc29da84f7e3cea4b87406726a90bc8603428df86e2cd70f20bb1591",
+        "normalized_text_sha256": "600ba70df38e8f6904988c3036cf01260f427ec5113dedbd9698627216ae0b21"
+      },
+      {
+        "id": "rank",
+        "stage": "ranking",
+        "method": "listwise-reranker",
+        "label": "Train cross-entropy over valid choice tokens and infer using fused reranker adapters",
+        "requires": [
+          "retrieve",
+          "generate"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/eedi-mining-misconceptions-in-mathematics/discussion/551722",
+        "evidence_kind": "author_report",
+        "locator": "Rerankers",
+        "snapshot_sha256": "41c90c97bc29da84f7e3cea4b87406726a90bc8603428df86e2cd70f20bb1591",
+        "normalized_text_sha256": "600ba70df38e8f6904988c3036cf01260f427ec5113dedbd9698627216ae0b21"
       }
     ]
   }
