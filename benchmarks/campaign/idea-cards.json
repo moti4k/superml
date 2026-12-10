@@ -4,7 +4,8 @@
     "m5-author-graphs.json",
     "fast-audit-references-20261210.json",
     "arc-audit-references-20261210.json",
-    "rsna-c31-ranked-graphs.json"
+    "rsna-c31-ranked-graphs.json",
+    "optiver-c37-ranked-graphs.json"
   ],
   "cards": [
     {
@@ -761,6 +762,86 @@
           "kind": "primary_research",
           "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/retrieval-candidates-c36-results.json"
         }
+      ]
+    },
+    {
+      "id": "past-window-target-scaling",
+      "stage": "training",
+      "title": "Predict the target relative to a strictly past scale",
+      "mechanism": "Fit the forecast in units of an entity's observed past scale and invert using the same scale. Loss and sample weighting must match the original evaluation metric after inversion.",
+      "keywords": "volatility realized scale regime normalized target residual panel RMSPE forecast волатильность масштаб цель",
+      "requires": [
+        "positive-target",
+        "causal-observed-scale",
+        "ordered-entity-history"
+      ],
+      "conflicts": [
+        "centered-scale-at-inference"
+      ],
+      "experiment": "At fixed features and learner compare raw target, past-scale feature only, and target divided by the same floored past scale. Transform predictions back before scoring, isolate the scale calculation inside prequential replay and stratify results by the observed scale and regime.",
+      "scope": "A participant applied this to realized volatility. No transfer score yet. Near-zero scales can destabilize both normalization and weighting.",
+      "anchors": [
+        [
+          "optiver-realized-volatility-prediction",
+          4,
+          "scale"
+        ]
+      ]
+    },
+    {
+      "id": "matched-temporal-difference-branch",
+      "stage": "model",
+      "title": "Isolate a temporal difference branch from model capacity",
+      "mechanism": "Process known past levels and multi-lag changes in separate small temporal streams, then combine with the same prediction head.",
+      "keywords": "sequence multiscale finite differences change residual cnn stock group imbalance causal panel sensor последовательность разности лаги",
+      "requires": [
+        "ordered-entity-history",
+        "numeric-sequence-inputs"
+      ],
+      "conflicts": [
+        "no-per-entity-history"
+      ],
+      "experiment": "Compare the raw-window residual CNN, the same network with matched parameter count and finite differences, and a raw-plus-differences branch. Freeze the available history, feature scale and training rows. Require reset, prefix and callback parity and report all three scores with fit and inference cost.",
+      "scope": "Anchored in the seventh-place author's Optiver notebook. The stock-auction results do not isolate the effect of this branch. Transfer uses only past windows.",
+      "anchors": [
+        [
+          "optiver-trading-at-the-close",
+          7,
+          "diff"
+        ],
+        [
+          "optiver-trading-at-the-close",
+          7,
+          "conv"
+        ]
+      ]
+    },
+    {
+      "id": "aligned-cross-entity-context",
+      "stage": "features",
+      "title": "Compare temporal models with contemporaneous peer context",
+      "mechanism": "Add context from observed entities at the same prediction cutoff. Compare transparent summary statistics with a learned set encoder under incomplete coverage.",
+      "keywords": "cross-sectional peer contemporaneous group same timestamp attention panel set pooling stock sensors срез инструменты",
+      "requires": [
+        "aligned-observation-clock",
+        "simultaneous-peer-inputs"
+      ],
+      "conflicts": [
+        "serial-single-entity-callback"
+      ],
+      "experiment": "Compare per-entity history only, the same learner with visible-peer summaries, and a set encoder after matching budget. Replay with exactly the peer coverage and arrival times permitted by the deployment contract. Measure sparsity-conditional errors and separately test delayed or missing peers.",
+      "scope": "The first-place Optiver closing model used attention across stocks at a common cutoff. It requires API-visible peer data and does not justify syncing anonymous sequences.",
+      "anchors": [
+        [
+          "optiver-trading-at-the-close",
+          1,
+          "cross"
+        ],
+        [
+          "optiver-trading-at-the-close",
+          1,
+          "contexts"
+        ]
       ]
     }
   ]

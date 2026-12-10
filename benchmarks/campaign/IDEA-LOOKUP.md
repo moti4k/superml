@@ -13,7 +13,7 @@ The lookup returns ideas in three groups. `ready` means the task profile states 
 
 Pass `--profile` with a JSON object containing `description`, `available` and `unavailable`. In a sealed training contract, use `research.description`, `research.traits` and `research.unavailable`. The sealed run adds the catalog digest and recommendations to `search/research.json`. The default policies use the lookup as supporting evidence. The experimental `evidence` policy can offer one compatible recipe from a ready card within the same fit budget. Availability that depends on the real deployment clock, licenses or data joins must be established separately from the column names.
 
-The catalog has 21 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding, video change detection and ordered measurement windows. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
+The catalog has 30 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding, video change detection and ordered measurement windows. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
 
 ## First check of retrieval
 
@@ -62,3 +62,5 @@ For numeric measurement windows with verified bin coordinates, the catalog propo
 
 
 The RSNA audit adds training-only auxiliary teachers, region-restricted pooling, separate target validity masks and validated inference fallback. A teacher idea becomes ready when both an extra fit-time modality and an independent expert panel are declared. The region idea needs an inference-available region proposal. The mask idea needs credible target mapping across sources. The fallback idea requires a valid base model and a fixed output contract. These entries propose controlled experiments. C31 measured global slice pooling and adjacent slices on one public MRI series. [RSNA graphs and findings](RESULTS.md#ranked-rsna-approaches)
+
+The Optiver audits added cards for a past-only target scale, a capacity-matched finite-difference branch and contemporaneous peer context. The cards describe prerequisites and comparisons. The linked author results establish where a technique appeared. Transfer remains to be measured. [Optiver graphs](OPTIVER-SOLUTION-GRAPHS.md)

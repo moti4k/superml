@@ -118,20 +118,23 @@ class DenseEncoder:
         return result, token_total
 
 
-def build_rankings(spec, queries, corpus, encoder):
+def build_rankings(spec, queries, corpus, encoder, *, include_tfidf=True):
     start = perf_counter()
     ids = [str(row["_id"]) for row in corpus]
     order = {doc: i for i, doc in enumerate(ids)}
     if len(order) != len(ids):
         raise ValueError("Duplicate document ID in the registered corpus")
     limit, depth = spec["recall_k"], spec["fusion"]["depth"]
-    query_rows = [{"_id": query, "text": text} for query, text in queries.items()]
-    lexical = LexicalPool(corpus, query_rows, limit + 1, spec["sparse"]["tfidf_word_weight"])
-    stats = {"tfidf_index_seconds": perf_counter() - start}
-    start = perf_counter()
-    tfidf = {query: [doc for doc in row[1] if doc != query][:limit] for query, row in lexical.rows(queries)}
-    stats["tfidf_query_seconds"] = perf_counter() - start
-    del lexical
+    stats, rankings = {}, {}
+    if include_tfidf:
+        query_rows = [{"_id": query, "text": text} for query, text in queries.items()]
+        lexical = LexicalPool(corpus, query_rows, limit + 1, spec["sparse"]["tfidf_word_weight"])
+        stats["tfidf_index_seconds"] = perf_counter() - start
+        start = perf_counter()
+        rankings["tfidf"] = {query: [doc for doc in row[1] if doc != query][:limit]
+                             for query, row in lexical.rows(queries)}
+        stats["tfidf_query_seconds"] = perf_counter() - start
+        del lexical
     documents = [f'{row["title"] or ""} {row["text"] or ""}' for row in corpus]
     start = perf_counter()
     bm25 = BM25(documents, spec["sparse"]["bm25_k1"], spec["sparse"]["bm25_b"])
@@ -158,7 +161,7 @@ def build_rankings(spec, queries, corpus, encoder):
     start = perf_counter()
     fusion = {query: rrf(sparse[query], dense[query], order, spec["fusion"], limit) for query in queries}
     stats["fusion_seconds"] = perf_counter() - start
-    return {"tfidf": tfidf, "bm25": {key: rank[:limit] for key, rank in sparse.items()},
+    return {**rankings, "bm25": {key: rank[:limit] for key, rank in sparse.items()},
             "bge": {key: rank[:limit] for key, rank in dense.items()}, "bm25_bge_rrf": fusion}, stats
 
 

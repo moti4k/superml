@@ -75,11 +75,12 @@ def sandbox_command(paths):
     return [str(MACOS_SANDBOX), "-p", "\n".join(clauses)]
 
 
-def linux_command(source, private, location, mask):
+def linux_command(source, private, location, mask, held_copies=()):
     source_mask = ["--tmpfs", str(source)] if source.is_dir() else ["--ro-bind", str(mask), str(source)]
+    copy_masks = [arg for path in held_copies for arg in ("--ro-bind", str(mask), str(path))]
     return ["bwrap", "--ro-bind", "/", "/", "--proc", "/proc", "--dev", "/dev", "--unshare-net",
             "--unshare-pid", "--die-with-parent", "--bind", str(location), str(location),
-            *source_mask, "--tmpfs", str(private), "--setenv", "TMPDIR", str(location), "--"]
+            *source_mask, *copy_masks, "--tmpfs", str(private), "--setenv", "TMPDIR", str(location), "--"]
 
 
 def command(arguments, *, prefix=(), capture=False):
@@ -90,7 +91,7 @@ def command(arguments, *, prefix=(), capture=False):
     return perf_counter() - start
 
 
-def run(contract, csv, location, *, isolation="auto", code_index=None, archive_index=None, reports=()):
+def run(contract, csv, location, *, isolation="auto", code_index=None, archive_index=None, reports=(), held_copies=()):
     contract, source, location = (Path(path).resolve() for path in (contract, csv, location))
     payload = read(contract)
     adapter = payload.get("adapter", "tabular")
@@ -113,6 +114,12 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
     archive_index = Path(archive_index).resolve() if archive_index else None
     reports = [Path(path).resolve() for path in reports]
     isolation = isolation_mode(isolation)
+    held_copies = sorted({Path(path).resolve() for path in held_copies})
+    if held_copies and isolation == "phases":
+        raise ValueError("Masking additional held files requires filesystem isolation")
+    if any(not path.is_file() or path.is_relative_to(source) or path.is_relative_to(location)
+           for path in held_copies):
+        raise ValueError("Additional held copies must be existing files outside the source and run")
     arguments = []
     for path, option in ((code_index, "--code-index"), (archive_index, "--archive-index"),
                          *((path, "--transfer-report") for path in reports)):
@@ -131,6 +138,8 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
         **evidence,
     }
 
+    if held_copies:
+        inputs["masked_held_copies"] = [str(path) for path in held_copies]
     location.parent.mkdir(parents=True, exist_ok=True)
     lock_path = location.parent / f".{location.name}-workflow-lock.sqlite3"
     with closing(sqlite3.connect(lock_path, timeout=0)) as lock, ExitStack() as cleanup:
@@ -160,8 +169,8 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
         isolation_check = {"mode": "separate_processes", "filesystem_and_network_denials_probed": False}
         prefix = []
         if isolation == "macos":
-            prefix = sandbox_command((source, private))
-            seconds["isolation_probe"] = command(("-c", ISOLATION_PROBE, source_probe, private / target_name),
+            prefix = sandbox_command((source, private, *held_copies))
+            seconds["isolation_probe"] = command(("-c", ISOLATION_PROBE, source_probe, private / target_name, *held_copies),
                                                 prefix=prefix)
             isolation_check = {"mode": "macos", "filesystem_and_network_denials_probed": True}
 
@@ -169,12 +178,14 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
             temp = cleanup.enter_context(tempfile.TemporaryDirectory(prefix=".source-mask-", dir=location.parent))
             mask = Path(temp) / "unreadable"
             mask.touch(mode=0o000)
-            prefix = linux_command(source, private, location, mask)
+            prefix = linux_command(source, private, location, mask, held_copies)
             network = os.readlink("/proc/self/ns/net")
-            seconds["isolation_probe"] = command(("-c", LINUX_PROBE, network, source_probe, private / target_name),
+            seconds["isolation_probe"] = command(("-c", LINUX_PROBE, network, source_probe, private / target_name, *held_copies),
                                                 prefix=prefix)
             isolation_check = {"mode": "linux", "filesystem_and_network_denials_probed": True}
 
+        if held_copies:
+            isolation_check["additional_held_denials_probed"] = len(held_copies)
         seconds["fit"] = command(("-m", module, "fit", location, *arguments), prefix=prefix)
         used_evidence = read(location / "search" / "research.json")
         if any(used_evidence[key] != value for key, value in evidence.items()):
@@ -207,13 +218,15 @@ def main():
     parser.add_argument("--code-index", type=Path)
     parser.add_argument("--archive-index", type=Path)
     parser.add_argument("--transfer-report", type=Path, action="append", default=[])
+    parser.add_argument("--hide-held-copy", type=Path, action="append", default=[],
+                        help="Block and probe access to an additional file containing held labels")
     args = parser.parse_args()
     retrieval = read(args.contract).get("adapter") == "retrieval"
     if retrieval != bool(args.retrieval_data):
         parser.error("Pass --retrieval-data for a retrieval contract and --csv for a tabular contract")
     result = run(args.contract, args.retrieval_data or args.csv, args.location, isolation=args.isolation,
                  code_index=args.code_index,
-                 archive_index=args.archive_index, reports=args.transfer_report)
+                 archive_index=args.archive_index, reports=args.transfer_report, held_copies=args.hide_held_copy)
     evaluation = result["evaluation"]
     print(json.dumps({key: evaluation[key] for key in
                      ("task", "metric", "metric_value", "baseline_metric_value", "gain", "paired_95_interval")},

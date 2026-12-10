@@ -72,7 +72,7 @@ class LexicalPool:
         self.pool_size = pool_size
         self.word_weight = word_weight
 
-    def rows(self, query_ids, qrels=None, *, include_fit_positives=False):
+    def rows(self, query_ids, qrels=None, *, include_fit_positives=False, candidates=None):
         for query_id in sorted(query_ids):
             text = self.queries[query_id]
             positive = {self.position[doc] for doc, score in (qrels or {}).get(query_id, {}).items() if score > 0}
@@ -80,9 +80,11 @@ class LexicalPool:
                 raise ValueError(f"No relevant judgments for query: {query_id}")
             word_scores = (self.word.transform([text]) @ self.word_index).toarray().ravel()
             char_scores = (self.char.transform([text]) @ self.char_index).toarray().ravel()
-            base = self.word_weight * word_scores + (1 - self.word_weight) * char_scores
-            # The frozen document order breaks exact lexical and learned ties.
-            pool = np.argsort(-base, kind="stable")[:self.pool_size]
+            if candidates is None:
+                base = self.word_weight * word_scores + (1 - self.word_weight) * char_scores
+                pool = np.argsort(-base, kind="stable")[:self.pool_size]
+            else:
+                pool = [self.position[document] for document in candidates[query_id]]
             recall = len(set(pool) & positive) / len(positive) if positive else None
             indices = list(pool)
             if include_fit_positives:

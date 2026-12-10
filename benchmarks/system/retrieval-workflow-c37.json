@@ -1,0 +1,21 @@
+{
+  "campaign": "C37",
+  "control_contracts": {
+    "scifact": "fd6ef067ea891694f4b6c025f86ae2ed6e0081c84c0a262dc74764669ee444a8",
+    "fiqa": "bdf85d6af8b9fb31829e5e3395c6a3828d5631aa5918f2d9fe54274c5d023c7b"
+  },
+  "candidate_protocol": "272a3db1950153e8db24307b137b2ce662e72b47934c0c7b60b28c786b17c8a3",
+  "providers": ["bge", "bm25_bge_rrf"],
+  "candidate_limit": 50,
+  "candidate_wall_seconds": 900,
+  "workflow_wall_seconds_per_arm": 600,
+  "scope": "Development follow-up on BEIR splits already observed in C35 and C36.",
+  "hypothesis": "Dense and fused shortlists improve full-pipeline nDCG@10 over the TF-IDF workflow with a matched reranking budget.",
+  "comparisons": [
+    "Compare each development-selected pipeline to the existing TF-IDF workflow on identical held queries.",
+    "Compare each selected pipeline to its own untreated candidate order.",
+    "Record per-query macro Recall@50, nDCG@10, normalized-query-group paired 95% bootstrap intervals, and wall time."
+  ],
+  "gate": "A provider needs a strictly positive lower paired nDCG@10 bound in both domains to advance to an independent evaluation. Keep the system default until that evaluation.",
+  "inputs": "Export ordered candidates for the complete public query banks using corpora and the pinned model only. Pin the exports before any fit. Preserve C35 train/held splits, fit configuration and grader."
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "provider": "kaggle",
+    "contest": "optiver-realized-volatility-prediction",
+    "repository": "nyanp/optiver-realized-volatility-prediction",
+    "commit": "c06e933fba50e1821f3b1fe59f8df70c6e2415c3",
+    "path": "notebook/lightgbm-clustering-model.ipynb",
+    "local": "2a882302f0908d534f7661f0a700871660eb28d848e0f4a58c7f49ac3b94ce97.ipynb",
+    "sha256": "2a882302f0908d534f7661f0a700871660eb28d848e0f4a58c7f49ac3b94ce97",
+    "rank": 1,
+    "rank_source": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/leaderboard"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "optiver-realized-volatility-prediction",
+    "repository": "nyanp/optiver-realized-volatility-prediction",
+    "commit": "c06e933fba50e1821f3b1fe59f8df70c6e2415c3",
+    "path": "src/nn.py",
+    "local": "9d158a2337db621e16deef33bb86d3966914eec4b485489871a9ee0493c38e8b.py",
+    "sha256": "9d158a2337db621e16deef33bb86d3966914eec4b485489871a9ee0493c38e8b",
+    "rank": 1,
+    "rank_source": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/leaderboard"
+  },
+  {
+    "provider": "kaggle",
+    "contest": "optiver-trading-at-the-close",
+    "repository": "nimashahbazi/optiver-trading-close",
+    "commit": "d34dd84fc43c62ed4c172c4f648582103b5ad596",
+    "path": "inference/optiver-258-final-mm 5_4300.ipynb",
+    "local": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248.ipynb",
+    "sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+    "rank": 7,
+    "rank_source": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/discussion/486169"
+  }
+]

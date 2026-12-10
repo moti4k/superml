@@ -370,3 +370,9 @@ Added a retrieval adapter to the same entry point as tabular, text and forecasti
 ## C36 Fixed-depth retrieval candidate pool
 
 Measured TF-IDF, BM25, BGE-small and reciprocal-rank fusion on SciFact, FiQA and ArguAna at 50 candidates per query. The fused list raised FiQA recall from 40.28% to 60.82%. It had lower first-page nDCG than BGE alone on FiQA and ArguAna in the post-hoc comparison. Both dense options passed the registered candidate-stage gate for a workflow comparison. The first grader rejected five unreachable positives in ArguAna. The documented correction preserved the released judgments and predictions. Two isolated ranking runs reproduced the candidate bytes and independent grades. [C36 results](../benchmarks/system/RESULTS.md#c36--compare-candidate-quality-at-the-same-retrieval-depth)
+
+## C37 Match reranking budgets across fixed candidate sources
+
+The shared workflow now accepts an ordered candidate snapshot with validated IDs and a pinned digest. Reran the TF-IDF control, BGE and BM25+BGE fusion on SciFact and FiQA. The fused pipeline advanced to an independent evaluation under the registered gate. Development kept the unmodified BGE and fusion orders in all four cases. Binding extra held-label aliases in the sandbox and resuming produced six unchanged workflow receipts. [C37 results](../benchmarks/system/RESULTS.md#c37--compare-complete-retrieval-workflows-at-fixed-depth)
+
+Rebuilt the verified source index at 1,745 files and 1,347 competitions. Four new Optiver graphs cover two competitions and three new catalog cards specify transfer experiments. The author report and repository anchors distinguish safe sources of observable context from assumptions about future rows, peer arrivals or delayed labels. [Coverage](../benchmarks/campaign/coverage-c37-20261210.json) · [Optiver audit](../benchmarks/campaign/OPTIVER-SOLUTION-GRAPHS.md)

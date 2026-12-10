@@ -199,3 +199,28 @@ python -m benchmarks.system.run_retrieval_candidates_linux \
 ```
 
 A second run uses a fresh directory. Pass `--hide /path/to/c36-run/private` when the first run's held targets are present on the same host. Compare the prediction SHA256 and per-collection scores. The grader reports recall@50, nDCG@10, query hit rate, oracle nDCG within the returned pool, paired intervals and each stage's wall time.
+
+### Use a pinned candidate snapshot
+
+An optional `data.candidates` record supplies `file`, `sha256` and an optional `provider` label. The file maps every query ID in the query table to its ordered shortlist of distinct corpus document IDs. Supply exactly `search.pool_size` documents per query, or the available corpus size when smaller. Exclude self-matches. Prepare appends known positives for training examples when needed. Development scores and held predictions use the registered shortlist. Selection can keep the candidate order or use a reranker. The export can reproduce the rankings from prepared inputs. Generating new shortlists requires the upstream retriever.
+
+With explicit filesystem isolation, repeat `--hide-held-copy PATH` for additional on-disk copies of the held labels. The runner probes those files and pins the mask list for resumption.
+
+C37 uses the C35 source contracts and C36 release pins. Build a corpus-only directory with the two registered corpora and query tables. Run the exporter in a network-isolated CUDA process with the qrels and their aliases masked. Linux with Bubblewrap and the dependency versions in the result receipt reproduce the measured setup.
+
+```bash
+python -m benchmarks.system.export_candidate_pools \
+  benchmarks/system/retrieval-workflow-c37.json \
+  benchmarks/system/retrieval-candidates-c36.json \
+  /path/to/corpus-only /path/to/pinned-bge /path/to/snapshots
+```
+
+With the completed snapshots, run the common workflow for TF-IDF, BGE and fusion. The trial verifies the candidate receipts, creates hash-pinned contracts, compares the same panel and resumes each completed export with `--replay`. Supply `--hide-held-copy` for any additional copies of the held labels. Use an isolated output directory distinct from the raw sources.
+
+```bash
+python -m benchmarks.system.retrieval_workflow_trial \
+  benchmarks/system/retrieval-workflow-c37.json \
+  /path/to/beir-source /path/to/snapshots /path/to/runs --replay
+```
+
+See the [frozen protocol](retrieval-workflow-c37.json) and [C37 results](RESULTS.md#c37--compare-complete-retrieval-workflows-at-fixed-depth) for the comparison and its scope.

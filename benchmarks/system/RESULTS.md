@@ -204,3 +204,18 @@ BGE and fusion both passed the gate for a separate workflow comparison. In FiQA,
 ArguAna's pinned judgments contain five relevant document IDs absent from its pinned corpus. The first grader rejected the mismatch before emitting scores. The grader was corrected to retain all 1,406 queries and count the absent positives as unreachable under every method. All ranked candidates still had to be present in the corpus. [BEIR issue](https://github.com/beir-cellar/beir/issues/172) · [Dataset audit](https://huggingface.co/datasets/Hyukkyu/beir-arguana)
 
 The full rankings took 101.2 and 97.3 seconds on the same RTX 4080 SUPER system and reproduced the prediction SHA256 and all scores. FiQA's dense index construction took 35.9 seconds in the first run, while BM25 index construction took 1.7 seconds. A separate grader accessed held labels after ranking was committed. The repeated ranking process passed all thirteen held-file denials and used a separate network namespace. The completed experiment measures fixed candidate depth and first-stage cost. [Reproduction commands](README.md#compare-sparse-and-dense-retrieval-candidate-pools)
+
+## C37 — Compare complete retrieval workflows at fixed depth
+
+C37 replaced the candidate source while keeping the C35 split, feature representation, reranker recipes and four-fit ceiling for each provider. The candidate stage exported rankings for the complete public query banks of SciFact and FiQA. The Linux probe verified a separate network namespace and denied 18 known held-label aliases during this stage. All six workflows used identical query splits and target bytes within each collection. Each export reproduced both selected and untreated rankings exactly and resumed with unchanged receipts. [Protocol](retrieval-workflow-c37.json) · [Run and comparison receipts](retrieval-workflow-c37-results.json)
+
+| Collection | Candidate source | Recall@50 | Candidate-order nDCG@10 | Selected nDCG@10 | Paired 95% delta vs selected TF-IDF |
+|---|---|---:|---:|---:|---:|
+| SciFact | Word + character TF-IDF | 0.9102 | 0.6157 | 0.6575 | — |
+| SciFact | BGE | 0.9127 | 0.6965 | 0.6965 | −0.0009 to +0.0792 |
+| SciFact | BM25 + BGE fusion | 0.9383 | 0.7041 | 0.7041 | +0.0161 to +0.0773 |
+| FiQA | Word + character TF-IDF | 0.4028 | 0.1851 | 0.1851 | — |
+| FiQA | BGE | 0.5855 | 0.3673 | 0.3673 | +0.1547 to +0.2098 |
+| FiQA | BM25 + BGE fusion | 0.6082 | 0.3372 | 0.3372 | +0.1307 to +0.1730 |
+
+Fusion passed the predeclared promotion gate for an independent evaluation. BGE was stronger on the FiQA first page, while its SciFact interval included zero relative to the selected TF-IDF workflow. For all four dense and fused panels, development retained the source order. The current rerankers use lexical similarity, token coverage and document length. The results locate the gain in retrieval and motivate testing a scorer that can use semantic or candidate-source features. They do not measure other reranker families. Candidate generation took 90.8 seconds on one RTX 4080 SUPER across both collections, including both index builds. These BEIR splits informed earlier work, and the released BGE checkpoint's training overlap is unverified.

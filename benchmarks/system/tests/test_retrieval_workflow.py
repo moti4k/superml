@@ -9,7 +9,7 @@ import pandas as pd
 
 from ml_system.fit_budget import sha
 from ml_system.sealed import read
-from ml_system.sealed_retrieval import grade, query_split
+from ml_system.sealed_retrieval import grade, prepare, query_split
 from ml_system.workflow import run
 
 
@@ -65,3 +65,38 @@ class RetrievalWorkflowTests(unittest.TestCase):
             (sealed / "receipt.json").write_text(json.dumps(receipt))
             with self.assertRaisesRegex(ValueError, "distinct members"):
                 grade(destination, root / "grade.json")
+
+    def test_external_pool_order_is_frozen_and_held_positives_are_not_appended(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            contract, raw = bundle(root)
+            path = raw / "candidates.json"
+            pools = {f"q{i}": [f"d{doc}" for doc in reversed(range(12)) if doc != i][:10] for i in range(6)}
+            path.write_text(json.dumps(pools))
+            spec = read(contract)
+            spec["data"]["candidates"] = {"file": path.name, "sha256": sha(path), "provider": "fixture"}
+            contract.write_text(json.dumps(spec))
+            destination = root / "external"
+            result = run(contract, raw, destination, isolation="phases")
+            self.assertEqual(result["evaluation"]["sealed"]["recipe"], "candidate_order")
+            self.assertEqual(result["evaluation"]["candidate_recall"], 0)
+            self.assertEqual(result["evaluation"]["sealed"]["fit_budget"]["attempts"], 1)
+            self.assertEqual(read(destination / "sealed/predictions.json"), {name: pools[name] for name in ("q4", "q5")})
+            self.assertFalse(pd.read_parquet(destination / "public/held.parquet")["relevant"].any())
+            self.assertEqual(run(contract, raw, destination, isolation="phases"), result)
+            pools["q4"][0] = pools["q4"][1]
+            path.write_text(json.dumps(pools))
+            with self.assertRaisesRegex(ValueError, "Source path or digest differs"):
+                run(contract, raw, destination, isolation="phases")
+            spec["data"]["candidates"]["sha256"] = sha(path)
+            with self.assertRaisesRegex(ValueError, "distinct eligible"):
+                prepare(spec, raw.resolve(), root / "invalid")
+
+    def test_extra_held_copies_require_isolation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            contract, raw = bundle(root)
+            alias = root / "alias.tsv"
+            alias.write_bytes((raw / "test.tsv").read_bytes())
+            with self.assertRaisesRegex(ValueError, "requires filesystem isolation"):
+                run(contract, raw, root / "run", isolation="phases", held_copies=(alias,))

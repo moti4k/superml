@@ -43,7 +43,8 @@ def settings(contract):
 
 def sources(contract, root):
     files = contract["data"]
-    if set(files) != {"corpus", "queries", "train", "test"}:
+    required = {"corpus", "queries", "train", "test"}
+    if files.keys() - {"candidates"} != required:
         raise ValueError("Declare the corpus, queries, train qrels and held qrels")
     paths, hashes = {}, {}
     for key, receipt in files.items():
@@ -55,6 +56,19 @@ def sources(contract, root):
     if len(set(paths.values())) != len(paths):
         raise ValueError("The retrieval source roles require distinct files")
     return paths, digest(hashes)
+
+
+def candidate_lists(path, index):
+    rankings = read(path)
+    if not isinstance(rankings, dict) or rankings.keys() != index.queries.keys():
+        raise ValueError("The candidate lists must cover the complete query bank")
+    for query, ranking in rankings.items():
+        limit = min(index.pool_size, len(index.names) - (query in index.position))
+        if (not isinstance(ranking, list) or len(ranking) != limit
+                or any(not isinstance(doc, str) or doc not in index.position or doc == query for doc in ranking)
+                or len(set(ranking)) != limit):
+            raise ValueError(f"Invalid candidate list for query {query}: expected {limit} distinct eligible documents")
+    return rankings
 
 
 def query_split(train, test, texts, config):
@@ -98,13 +112,15 @@ def prepare(contract, raw, location):
         if any(not set(items) <= index.position.keys() or not any(items.values()) for items in panel.values()):
             raise ValueError("Every judged query needs valid documents and at least one relevant result")
     fit, dev, held = query_split(train, test, index.queries, config)
+    candidates = candidate_lists(files["candidates"], index) if "candidates" in files else None
     location.mkdir()
     public, private = location / "public", location / "private"
     public.mkdir()
     private.mkdir(mode=0o700)
-    save_pool(index.rows([*fit, *dev], train, include_fit_positives=True), public / "visible.parquet")
-    # The retrieval stage receives only held query IDs and frozen lexical inputs.
-    save_pool(index.rows(held), public / "held.parquet")
+    visible = index.rows([*fit, *dev], train, include_fit_positives=True, candidates=candidates)
+    save_pool(visible, public / "visible.parquet")
+    # Held candidate features carry no relevance judgments.
+    save_pool(index.rows(held, candidates=candidates), public / "held.parquet")
     write(public / "queries.json", {"fit": fit, "development": dev, "held_groups": held,
                                    "removed_train_queries": len(train) - len(fit) - len(dev)})
     write(public / "development.json", {key: train[key] for key in dev})
@@ -194,26 +210,27 @@ def fit_locked(location, code_index, archive_index, reports):
     development_qrels = read(public / "development.json")
     budget = FitBudget(search / "attempts", config["max_fits"])
     selection_file = search / "selection.json"
+    baseline_recipe = "candidate_order" if "candidates" in contract["data"] else "lexical"
     if not selection_file.exists():
         controls = graded_values(retrieval.rank_candidates(None, dev), development_qrels)
-        scores = {"lexical": float(controls.mean())}
+        scores = {baseline_recipe: float(controls.mean())}
         for recipe in config["recipes"]:
             path = run_fit(budget, recipe, "development", inner, config)
             rankings = retrieval.rank_candidates(joblib.load(path), dev) if path else None
             scores[recipe] = float(graded_values(rankings, development_qrels).mean()) if rankings is not None else None
         qualified = [key for key in config["recipes"] if scores[key] is not None
-                     and scores[key] > scores["lexical"] + config["minimum_gain"]]
+                     and scores[key] > scores[baseline_recipe] + config["minimum_gain"]]
         write_json(selection_file, {"plan_sha256": sha(plan_path), "development_scores": scores,
-                                    "selected": max(qualified, key=scores.get, default="lexical")})
+                                    "selected": max(qualified, key=scores.get, default=baseline_recipe)})
     selection = read(selection_file)
     recipe = selection["selected"]
-    if selection["plan_sha256"] != sha(plan_path) or recipe not in {"lexical", *config["recipes"]}:
+    if selection["plan_sha256"] != sha(plan_path) or recipe not in {baseline_recipe, *config["recipes"]}:
         raise ValueError("The selected retrieval recipe does not match the frozen plan")
 
     def export(scratch):
         scratch.mkdir()
         model = None
-        if recipe != "lexical":
+        if recipe != baseline_recipe:
             path = run_fit(budget, recipe, "refit", visible, config)
             if path is None:
                 raise RuntimeError("The selected retrieval refit failed")

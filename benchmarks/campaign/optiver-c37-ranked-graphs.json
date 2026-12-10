@@ -1,0 +1,361 @@
+[
+  {
+    "case": "optiver-volatility",
+    "slug": "optiver-realized-volatility-prediction",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "nyanp",
+    "rank_evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/leaderboard",
+    "nodes": [
+      {
+        "id": "windows",
+        "stage": "features",
+        "method": "market-depth-window-aggregation",
+        "label": "Масштабы прошлого окна по стакану и сделкам",
+        "requires": [],
+        "evidence": "https://github.com/nyanp/optiver-realized-volatility-prediction/blob/c06e933fba50e1821f3b1fe59f8df70c6e2415c3/notebook/lightgbm-clustering-model.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "2a882302f0908d534f7661f0a700871660eb28d848e0f4a58c7f49ac3b94ce97",
+        "cell": 6,
+        "line": 33
+      },
+      {
+        "id": "similar",
+        "stage": "features",
+        "method": "market-regime-neighborhoods",
+        "label": "Агрегации по похожим инструментам и интервалам",
+        "requires": [
+          "windows"
+        ],
+        "evidence": "https://github.com/nyanp/optiver-realized-volatility-prediction/blob/c06e933fba50e1821f3b1fe59f8df70c6e2415c3/notebook/lightgbm-clustering-model.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "2a882302f0908d534f7661f0a700871660eb28d848e0f4a58c7f49ac3b94ce97",
+        "cell": 9,
+        "line": 25
+      },
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "chronological-forecasting-groups",
+        "label": "Хронологическая проверка восстановленного порядка",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/nyanp-1st-place-solution-nearest-neighbors",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "model",
+        "stage": "model",
+        "method": "tree-and-neural-diversity",
+        "label": "LightGBM, MLP и CNN на агрегатах",
+        "requires": [
+          "windows",
+          "similar"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/nyanp-1st-place-solution-nearest-neighbors",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "metric",
+        "stage": "training",
+        "method": "percentage-error-objective",
+        "label": "Объектив обучения с относительной ошибкой",
+        "requires": [],
+        "evidence": "https://github.com/nyanp/optiver-realized-volatility-prediction/blob/c06e933fba50e1821f3b1fe59f8df70c6e2415c3/src/nn.py#L165",
+        "evidence_kind": "code"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Смешивание моделей по проверочным прогнозам",
+        "requires": [
+          "model",
+          "split",
+          "metric"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/nyanp-1st-place-solution-nearest-neighbors",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "optiver-volatility",
+    "slug": "optiver-realized-volatility-prediction",
+    "role": "ranked_reference",
+    "rank": 4,
+    "team": "[PKSHA]life is volatile",
+    "rank_evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/leaderboard",
+    "nodes": [
+      {
+        "id": "market",
+        "stage": "features",
+        "method": "market-regime-neighborhoods",
+        "label": "Сходные состояния рынка и относительные расстояния",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/pksha-life-is-volatile-tentative-3rd-place-solutio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "scale",
+        "stage": "training",
+        "method": "local-target-rescaling",
+        "label": "Цель в единицах наблюдаемой волатильности",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/pksha-life-is-volatile-tentative-3rd-place-solutio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "aux",
+        "stage": "features",
+        "method": "within-prefix-auxiliary-supervision",
+        "label": "Вспомогательный прогноз из половин наблюдаемого окна",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/pksha-life-is-volatile-tentative-3rd-place-solutio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "model",
+        "stage": "model",
+        "method": "tree-and-neural-diversity",
+        "label": "LightGBM и полносвязные сети",
+        "requires": [
+          "market",
+          "scale",
+          "aux"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/pksha-life-is-volatile-tentative-3rd-place-solutio",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "tree-neural-stacking",
+        "label": "Стэкинг и возврат масштаба прогноза",
+        "requires": [
+          "model",
+          "scale"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-realized-volatility-prediction/writeups/pksha-life-is-volatile-tentative-3rd-place-solutio",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "optiver-closing",
+    "slug": "optiver-trading-at-the-close",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "hyd",
+    "rank_evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "chronological-forecasting-groups",
+        "label": "Последние 81 торговый день для проверки",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "contexts",
+        "stage": "features",
+        "method": "auction-phase-relative-features",
+        "label": "Позиция в фазе аукциона и признаки среза рынка",
+        "requires": [],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "cap",
+        "stage": "preprocessing",
+        "method": "importance-ranked-feature-cap",
+        "label": "Отбор 300 признаков по важности CatBoost",
+        "requires": [
+          "contexts"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "time",
+        "stage": "model",
+        "method": "grouped-temporal-memory",
+        "label": "GRU по временным отсчётам одной бумаги",
+        "requires": [
+          "cap"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "cross",
+        "stage": "model",
+        "method": "aligned-cross-entity-attention",
+        "label": "Transformer по бумагам того же момента",
+        "requires": [
+          "cap"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "trees",
+        "stage": "model",
+        "method": "engineered-tabular-branch",
+        "label": "CatBoost на общем наборе признаков",
+        "requires": [
+          "cap"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "update",
+        "stage": "training",
+        "method": "delayed-feedback-refit",
+        "label": "Обновление на уже раскрытых целях",
+        "requires": [
+          "time",
+          "cross",
+          "trees"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Веса трёх моделей подобраны на той же проверке",
+        "requires": [
+          "time",
+          "cross",
+          "trees",
+          "split",
+          "update"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      },
+      {
+        "id": "project",
+        "stage": "postprocessing",
+        "method": "known-cross-section-mean-constraint",
+        "label": "Вычитание взвешенного среднего среза",
+        "requires": [
+          "blend"
+        ],
+        "evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/writeups/hyd-1st-place-solution",
+        "evidence_kind": "author_report"
+      }
+    ]
+  },
+  {
+    "case": "optiver-closing",
+    "slug": "optiver-trading-at-the-close",
+    "role": "ranked_reference",
+    "rank": 7,
+    "team": "Nima Shahbazi",
+    "rank_evidence": "https://www.kaggle.com/competitions/optiver-trading-at-the-close/discussion/486169",
+    "nodes": [
+      {
+        "id": "window",
+        "stage": "preprocessing",
+        "method": "entity-prefix-window",
+        "label": "Окно наблюдений по инструменту и дню",
+        "requires": [],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 10,
+        "line": 62
+      },
+      {
+        "id": "diff",
+        "stage": "features",
+        "method": "multilag-input-differences",
+        "label": "Параллельные разности по нескольким лагам",
+        "requires": [
+          "window"
+        ],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 11,
+        "line": 43
+      },
+      {
+        "id": "conv",
+        "stage": "model",
+        "method": "residual-multistream-temporal-cnn",
+        "label": "Остаточные свёртки над значениями, временем и разностями",
+        "requires": [
+          "window",
+          "diff"
+        ],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 11,
+        "line": 67
+      },
+      {
+        "id": "trees",
+        "stage": "model",
+        "method": "engineered-tabular-branch",
+        "label": "LightGBM с отдельными признаками",
+        "requires": [],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 20,
+        "line": 130
+      },
+      {
+        "id": "labels",
+        "stage": "data",
+        "method": "authorized-delayed-label-stream",
+        "label": "История целей после раскрытия платформой",
+        "requires": [],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 20,
+        "line": 122
+      },
+      {
+        "id": "update",
+        "stage": "training",
+        "method": "delayed-feedback-refit",
+        "label": "Обновление деревьев и нейросетей по доступным меткам",
+        "requires": [
+          "conv",
+          "trees",
+          "labels"
+        ],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 20,
+        "line": 131
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "cross-family-prediction-blend",
+        "label": "Взвешивание табличных и нейронных прогнозов",
+        "requires": [
+          "conv",
+          "trees",
+          "update"
+        ],
+        "evidence": "https://github.com/nimashahbazi/optiver-trading-close/blob/d34dd84fc43c62ed4c172c4f648582103b5ad596/inference/optiver-258-final-mm%205_4300.ipynb",
+        "evidence_kind": "code",
+        "snapshot_sha256": "6f4e86fdf07d92c92f5526fd2174a9d155b9907badc4a6904e70fe719aba1248",
+        "cell": 20,
+        "line": 218
+      }
+    ]
+  }
+]
