@@ -1,0 +1,40 @@
+{
+  "experiment": "C24",
+  "case": "gemma-4-developer-agent-paper",
+  "source": "https://github.com/Aeterna-Data-AI-ML-Research/Kaggle-Gemma-4-Developer-Agent-Competition",
+  "commit": "2b40e525eabfe29d0c812e371d459da20ea0af96",
+  "license": "Apache-2.0",
+  "files": {
+    "phase1_calibration_900.jsonl": {"path": "evidence/phase1_calibration_900.jsonl", "sha256": "f139dae3b4b421f90827a24b9cad6bdf606d140f49fb73754b18d7c6ba352653", "rows": 900},
+    "phase2_guards_300.jsonl": {"path": "evidence/phase2_guards_300.jsonl", "sha256": "142201757e02c0da9ee4805613c21c8f17066d0e2cd2381727dfc6d5a03aaa15", "rows": 300},
+    "phase3_thinkcap_150.jsonl": {"path": "evidence/phase3_thinkcap_150.jsonl", "sha256": "22d6ca1c78cb7ebd5aaf6382900d7027b4c6ee3f5e6d3833c6e16fc51d5bf657", "rows": 150}
+  },
+  "tasks": 150,
+  "repository_count": 11,
+  "author_virtual_budget_seconds": 420,
+  "bootstrap": {"seed": 42, "draws": 4000},
+  "primary_policy": {
+    "arms": ["d69", "tr20", "scale10"],
+    "fixed_control": "d69",
+    "temperature": 0.2,
+    "select_seed": 1,
+    "test_seed": 1,
+    "fit_groups": "Exclude each target repository from configuration selection, and play exactly one observed episode per target task in both modes.",
+    "policies": ["working_tree_pass", "strict_submit_pass"],
+    "tie_breaker": "First configuration in the registered arm order."
+  },
+  "replication_policy": {
+    "arms": ["d69", "scale10"],
+    "temperature": 0.2,
+    "directions": [[0, 1], [1, 0]],
+    "eligibility": "Use configurations with identical recorded temperature at both seeds. tr20 is eligible only in the primary panel because one seed used temperature zero."
+  },
+  "fixed_contrasts": [
+    {"name": "add-test-gate", "candidate": ["phase2", "tr20", "P2_B", 0], "control": ["phase2", "tr20", "P2_A", 0], "scope": "Test-gate difference at matching seed, clock notices, temperature and model arm."},
+    {"name": "thinking-1024-versus-4096", "candidate": ["phase3", "tr20", null, 1], "control": ["phase1", "tr20", null, 1], "scope": "Thinking-limit difference at matching seed, temperature and model arm."},
+    {"name": "clock-notice-contrast-alternate-seed", "candidate": ["phase2", "tr20", "P2_A", 0], "control": ["phase1", "tr20", null, 1], "scope": "Same temperature and different seeds. Descriptive only."},
+    {"name": "clock-notice-contrast-alternate-temperature", "candidate": ["phase2", "tr20", "P2_A", 0], "control": ["phase1", "tr20", null, 0], "scope": "Same recorded seed and different temperatures. Descriptive only."}
+  ],
+  "acceptance": "Reproduce phase counts and verify strict flags. Report matched effects on both endpoints. Promote a selection policy only with a positive lower bound in both leave-one-repository-out seed directions. Report observed elapsed time and budgets separately, without treating over-budget log entries as missing outcomes.",
+  "scope": "Independent replay of public author calibration logs. Leave-one-repository-out outcomes are retrospective; the authors' sealed task panel, private Kaggle tasks, live model calls and official jury grades are outside the inputs."
+}
