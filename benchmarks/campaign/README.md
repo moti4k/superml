@@ -2,8 +2,6 @@
 
 SuperML keeps a competition catalogue, a code evidence index, an anonymous task cohort, and a record of experiments. The benchmark tracks the coverage of each artifact separately. A catalogue row records a competition. A code observation locates a technique in a source file. A completed experiment reports measured predictions from an evaluator.
 
-The [SuperML research specification](SUPERML-RESEARCH.md) defines the top-five objective, the full task pipeline and the comparison against previously unread ranked solutions.
-
 ## Blind comparison with ranked approaches
 
 The [Eedi and NFL audit](FAST-AUDIT.md) includes the anonymized plans, top-five graphs from both competitions, source anchors, final standings and controlled follow-up recipes. See the [diagram gallery](FAST-AUDIT-GRAPHS.md) and [machine-readable comparison](reports/fast-audit-20261210.json).
