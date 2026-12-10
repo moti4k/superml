@@ -103,6 +103,10 @@ C46 compares shared and independent ExtraTrees under the same split and tree-vot
 
 C48 reproduced the released 2,647-row test at the pinned MLE-bench checksums. The OOF selector chose an NB-weighted recipe on all three seeds. Its held AUC was **0.89858–0.89900**, with the unmodified TF-IDF control at **0.90414**. The official grader assigned the selected models the benchmark gold flag. The released test precedes Kaggle's final verification stage. [Controlled comparison and ranked pipeline](MLE-BENCH.md#detecting-insults-in-social-commentary)
 
+### Aerial Cactus scored Lite task
+
+C49 ran the image workflow and official grader on 3,325 held crops. The plain compact CNN achieved **0.99909–0.99937 AUC** across three seeds against **0.97709** from the color control. D4 input augmentation won every development comparison and worsened held AUC twice. The official scorer reproduced **1.00000** for the independently regraded Impulse artifact. [Matched comparison and research](MLE-BENCH.md#aerial-cactus-identification)
+
 ## Kaggriculture local tournament
 
 Three policies played 432 total matches in the pinned official interpreter, across development and confirmation seeds, both seats, and four local opponents on confirmation. The same 719 callback turns, daily quotes, action-trace hashes and terminal balances reproduced in a second execution. Causal price smoothing made no difference to decisions and had higher next-harvest price error than the current quote on all three crops.

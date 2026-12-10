@@ -505,6 +505,39 @@
       "competitions": [
         "detecting-insults-in-social-commentary"
       ]
+    },
+    {
+      "id": "group-equivariant-convolutions",
+      "title": "Group Equivariant Convolutional Networks",
+      "authors": "Taco Cohen and Max Welling",
+      "year": 2016,
+      "venue": "ICML, PMLR 48",
+      "version": "Proceedings",
+      "url": "https://proceedings.mlr.press/v48/cohenc16.html",
+      "locator": "Sections 6 and 8.2, Table 2",
+      "comparison": "Compare planar, p4 and p4m convolutional networks on CIFAR-10. Cross the architecture with moderate augmentation by horizontal flips and small translations.",
+      "reported_finding": "ResNet44 test error was 9.45% for planar and 6.46% for p4m at similar parameter counts. With augmentation, the corresponding errors were 5.61% and 4.94%.",
+      "limitations": "The p4m internal feature maps are larger even when model sizes match. Table 2 changes architecture as well as augmentation across cells. This does not measure eight-way train-time rotations and flips on a plain CNN.",
+      "snapshot_url": "https://proceedings.mlr.press/v48/cohenc16.pdf",
+      "source_sha256": "e9b4c64d46f1c99569f6835bc11fc01e4635551eb236f0b9c0b7a466ed0a0b93"
+    },
+    {
+      "id": "cactus-crop-construction-and-flips",
+      "title": "Columnar Cactus Recognition in Aerial Images using a Deep Learning Approach",
+      "authors": "López-Jiménez, Vasquez-Gomez, Sanchez-Acevedo, Herrera-Lozada and Uriarte-Arcia",
+      "year": 2019,
+      "venue": "Ecological Informatics",
+      "version": "Accepted manuscript",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1574954119300895",
+      "locator": "Sections 3.2 and 4, Sections 5.1–5.2 and Figure 10",
+      "comparison": "Compare a modified LeNet-5 on resized RGB aerial patches with and without independent vertical and horizontal flips.",
+      "reported_finding": "The authors observed similar validation accuracy for the two arms and a small advantage for augmentation toward the end of training. They report 0.95 validation accuracy for their augmented model.",
+      "limitations": "Manual cactus-centred crops were retained from 32 pixels upwards. Negative ground crops were picked at 32 by 32 pixels. The scoring population and accuracy metric differ from the C49 AUC run. Rotations by 90 degrees were not in the published comparison.",
+      "snapshot_url": "https://jivg.org/wp-content/uploads/2019/05/rp_cactus_recognition_accepted.pdf",
+      "source_sha256": "525d9653e01599e60353acb287c114c2dc49d6f12244189a071b8ebb7fb9e7ca",
+      "competitions": [
+        "aerial-cactus-identification"
+      ]
     }
   ]
 }

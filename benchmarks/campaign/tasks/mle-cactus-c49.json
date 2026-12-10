@@ -1,0 +1,52 @@
+{
+  "experiment": "C49",
+  "task": "aerial-cactus-identification",
+  "split": "low",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "source": "https://huggingface.co/datasets/TIGER-Lab/mle-bench/resolve/01a3db85f9245ba64d87ed2a1170d486ee147e1f/data/aerial-cactus-identification/prepared",
+  "prepared_checks": {
+    "public": {
+      "train.csv": "4f5f752b84f8836c852f4f70e988a545",
+      "sample_submission.csv": "14c675bde0de98994efafac8e008277e"
+    },
+    "private": {
+      "test.csv": "ebdb02d62dbaf60270a9b3a8617840af"
+    }
+  },
+  "seeds": [41, 42, 43],
+  "replay_seeds": [41],
+  "contract": {
+    "adapter": "images",
+    "task": {
+      "name": "aerial-cactus-identification",
+      "id": "id",
+      "target": "has_cactus",
+      "metric": "auc",
+      "split": "provided",
+      "image_size": 32
+    },
+    "data": {
+      "train": {"file": "public/train.csv", "sha256": "47f902f289a1630e5e1b5a8cf2d6e22e6cce480d7b41075cdfdce501890d7b0a"},
+      "test": {"file": "private/test.csv", "sha256": "49b835b26ac6bae926fbd92ed508e8d9eb87989366b2cc76342b67ccde38b676"},
+      "train_images": {"file": "public/train.zip", "sha256": "2d9ea57b55da3c8dc96fd1d0a8379ea647f51843a259b152feece7db0dbab599"},
+      "test_images": {"file": "public/test.zip", "sha256": "5f69395af10c521425b3baa06198d4719f141b04235c38a1afffe49b42f3d2e6"}
+    },
+    "search": {
+      "development_folds": 4,
+      "epochs": 6,
+      "batch_size": 128,
+      "threads": 3,
+      "max_fits": 8,
+      "bootstrap_trials": 300,
+      "recipes": ["color-logistic", "compact-cnn", "compact-cnn-d4"]
+    },
+    "research": {
+      "contest": "aerial-cactus-identification",
+      "description": "Small square nadir RGB tiles for binary classification, compare compact convolution with rotations and flips under matched optimization.",
+      "traits": ["square-image-tiles", "label-preserving-rotation-hypothesis"]
+    }
+  },
+  "hypothesis": "Four right-angle rotations and optional reflection are label-preserving for columnar cactus presence and improve held discrimination at the same model and update count.",
+  "criterion": "Count positive transfer within the task if D4 improves held AUC with strictly positive lower paired confidence bound for each declared seed. Screen and select without reading held outcomes. Keep color logistic as a cheap control. Refitting and evaluating both CNN arms is a preregistered mechanism comparison.",
+  "scope": "Official v1 Lite evaluator and a re-split of the original Kaggle training archive. It cannot provide a comparable score on Kaggle's final test."
+}

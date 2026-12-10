@@ -1,0 +1,427 @@
+{
+  "experiment": "C49",
+  "task": "aerial-cactus-identification",
+  "scope": "Official v1 Lite evaluator and a re-split of the original Kaggle training archive. It cannot provide a comparable score on Kaggle's final test.",
+  "protocol_sha256": "0f91de3b739a2f9a0b61e7e3a881a33f36610536bed82e3ba72df306163115d1",
+  "trial_sha256": "40fac5b0a9b0fad8a20d641c33e596d0ea560881452094ded94271fff5be1a06",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "grader_sha256": "6917b9bc9f753c0b403187eccff1074e8b5405b7ff457571c67a9eb6a3dc7fa1",
+  "leaderboard_sha256": "cdb280161eca63c9ab1f937dcfb715b710fd222afe4c65f13a763d64e4c48318",
+  "official_csvs": {
+    "public": {
+      "train.csv": "47f902f289a1630e5e1b5a8cf2d6e22e6cce480d7b41075cdfdce501890d7b0a",
+      "sample_submission.csv": "1c85c903c5dd02909cc561bd2ba1db9071104bebdf49237c05a11494dd6b9462"
+    },
+    "private": {
+      "test.csv": "49b835b26ac6bae926fbd92ed508e8d9eb87989366b2cc76342b67ccde38b676"
+    }
+  },
+  "results": {
+    "run-41": {
+      "workflow": {
+        "inputs": {
+          "version": 1,
+          "source_sha256": "7f981246836eb90fc703b4e9cce34e3809b0da76d48868231b2fb2f7b81a720b",
+          "contract_sha256": "2c76b2aeca4b89261a9506e327dfc076718ebdbded21282f0b7273a8051300d6",
+          "isolation": "macos",
+          "code_index_sha256": null,
+          "archive_index_sha256": null,
+          "transfer_report_sha256": [],
+          "masked_held_copies": [
+            "/private/tmp/superml-c49/leaderboard.csv"
+          ],
+          "research_index_sha256": "4cd2513c3cb0ba66f25ffff0f04e16cfe6fe9ecff7ed3befd1dbcbbea5540b3c",
+          "idea_snapshot_sha256": "4e4d9ec41ce9fa4b60c7857abe41fd9dd9f2b3cd51344d1ef4bacac25837176c"
+        },
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 1
+        },
+        "export": {
+          "rows": 3325,
+          "receipt_sha256": "dd167a98b5284b1a3eba91bb3aebb08b557781899f16e646a54ce03339a025c8",
+          "checks": {
+            "color-logistic": "exact",
+            "compact-cnn": "exact",
+            "compact-cnn-d4": "exact"
+          }
+        },
+        "evaluation": {
+          "task": "aerial-cactus-identification",
+          "metric": "auc",
+          "metric_value": 0.9988438465698016,
+          "baseline_metric_value": 0.9770945947264958,
+          "gain": 0.021749251843305784,
+          "paired_95_interval": [
+            0.01734470575115362,
+            0.02656537062142605
+          ],
+          "recipe_scores": {
+            "color-logistic": 0.9770945947264958,
+            "compact-cnn": 0.9990868876876736,
+            "compact-cnn-d4": 0.9988438465698016
+          },
+          "d4_gain": -0.00024304111787198934,
+          "d4_paired_interval": [
+            -0.0009446407708990689,
+            0.00022368580961947782
+          ],
+          "held_rows": 3325,
+          "held_groups": 3325,
+          "evaluation_scope": "provided_image_holdout",
+          "targets_sha256": "2dd90f18ee389a8e1039628fb8ce79c7eb2548e2021b9894a4aa596c5c83aaf5",
+          "grader_sha256": "2dda6bad24bb2e7edac3f0885d3ba037a6373a648bc0a3559a76a040f39e75c9",
+          "sealed": {
+            "registration_sha256": "ee83eff6cb337668816bbd6f6e0db9de3aa71f662948f68336c600941bc74de4",
+            "files": {
+              "color-logistic.joblib": "53748b885c45a180c08ca24f2993ebed67657d6b10c0afd86cf55b74425af3ec",
+              "color-logistic.csv": "1252d0114b3f2b36273ea152034d9982ecc91963f96de59e9e000ba64a305a83",
+              "compact-cnn.joblib": "a63f091fe88fca7ace44d4577779c918fa1111272db26984237763cd4e54a372",
+              "compact-cnn.csv": "8cb53f6e7545fa29cf529b3be80fd2ff0fd7542bb45b716d7fa8b4474f1c8f69",
+              "compact-cnn-d4.joblib": "8f9b94c0f8360c96afb3204720b730fe1bedf3e5cc16fdaf2dda7d61490af2ea",
+              "compact-cnn-d4.csv": "2467a728739c698c003a911e5c189b36a0195d66e784d1c073bb1662bcbe9c0a"
+            },
+            "fit_budget": {
+              "max_fits": 8,
+              "attempts": 6,
+              "development": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 30.134322333033197
+              },
+              "refit": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 39.38980441703461
+              }
+            },
+            "attempts_sha256": "5fb016a2e6917557a844839bd24c7ba7d39530250ac02a3821989218b43fa8ec",
+            "recipe": "compact-cnn-d4",
+            "plan_sha256": "aa59860d07372aeb91b5c8ab7230c262c44f62c21cec92262c7399096d26474c",
+            "selection_sha256": "88bbe1a727e48019d2d3d5a5eebf7e7c5f84104dd621f329a27992b79f222e80",
+            "research_sha256": "f497d9e7fc549dbc686214d8143074300e65ae8341cba3309778eeaeca4a5a77"
+          }
+        },
+        "workflow_sha256": "a370bd7492583817f42bb4fdab877dc7751aa5ad7b267120d7da67d06e650792",
+        "phase_wall_seconds": {
+          "prepare": 4.0741705829277635,
+          "isolation_probe": 0.04758362495340407,
+          "fit": 73.42184724996332,
+          "verify_export": 3.1469672080129385,
+          "grade": 3.1952762090368196
+        }
+      },
+      "official_auc": {
+        "color-logistic": 0.97709,
+        "compact-cnn": 0.99909,
+        "compact-cnn-d4": 0.99884
+      },
+      "development": {
+        "plan_sha256": "aa59860d07372aeb91b5c8ab7230c262c44f62c21cec92262c7399096d26474c",
+        "development_auc": {
+          "color-logistic": 0.980705901071685,
+          "compact-cnn": 0.9944839310051732,
+          "compact-cnn-d4": 0.9961537414766601
+        },
+        "selected": "compact-cnn-d4"
+      },
+      "selected_thresholds": {
+        "gold_medal": false,
+        "silver_medal": false,
+        "bronze_medal": false,
+        "above_median": false,
+        "gold_threshold": 1.0,
+        "silver_threshold": 1.0,
+        "bronze_threshold": 1.0,
+        "median_threshold": 0.9991
+      }
+    },
+    "run-42": {
+      "workflow": {
+        "inputs": {
+          "version": 1,
+          "source_sha256": "7f981246836eb90fc703b4e9cce34e3809b0da76d48868231b2fb2f7b81a720b",
+          "contract_sha256": "ad376a2e8962ce3163b105392827409995429fd9f115d92b985120ad60782dae",
+          "isolation": "macos",
+          "code_index_sha256": null,
+          "archive_index_sha256": null,
+          "transfer_report_sha256": [],
+          "masked_held_copies": [
+            "/private/tmp/superml-c49/leaderboard.csv",
+            "/private/tmp/superml-c49/run-41/private/targets.parquet"
+          ],
+          "research_index_sha256": "4cd2513c3cb0ba66f25ffff0f04e16cfe6fe9ecff7ed3befd1dbcbbea5540b3c",
+          "idea_snapshot_sha256": "4e4d9ec41ce9fa4b60c7857abe41fd9dd9f2b3cd51344d1ef4bacac25837176c"
+        },
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 2
+        },
+        "export": {
+          "rows": 3325,
+          "receipt_sha256": "e67779b5d30e334e95382351445a8ab49c1df123679359873ced5eeadbdb9db4",
+          "checks": {
+            "color-logistic": "exact",
+            "compact-cnn": "exact",
+            "compact-cnn-d4": "exact"
+          }
+        },
+        "evaluation": {
+          "task": "aerial-cactus-identification",
+          "metric": "auc",
+          "metric_value": 0.9992464749277221,
+          "baseline_metric_value": 0.9770945947264958,
+          "gain": 0.02215188020122627,
+          "paired_95_interval": [
+            0.017347938496618243,
+            0.026417273090987174
+          ],
+          "recipe_scores": {
+            "color-logistic": 0.9770945947264958,
+            "compact-cnn": 0.9992293937246588,
+            "compact-cnn-d4": 0.9992464749277221
+          },
+          "d4_gain": 1.7081203063318284e-05,
+          "d4_paired_interval": [
+            -0.0003079261666165373,
+            0.0003080410161726107
+          ],
+          "held_rows": 3325,
+          "held_groups": 3325,
+          "evaluation_scope": "provided_image_holdout",
+          "targets_sha256": "2dd90f18ee389a8e1039628fb8ce79c7eb2548e2021b9894a4aa596c5c83aaf5",
+          "grader_sha256": "2dda6bad24bb2e7edac3f0885d3ba037a6373a648bc0a3559a76a040f39e75c9",
+          "sealed": {
+            "registration_sha256": "bc255674e6dbf04b1b16293270a47281018b953d630c0405d6416d21427aecee",
+            "files": {
+              "color-logistic.joblib": "53748b885c45a180c08ca24f2993ebed67657d6b10c0afd86cf55b74425af3ec",
+              "color-logistic.csv": "1252d0114b3f2b36273ea152034d9982ecc91963f96de59e9e000ba64a305a83",
+              "compact-cnn.joblib": "7ece61b3a8afd73eaa88c6aaf33940b3763459c21e3cdeaa6e01b373321a6e9a",
+              "compact-cnn.csv": "59e6b23c0527ec15464bfc417329308e4b88d7550b58d034260db2273c2f4ab1",
+              "compact-cnn-d4.joblib": "fdb2165961d1a1848aaa1c7b360dbc325d46026d5ea1b78c5adae057b529ecbb",
+              "compact-cnn-d4.csv": "f4b715b858ec2352c774f94dc98cfa225dda0fcbb989ad9e8f953c01f13595dd"
+            },
+            "fit_budget": {
+              "max_fits": 8,
+              "attempts": 6,
+              "development": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 30.118528333026916
+              },
+              "refit": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 38.999519958975725
+              }
+            },
+            "attempts_sha256": "08845cb78d6d3666c8abc658696349bdf98defde44ff3756743cb8fda34f261d",
+            "recipe": "compact-cnn-d4",
+            "plan_sha256": "a73fc2be5e7d6a057b1f1636d93918f46db76e114f6f6fa809b8fc2b9f580a7b",
+            "selection_sha256": "b8d3f5339782c5ec5c75b61490446bff0d433954c94b92faafa859af9fa6d0db",
+            "research_sha256": "f497d9e7fc549dbc686214d8143074300e65ae8341cba3309778eeaeca4a5a77"
+          }
+        },
+        "workflow_sha256": "a370bd7492583817f42bb4fdab877dc7751aa5ad7b267120d7da67d06e650792",
+        "phase_wall_seconds": {
+          "prepare": 3.900088125024922,
+          "isolation_probe": 0.04301000002305955,
+          "fit": 72.98793054104317,
+          "verify_export": 3.1517896249424666,
+          "grade": 3.2121402920456603
+        }
+      },
+      "official_auc": {
+        "color-logistic": 0.97709,
+        "compact-cnn": 0.99923,
+        "compact-cnn-d4": 0.99925
+      },
+      "development": {
+        "plan_sha256": "a73fc2be5e7d6a057b1f1636d93918f46db76e114f6f6fa809b8fc2b9f580a7b",
+        "development_auc": {
+          "color-logistic": 0.9803012548371743,
+          "compact-cnn": 0.9968085855707599,
+          "compact-cnn-d4": 0.9969772063170881
+        },
+        "selected": "compact-cnn-d4"
+      },
+      "selected_thresholds": {
+        "gold_medal": false,
+        "silver_medal": false,
+        "bronze_medal": false,
+        "above_median": true,
+        "gold_threshold": 1.0,
+        "silver_threshold": 1.0,
+        "bronze_threshold": 1.0,
+        "median_threshold": 0.9991
+      }
+    },
+    "run-43": {
+      "workflow": {
+        "inputs": {
+          "version": 1,
+          "source_sha256": "7f981246836eb90fc703b4e9cce34e3809b0da76d48868231b2fb2f7b81a720b",
+          "contract_sha256": "566414ee6ac115ff8ad429c24947e29492d707155d49672903c47837e037f397",
+          "isolation": "macos",
+          "code_index_sha256": null,
+          "archive_index_sha256": null,
+          "transfer_report_sha256": [],
+          "masked_held_copies": [
+            "/private/tmp/superml-c49/leaderboard.csv",
+            "/private/tmp/superml-c49/run-41/private/targets.parquet",
+            "/private/tmp/superml-c49/run-42/private/targets.parquet"
+          ],
+          "research_index_sha256": "4cd2513c3cb0ba66f25ffff0f04e16cfe6fe9ecff7ed3befd1dbcbbea5540b3c",
+          "idea_snapshot_sha256": "4e4d9ec41ce9fa4b60c7857abe41fd9dd9f2b3cd51344d1ef4bacac25837176c"
+        },
+        "isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 3
+        },
+        "export": {
+          "rows": 3325,
+          "receipt_sha256": "a22aa846604b41a81dcacfa50501c631171b65382c3d0cd31a020495d1a5e4b4",
+          "checks": {
+            "color-logistic": "exact",
+            "compact-cnn": "exact",
+            "compact-cnn-d4": "exact"
+          }
+        },
+        "evaluation": {
+          "task": "aerial-cactus-identification",
+          "metric": "auc",
+          "metric_value": 0.9983206737216915,
+          "baseline_metric_value": 0.9770945947264958,
+          "gain": 0.021226078995195685,
+          "paired_95_interval": [
+            0.017167471405561137,
+            0.02583664655293118
+          ],
+          "recipe_scores": {
+            "color-logistic": 0.9770945947264958,
+            "compact-cnn": 0.9993660433491652,
+            "compact-cnn-d4": 0.9983206737216915
+          },
+          "d4_gain": -0.0010453696274737023,
+          "d4_paired_interval": [
+            -0.0017725034797894169,
+            -0.0004550627437693138
+          ],
+          "held_rows": 3325,
+          "held_groups": 3325,
+          "evaluation_scope": "provided_image_holdout",
+          "targets_sha256": "2dd90f18ee389a8e1039628fb8ce79c7eb2548e2021b9894a4aa596c5c83aaf5",
+          "grader_sha256": "2dda6bad24bb2e7edac3f0885d3ba037a6373a648bc0a3559a76a040f39e75c9",
+          "sealed": {
+            "registration_sha256": "1aa783e6eb0043c72d5f2cbc9eabf82f7b5e305e508b6aad0491dcbff431d146",
+            "files": {
+              "color-logistic.joblib": "53748b885c45a180c08ca24f2993ebed67657d6b10c0afd86cf55b74425af3ec",
+              "color-logistic.csv": "1252d0114b3f2b36273ea152034d9982ecc91963f96de59e9e000ba64a305a83",
+              "compact-cnn.joblib": "901b0d4cd39ecd78e2df28950a454ed184bfcced81e03a7847dd374980a634b1",
+              "compact-cnn.csv": "7529b80f401646ffe7784a88cc7c04eb7cfe537b31fac868d80f73b1333eb11b",
+              "compact-cnn-d4.joblib": "49cf1bc548b2472739e9a44139ade5c59304a576815485576f12c0ef37755d2c",
+              "compact-cnn-d4.csv": "667ce1a34fedf084b51b6fb8d7b191610e5a96bab053348e35bc2984769ae1e7"
+            },
+            "fit_budget": {
+              "max_fits": 8,
+              "attempts": 6,
+              "development": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 29.729575499193743
+              },
+              "refit": {
+                "ok": 3,
+                "failed": 0,
+                "started": 0,
+                "seconds": 38.526529749971814
+              }
+            },
+            "attempts_sha256": "1f82e31eca14e6d337de565c23c8eaada853063a73d50b0248566b4439bb3536",
+            "recipe": "compact-cnn-d4",
+            "plan_sha256": "959119b426043d2188edd36a800a4fc83d75ed6a9ea1fdbd769f9eafe2739bf8",
+            "selection_sha256": "df55e36d53e3e8a178ea2d7978a317a2b80d7a2184a816391142670601b43296",
+            "research_sha256": "f497d9e7fc549dbc686214d8143074300e65ae8341cba3309778eeaeca4a5a77"
+          }
+        },
+        "workflow_sha256": "a370bd7492583817f42bb4fdab877dc7751aa5ad7b267120d7da67d06e650792",
+        "phase_wall_seconds": {
+          "prepare": 4.227760458947159,
+          "isolation_probe": 0.04298191692214459,
+          "fit": 72.17897424998228,
+          "verify_export": 3.1469963749404997,
+          "grade": 3.210923874983564
+        }
+      },
+      "official_auc": {
+        "color-logistic": 0.97709,
+        "compact-cnn": 0.99937,
+        "compact-cnn-d4": 0.99832
+      },
+      "development": {
+        "plan_sha256": "959119b426043d2188edd36a800a4fc83d75ed6a9ea1fdbd769f9eafe2739bf8",
+        "development_auc": {
+          "color-logistic": 0.9797622301118858,
+          "compact-cnn": 0.9980310879120381,
+          "compact-cnn-d4": 0.9986380643695958
+        },
+        "selected": "compact-cnn-d4"
+      },
+      "selected_thresholds": {
+        "gold_medal": false,
+        "silver_medal": false,
+        "bronze_medal": false,
+        "above_median": false,
+        "gold_threshold": 1.0,
+        "silver_threshold": 1.0,
+        "bronze_threshold": 1.0,
+        "median_threshold": 0.9991
+      }
+    }
+  },
+  "replay": {
+    "repeat-41": {
+      "matched_plans": {
+        "public/development.json": true,
+        "search/plan.json": true,
+        "search/research.json": true,
+        "search/selection.json": true
+      },
+      "matching_export_sha256": [
+        "color-logistic.csv",
+        "compact-cnn-d4.csv",
+        "compact-cnn.csv"
+      ],
+      "matching_model_sha256": [
+        "color-logistic.joblib",
+        "compact-cnn-d4.joblib",
+        "compact-cnn.joblib"
+      ],
+      "isolation": {
+        "mode": "macos",
+        "filesystem_and_network_denials_probed": true,
+        "additional_held_denials_probed": 4
+      }
+    }
+  },
+  "positive_augmentation_gate": false,
+  "kaggle_final_rank": null,
+  "external_reference": {
+    "publisher": "Impulse AI",
+    "revision": "14b4b4898ba593f3fcc07163579ee02cdba0ab6d",
+    "submission_url": "https://raw.githubusercontent.com/impulse-ai/mlebench-medals/14b4b4898ba593f3fcc07163579ee02cdba0ab6d/solutions/aerial-cactus-identification/submission.csv",
+    "submission_sha256": "85a871253e51aeaab0c02f4916dfdc5e6f3697619b087d747e56c662ed975aaa",
+    "held_id_set_matches": true,
+    "raw_roc_auc": 0.9999980478625071,
+    "official_auc": 1.0,
+    "training_implementation_available": false
+  }
+}

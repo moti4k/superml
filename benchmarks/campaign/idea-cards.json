@@ -1622,6 +1622,94 @@
       "papers": [
         "invective-feature-transfer"
       ]
+    },
+    {
+      "id": "compact-cnn-against-spatial-color-control",
+      "stage": "model",
+      "title": "Test a compact convolutional model against a spatial color control",
+      "mechanism": "Fit logistic regression to per-channel means and dispersion, coarse region averages and intensity contrast. A small CNN adds local learned texture and spatial interactions. The cheap control estimates how much can be predicted from color and coarse placement alone.",
+      "keywords": "image classification aerial tile rgb seasonal texture color moment spatial pooling convolution computer vision спутник классификация изображений",
+      "requires": [
+        "image-input",
+        "supervised-classification",
+        "binary-target",
+        "square-image-tiles"
+      ],
+      "conflicts": [],
+      "experiment": "Hold the image size, RGB decoder and group split fixed. Keep identical decoded images together. Compare held AUC, fit seconds and export cost. When flight or sensor IDs exist, evaluate a separate source holdout to test acquisition dependence.",
+      "scope": "On C49, the held color AUC was 0.97709. A plain compact CNN reached 0.99909 to 0.99937 at three fixed seeds on the 3,325-image MLE-bench split. This is one collection. The experiment has no held-out flight or sensor evaluation.",
+      "anchors": [],
+      "papers": [
+        "cactus-crop-construction-and-flips"
+      ],
+      "transfer_report": "reports/mle-cactus-c49.json",
+      "implementation": {
+        "module": "ml_system.sealed_images",
+        "recipes": [
+          "color-logistic",
+          "compact-cnn"
+        ],
+        "input_contract": "Binary AUC classification with labels keyed by basename, separate ZIP archives and a supplied evaluation split.",
+        "reproduction": "python -m ml_system.workflow run-directory --contract contract.json --image-data data-directory --isolation macos"
+      }
+    },
+    {
+      "id": "dihedral-augmentation-for-square-images",
+      "stage": "preprocessing",
+      "title": "Evaluate right-angle rotations and reflections for square images",
+      "mechanism": "Draw from the eight lossless rotations and reflections of the square during training. This changes which orientations share supervision and requires no extra passes at prediction time.",
+      "keywords": "image classification dihedral d4 rotations reflection transpose flip augmentation orientation square tile aerial",
+      "requires": [
+        "image-input",
+        "supervised-classification",
+        "binary-target",
+        "square-image-tiles",
+        "label-preserving-rotation-hypothesis"
+      ],
+      "conflicts": [
+        "orientation-defines-target",
+        "laterality-defines-target"
+      ],
+      "experiment": "Keep CNN initialization, batches, epochs, optimizer and update count identical. Use a separate transform RNG. Evaluate both on unchanged held inputs. If deployment orientations differ, pre-register a source or orientation holdout. Add test-time augmentation only in a separate costed experiment.",
+      "scope": "C49 augmentation won development at all three seeds. Its held AUC differences from the matched plain CNN were −0.000243, +0.000017 and −0.001045. Every lower paired bound was negative. The adoption gate failed and the most negative difference had a fully negative interval.",
+      "anchors": [],
+      "papers": [
+        "group-equivariant-convolutions",
+        "cactus-crop-construction-and-flips"
+      ],
+      "transfer_report": "reports/mle-cactus-c49.json",
+      "implementation": {
+        "module": "ml_system.sealed_images",
+        "recipes": [
+          "compact-cnn",
+          "compact-cnn-d4"
+        ],
+        "input_contract": "Square RGB binary classification with a supported label-preserving transform hypothesis.",
+        "reproduction": "python -m ml_system.workflow run-directory --contract contract.json --image-data data-directory --isolation macos"
+      }
+    },
+    {
+      "id": "group-convolution-versus-augmentation",
+      "stage": "model",
+      "title": "Separate the effect of group equivariance from input augmentation",
+      "mechanism": "Tie convolution filters across square-grid orientations and preserve orientation channels through the network. A group-invariant pooled classification head can share evidence across rotations and reflections.",
+      "keywords": "image convolution g-cnn p4 p4m equivariant weight sharing invariant group pooling rotation reflection symmetry CIFAR",
+      "requires": [
+        "image-input",
+        "supervised-classification",
+        "square-image-tiles",
+        "label-preserving-rotation-hypothesis"
+      ],
+      "conflicts": [
+        "orientation-defines-target",
+        "laterality-defines-target"
+      ],
+      "experiment": "Cross planar and group architectures with the same on/off input augmentation. Adjust widths for similar parameter counts and measure peak activations, latency and elapsed training. Check intermediate equivariance and output invariance before grading.",
+      "scope": "CIFAR-10 Table 2 supports the comparison on the authors’ encoders. Larger intermediate representations can raise cost. Check task-specific label symmetries and orientation shift. No group-convolution arm was trained in C49.",
+      "anchors": [],
+      "papers": [
+        "group-equivariant-convolutions"
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"

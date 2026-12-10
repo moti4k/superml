@@ -87,6 +87,18 @@ The [benchmark report](RESULTS.md), [machine-readable runs](results.json), [prom
 
 To reproduce the family reservation experiment, add `--diverse --profile-scope raw --flaml-seconds 0` for both seeds and use [the diversity promotion protocol](promotion-diverse.json). With `--diverse`, the default benchmark panel contains three previously evaluated tasks and two additional UCI archives. The CLI uses the corrected base-model profile. Benchmark `--profile-scope raw` preserves the old research setting.
 
+## Run binary image classification from a sealed contract
+
+The image adapter accepts a supplied evaluation split and uses ROC AUC. The contract points to separate training and held CSVs and JPEG/PNG ZIPs, all with SHA256. Each CSV has a unique basename column and a binary target column. No extraction is needed. The adapter decodes to a fixed square RGB size, groups exact matches after preprocessing, and excludes training copies of held images. The development screen uses one of the specified stratified group folds. If the task depends on aspect ratio, orientation or source identity, define which transformations and evaluation splits preserve its semantics before choosing the recipe shortlist.
+
+```bash
+pip install -r ml_system/requirements-vision.txt
+python -m ml_system.workflow /tmp/image-run \
+  --contract image-task.json --image-data data-directory --isolation macos
+```
+
+Include the archive fingerprints, size, seed, training settings and a fit-attempt budget in the contract. Register the color logistic control first, then optionally a compact CNN and its D4 augmentation variant. All listed arms are refitted after development selection and independently verified on export. Full fit attempts are reusable when resuming the same contract. The report identifies the development-selected arm and the standalone scores of the registered comparisons. Keep a supplied final split isolated until selection and export. [Example image contract](../campaign/tasks/mle-cactus-c49.json) · [Controlled benchmark](../campaign/MLE-BENCH.md#aerial-cactus-identification)
+
 ## Replay the budgeted sealed workflow
 
 The C22 comparison freezes the same outer panel and search configuration for the original sealed path and the registered path. The current path tracks every fit attempt and scores a matched control. The original path includes the additional inner holdout and its final refits in the fit count.

@@ -181,3 +181,33 @@ python -m benchmarks.campaign.mle_insults_trial "$protocol" run \
 python -m benchmarks.campaign.mle_insults_trial "$protocol" grade \
   /path/to/mle-bench /path/to/prepared /path/to/runs /path/to/leaderboard.csv /path/to/report.json
 ```
+
+## Aerial Cactus Identification
+
+C49 exercised the image adapter on 14,175 training crops and the 3,325-image MLE-bench Lite holdout. The prepared CSVs match the three upstream checksums. The ZIPs are pinned by SHA256. The adapter groups identical decoded pixels, checks for overlap across partitions and preserves group boundaries on the development split. It found no exact-pixel train/holdout overlap. The original source documents one study site, with positives cropped around individually marked cacti and negative crops selected from cactus-free ground. Exact-pixel grouping does not detect nearby patches or establish performance across flights. [Frozen protocol](tasks/mle-cactus-c49.json) · [Benchmark data](https://huggingface.co/datasets/TIGER-Lab/mle-bench/tree/01a3db85f9245ba64d87ed2a1170d486ee147e1f/data/aerial-cactus-identification/prepared) · [Dataset construction, §3.2](https://jivg.org/wp-content/uploads/2019/05/rp_cactus_recognition_accepted.pdf#page=10)
+
+The cheap control fits logistic regression to RGB moments, coarse spatial averages and intensity contrast. The matched CNN arms use the same compact architecture, initialization, batch order and six passes over fit rows. One draws from the eight lossless right-angle rotations and reflections using a separate random stream. The three seeds each use one grouped development screen and refit all three predeclared arms on the full training partition. Each arm predicts the original image with one inference pass.
+
+| Seed | Color control, official AUC | Plain CNN, official AUC | CNN with D4, official AUC | D4 minus plain, paired 95% interval |
+| --- | ---: | ---: | ---: | --- |
+| 41 | 0.97709 | 0.99909 | 0.99884 | −0.000243 [−0.000945, +0.000224] |
+| 42 | 0.97709 | 0.99923 | 0.99925 | +0.000017 [−0.000308, +0.000308] |
+| 43 | 0.97709 | 0.99937 | 0.99832 | −0.001045 [−0.001773, −0.000455] |
+
+Development favored D4 for all three seeds. Held results failed the registered augmentation gate. The plain CNN consistently adds information beyond the RGB control. The six fits per seed took 72–74 seconds end to end for the fit phase using three CPU threads. Export checks reproduced the probabilities from each saved model before grading. The fresh seed 41 repeat reproduced the three CSVs and three model artifacts byte for byte. All three MLE-bench medal thresholds were 1.00000, so the benchmark assigned none of these runs a medal. The whole benchmark population comes from a split of the original Kaggle training archive. It cannot determine Kaggle final standing. [Independent evaluation and replay](reports/mle-cactus-c49.json) · [Frozen official grader](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/aerial-cactus-identification/grade.py)
+
+The original authors' model used a modified LeNet-5 and tested independent horizontal and vertical flips. It reported a small improvement in validation accuracy toward the end of training. Cohen and Welling tested a different mechanism, tying convolution filters across orientations. Their CIFAR-10 factorial comparison also changed input augmentation independently of the model. The index records separate entries for the standard CNN test, the D4 input test and the proposed group-convolution test, with conditions on orientation and target meaning. [Cactus paper, §4–5](https://jivg.org/wp-content/uploads/2019/05/rp_cactus_recognition_accepted.pdf#page=12) · [Cohen and Welling, Table 2](https://proceedings.mlr.press/v48/cohenc16.pdf#page=8)
+
+SuperML independently regraded Impulse's published 3,325-row CSV on the same labels at **1.00000** official AUC (unrounded **0.99999805**). The published notes describe an ensemble with a proprietary image operator. The released artifact establishes a reference score. Attribution of that gain to the ensemble, transformations or any individual architecture requires implementation evidence. [Pinned forecast and author notes](https://github.com/impulse-ai/mlebench-medals/tree/14b4b4898ba593f3fcc07163579ee02cdba0ab6d/solutions/aerial-cactus-identification)
+
+Use the pinned MLE-bench checkout and the image requirements below. Fetch each file in `contract.data` and `public/sample_submission.csv` using the pinned `source` URL and relative paths in the protocol. Fetch the exact leaderboard via Git LFS. A fresh replay of an existing run uses the matching index and idea catalogue for that run. The measured revisions of both research assets are in the report.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+pip install -r ml_system/requirements-vision.txt
+protocol=benchmarks/campaign/tasks/mle-cactus-c49.json
+curl -fLsS https://media.githubusercontent.com/media/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/aerial-cactus-identification/leaderboard.csv \
+  -o /path/to/leaderboard.csv
+python -m benchmarks.campaign.mle_cactus_trial "$protocol" \
+  /path/to/mle-bench /path/to/source /path/to/leaderboard.csv /path/to/runs
+```

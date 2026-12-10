@@ -109,14 +109,20 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
     contract, source, location = (Path(path).resolve() for path in (contract, csv, location))
     payload = read(contract)
     adapter = payload.get("adapter", "tabular")
-    if adapter == "retrieval":
-        from .sealed_retrieval import prepared as check_prepared, sources
+    if adapter in {"retrieval", "images"}:
+        if adapter == "retrieval":
+            from . import sealed_retrieval as dataset
+
+            data_option, target_name = "--retrieval-data", "targets.json"
+        else:
+            from . import sealed_images as dataset
+
+            data_option, target_name = "--image-data", "targets.parquet"
 
         if not source.is_dir() or location.is_relative_to(source) or source.is_relative_to(location):
-            raise ValueError("Keep the retrieval source directory and run directory separate")
-        files, source_fingerprint = sources(payload, source)
-        module, data_option = "ml_system.sealed_retrieval", "--retrieval-data"
-        source_probe, target_name = files["test"], "targets.json"
+            raise ValueError("Keep the source directory and run directory separate")
+        files, source_fingerprint = dataset.sources(payload, source)
+        check_prepared, module, source_probe = dataset.prepared, dataset.__name__, files["test"]
     elif adapter == "tabular":
         check_prepared = prepared
         source_fingerprint = sha(source)
@@ -265,6 +271,7 @@ def main():
     data = parser.add_mutually_exclusive_group(required=True)
     data.add_argument("--csv", type=Path)
     data.add_argument("--retrieval-data", type=Path)
+    data.add_argument("--image-data", type=Path)
     parser.add_argument("--isolation", choices=("auto", "macos", "linux", "phases"), default="auto")
     parser.add_argument("--code-index", type=Path)
     parser.add_argument("--archive-index", type=Path)
@@ -272,10 +279,11 @@ def main():
     parser.add_argument("--hide-held-copy", type=Path, action="append", default=[],
                         help="Block and probe access to an additional file containing held labels")
     args = parser.parse_args()
-    retrieval = read(args.contract).get("adapter") == "retrieval"
-    if retrieval != bool(args.retrieval_data):
-        parser.error("Pass --retrieval-data for a retrieval contract and --csv for a tabular contract")
-    result = run(args.contract, args.retrieval_data or args.csv, args.location, isolation=args.isolation,
+    adapter = read(args.contract).get("adapter", "tabular")
+    sources = {"tabular": args.csv, "retrieval": args.retrieval_data, "images": args.image_data}
+    if not sources.get(adapter):
+        parser.error("Use --csv, --retrieval-data or --image-data for the matching contract adapter")
+    result = run(args.contract, sources[adapter], args.location, isolation=args.isolation,
                  code_index=args.code_index,
                  archive_index=args.archive_index, reports=args.transfer_report, held_copies=args.hide_held_copy)
     evaluation = result["evaluation"]

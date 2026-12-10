@@ -21,7 +21,7 @@ The first query surfaces a shared encoder as a candidate when several targets an
 
 Search scores reflect relevance to the brief. An `experimental_candidate` has the declared capabilities for a registered test. `needs_data` lists unconfirmed capabilities. `blocked` lists explicit conflicts. `review_source` points to a method and illustrates how to check it. Use `--stage` when focusing on a specific pipeline stage and `--exclude` to remove target-competition evidence for a solution-blind evaluation.
 
-The sealed CSV and retrieval workflows freeze the resolved idea catalogue and the SQLite research index before fit. The run receipt records both hashes and the exact references in `search/research.json`. Resuming a run uses its stored snapshots even if the configured index has moved or changed. If a local file does not match the recorded hash, the workflow stops before fitting. Build and close the index before using it as an input.
+The sealed CSV, image and retrieval workflows freeze the resolved idea catalogue and the SQLite research index before fit. The run receipt records both hashes and the exact references in `search/research.json`. Resuming a run uses its stored snapshots even if the configured index has moved or changed. If a local file does not match the recorded hash, the workflow stops before fitting. Build and close the index before using it as an input.
 
 For blind evaluation, use an anonymous profile and identify the target in `research.contest`. A card linked to that contest is withheld as a whole in the general, paper-only and SQLite lookups. A card can inherit scope from ranked references and scoped papers, or explicitly declare it in `competitions` when based on an experiment on that contest's data. Leave the scope for a general method empty when its mechanism and findings are independent of the protected competition. The filters rely on the recorded provenance. Callable recipes still need an explicit implementation binding and the existing evaluation workflow.
 
@@ -40,13 +40,23 @@ The sealed tabular workflow recognizes ordered multi-target contracts and suppli
 
 The Insults study records an OOF selection reversal and a pinned second-place text pipeline. Retrieve the measured recipe card with the escaped-text, binary-target and classification capabilities. Follow the source graph to compare pairwise ranking, sentence pooling and tree stacking with the lexical control. [Insults results and graph](MLE-BENCH.md#detecting-insults-in-social-commentary)
 
+For square RGB classification, supplying the label-preserving rotation hypothesis makes the D4 experiment eligible. Without that declaration, search asks for it. If orientation or laterality defines the target, declare the conflict. The measured card includes the weak and negative results from the matched CNN comparison. The equivariant-convolution card links the primary CIFAR comparison, lists the activation-cost check and proposes crossing architecture with augmentation. [Image ablations](MLE-BENCH.md#aerial-cactus-identification)
+
+```bash
+python -m ml_system.campaign.research_index search \
+  'D4 square image rotations reflection augmentation' --stage preprocessing \
+  --available image-input --available supervised-classification --available binary-target \
+  --available square-image-tiles --available label-preserving-rotation-hypothesis
+python -m ml_system.campaign.research_index method idea:dihedral-augmentation-for-square-images
+```
+
 ## Evidence and coverage
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 192 method guides and 61 experimental hypotheses | An implementable comparison or a research starting point |
+| Applicability and implementation | 192 method guides and 64 experimental hypotheses | An implementable comparison or a research starting point |
 | Ranked solution graphs | 50 solutions in 12 contests, with 195 pipeline dependencies | Documented pipeline steps, including 103 code anchors and 119 author-reported observations |
-| Scientific research | 34 paper analyses | Comparators, reported results and limits of each claim |
+| Scientific research | 36 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
 | Ranked slots | 1,580 API placements plus 80 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
 | Frozen catalogue | 3,271 contests, 162 with a captured board in scope | Queryable coverage and known gaps |
