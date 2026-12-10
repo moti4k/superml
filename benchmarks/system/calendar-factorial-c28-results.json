@@ -1,0 +1,649 @@
+{
+  "experiment": "C28",
+  "registration": {
+    "protocol_sha256": "e0fb6d80d6096be1717a5555629f4431dc949ff83d9a54f8dd8fa2cb7adbf413",
+    "cases": {
+      "bike": {
+        "source_archive_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+        "registration_sha256": "f2b99cc6d527cec41b818fb6afa83c0af3e5fc892637b0d2cc96fe2d6f235858",
+        "first_held_date": "2012-07-03",
+        "last_held_date": "2012-12-31"
+      },
+      "metro_traffic": {
+        "source_archive_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+        "registration_sha256": "acf7f6eeb1ac2ae93f4d03a81035d7fe2a8f4854ecf96a999c6eb7c9c599db67",
+        "first_held_date": "2017-06-23T00:00:00.000000000",
+        "last_held_date": "2018-09-30 00:00:00"
+      },
+      "seoul_bike": {
+        "source_archive_sha256": "139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4",
+        "registration_sha256": "bcb147539a1cfd5afe63f3c9d62686e4b8bb885e3be3df31c84427d4f4f8d8f1",
+        "first_held_date": "2018-09-01T00:00:00.000000000",
+        "last_held_date": "2018-11-30 00:00:00"
+      }
+    }
+  },
+  "cases": {
+    "bike": {
+      "scope": "C23 UCI Capital Bikeshare chronological holdout",
+      "metric": "rmsle",
+      "held_rows": 4328,
+      "time_blocks": 26,
+      "development_rows": 13051,
+      "population_sha256": "d737fd62376297800b6f32e4db231299e7750f4062381349fbcb9b234aa088c0",
+      "held_target_sha256": "3249fc66b30b6f58fd90762b68f2d068965b34191100c3dab767e337ccd17b7b",
+      "source_csv_sha256": "79acf339888b07a5dbb293dd3da1232f9a32992d448fcd2ddb503e27c6bb85c1",
+      "c23_population_reproduced": true,
+      "scores": {
+        "linear_control": 1.1859619353716762,
+        "linear_cyclic": 0.8184724450854819,
+        "hist_control": 0.5939946222200286,
+        "hist_cyclic": 0.5955753589718695,
+        "linear_hour_profile": 0.6234635949211739
+      },
+      "contrasts": {
+        "cyclic_on_linear": {
+          "gain": 0.36748949028619426,
+          "paired_95_interval": [
+            0.32641782611654746,
+            0.4092290000472421
+          ]
+        },
+        "cyclic_on_hist": {
+          "gain": -0.0015807367518408943,
+          "paired_95_interval": [
+            -0.005218372461782544,
+            0.0020614620576855
+          ]
+        },
+        "linear_instead_of_hist_with_cyclic": {
+          "gain": -0.22289708611361236,
+          "paired_95_interval": [
+            -0.24211832532485525,
+            -0.20165147298712527
+          ]
+        },
+        "linear_instead_of_hist_without_cyclic": {
+          "gain": -0.5919673131516475,
+          "paired_95_interval": [
+            -0.6363671365875048,
+            -0.5464666706398723
+          ]
+        },
+        "cyclic_benefits_linear_more_than_hist": {
+          "gain": 0.36907022703803516,
+          "paired_95_interval": [
+            0.32831242373907854,
+            0.4119637197996651
+          ]
+        },
+        "hour_profile_on_linear": {
+          "gain": 0.5624983404505023,
+          "paired_95_interval": [
+            0.5097221784234841,
+            0.6112383709672238
+          ]
+        },
+        "hour_profile_instead_of_cyclic": {
+          "gain": 0.19500885016430802,
+          "paired_95_interval": [
+            0.10895750984589446,
+            0.27795332955491786
+          ]
+        },
+        "linear_hour_profile_instead_of_hist_cyclic": {
+          "gain": -0.02788823594930434,
+          "paired_95_interval": [
+            -0.11281195736175001,
+            0.05447362376236405
+          ]
+        }
+      },
+      "slices": {
+        "nonworking_day": {
+          "rows": 1391,
+          "scores": {
+            "linear_control": 1.1690466275386926,
+            "linear_cyclic": 0.8475116130099001,
+            "hist_control": 0.5711527493474029,
+            "hist_cyclic": 0.5684347641213789,
+            "linear_hour_profile": 0.6619104683311469
+          }
+        },
+        "working_day": {
+          "rows": 2937,
+          "scores": {
+            "linear_control": 1.1938896081030708,
+            "linear_cyclic": 0.8043533687717734,
+            "hist_control": 0.6045117081205263,
+            "hist_cyclic": 0.6080068591342505,
+            "linear_hour_profile": 0.6044018360715935
+          }
+        }
+      },
+      "prediction_receipt": {
+        "registration_sha256": "f2b99cc6d527cec41b818fb6afa83c0af3e5fc892637b0d2cc96fe2d6f235858",
+        "predictions_sha256": "27ee913246488ee3c833af1dc75a4943ed06afeee4c156e2d98252112bbda73e",
+        "models": {
+          "linear_control": {
+            "model_sha256": "f0870d5def401e7998a3dfa39880a55038dda69d4746bb80954edefb3b875715",
+            "recipe": {
+              "recipe": "linear_onehot"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "linear_cyclic": {
+            "model_sha256": "0e0f0d54172dde1c1978ad9d0bd7e56facfcc2ae0e7d6691bff5f82789607569",
+            "recipe": {
+              "recipe": "linear_calendar"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "hist_control": {
+            "model_sha256": "4f33466aaf3328f4514554386a47f94ef63ed04d6e3dff108dda90738181bc77",
+            "recipe": {
+              "recipe": "hist_ordinal"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "hist_cyclic": {
+            "model_sha256": "6884ab00c08b90abe87aa85e5a09037928c1adf70c88ba6e53d8ca6dd68df565",
+            "recipe": {
+              "recipe": "hist_calendar"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "linear_hour_profile": {
+            "model_sha256": "deb6b31f603d4f2a5d081aaaf5bfc46eb18ee825c9fc0b4d298a6996beb490c7",
+            "recipe": {
+              "recipe": "linear_onehot",
+              "interaction": "hour_by_workingday"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          }
+        },
+        "attempts_sha256": "781e52be1a9f3bf63ca6ecb2f0dfda0a9401f3a5a8eeef5371207cbafd5d0a6e",
+        "budget": {
+          "max_fits": 5,
+          "attempts": 5,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 5,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.50107895815745
+          }
+        },
+        "versions": {
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "pyarrow": "22.0.0"
+        }
+      },
+      "fit_and_serialize_seconds": {
+        "linear_control": 0.007999750087037683,
+        "linear_cyclic": 0.015366542036645114,
+        "hist_control": 0.1708536660298705,
+        "hist_cyclic": 0.2906320419861004,
+        "linear_hour_profile": 0.016226958017796278
+      },
+      "c23_exact_paired_predictions": {
+        "hist_cyclic": "c2d87c6367f46c8d747da8d86b8e0c129335109310359a0e6aa4fc0c53b8b333",
+        "linear_cyclic": "211b82d33b5b061b22ca377aeaf08c54e1ab1b503f5310f22aec37541984fd10"
+      }
+    },
+    "metro_traffic": {
+      "scope": "C23 UCI I-94 traffic chronological holdout",
+      "metric": "rmse",
+      "held_rows": 13445,
+      "time_blocks": 67,
+      "development_rows": 34759,
+      "population_sha256": "f9cf4f8386a151dbd02d2414c04db337f42447950782455d132e3948d2b57f66",
+      "held_target_sha256": "b69e4025182843f4e9158d4e53280fa6b71ddf42f8f37de4f602651dd40aee21",
+      "source_csv_sha256": "a80900ec723bbcbb6547f547cbbc89c443da46e2012fc430d6782862cba0db4c",
+      "c23_population_reproduced": true,
+      "scores": {
+        "linear_control": 1798.1706358822537,
+        "linear_cyclic": 920.017986296402,
+        "hist_control": 495.3946999069841,
+        "hist_cyclic": 496.02786199087785,
+        "linear_hour_profile": 555.883920167213
+      },
+      "contrasts": {
+        "cyclic_on_linear": {
+          "gain": 878.1526495858517,
+          "paired_95_interval": [
+            834.0778634550998,
+            918.5765802224619
+          ]
+        },
+        "cyclic_on_hist": {
+          "gain": -0.6331620838937511,
+          "paired_95_interval": [
+            -2.6915751608332146,
+            1.657354041699257
+          ]
+        },
+        "linear_instead_of_hist_with_cyclic": {
+          "gain": -423.99012430552415,
+          "paired_95_interval": [
+            -477.02161434524646,
+            -370.72317749108674
+          ]
+        },
+        "linear_instead_of_hist_without_cyclic": {
+          "gain": -1302.7759359752695,
+          "paired_95_interval": [
+            -1389.0471041478559,
+            -1212.0936016387234
+          ]
+        },
+        "cyclic_benefits_linear_more_than_hist": {
+          "gain": 878.7858116697453,
+          "paired_95_interval": [
+            835.1030593767089,
+            917.9537669536289
+          ]
+        },
+        "hour_profile_on_linear": {
+          "gain": 1242.2867157150408,
+          "paired_95_interval": [
+            1157.1369742918632,
+            1323.062046430161
+          ]
+        },
+        "hour_profile_instead_of_cyclic": {
+          "gain": 364.134066129189,
+          "paired_95_interval": [
+            317.72553405159795,
+            410.96740380445647
+          ]
+        },
+        "linear_hour_profile_instead_of_hist_cyclic": {
+          "gain": -59.856058176335125,
+          "paired_95_interval": [
+            -90.31605549272533,
+            -28.618681340062654
+          ]
+        }
+      },
+      "slices": {
+        "nonworking_day": {
+          "rows": 3846,
+          "scores": {
+            "linear_control": 1307.966781149045,
+            "linear_cyclic": 746.8317465143455,
+            "hist_control": 509.28013902094693,
+            "hist_cyclic": 512.2784392382599,
+            "linear_hour_profile": 573.1183353349634
+          }
+        },
+        "working_day": {
+          "rows": 9599,
+          "scores": {
+            "linear_control": 1960.4818410924277,
+            "linear_cyclic": 980.8647921362247,
+            "hist_control": 489.720805123436,
+            "hist_cyclic": 489.36539645962597,
+            "linear_hour_profile": 548.8268234285814
+          }
+        }
+      },
+      "prediction_receipt": {
+        "registration_sha256": "acf7f6eeb1ac2ae93f4d03a81035d7fe2a8f4854ecf96a999c6eb7c9c599db67",
+        "predictions_sha256": "196327e65c54dcc11db90e044208da9fba23def5c96982cafe7383775bdfebf1",
+        "models": {
+          "linear_control": {
+            "model_sha256": "188cd0bc9f50a66bc08b3b3a879c3b847bc4ac38c26e37ee727329a2c56bb1de",
+            "recipe": {
+              "recipe": "linear_onehot"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "linear_cyclic": {
+            "model_sha256": "ca4a46fad522f85058ceec357d0eadfb775db5c8f6ff8e80d2557ab79c5a6468",
+            "recipe": {
+              "recipe": "linear_calendar"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "hist_control": {
+            "model_sha256": "0281731e08aa7eaf5becd76ed5ed1c37874eb781d592039a25cb4096bc8c8a32",
+            "recipe": {
+              "recipe": "hist_ordinal"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "hist_cyclic": {
+            "model_sha256": "b89920f38f222f2f44e98232e0be058ed3d639c81c1487f3fefe62eec4700149",
+            "recipe": {
+              "recipe": "hist_calendar"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "linear_hour_profile": {
+            "model_sha256": "0ed8398666c26e4efbb5d04e9ab671a3c5d9e5433e757c03ac20526efdbba950",
+            "recipe": {
+              "recipe": "linear_onehot",
+              "interaction": "hour_by_workingday"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          }
+        },
+        "attempts_sha256": "4dbe3897978544106976476937dcf36b3ccc234916f8647ea17a1a14ff85916a",
+        "budget": {
+          "max_fits": 5,
+          "attempts": 5,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 5,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.9799167910823599
+          }
+        },
+        "versions": {
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "pyarrow": "22.0.0"
+        }
+      },
+      "fit_and_serialize_seconds": {
+        "linear_control": 0.011395375011488795,
+        "linear_cyclic": 0.03212166705634445,
+        "hist_control": 0.2973465829854831,
+        "hist_cyclic": 0.6058643331052735,
+        "linear_hour_profile": 0.03318883292376995
+      },
+      "c23_exact_paired_predictions": {
+        "hist_cyclic": "0dff0cde17015deba13cc8c37ca687fb905a64e0ddafa6b1a85d0ff62fd5e43e",
+        "linear_cyclic": "11fcf65bee055f0363fde029faef04c0a9b648ac28b5c983eb7a8bf564ab9bf8"
+      }
+    },
+    "seoul_bike": {
+      "scope": "Separate UCI Seoul Bikeshare chronological confirmation",
+      "metric": "rmsle",
+      "held_rows": 2184,
+      "time_blocks": 13,
+      "development_rows": 6576,
+      "population_sha256": "5a6162445aec9ff374130b7cec43fd104237e5682b4c28ad16cb138ebdce60d5",
+      "held_target_sha256": "783949ed39db5092819f03ad7213cbfc1d421d8111683d6bf2573cc0682f2eb4",
+      "source_csv_sha256": "a3be17ccf6056f3d827560a465b8f27a3c44c98b840125279507f1ce0ba3f6ee",
+      "c23_population_reproduced": false,
+      "scores": {
+        "linear_control": 2.2559378142226234,
+        "linear_cyclic": 2.19011163566923,
+        "hist_control": 2.264858675114781,
+        "hist_cyclic": 2.2318458158387533,
+        "linear_hour_profile": 2.2128738776729993
+      },
+      "contrasts": {
+        "cyclic_on_linear": {
+          "gain": 0.06582617855339334,
+          "paired_95_interval": [
+            -0.07325866315837559,
+            0.18419732546383993
+          ]
+        },
+        "cyclic_on_hist": {
+          "gain": 0.033012859276027484,
+          "paired_95_interval": [
+            -0.20188705839025678,
+            0.2121701341036291
+          ]
+        },
+        "linear_instead_of_hist_with_cyclic": {
+          "gain": 0.04173418016952324,
+          "paired_95_interval": [
+            -0.05006202429109603,
+            0.17305131780949456
+          ]
+        },
+        "linear_instead_of_hist_without_cyclic": {
+          "gain": 0.008920860892157378,
+          "paired_95_interval": [
+            -0.15068669114832492,
+            0.14677599109126993
+          ]
+        },
+        "cyclic_benefits_linear_more_than_hist": {
+          "gain": 0.03281331927736586,
+          "paired_95_interval": [
+            -0.1495953089582101,
+            0.254413824280634
+          ]
+        },
+        "hour_profile_on_linear": {
+          "gain": 0.04306393654962415,
+          "paired_95_interval": [
+            0.022886028305491857,
+            0.08770709875951922
+          ]
+        },
+        "hour_profile_instead_of_cyclic": {
+          "gain": -0.022762242003769195,
+          "paired_95_interval": [
+            -0.15559326888544378,
+            0.15670513372323458
+          ]
+        },
+        "linear_hour_profile_instead_of_hist_cyclic": {
+          "gain": 0.018971938165754043,
+          "paired_95_interval": [
+            -0.1658158106190301,
+            0.3050426799788672
+          ]
+        }
+      },
+      "slices": {
+        "nonworking_day": {
+          "rows": 720,
+          "scores": {
+            "linear_control": 2.1721141884955553,
+            "linear_cyclic": 2.0851072573721083,
+            "hist_control": 2.1967852226220073,
+            "hist_cyclic": 2.171686012942551,
+            "linear_hour_profile": 2.1244519704979155
+          }
+        },
+        "working_day": {
+          "rows": 1464,
+          "scores": {
+            "linear_control": 2.296040219036014,
+            "linear_cyclic": 2.239948142830493,
+            "hist_control": 2.2975976728027,
+            "hist_cyclic": 2.2608454413581045,
+            "linear_hour_profile": 2.2550885897824666
+          }
+        }
+      },
+      "prediction_receipt": {
+        "registration_sha256": "bcb147539a1cfd5afe63f3c9d62686e4b8bb885e3be3df31c84427d4f4f8d8f1",
+        "predictions_sha256": "73e51573adcd848303cfc5d6010cdaa37cf59c05215f0edd86ca148c903b71de",
+        "models": {
+          "linear_control": {
+            "model_sha256": "1d1287aadc2631194a7d6485e219a5341d25812c4bb88a8ac25da9305eeccc25",
+            "recipe": {
+              "recipe": "linear_onehot"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "linear_cyclic": {
+            "model_sha256": "546dc6e6f6e82acabd86a8bb2d60352ea8fda898a61fb1b809fdd3e1fc457cd9",
+            "recipe": {
+              "recipe": "linear_calendar"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "hist_control": {
+            "model_sha256": "c992c26544c616e4cde2a49be6971333c941b7636d6297191322884f944c7a59",
+            "recipe": {
+              "recipe": "hist_ordinal"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "hist_cyclic": {
+            "model_sha256": "ad8abf3951a1670aef43e0fde9963527dbe8b653d63e5b0512648e0b602792bd",
+            "recipe": {
+              "recipe": "hist_calendar"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          },
+          "linear_hour_profile": {
+            "model_sha256": "52935e9aeff2b7b499f44b7ff250622f77da9421617e3e680c26e86fa4109027",
+            "recipe": {
+              "recipe": "linear_onehot",
+              "interaction": "hour_by_workingday"
+            },
+            "model_inputs": [
+              "hour",
+              "weekday",
+              "month",
+              "workingday"
+            ],
+            "export_check": "exact"
+          }
+        },
+        "attempts_sha256": "0de2fbeaeb4008b821be190e524e5068dc9c08f9bf298925d9f05bc65aefe31b",
+        "budget": {
+          "max_fits": 5,
+          "attempts": 5,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 5,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.36193466593977064
+          }
+        },
+        "versions": {
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.7.2",
+          "pyarrow": "22.0.0"
+        }
+      },
+      "fit_and_serialize_seconds": {
+        "linear_control": 0.006041957996785641,
+        "linear_cyclic": 0.010204999940469861,
+        "hist_control": 0.1319989999756217,
+        "hist_cyclic": 0.2032029579859227,
+        "linear_hour_profile": 0.010485750040970743
+      }
+    }
+  },
+  "consistent_positive_contrasts": [
+    "hour_profile_on_linear"
+  ],
+  "grader_sha256": "b40831c136ab9eb9ba896e83fe67429ae010283fe54b7f34f836b3fcbdd1f47e",
+  "execution": {
+    "fit_isolation": "Held targets, original source archives, original CSVs and network denied and probed.",
+    "same_registered_models_and_predictions_on_second_run": true,
+    "matches_precomputed_interaction_variant": true,
+    "fits_per_context": 5,
+    "fit_wall_seconds": 3.7668837918899953,
+    "repeat_fit_wall_seconds": 3.6204872499220073,
+    "grader_rejected_changed_model": true
+  }
+}

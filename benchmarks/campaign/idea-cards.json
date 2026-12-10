@@ -38,9 +38,35 @@
           "experiment": "C23",
           "report": "benchmarks/system/evidence-vs-guided-20261210-results.json",
           "promoted": false,
-          "scope": "The linear calendar recipe lost to the calendar boosted-tree recipe on both fixed forecast tasks and both seeds. This result is scoped to the shortlist substitution."
+          "scope": "The linear calendar recipe lost to the calendar boosted-tree recipe on both fixed forecast tasks and both seeds. C28 reproduced these predictions and showed that the cyclic features improved Ridge itself on both panels, while switching to Ridge from boosting reduced quality.",
+          "matched_followup": "benchmarks/system/calendar-factorial-c28-results.json"
         }
       }
+    },
+    {
+      "id": "hour-by-workingday-profile",
+      "stage": "features",
+      "title": "Give a linear forecaster a separate hourly profile for working days",
+      "mechanism": "Add a categorical interaction between the forecast hour and working-day status so a fixed Ridge model can represent sharp, schedule-specific peaks.",
+      "keywords": "hourly forecast traffic ridership demand workingday weekday weekend calendar commute rush hour peak часов пик календарь",
+      "requires": [
+        "known-future-covariates",
+        "hourly-forecast",
+        "workingday-calendar"
+      ],
+      "conflicts": [
+        "forecast-origin-schedule-unavailable"
+      ],
+      "experiment": "Add the hour-by-working-day feature while holding each Ridge setting fixed. Compare it with the original linear control, cyclic features and a separate tree control on identical chronological windows.",
+      "scope": "The M5 anchor motivates checking calendar fields known at forecast time. The author code does not test this interaction. C28 found positive paired intervals versus raw Ridge on Capital Bikeshare, I-94 traffic and Seoul Bike Sharing. The linear interaction was worse than boosted calendars on the I-94 final quarter. Use it as a low-fit-cost candidate and keep the tree control.",
+      "anchors": [
+        [
+          "m5-forecasting-accuracy",
+          1,
+          "calendar"
+        ]
+      ],
+      "transfer_report": "../system/calendar-factorial-c28-results.json"
     },
     {
       "id": "lag-features",

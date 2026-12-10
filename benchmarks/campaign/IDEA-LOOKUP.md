@@ -13,7 +13,7 @@ The lookup returns ideas in three groups. `ready` means the task profile states 
 
 Pass `--profile` with a JSON object containing `description`, `available` and `unavailable`. In a sealed training contract, use `research.description`, `research.traits` and `research.unavailable`. The sealed run adds the catalog digest and recommendations to `search/research.json`. The default policies use the lookup as supporting evidence. The experimental `evidence` policy can offer one compatible recipe from a ready card within the same fit budget. Availability that depends on the real deployment clock, licenses or data joins must be established separately from the column names.
 
-The catalog has 19 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding and video change detection. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
+The catalog has 20 manually reviewed hypotheses. Sources include M5, Eedi, NFL, ARC and primary research on text representation, category encoding and video change detection. A linked competition node records its source, upstream dependencies and verified placement. An author result provides an existence example. The controlled protocol and local transfer results determine how much to trust it on a new problem.
 
 ## First check of retrieval
 
@@ -49,5 +49,7 @@ Use `"policy": "evidence"` inside the sealed contract's `search` object together
 A calendar recipe requires declared future availability and declared calendar features. Category pooling requires an observed base feature with at least 32 categories. Mixed word and character features require a text task and a declared short-text variation context. The search plan records the card, replacement, catalog hash and adaptation. [C23 protocol](../system/evidence-vs-guided-20261210.json)
 
 C23 changed ten shortlists out of twelve and recorded four credible losses. The evidence policy remains experimental. The affected cards link to the recipe-specific outcomes. [C23 results](../system/RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)
+
+C28 changed one calendar representation at a time. Pairing hour with working-day status improved the same Ridge model on three chronological panels. The measured candidate remains cheaper to fit than the tree with the cyclic calendar, which had lower error on the I-94 panel. The catalog proposes the interaction when the forecast is hourly and the working-day calendar is available at prediction time. [C28 results](../system/RESULTS.md#c28--isolate-calendar-representation-from-learner-choice)
 
 For static-camera motion detection, the catalog offers comparing brightness correction and connected foreground shape against a raw reference. It requires a static view and an available unlabeled reference prefix. The card records the large gains in simulation, the loss from brightness correction alone on real videos, and the inconsistent transfer of the combined method across scenes. It proposes a paired experiment and has no automatic training recipe. [C25–C26 results](RESULTS.md#c25-and-c26--from-rendered-occupancy-to-real-video-motion)

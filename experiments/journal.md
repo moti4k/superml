@@ -316,3 +316,9 @@ The verified index now contains 1,353 files across 959 competitions, 5,094 stati
 Added a single contract-to-report command for the registered workflow. It binds the source, contract, evidence and isolation mode. Fit, export verification and grading run in dedicated processes. The macOS run checks source, held target and network restrictions before fitting. The report declares when only process separation was applied.
 
 The C22 Electricity, Spaceship and SMS replays preserved the scores, paired intervals and prediction hashes with nine fits each. Re-running consumed zero fits. A clean Python 3.12 install generated the demo data and reproduced held RMSE 53.20424 with eight fits. The demo retained its linear control. [Protocol, cost and results](../benchmarks/system/RESULTS.md#c27--one-command-from-contract-to-independently-graded-report)
+
+## C28 Matched calendar representation ablation
+
+The two forecast regressions in C23 included a change from boosting to Ridge. The controlled replay matched those predictions and isolated feature effects. Cyclic calendar features improved Ridge on the two original panels. Both paired intervals crossed zero for their effect on boosting. A categorical hour-by-working-day interaction improved the same Ridge control on Capital Bikeshare, I-94 and Seoul. It remained worse than boosting on I-94. The catalog records a cheap candidate and preserves the tree comparison. Fifteen fits yielded identical digests on a repeat, with source, targets and network denied. [Protocol and results](../benchmarks/system/RESULTS.md#c28--isolate-calendar-representation-from-learner-choice)
+
+The verified code index now covers 1,005 competitions with 1,399 files and 5,183 static observations. [Coverage receipt](../benchmarks/campaign/coverage-c28-20261210.json)

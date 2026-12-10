@@ -130,3 +130,16 @@ python -m benchmarks.system.workflow_demo /tmp/superml-demo
 ```
 
 To confirm the C27 replay, reuse the exact registered C22 CSVs and contracts. Compare `evaluation.population_sha256`, `evaluation.targets_sha256`, and the selected and baseline prediction digests with the `registered` entry for the same case in the C22 result. Read the resulting `evaluation.sealed.fit_budget` and rerun the same command. [Frozen C27 checks](workflow-c27-protocol.json) · [C22 reference results](sealed-v2-results.json)
+
+## Isolate calendar features from the learner
+
+C28 keeps the model configuration fixed within each matched pair and exports an additional hour-by-working-day Ridge variant. Preparation reads the three UCI archives from the benchmark cache, checks the frozen digests, and writes separate public inputs and held labels. Give the fit phase access to the prepared public inputs only. In the verified macOS run, `ml_system.workflow.sandbox_command` denied the three original ZIPs, the staged CSVs and every case's `private` directory. The network and these file denials were probed before fitting. [Protocol](calendar-factorial-c28.json)
+
+```bash
+protocol=benchmarks/system/calendar-factorial-c28.json
+python -m benchmarks.system.calendar_factorial prepare "$protocol" /tmp/superml-c28 --cache /path/to/benchmark-cache
+python -m benchmarks.system.calendar_factorial fit "$protocol" /tmp/superml-c28
+python -m benchmarks.system.calendar_factorial grade "$protocol" /tmp/superml-c28
+```
+
+Independent grading writes `report.json` after checking row order, source identity, fit count and prediction hashes. The committed summary appends the measured fit-and-serialization times and replay results. [C28 results](RESULTS.md#c28--isolate-calendar-representation-from-learner)

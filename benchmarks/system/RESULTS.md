@@ -106,3 +106,19 @@ The workflow reproduced the registered C22 scores, paired intervals, and selecte
 | Offline scikit-learn demonstration | RMSE ↓ | 53.20424 | 53.20424 | 8 | 8.04 s |
 
 These are local holdouts. The workflow preserves the model-selection behavior in C22. The demonstration kept the linear control after screening. In a clean Python 3.12 environment, it reproduced the same held predictions using only the main ML requirements. The seven development fits and one refit spent about 0.20 seconds combined. Process startup, data preparation and independent checks dominate elapsed time at that size. The reported wall time excludes dependency installation. [Run and resume instructions](README.md#run-or-resume-from-one-contract) · [scikit-learn dataset](https://scikit-learn.org/1.7/modules/generated/sklearn.datasets.load_diabetes.html)
+
+## C28 — Isolate calendar representation from learner choice
+
+The preregistered ablation used the same outer training rows, four calendar inputs and chronological test rows within each dataset. Ridge and histogram boosting each had a raw control and a cyclic calendar arm with unchanged learner settings. A fifth arm added one categorical hour-by-working-day feature to Ridge. Each arm made one fit and used only calendar values known at the forecast origin. The Bike Sharing and I-94 panels reproduced both opposing forecast predictions from C23 exactly. Seoul Bike Sharing was a separate source for this experiment. [Protocol](calendar-factorial-c28.json) · [Machine-readable comparisons](calendar-factorial-c28-results.json)
+
+| Chronological holdout | Rows | Metric ↓ | Ridge raw | Ridge cyclic | Ridge hour × day type | Boosting raw | Boosting cyclic |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Capital Bikeshare | 4,328 | RMSLE | 1.18596 | 0.81847 | 0.62346 | 0.59399 | 0.59558 |
+| I-94 traffic | 13,445 | RMSE | 1798.17 | 920.02 | 555.88 | 495.39 | 496.03 |
+| Seoul Bike Sharing | 2,184 | RMSLE | 2.25594 | 2.19011 | 2.21287 | 2.26486 | 2.23185 |
+
+On the two C23 panels, the cyclic features improved Ridge, while the paired intervals for their effect on boosting crossed zero. Substituting cyclic Ridge for cyclic boosting reproduced losses of **0.22290 RMSLE** on Capital Bikeshare and **423.99 RMSE** on I-94. Holding the learner fixed reverses the interpretation of that shortlist result.
+
+The hour-by-working-day feature had a positive paired gain against raw Ridge on all three panels. The 95% block intervals were **0.50972 to 0.61124 RMSLE**, **1157.14 to 1323.06 RMSE**, and **0.02289 to 0.08771 RMSLE**, respectively. The I-94 hour-profile Ridge remained **59.86 RMSE** worse than the cyclic tree, with a paired loss interval of **28.62 to 90.32 RMSE**. Fit and serialization of the interaction branch took **0.010–0.034 seconds** per dataset, about **18–19× faster** than that tree on this host. The shortlist promotion criterion failed. The result supports keeping the interaction as a cheap experimental candidate against its own Ridge control.
+
+The evaluator resampled 26, 67, and 13 blocks of seven observed dates. Scores use the existing raw-row populations, so the measured uncertainty is scoped to these chronological panels. The receipt includes separate working-day and nonworking-day errors. Two verified processes reproduced prediction and model digests after incorporating the interaction into the exported pipeline. Fitting ran with real source archives, original CSVs, held labels, and network denied. [Reproduction](README.md#isolate-calendar-features-from-the-learner) · [UCI Capital Bikeshare](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) · [UCI I-94](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume) · [UCI Seoul](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand)

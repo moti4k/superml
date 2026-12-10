@@ -48,18 +48,6 @@ def register(protocol_path, spec, cache, out):
     write(out / "registration.json", {"protocol_sha256": sha(protocol_path), "cases": cases})
 
 
-def inputs(frame, task, arm):
-    result = feature_frame(frame, task)
-    interaction = arm.get("interaction")
-    if interaction == "hour_by_workingday":
-        hour = result["hour"].astype("Int64")
-        working = result["workingday"].astype("Int64")
-        result[interaction] = (hour + 24 * working).map(lambda value: str(value) if pd.notna(value) else np.nan)
-    elif interaction is not None:
-        raise ValueError(f"Unregistered calendar interaction: {interaction}")
-    return result
-
-
 def fit(spec, out, registration):
     if len(spec["arms"]) != spec["max_fits_per_context"]:
         raise ValueError("Register exactly one fit per arm")
@@ -71,14 +59,19 @@ def fit(spec, out, registration):
         task = task_from(case["contract"])
         train = pd.read_parquet(public / "train.parquet")
         held = pd.read_parquet(public / "holdout.parquet")
+        x, test = (feature_frame(frame, task) for frame in (train, held))
         y = train[task.target].to_numpy()
         budget = FitBudget(location / "attempts", spec["max_fits_per_context"])
         receipts = {}
         predictions = {}
         with threadpool_limits(limits=1):
             for arm, choice in spec["arms"].items():
-                x, test = (inputs(frame, task, choice) for frame in (train, held))
                 recipe = RECIPES[choice["recipe"]]
+                interaction = choice.get("interaction")
+                if interaction == "hour_by_workingday":
+                    recipe = replace(recipe, engineering="hour_profile")
+                elif interaction is not None:
+                    raise ValueError(f"Unregistered calendar interaction: {interaction}")
 
                 def train_and_save(path):
                     model = build(task, recipe, spec["split"]["seed"]).fit(x, y)
@@ -127,6 +120,8 @@ def paired_results(task, truth, predictions, contrasts, config):
     points = np.array(list(native_scores.values()))
     results = {}
     for contrast, coefficients in contrasts.items():
+        if set(coefficients) - set(predictions):
+            raise ValueError(f"Unknown prediction arm in contrast: {contrast}")
         vector = np.array([coefficients.get(arm, 0) for arm in predictions])
         bounds = np.quantile(replicates @ vector, [.025, .975])
         results[contrast] = {"gain": float(points @ vector), "paired_95_interval": bounds.tolist()}
@@ -159,9 +154,18 @@ def grade(spec, out, registration):
                 or not holdout.index.equals(truth.index)
                 or digest_indices(truth.index) != case["panels"]["holdout"]["ids_sha256"]):
             raise ValueError(f"Row order or prediction columns differ for {name}")
-        if (receipt["budget"]["attempts"] != spec["max_fits_per_context"]
+        budget = FitBudget(location / "attempts", spec["max_fits_per_context"])
+        attempts = budget.records()
+        if (receipt["attempts_sha256"] != digest(attempts) or receipt["budget"] != budget.summary()
+                or set(receipt["models"]) != set(spec["arms"])
+                or {item["recipe"] for item in attempts} != set(spec["arms"])
+                or receipt["budget"]["attempts"] != spec["max_fits_per_context"]
                 or receipt["budget"]["refit"]["ok"] != spec["max_fits_per_context"]):
             raise ValueError(f"Unmatched fit budget for {name}")
+        for item in attempts:
+            expected = receipt["models"][item["recipe"]]["model_sha256"]
+            if expected != item["artifact_sha256"] or expected != sha(budget.directory / item["artifact"]):
+                raise ValueError(f"Model hash differs from the frozen fit: {name}/{item['recipe']}")
         population = digest({"source_sha256": case["source_sha256"], "ids_sha256": digest_indices(truth.index)})
         if context.get("expected_reference") == "C23":
             prior = reference[name]["reports"]["guided"]

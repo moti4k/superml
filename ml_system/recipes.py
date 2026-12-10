@@ -103,6 +103,12 @@ class RowFeatures(BaseEstimator, TransformerMixin):
                 hour = pd.to_numeric(x["hour"])
                 out["work_morning"] = pd.to_numeric(x["workingday"]) * hour.between(7, 9)
                 out["work_evening"] = pd.to_numeric(x["workingday"]) * hour.between(16, 19)
+        if self.kind == "hour_profile":
+            hour = x["hour"].astype("Int64")
+            workday = x["workingday"].astype("Int64")
+            out["hour_by_workingday"] = (hour + 24 * workday).map(
+                lambda value: str(value) if pd.notna(value) else np.nan
+            )
         return out
 
 
