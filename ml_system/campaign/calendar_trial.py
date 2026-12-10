@@ -1,6 +1,7 @@
 """Reproduce the registered Bike Sharing calendar ablation from the UCI ZIP."""
 
 import argparse
+from datetime import timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -26,19 +27,20 @@ def trial(registration, archive):
     origins = pd.date_range(registration["origin_start"], periods=registration["origins"],
                             freq=f"{registration['origin_stride_days']}D")
     lag_hours = registration["lags"]
-    if min(lag_hours) < registration["horizon_hours"]:
+    horizon_hours = registration["horizon_hours"]
+    if min(lag_hours) < horizon_hours:
         raise ValueError("Direct forecasting requires every target lag to come from observed history")
     lag_columns = [f"lag_{hours}" for hours in lag_hours]
     paired = []
     summaries = []
     for origin in origins:
-        end = origin + pd.Timedelta(hours=registration["horizon_hours"])
+        end = origin + timedelta(hours=horizon_hours)
         fit = index[index < origin]
         evaluation = index[(index >= origin) & (index < end)]
         past = series.loc[fit, target]
         window = features.loc[index < end].copy()
         for hours, name in zip(lag_hours, lag_columns, strict=True):
-            lookup = window.index - pd.Timedelta(hours=hours)
+            lookup = window.index - timedelta(hours=hours)
             window[name] = past.reindex(lookup).to_numpy()
         predictions = {}
         for label, inputs in (("control", controls), ("calendar", [*controls, *calendar])):
