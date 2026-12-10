@@ -28,7 +28,7 @@ python -m ml_system.campaign.transfer benchmarks/campaign/tasks/s6e11-traits.jso
 
 ## Plan first, analyze competitors after the freeze
 
-The cohort fixes the 10 latest recorded closures in the official snapshot with verified final leaderboards and at least ten teams. Access checks, dataset sizes and notebook availability do not affect inclusion. The catalogue's recorded closure can differ from the manual entry cutoff. A recent cohort can contain judged, simulation or code tasks that need different evaluators. [Cohort](cohort-20261210.json), [access checks](access-20261210.json)
+The default cohort fixes the 10 latest submission deadlines in the official snapshot with verified final leaderboards and at least ten teams. The original campaign used `--deadline-field closed_at`, which also considers model-delivery dates. Both manifests are preserved. Access checks, dataset sizes and notebook availability do not affect inclusion. The catalogue's recorded closure can differ from the manual entry cutoff. A recent cohort can contain judged, simulation or code tasks that need different evaluators. [Cohort](cohort-20261210.json), [access checks](access-20261210.json)
 
 ```bash
 python -m ml_system.campaign.blind benchmarks/campaign/briefs-20261210.json blind-receipts
@@ -56,3 +56,17 @@ The assessment module accepts a rank comparison only when the metric, evaluator 
 A candidate policy can be promoted only through a preregistered confirmation receipt on independent competition families. The gate rejects altered configurations, non-matching split and metric receipts, duplicate runs, insufficient independent wins and credible regressions. Use each round's archived receipt to propose the next version. The gate validates structure; provenance of external graders and held sets must be checked at collection.
 
 [Measured results and remaining coverage](RESULTS.md), [journal](../../experiments/journal.md)
+
+## Other task adapters
+
+The [submission-deadline cohort](cohort-submission-deadline-20261210.json) and its [new anonymous briefs](briefs-submission-deadline-20261210.json) keep administrative dates out of cohort selection. The original Orbit Wars case remains a supplemental simulation benchmark.
+
+```bash
+pip install jsonschema==4.26.0
+python -m ml_system.campaign.orbit /path/to/engine-cache benchmarks/campaign/tasks/orbit-engine.json runs/orbit
+git clone https://github.com/arcprize/ARC-AGI-2.git arc-reference
+git -C arc-reference checkout f3283f727488ad98fe575ea6a5ac981e4a188e49
+python -m ml_system.campaign.arc arc-reference runs/arc
+```
+
+Orbit uses the pinned official interpreter, fixed development and held seeds, two- and four-player modes, and a declared opponent pool. ARC selects its program search tier using 120 public training tasks and scores the organizer's separate open evaluation panel. Both report evaluation provenance and keep local scores distinct from final platform places.

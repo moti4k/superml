@@ -9,9 +9,11 @@ import unittest
 import numpy as np
 import pandas as pd
 
+from ml_system.campaign.arc import grid, solve
 from ml_system.campaign.assessment import promote, rank_evidence
 from ml_system.campaign.blind import audit_events, validate_brief
 from ml_system.campaign.catalog import freeze
+from ml_system.campaign.orbit import clear_sun, predict_position
 from ml_system.campaign.target_encoding import add_target_stats
 from ml_system.campaign.techniques import extract
 
@@ -83,6 +85,22 @@ def measurement(score=.84, evidence="official_private"):
     return {"task": "test", "metric": "auc", "direction": "max", "precision": 5,
             "test_population_sha256": "a" * 64, "evaluator_sha256": "b" * 64,
             "artifact_sha256": "c" * 64, "score": score, "evidence": evidence}
+
+
+class EvaluationAdapterTests(unittest.TestCase):
+    def test_grid_spec_and_demonstration_fit(self):
+        with self.assertRaises(ValueError):
+            grid([[256]])
+        examples = [(grid([[1, 0]]), grid([[2, 0]]))]
+        result, _, _ = solve(examples, [grid([[0, 1]])], "shape-and-color")
+        np.testing.assert_array_equal(result[0][0], [[0, 2]])
+
+    def test_orbital_projection_and_geometry(self):
+        x, y = predict_position((70, 50), np.pi / 2, 1)
+        self.assertAlmostEqual(x, 50)
+        self.assertAlmostEqual(y, 70)
+        self.assertFalse(clear_sun((0, 50), (100, 50)))
+        self.assertTrue(clear_sun((0, 10), (100, 10)))
 
 
 class AssessmentTests(unittest.TestCase):

@@ -1,0 +1,66 @@
+{
+  "case": "case-104",
+  "brief_sha256": "e66792c34c612f4945e38bcfe9acf3014c855e23a3b00ac78819e6ec72a41950",
+  "prompt_sha256": "b5e22b04c44ecb4df8b017d73caa594dab362b43f784415be9471115049719bc",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+  "plan": {
+    "baseline": "Use a deterministic, liquidity-aware greedy policy. At each turn, rank legal actions by estimated incremental terminal bank balance using current observations, verified costs and crop timing, and a simple price estimate based on available quotes. Preserve a development-tuned cash reserve and use a verified legal fallback when inputs are missing or no action clears the profitability threshold. Tune a small fixed grid on development games and keep the strongest setting as the control.",
+    "deployment_checks": [
+      "Verify the decision interface, legal-action semantics, action ordering, market updates, and turn-720 settlement in the simulator. Confirm that every emitted action is legal.",
+      "Restrict the policy to current observations, legal actions, and history available by the decision turn. Exclude hidden prices, future outcomes, and opponent internals. Reset policy state between games.",
+      "Distinguish missing observations from zero during training and validation. Derive any fill values from training games, apply identical rules in validation and deployment, and use the legal fallback when required fields are missing. Record missingness and fallback rates on unseen maps and against unseen opponents.",
+      "Track median, p95, and maximum runtime per action, including worst-case legal-action sets. Verify timeout behavior and the runtime limit when available."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One trace audit and two price estimators on the same development matchups.",
+        "controlled_change": "Replace the baseline price estimate with a causal rolling estimate while keeping action ranking, cash reserve, and legal fallback fixed.",
+        "falsifier": "Reject if the rolling estimate fails to improve forward-in-turn price error on held-out development traces or fails to improve paired game results.",
+        "mechanism": "Recent price observations may improve the estimate of proceeds when crops become sellable.",
+        "preprocessing": "Build rolling features from quotes observed by the current turn. Fit window or smoothing settings on training games and fall back to the baseline estimate when history is sparse.",
+        "prerequisite": "Observed price changes contain predictive signal at the relevant crop horizons across games.",
+        "stage": "1. Price estimation"
+      },
+      {
+        "budget": "One small set of matched simulator branches and one paired policy comparison.",
+        "controlled_change": "Add the estimated market impact of a candidate legal trade to its existing greedy score.",
+        "falsifier": "Reject if matched branches show no repeatable action-dependent price effect or the correction fails to improve paired game results.",
+        "mechanism": "Accounting for the effect of one's own trades on the shared market may improve trade timing or size.",
+        "preprocessing": "Join branch records within training games by matched state and action, using common randomness where supported. Freeze the fitted response estimate before scoring development games and use only visible state at inference.",
+        "prerequisite": "Simulator branches from comparable states show a measurable price response to at least one controllable trade choice.",
+        "stage": "2. Market impact"
+      },
+      {
+        "budget": "One fixed shortlist size and one shallow horizon within the measured per-action budget.",
+        "controlled_change": "Replace greedy selection with shallow lookahead over the top legal candidates, reusing the same price estimate, reserve, and terminal objective.",
+        "falsifier": "Reject if lookahead does not improve paired game results on unseen development seeds or exceeds the runtime budget.",
+        "mechanism": "Short action sequences can reveal liquidity bottlenecks and harvest timing that single-action scores miss.",
+        "preprocessing": "Construct simulations from visible state and permitted game rules. Fit any continuation-value weights on training games and keep them frozen during evaluation.",
+        "prerequisite": "Trace review finds recurring sequence-dependent decisions, and the kit supports affordable forward simulation using only information available at deployment.",
+        "stage": "3. Shallow planning"
+      }
+    ],
+    "initial_eda": [
+      "Verify the game timeline, legal actions, crop maturation, cash flows, shared-market response, and terminal bank accounting through short simulator traces.",
+      "Summarize price and inventory trajectories, missing observations, legal-action counts, seat effects, and variability across map seeds, opponents, and repeated stochastic runs.",
+      "Review baseline traces for decisions near the 720-turn horizon, cash shortages, and trades whose realized proceeds differ materially from estimates."
+    ],
+    "metric_implementation_check": "Cross-check simulator terminal bank balances and winner, loser, and tie outputs on hand-audited games, including an equal-balance case. Verify seat reversal preserves player attribution and each completed game is counted once. Win, loss, and tie counts are exact for the games played. The fixed-suite win/tie/loss summary and paired terminal-bank margins are local proxies for final relative rating. Use the exact rating calculation only if its implementation and aggregation rules are supplied.",
+    "selection_and_ensemble": "Predeclare a development comparison based on paired win, loss, and tie outcomes against the same opponents. Use terminal bank margin and runtime as secondary diagnostics. Compare every change against its immediate control and test the combined recipe against the original baseline. Prefer a single policy unless a prespecified policy mixture improves unseen-opponent development results within the action budget. Freeze the recipe, training procedure, fitted weights, and runtime fallback before the held evaluator.",
+    "task_summary": "Choose a legal action at each decision point in a 720-turn two-agent farm simulation with a shared dynamic market. The game is the scoring unit, terminal bank balance determines its outcome under the simulator rules, and wins, losses, and ties feed the relative rating. Inference uses current inventory, crop and market observations, legal actions, and any observations accumulated by that turn.",
+    "unknowns": [
+      "Exact rating formula, evaluator opponent pool and weighting, and tie, invalid-action, and timeout semantics.",
+      "Market response, legal-action details, simulator parameters, terminal treatment of unsold inventory and standing crops, and whether visible-state rollouts and matched stochastic seeds are supported.",
+      "Numerical runtime limit, available seed and opponent counts, and the prevalence or causes of missing observations."
+    ],
+    "validation": "Split complete games by map seed, keeping mirrored seats and stochastic repeats together. Use unseen seeds for development scoring and hold out opponent identities for a development stress test where the suite permits it. Use the same seed, opponent, and mirrored seats for each policy comparison, with matched stochastic seeds where supported. Split before merging records or building features. Fit transforms, imputers, and weights on training games only, with each feature cut off at its decision turn. Report wins, losses, ties, sample sizes, and paired uncertainty intervals clustered by map seed and by opponent where sample size permits. Treat estimates from a small fixed suite as conditional on that suite. Probe shift with unseen maps, opponents, and naturally sparse observations, then preserve the frozen inference and fallback rules for the held evaluator."
+  },
+  "seconds": 35.47
+}

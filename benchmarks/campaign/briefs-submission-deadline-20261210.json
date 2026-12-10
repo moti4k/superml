@@ -1,0 +1,38 @@
+[
+  {
+    "case": "case-101",
+    "modality": "few-shot discrete visual reasoning",
+    "objective": "Infer the grid transformation consistent with demonstrations and predict unrelated test input grids in each task.",
+    "available_data": "Small sets of integer-color input/output grid pairs, and one or more unlabeled query grids per task. Keep entire tasks and transformation families together in evaluation.",
+    "metric": "At most two attempts per test output. Score one when either candidate grid matches its target exactly; aggregate over test outputs.",
+    "deployment_constraints": "The algorithm must generalize to unseen task families. Fix per-task runtime and two attempts before evaluating. Outputs must be valid grids in the prescribed JSON order.",
+    "uncertainties": "Exact held task taxonomy and hidden test labels are unavailable. Common simple transformations may dominate training but their coverage on unseen families must be measured."
+  },
+  {
+    "case": "case-102",
+    "modality": "interactive abstract reasoning",
+    "objective": "Learn rules and acquire goals by interacting with unfamiliar low-dimensional game environments.",
+    "available_data": "Visible game observations, legal actions, reset behavior and outcome signals in public practice environments. Final evaluation environments are held by the organizer.",
+    "metric": "Per-level progress and move efficiency normalized to human reference actions, capped at 100%, aggregated across games and levels.",
+    "deployment_constraints": "Use only observations and allowed interactions during each episode. Budget actions and model calls. Compare policies on disjoint game families and freeze adaptivity before held evaluation.",
+    "uncertainties": "Which mechanics repeat between practice and evaluation and exact aggregation per failed or unfinished episode require official evaluator checks."
+  },
+  {
+    "case": "case-103",
+    "modality": "multimodal volumetric image classification",
+    "objective": "Predict per-study labels for twelve reported findings from sets of knee MR image sequences in a retrospective benchmark.",
+    "available_data": "DICOM series for each study, study-level labels and a fixed submission schema. Institutions and protocol metadata may affect imaging quality.",
+    "metric": "Unweighted average of ROC AUC across twelve labels. One probability per finding per study.",
+    "deployment_constraints": "Validate by independent patient and, when possible, scanner or institution. The output is a research prediction for a benchmark. Respect volume memory and throughput limits.",
+    "uncertainties": "Verify patient overlap, orientation, missing sequences, prevalence by center and whether all classes have positive observations within each fold."
+  },
+  {
+    "case": "case-104",
+    "modality": "turn-based economic simulation",
+    "objective": "Maximize virtual farm profit over 720 turns against another agent that shares a dynamic market.",
+    "available_data": "A game kit, local simulator, current farm inventory, crop and market observations and legal actions. Opponent behavior may be stochastic.",
+    "metric": "Relative rating based on wins, losses and ties; the score in an individual game follows terminal bank balance.",
+    "deployment_constraints": "Evaluate on paired map seeds and mirrored seats. Track runtime per action and avoid using hidden future prices.",
+    "uncertainties": "Market response, action constraints and game parameters need direct simulator verification. A small fixed opponent suite is a local proxy for final rating."
+  }
+]

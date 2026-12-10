@@ -1,0 +1,74 @@
+{
+  "case": "case-102",
+  "brief_sha256": "42291c3df20f4b03da0dc793855b90c462224418fd96f37ec1a58a3645dfc22b",
+  "prompt_sha256": "ed87a3bd20c43cf68f60e21736bababe0aaa325c3c6338b1aa732b7f57de2eb1",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "bbe288447c4bff3c49d2299c207369fc8dfbd852129477d772c0f21971cbeb81",
+  "plan": {
+    "baseline": "Use a bounded novelty policy as the main control. Return a legal action, prefer action–observation pairs with the fewest attempts in the current episode, and break ties with a fixed seed. Use uniform legal sampling as a sanity check. Give all policies the same action and model-call caps, record actual calls, and count resets according to the verified evaluator rules.",
+    "deployment_checks": [
+      "Freeze the policy, prompts, weights, feature transforms, reset rules, and budget allocation before held evaluation. Within-episode updates must follow the frozen policy and use only current-episode observations and allowed interactions.",
+      "Clear all episode memory at episode boundaries. Check every action against the current legal-action list and exercise the missing-observation fallback, falling back from an absent or unusable planned action to a legal action when one is available.",
+      "Log actions, resets, model calls, and stopping reasons. Dry-run budget exhaustion and partial episodes, then verify the final candidate can complete an evaluation run without accessing practice data or carrying information across episodes."
+    ],
+    "hypotheses": [
+      {
+        "budget": "Screen on one development seed per family with a fixed-size history and the baseline action and call caps.",
+        "controlled_change": "Replace the baseline's current-observation key with the observation plus a short history. Keep its action rule fixed.",
+        "falsifier": "Drop the change if matched practice traces show no recurring observation–action pairs with context-dependent outcomes, or if the history key fails to improve progress at the same action cap.",
+        "mechanism": "Recent observations and actions can distinguish hidden states that share the same visible snapshot.",
+        "preprocessing": "Encode unavailable history entries explicitly and construct all history from the current episode.",
+        "prerequisite": "The same visible observation and legal action sometimes lead to different outcomes, and recent history predicts which outcome follows.",
+        "stage": "1. Observation representation"
+      },
+      {
+        "budget": "Screen on the same development seeds with a fixed shallow search depth, a node cap, and no extra model calls.",
+        "controlled_change": "Add shallow route planning over observed transitions while retaining the selected observation key and novelty fallback.",
+        "falsifier": "Drop the planner if it fails to reduce actions to matched progress milestones or loses reached progress at the same cap.",
+        "mechanism": "An episode-local transition graph can route the policy back to promising states with fewer repeated moves.",
+        "preprocessing": "Build edges from visible action outcomes and omit edges when a successor observation is unavailable.",
+        "prerequisite": "Exploration revisits recognizable states, and observed transitions remain consistent enough to replay.",
+        "stage": "2. Action selection"
+      },
+      {
+        "budget": "Screen one reset trigger with at most one discretionary reset per episode where allowed, under the same total caps.",
+        "controlled_change": "Add a single stagnation-triggered reset to the current control and replay the best observed prefix when budget permits.",
+        "falsifier": "Drop resets if replay fails to recover the prior state reliably or if progress gains disappear once reset and replay costs are included.",
+        "mechanism": "A reset can recover from a dead end and let the policy try a different branch from a known prefix.",
+        "preprocessing": "Track visible action prefixes within the episode and require observed state matches during replay.",
+        "prerequisite": "Allowed resets preserve episode continuity, produce a reproducible start, and recover from dead ends often enough to justify replay.",
+        "stage": "3. Recovery"
+      },
+      {
+        "budget": "Fit one small ranker and screen it at a fixed call cap, calling it only when the current policy has tied choices.",
+        "controlled_change": "Replace the existing tie-breaker with a learned ranking of legal actions.",
+        "falsifier": "Drop the ranker if it improves fit-family scores but fails to improve paired development outcomes within the same action and model-call caps.",
+        "mechanism": "If mechanics recur across families, visible transition features can help prioritize unexplored actions that lead to progress.",
+        "preprocessing": "Generate labels from outcome signals in fit-family episodes only. Fit feature transforms and weights there. Use only decision-time features and explicit missingness indicators.",
+        "prerequisite": "Simple action features predict subsequent progress across family-disjoint splits within the fit partition.",
+        "stage": "4. Transfer across families"
+      }
+    ],
+    "initial_eda": [
+      "Inventory game families, levels, seeds, legal-action counts, episode lengths, observation availability, and the timing of outcome signals. Check whether practice families include near-duplicate variants.",
+      "Use short legal rollouts to estimate state revisits, transition reproducibility, reset and replay success, and the frequency of stalled episodes.",
+      "Measure baseline progress, actions to common milestones, and model calls by family. Check whether human reference counts and the inputs needed for official scoring are available in practice."
+    ],
+    "metric_implementation_check": "The contract describes progress and human-normalized move efficiency at the level, a 100% cap, and aggregation across games and levels. Episodes are rollouts used to estimate performance. Verify the normalization formula, cap placement, aggregation order and weights, action accounting, and treatment of failed or unfinished attempts against the official evaluator. Check available fixtures or hand-worked cases for zero progress, partial progress, completion above and below the human reference, and resets. Until verified, report reached progress, actions to matched milestones alongside the fraction reaching them, and model calls as proxies.",
+    "selection_and_ensemble": "Test changes in priority order against the current accepted control on matched development runs. Keep a change only when the gain is credible across families and fits the runtime budgets. Evaluate the combined recipe against the original baseline. Prefer a single policy. Use a fixed routing rule only if development results show complementary gains within the shared budget. Freeze the final candidate before the organizer's held evaluation.",
+    "task_summary": "Build a budgeted interactive policy that infers rules and pursues goals in unfamiliar games. Scoring uses level outcomes aggregated across games and levels. At inference, the policy uses only current-episode observations and allowed interactions to choose legal actions within action and model-call budgets.",
+    "unknowns": [
+      "Which mechanics recur across practice and held evaluation families.",
+      "The official scoring formula and weights, including treatment of failed or unfinished episodes and the accounting of resets.",
+      "Exact action and model-call caps, availability of human references in practice, and availability of family identifiers and reproducible seeds."
+    ],
+    "validation": "Split public practice by game family, keeping all related levels and variants together. Use fit families for learned weights, fitted transforms, and any derived training tables or joins. Use unseen development families to select recipes. Pair seeds and budgets where reproducible and report per-family scores, paired differences, and family-bootstrap intervals when family counts support them. With few families, show individual family effects and seed sensitivity. Treat unfamiliar mechanics as the main shift and inspect results by observable mechanics and missingness. During training, encode missing observations explicitly and exclude unavailable outcomes from supervised losses. During validation, retain incomplete episodes, apply the deployment fallback for missing observations, and use verified evaluator handling for incomplete outcomes. At deployment, use the same missing-input encoding and fall back to the budgeted legal-action policy when planning or ranking inputs are unavailable."
+  },
+  "seconds": 37.64
+}

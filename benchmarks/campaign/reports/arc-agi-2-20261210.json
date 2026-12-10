@@ -1,0 +1,1978 @@
+{
+  "source": "https://github.com/arcprize/ARC-AGI-2",
+  "revision": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+  "evidence": "organizer_public_evaluation",
+  "development_sha256": "a6ed24b767cbb2ee67941a88261188a00aba8b2c434f97dbc6d05b6c196599f4",
+  "evaluation_sha256": "8b776894aad194e78c8dc5a10d1c3b0f6d6f405c1ab3ce453a8233bb1e001b0d",
+  "selected": "shape-and-color",
+  "development": {
+    "geometry": {
+      "tasks": 120,
+      "queries": 131,
+      "correct": 0,
+      "pass_at_2": 0.0,
+      "task_mean_pass_at_2": 0.0,
+      "seconds": 0.009
+    },
+    "shape-and-color": {
+      "tasks": 120,
+      "queries": 131,
+      "correct": 2,
+      "pass_at_2": 0.015267175572519083,
+      "task_mean_pass_at_2": 0.016666666666666666,
+      "seconds": 0.031
+    },
+    "compose-two": {
+      "tasks": 120,
+      "queries": 131,
+      "correct": 2,
+      "pass_at_2": 0.015267175572519083,
+      "task_mean_pass_at_2": 0.016666666666666666,
+      "seconds": 0.425
+    }
+  },
+  "open_evaluation": {
+    "geometry": {
+      "tasks": 120,
+      "queries": 167,
+      "correct": 0,
+      "pass_at_2": 0.0,
+      "task_mean_pass_at_2": 0.0,
+      "seconds": 0.009
+    },
+    "shape-and-color": {
+      "tasks": 120,
+      "queries": 167,
+      "correct": 0,
+      "pass_at_2": 0.0,
+      "task_mean_pass_at_2": 0.0,
+      "seconds": 0.031
+    }
+  },
+  "held_records": {
+    "geometry": [
+      {
+        "task": "0934a4d8",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "135a2760",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "136b0064",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "13e47133",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00012
+      },
+      {
+        "task": "142ca369",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "16b78196",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "16de56c4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "1818057f",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "195c6913",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00012
+      },
+      {
+        "task": "1ae2feb7",
+        "correct": 0,
+        "queries": 3,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "20270e3b",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "20a9e565",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "21897d95",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00011
+      },
+      {
+        "task": "221dfab4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "247ef758",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "269e22fb",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "271d71e2",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "28a6681f",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "291dc1e1",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "2b83f449",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "2ba387bc",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "2c181942",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "2d0172a1",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "31f7f899",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "332f06d7",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "35ab12c3",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "36a08778",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00013
+      },
+      {
+        "task": "38007db0",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "3a25b0d8",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "3dc255db",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "3e6067c3",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00011
+      },
+      {
+        "task": "409aa875",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "446ef5d2",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "45a5af55",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "4a21e3da",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "4c3d4a41",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "4c416de3",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "4c7dc4dd",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "4e34c42c",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "53fb4810",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "5545f144",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "581f7754",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "58490d8a",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "58f5dbd5",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "5961cc34",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "5dbc8537",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "62593bfd",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "64efde09",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "65b59efc",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "67e490f4",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 4e-05
+      },
+      {
+        "task": "6e453dd6",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "6e4f6532",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "6ffbe589",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "71e489b6",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "7491f3cf",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "7666fa5d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "78332cb0",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "7b0280bc",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "7b3084d4",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "7b5033c1",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 4e-05
+      },
+      {
+        "task": "7b80bb43",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "7c66cb00",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "7ed72f31",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "800d221b",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "80a900e0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "8698868d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "88bcf3b4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00013
+      },
+      {
+        "task": "88e364bc",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "89565ca0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "898e7135",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "8b7bacbf",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00012
+      },
+      {
+        "task": "8b9c3697",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "8e5c0c38",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "8f215267",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "8f3a5a89",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "9385bd28",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "97d7923e",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "981571dc",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "9aaea919",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "9bbf930d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "a251c730",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 4e-05
+      },
+      {
+        "task": "a25697e4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00011
+      },
+      {
+        "task": "a32d8b75",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "a395ee82",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "a47bf94d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "a6f40cea",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "aa4ec2a5",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "abc82100",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "b0039139",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "b10624e5",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "b5ca7ac4",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "b6f77b65",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "b99e7126",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "b9e38dc0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "bf45cf4b",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "c4d067a0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "c7f57c3e",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "cb2d8a2c",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "cbebaa4b",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "d35bdbdc",
+        "correct": 0,
+        "queries": 3,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "d59b0160",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "d8e07eb2",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00012
+      },
+      {
+        "task": "da515329",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "db0c5428",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "db695cfb",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0001
+      },
+      {
+        "task": "dbff022c",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "dd6b8c4b",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "de809cff",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "dfadab01",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "e12f9a14",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00014
+      },
+      {
+        "task": "e3721c99",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00017
+      },
+      {
+        "task": "e376de54",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "e8686506",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 4e-05
+      },
+      {
+        "task": "e87109e9",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 7e-05
+      },
+      {
+        "task": "edb79dae",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 5e-05
+      },
+      {
+        "task": "eee78d87",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      },
+      {
+        "task": "f560132c",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 4e-05
+      },
+      {
+        "task": "f931b4a8",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 8e-05
+      },
+      {
+        "task": "faa9f03d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 9e-05
+      },
+      {
+        "task": "fc7cae8d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 6e-05
+      }
+    ],
+    "shape-and-color": [
+      {
+        "task": "0934a4d8",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00042
+      },
+      {
+        "task": "135a2760",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "136b0064",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00021
+      },
+      {
+        "task": "13e47133",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00029
+      },
+      {
+        "task": "142ca369",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00029
+      },
+      {
+        "task": "16b78196",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00028
+      },
+      {
+        "task": "16de56c4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "1818057f",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 6,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "195c6913",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00034
+      },
+      {
+        "task": "1ae2feb7",
+        "correct": 0,
+        "queries": 3,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "20270e3b",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "20a9e565",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00042
+      },
+      {
+        "task": "21897d95",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00039
+      },
+      {
+        "task": "221dfab4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "247ef758",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 5,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "269e22fb",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00031
+      },
+      {
+        "task": "271d71e2",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "28a6681f",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "291dc1e1",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "2b83f449",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00018
+      },
+      {
+        "task": "2ba387bc",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "2c181942",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "2d0172a1",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "31f7f899",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "332f06d7",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00032
+      },
+      {
+        "task": "35ab12c3",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00028
+      },
+      {
+        "task": "36a08778",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00046
+      },
+      {
+        "task": "38007db0",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00018
+      },
+      {
+        "task": "3a25b0d8",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00017
+      },
+      {
+        "task": "3dc255db",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "3e6067c3",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0003
+      },
+      {
+        "task": "409aa875",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "446ef5d2",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0002
+      },
+      {
+        "task": "45a5af55",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00016
+      },
+      {
+        "task": "4a21e3da",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "4c3d4a41",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00017
+      },
+      {
+        "task": "4c416de3",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00028
+      },
+      {
+        "task": "4c7dc4dd",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00019
+      },
+      {
+        "task": "4e34c42c",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00017
+      },
+      {
+        "task": "53fb4810",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00019
+      },
+      {
+        "task": "5545f144",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00019
+      },
+      {
+        "task": "581f7754",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "58490d8a",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 1,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00022
+      },
+      {
+        "task": "58f5dbd5",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0002
+      },
+      {
+        "task": "5961cc34",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00031
+      },
+      {
+        "task": "5dbc8537",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00016
+      },
+      {
+        "task": "62593bfd",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "64efde09",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00022
+      },
+      {
+        "task": "65b59efc",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00022
+      },
+      {
+        "task": "67e490f4",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 1,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00019
+      },
+      {
+        "task": "6e453dd6",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "6e4f6532",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 5,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "6ffbe589",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0002
+      },
+      {
+        "task": "71e489b6",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "7491f3cf",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "7666fa5d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00019
+      },
+      {
+        "task": "78332cb0",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00019
+      },
+      {
+        "task": "7b0280bc",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00028
+      },
+      {
+        "task": "7b3084d4",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "7b5033c1",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00014
+      },
+      {
+        "task": "7b80bb43",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00021
+      },
+      {
+        "task": "7c66cb00",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00029
+      },
+      {
+        "task": "7ed72f31",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "800d221b",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 11,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00029
+      },
+      {
+        "task": "80a900e0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 6,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00021
+      },
+      {
+        "task": "8698868d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 1,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00018
+      },
+      {
+        "task": "88bcf3b4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00036
+      },
+      {
+        "task": "88e364bc",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0003
+      },
+      {
+        "task": "89565ca0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00022
+      },
+      {
+        "task": "898e7135",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00017
+      },
+      {
+        "task": "8b7bacbf",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00032
+      },
+      {
+        "task": "8b9c3697",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "8e5c0c38",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "8f215267",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "8f3a5a89",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 9,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "9385bd28",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "97d7923e",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0002
+      },
+      {
+        "task": "981571dc",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 11,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00047
+      },
+      {
+        "task": "9aaea919",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00033
+      },
+      {
+        "task": "9bbf930d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "a251c730",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00018
+      },
+      {
+        "task": "a25697e4",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00028
+      },
+      {
+        "task": "a32d8b75",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "a395ee82",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "a47bf94d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "a6f40cea",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00021
+      },
+      {
+        "task": "aa4ec2a5",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "abc82100",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0003
+      },
+      {
+        "task": "b0039139",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "b10624e5",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 11,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00038
+      },
+      {
+        "task": "b5ca7ac4",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00033
+      },
+      {
+        "task": "b6f77b65",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00036
+      },
+      {
+        "task": "b99e7126",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00034
+      },
+      {
+        "task": "b9e38dc0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00022
+      },
+      {
+        "task": "bf45cf4b",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0002
+      },
+      {
+        "task": "c4d067a0",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00029
+      },
+      {
+        "task": "c7f57c3e",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "cb2d8a2c",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0003
+      },
+      {
+        "task": "cbebaa4b",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "d35bdbdc",
+        "correct": 0,
+        "queries": 3,
+        "shape_compatible_programs": 10,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "d59b0160",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 9,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00028
+      },
+      {
+        "task": "d8e07eb2",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00044
+      },
+      {
+        "task": "da515329",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00026
+      },
+      {
+        "task": "db0c5428",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "db695cfb",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00031
+      },
+      {
+        "task": "dbff022c",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 4,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00021
+      },
+      {
+        "task": "dd6b8c4b",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "de809cff",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 11,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00025
+      },
+      {
+        "task": "dfadab01",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.0003
+      },
+      {
+        "task": "e12f9a14",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00036
+      },
+      {
+        "task": "e3721c99",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00031
+      },
+      {
+        "task": "e376de54",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00024
+      },
+      {
+        "task": "e8686506",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00013
+      },
+      {
+        "task": "e87109e9",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00023
+      },
+      {
+        "task": "edb79dae",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 1,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00017
+      },
+      {
+        "task": "eee78d87",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00018
+      },
+      {
+        "task": "f560132c",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00014
+      },
+      {
+        "task": "f931b4a8",
+        "correct": 0,
+        "queries": 2,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00027
+      },
+      {
+        "task": "faa9f03d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 8,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00031
+      },
+      {
+        "task": "fc7cae8d",
+        "correct": 0,
+        "queries": 1,
+        "shape_compatible_programs": 0,
+        "distinct_consistent_programs": 0,
+        "seconds": 0.00022
+      }
+    ]
+  }
+}

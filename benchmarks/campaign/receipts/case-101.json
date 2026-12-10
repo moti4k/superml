@@ -1,0 +1,66 @@
+{
+  "case": "case-101",
+  "brief_sha256": "a9199e8c4231456dc9258e8774f6e424d6f6244050a8282494b67f7b1bffe67b",
+  "prompt_sha256": "1c196d44e416faf1098ca05c54303322a9aadcd12b450b6c2960c6c04b58a5f2",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128",
+  "plan": {
+    "baseline": "Use deterministic, bounded search over a frozen catalog of simple grid, color, and object transformations. Retain programs that reproduce every observed demonstration output exactly. Rank by description length with a fixed tie-breaker, then return the first two distinct valid grids per query. If search supplies fewer than two distinct candidates, use a frozen, development-tested fallback when needed.",
+    "deployment_checks": [
+      "Freeze the recipe, ranking, fallback, and per-task runtime cap before held evaluation. Apply the same cap across all queries in a task and verify that timeout handling returns valid predictions.",
+      "Validate integer colors, grid shape, JSON structure, prescribed task and query order, and the two-attempt limit per output.",
+      "Use only the current task's observed demonstrations and query inputs at inference. Skip rules whose required evidence is absent and use the frozen fallback if search yields no valid candidate.",
+      "Record runtime, timeout rate, fallback rate, and the fraction of tasks with no demonstration-consistent rule. These are diagnostics for unseen-family shift when target labels are unavailable."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One representation ablation on the same development folds and the same per-task runtime cap.",
+        "controlled_change": "Add connected-component selectors to the existing search while holding ranking and the runtime cap fixed.",
+        "falsifier": "On validation tasks with repeatable component correspondence, drop the extension if it improves neither candidate coverage nor exact two-attempt accuracy.",
+        "mechanism": "Object-relative selectors can express edits that depend on component attributes or relationships across demonstrations.",
+        "preprocessing": "Extract components from each task's own grids using frozen connectivity and background rules. Use the existing grid representation when object extraction is undefined.",
+        "prerequisite": "Observed demonstrations show reproducible component correspondences despite changes in positions or layouts.",
+        "stage": "1. Representation"
+      },
+      {
+        "budget": "One comparison with maximum composition depth two under the same runtime cap.",
+        "controlled_change": "Enable depth-two compositions of the current primitives with deterministic pruning.",
+        "falsifier": "On tasks missed by single-step search, drop composition if it adds no exact query hits within the cap.",
+        "mechanism": "Two simple operations can reproduce transformations that neither operation expresses alone.",
+        "preprocessing": "Reuse the current task-local representation and all observed demonstration pairs.",
+        "prerequisite": "A diagnostic on development tasks finds single-step misses with a depth-two program that fits the demonstrations.",
+        "stage": "2. Search"
+      },
+      {
+        "budget": "One reranking comparison on cached development candidate sets, followed by a runtime check.",
+        "controlled_change": "Keep the first candidate and choose the second distinct grid from a different rule class when one is available.",
+        "falsifier": "Drop the change if it yields no net gain in exact two-attempt hits on ambiguous development tasks.",
+        "mechanism": "The second attempt can cover a different interpretation when several rule classes agree on the demonstrations and diverge on a query.",
+        "preprocessing": "Deduplicate by exact output grid and use frozen rule-class labels.",
+        "prerequisite": "Development candidate pools contain distinct query predictions from multiple demonstration-consistent rule classes.",
+        "stage": "3. Attempt selection"
+      }
+    ],
+    "initial_eda": [
+      "Use development data to summarize task and family sizes, demonstrations and queries per task, grid dimensions, color counts, and input-to-output shape changes.",
+      "Check malformed or missing grids and duplicate or near-duplicate tasks. Use supplied family membership and any confirmed duplicate links to keep related examples together.",
+      "Measure baseline demonstration-fit rate, distinct candidate counts, timeout rate, and exact query coverage by family to identify where common rules transfer."
+    ],
+    "metric_implementation_check": "For each query output, award one hit if either of its at most two submitted grids has exactly the target shape and integer color at every cell. Divide hits by the number of query outputs, so each output carries equal weight. Hand-check a second-attempt-only hit, duplicate attempts counting once, shape mismatch, a one-cell error, and ordering across a task with multiple queries. Demonstration fit and exact target coverage in a larger candidate pool are diagnostic proxies. Family-macro accuracy is a secondary view of shift.",
+    "selection_and_ensemble": "Evaluate each change against its current control on the same family-held-out development folds. Select by exact two-attempt score, checking paired uncertainty, per-family results, and cap compliance. Prefer the simpler recipe when gains are uncertain. Pool candidates across retained methods only if the combined recipe improves development score under the shared runtime and two-attempt limits. Fit any selected learned parameters on permitted development data, then freeze the final candidate before the held evaluator.",
+    "task_summary": "Infer a transformation from each task's integer-color grid demonstrations and predict one or more unlabeled query grids from that task. Submit up to two valid grids per query in the prescribed JSON order. The scoring unit is the individual query output.",
+    "unknowns": [
+      "Exact held task taxonomy and hidden test labels.",
+      "Family membership metadata, family count, and development sample sizes.",
+      "Numeric runtime cap, exact JSON schema, and legal grid dimension and color bounds."
+    ],
+    "validation": "Hold out whole transformation families within development and keep each task, its demonstrations, and all queries together. If reliable family assignments are unavailable, record that unseen-family validation cannot be verified. For each fold, fit any corpus-level preprocessing, rule priors, and learned weights on the training families only. Keep data merges within allowed partitions and use each validation task's observed demonstrations for task-local inference. Validation query labels are used for scoring. During training, exclude missing targets from supervised terms, skip unavailable features, and keep unlabeled queries as inputs. Use the same missing-input and fallback behavior during validation and deployment. Treat unseen families as the known shift and report the output-level score, per-family results, and paired family-clustered uncertainty intervals when family counts support them. With few families, report the individual family scores and the spread of paired changes."
+  },
+  "seconds": 32.39
+}

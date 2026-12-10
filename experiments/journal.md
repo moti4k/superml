@@ -125,3 +125,37 @@ The technical correction removed reserved names and cabin IDs from model-routing
 **C05 completed**: nonlinear splines gave an exploratory .94543 on the reused holdout, with only +.00016 pooled development gain. The policy's threshold kept the existing recipe and its full-fit CSV.
 
 **Public versus final**: the two official boards matched 3,769 team IDs, with zero common top-ten entries. A direct score on the appropriate hidden split remains pending.
+
+## 2026-12-10 — C06: run the simulation modality locally
+
+**Status**: PLANNED
+
+**Hypothesis**: In the official open orbital strategy simulator, prioritize high-production destinations and estimate their future positions from public current state. Evaluate static nearest-first, production-aware static, and production-aware orbital policies. Add one mechanism at a time.
+
+**Protocol**: Pin the public official interpreter files. Keep the environment seed invisible to policies. Compare against the official starters in two- and four-player modes and reverse seats on the same seeds. Use development seeds 100–103 for candidate selection. Freeze the winner before evaluating distinct seeds 200–207, including a fixed, locally implemented static opponent on that panel. Record terminal game outcomes and per-turn runtime. These are local simulation results.
+
+**C06 execution note**: The first smoke import discovered two packaged reference JSON dependencies. The pinned manifest now includes both. A single smoke match verified state and reward handling. The development panel includes both the official starter and the fixed static production policy to reduce saturation against one opponent. This was fixed before any scored panel ran.
+
+## 2026-12-10 — C07: resolve the date-field discrepancy
+
+**Status**: PLANNED
+
+**Hypothesis**: The plain competition submission deadline gives a better match for the requested most recent closed leaderboard cohorts than a model-delivery or administrative cutoff.
+
+**Protocol**: Keep the original frozen cohort and results. Freeze a second cohort on Meta Kaggle DeadlineDate using identical date, team count and verified-final filters. Reuse earlier blind plans for unchanged tasks. Add anonymous contracts for the four new cases before reading participant solutions for those cases. A repeated plan on a different case ID would not count as a new independent result.
+
+## 2026-12-10 — C08: symbolic program search on organizer ARC-AGI-2 data
+
+**Status**: PLANNED
+
+**Hypothesis**: A small compositional vocabulary can solve more tasks than direct geometric transformations alone at a bounded CPU cost. Fit recoloring, geometric transformations, output rescaling and shape operators to each task's demonstrations only.
+
+**Protocol**: Pin the organizer's open dataset. Evaluate ordered program tiers on 120 deterministically sampled public training tasks. Select one search tier before running the official open evaluation directory. Budget two distinct answer attempts per output and report both output-weighted and task-weighted exact match. The open panel is separate from the hidden competition sets.
+
+## 2026-12-10 — C06 through C08 outcomes
+
+**C06 completed**: on its sealed evaluation maps, the orbital policy won 42/48 local matches versus 32/48 for the nearest-first control. The result is evidence about the fixed opponent panel, not Kaggle Elo. The lightweight interpreter wrapper's initial imports needed two additional pinned JSON files from the same commit.
+
+**C07 completed**: preserved the mixed closure freeze and created the newer submission-deadline-only cohort, which replaced four tasks. The corrected cohort reuses six initial plans and adds four new isolated plans. All ten plan-to-task hashes are published.
+
+**C08 completed**: shape and color operators fit two more observed development queries than direct geometry but solved zero open evaluation queries. Record failed transfer. The next solver hypothesis requires object interactions or richer synthesis and an evaluation split insulated from choices informed by this run.

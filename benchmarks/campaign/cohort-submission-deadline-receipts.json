@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "gemma-4-developer-agent",
+    "case": "case-01",
+    "receipt": "receipts/case-01.json",
+    "brief_sha256": "4541a09f087e591959996c737fd1580d807a48b34ec4b1b061a6e2f7ddb50cd2",
+    "plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32"
+  },
+  {
+    "slug": "playground-series-s6e11",
+    "case": "case-02",
+    "receipt": "receipts/case-02.json",
+    "brief_sha256": "aeb58e95b110ab4e4729216da2bc5822cba9797fa38b0ee2be7a2f51e176289f",
+    "plan_sha256": "2638100efa8e1b9d7353bf68bd084335d97c1df48855a82bbdff792d6ff31016"
+  },
+  {
+    "slug": "a-tour-of-machine-learning-2021",
+    "case": "case-03",
+    "receipt": "receipts/case-03.json",
+    "brief_sha256": "0b3bad4f05e803730260e11adfcbeb51a03fdb94d9fb4dbb8953e39c1fe0f132",
+    "plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70"
+  },
+  {
+    "slug": "build-with-ai-smart-automation-robotics-and-vision",
+    "case": "case-05",
+    "receipt": "receipts/case-05.json",
+    "brief_sha256": "d667afca7471fba6fac1abb5f34123ac8ceace8627268534d3ac93983d4e2e50",
+    "plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0"
+  },
+  {
+    "slug": "gemma-4-developer-agent-paper",
+    "case": "case-06",
+    "receipt": "receipts/case-06.json",
+    "brief_sha256": "022e218595d975b9973f4837793c674ec6543ae268f1bcfc5345a8dc16abbe70",
+    "plan_sha256": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4"
+  },
+  {
+    "slug": "arc-prize-2026-arc-agi-2",
+    "case": "case-101",
+    "receipt": "receipts/case-101.json",
+    "brief_sha256": "a9199e8c4231456dc9258e8774f6e424d6f6244050a8282494b67f7b1bffe67b",
+    "plan_sha256": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128"
+  },
+  {
+    "slug": "arc-prize-2026-arc-agi-3",
+    "case": "case-102",
+    "receipt": "receipts/case-102.json",
+    "brief_sha256": "42291c3df20f4b03da0dc793855b90c462224418fd96f37ec1a58a3645dfc22b",
+    "plan_sha256": "bbe288447c4bff3c49d2299c207369fc8dfbd852129477d772c0f21971cbeb81"
+  },
+  {
+    "slug": "playground-series-s6e10",
+    "case": "case-07",
+    "receipt": "receipts/case-07.json",
+    "brief_sha256": "0e60900a70ec66a81504930acab187b117187aa634ae98bdeb0727076fee4211",
+    "plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb"
+  },
+  {
+    "slug": "rsna-knee-abnormality-detection",
+    "case": "case-103",
+    "receipt": "receipts/case-103.json",
+    "brief_sha256": "a931ed39c9c05c5709d6fa54ea09bf5bd22059ce71e12174c366032e7079d7c9",
+    "plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9"
+  },
+  {
+    "slug": "kaggriculture",
+    "case": "case-104",
+    "receipt": "receipts/case-104.json",
+    "brief_sha256": "e66792c34c612f4945e38bcfe9acf3014c855e23a3b00ac78819e6ec72a41950",
+    "plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba"
+  }
+]

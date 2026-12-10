@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/Kaggle/kaggle-environments",
+  "commit": "5a4a7282b5d49fca7eb72efac00aa3781ec780ec",
+  "files": {
+    "kaggle_environments/utils.py": "537b627b11784d424147ef57ebb0369b039bf83c9f891e81f10486b1f552334b",
+    "kaggle_environments/errors.py": "957836cef36d5a37f02f53c62081435e24cc08d67be832989e3a01ef2347c4a8",
+    "kaggle_environments/envs/orbit_wars/orbit_wars.py": "f60e06d325108cc35aca743dd565480bb86c468dee864dff10c12b80c6c64729",
+    "kaggle_environments/envs/orbit_wars/orbit_wars.json": "8d8a2b6c0b092f40ea5f4c381328788a402dfcbd7a1bd8ed5f1c3e1eb5f079d1",
+    "kaggle_environments/status_codes.json": "e9af07b92fd5b61f795b47f67e8bf6d502dd45f03729b8b352f8ca989858b417",
+    "kaggle_environments/schemas.json": "cc6ccbca1a8f747e90434778f12acfe4b29bbeea69aeb5af81f4017ab2ea9a1c"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case": "case-103",
+  "brief_sha256": "a931ed39c9c05c5709d6fa54ea09bf5bd22059ce71e12174c366032e7079d7c9",
+  "prompt_sha256": "3933dc49830bb26df6c2bb2b44b6a9fc6907cd164215b3760254fc0869e89360",
+  "model": "gpt-6.2-sol",
+  "tool_audit": {
+    "events": 4,
+    "turn_completed": true,
+    "unexpected_item_types": []
+  },
+  "status": "committed",
+  "plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
+  "plan": {
+    "baseline": "Use a shared, compact 2D encoder on a fixed number of evenly spaced slices per available series. Mean-pool slice embeddings within each series, then mean-pool series embeddings within each study. Feed the study embedding to twelve independent sigmoid heads trained with binary cross-entropy. Supply an availability mask if sequence families can be mapped reliably. Fix the slice cap and input resolution during development and profile memory and throughput. Use this baseline as the common control for the first three hypotheses.",
+    "deployment_checks": [
+      "Return exactly one row per expected study ID and twelve finite probabilities in [0, 1], following the submission column names and order. Check for duplicate or missing IDs and verify prediction-to-study alignment after batching.",
+      "Apply frozen series mapping, geometry, intensity preprocessing and missing-series handling. Exclude unreadable series using a fixed rule and log them separately from absent series. Predefine a deterministic fallback for studies with no usable series, such as training-partition label prevalences, and evaluate it during development.",
+      "Benchmark peak memory and study throughput across series counts and volume sizes. Monitor read failures, missing-sequence patterns and scanner, institution or protocol mix where recorded. Report departures from development coverage alongside the affected study counts."
+    ],
+    "hypotheses": [
+      {
+        "budget": "One matched run per development fold with the baseline slice cap, training steps and seed.",
+        "controlled_change": "Replace uniform within-series mean pooling with a small learned attention pooler. Hold sampled slices, encoder and study-level aggregation fixed.",
+        "falsifier": "Stop if paired development predictions show no macro-AUC gain and no consistent gain on the predeclared labels with sparse slice-level evidence.",
+        "mechanism": "A finding visible on a small fraction of slices can be diluted by averaging across the series.",
+        "preprocessing": "Keep the baseline slice sampler and transforms. Fit the pooler within each training partition.",
+        "prerequisite": "A small training-only review finds that evidence for some findings is confined to a few sampled slices.",
+        "stage": "1. Test slice aggregation."
+      },
+      {
+        "budget": "One matched run per development fold with the same slice count and a small fusion layer.",
+        "controlled_change": "Replace the cross-series mean with masked, sequence-family-aware fusion. Hold the slice encoder and within-series pooling fixed.",
+        "falsifier": "Stop if paired macro AUC fails to improve and performance on common incomplete-sequence patterns stays flat or declines.",
+        "mechanism": "Sequence families can provide complementary evidence. Giving fusion the family identity lets it weight available evidence by finding.",
+        "preprocessing": "Derive and freeze the family mapping using training-partition metadata. Use a fixed unknown-family bucket and mask absent families.",
+        "prerequisite": "Metadata supports reproducible family mapping, and enough studies contain multiple recognizable families to learn fusion.",
+        "stage": "2. Test sequence-aware fusion."
+      },
+      {
+        "budget": "One matched run per development fold at the same memory cap and with comparable training steps.",
+        "controlled_change": "Supply adjacent slices as a three-channel input in place of three copies of the center slice. Hold center locations and downstream pooling fixed.",
+        "falsifier": "Stop if paired development macro AUC stays flat or declines, or if the measured throughput falls outside the benchmark budget.",
+        "mechanism": "Adjacent slices add local through-plane context that can help distinguish anatomy from imaging artifacts.",
+        "preprocessing": "Order slices by validated DICOM geometry. Apply a fixed edge rule and revert to center-slice replication if neighbor geometry is unusable.",
+        "prerequisite": "Geometry checks show that most sampled series have dependable ordering and meaningful adjacent slices.",
+        "stage": "3. Test local volumetric context."
+      },
+      {
+        "budget": "One matched run against the leading recipe using a single dropout schedule and the same training steps.",
+        "controlled_change": "During training, mask whole series according to a schedule estimated from training-partition availability patterns. Keep at least one usable series and retain the same inference pipeline.",
+        "falsifier": "Stop if scores on naturally incomplete development studies fail to improve, or if complete-study performance degrades beyond a predeclared tolerance.",
+        "mechanism": "Training with series omissions can reduce dependence on a routinely available sequence when acquisition protocols differ.",
+        "preprocessing": "Estimate the schedule from training studies only. Preserve natural missingness in the primary development evaluation.",
+        "prerequisite": "Natural sequence omissions are frequent enough to estimate plausible patterns and evaluate incomplete studies with adequate class support.",
+        "stage": "4. Test robustness to missing series."
+      }
+    ],
+    "initial_eda": [
+      "Audit the study-to-series and slice joins for duplicate keys, orphan records and unexpected multiplicity. Verify patient linkage and flag duplicate or near-duplicate studies before assigning folds.",
+      "Audit DICOM readability, orientation, geometry-based slice order, spacing and intensity ranges. Tabulate sequence availability, unreadable series, slices per series and usable series per study.",
+      "Tabulate positives and negatives for all twelve labels by candidate fold and by available scanner, institution and time strata. Compare prevalence, protocol mix and missingness across these strata. Use training partitions to derive any learned preprocessing or mappings."
+    ],
+    "metric_implementation_check": "Compute binary ROC AUC separately for each label over study rows, using half credit for positive-negative ties, then average the twelve AUCs with equal weight. Verify label and ID alignment against the schema and compare a second implementation on hand-checked fixtures for perfect, reversed and tied rankings. A label with zero positives or zero negatives has undefined AUC. Flag it explicitly and verify the evaluator policy before claiming exact parity. A mean over supported labels, pooled out-of-fold AUC and per-group AUC summaries are development proxies for a held evaluator with a different case mix. Use the fixed twelve-label formula on each eligible assessment set.",
+    "selection_and_ensemble": "Rank recipes by paired development macro AUC, supported label and group results, and resource measurements. Report per-label AUC and class counts, fold or site variation, and paired patient-cluster bootstrap intervals on a common eligible development prediction set. Report how many bootstrap draws have undefined AUC. Treat site variation separately because patient resampling within observed sites does not estimate uncertainty at a new site. Combine promising changes in one matched run to check interactions. Consider an equal-weight blend of at most two candidates only if development predictions show a reproducible gain within the inference budget. Freeze preprocessing, architecture, training and refit rules, seeds, any blend weights and export logic before running the held evaluator.",
+    "task_summary": "Predict twelve knee MRI findings from the DICOM series associated with each retrospective study. The study is the prediction and scoring unit. Each study produces twelve probabilities in the fixed submission schema, and the score is the unweighted mean of the twelve label-wise ROC AUCs. Patients define the minimum validation grouping. Inference uses the DICOM series available for that study, with acquisition metadata only where consistently available and permitted. The output is a research benchmark prediction.",
+    "unknowns": [
+      "Patient linkage availability, actual patient overlap, and completeness of scanner, institution, protocol and acquisition-date fields.",
+      "DICOM orientation consistency, sequence taxonomy, and frequency and causes of missing or unreadable series.",
+      "Per-center prevalence, class support in each fold, and presence or encoding of missing label annotations.",
+      "Held evaluator split design and undefined-AUC policy, exact submission field names, metadata permissions at inference, and numerical memory and throughput limits."
+    ],
+    "validation": "Keep all studies from each patient together. Prefer an unseen institution or scanner assessment when identifiers and class support permit. If reliable dates exist, also assess a later period with patient disjointness and use earlier data for training. If neither option is feasible, use patient-grouped stratified folds that balance multilabel support as well as possible. Check positive and negative counts for every label and reduce the fold count if doing so improves support while preserving grouping. Use inner development partitions for tuning and early stopping. Fix join keys and check cardinality before splitting. Estimate preprocessing statistics, trainable mappings, model weights, any missingness augmentation and any blend weights from their authorized training or development partitions, then apply them frozen to the relevant assessment split. Preserve natural missingness and protocol or prevalence shift in validation. Report scores by available group and missingness pattern where supported. If spatial or site holdouts lack a class, report support and available label results with the full macro AUC marked undefined under the stated formula."
+  },
+  "seconds": 42.01
+}
