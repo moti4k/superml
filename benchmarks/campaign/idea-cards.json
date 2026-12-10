@@ -734,6 +734,34 @@
           "scope": "Cross-host refits agreed on three ordered vocabularies. Held performance did not improve reliably."
         }
       }
+    },
+    {
+      "id": "fixed-depth-sparse-dense-fusion",
+      "stage": "retrieval",
+      "title": "Compare reciprocal-rank fusion with each candidate source at fixed depth",
+      "mechanism": "Fuse the ordinal ranks from a sparse retriever and a dense retriever, then cap the exposed candidate set. This can recover documents one source misses and may change which documents reach the top ranks.",
+      "keywords": "retrieval BM25 dense embeddings reciprocal rank fusion RRF candidates recall layered retrieval rerank семантический поиск полнота ранжирование",
+      "requires": [
+        "retrieval",
+        "sparse-retrieval-index",
+        "dense-checkpoint"
+      ],
+      "conflicts": [
+        "fixed-external-candidate-order"
+      ],
+      "experiment": "Compare TF-IDF or BM25, dense retrieval and a fixed rank fusion on the same queries and corpus. Match the candidate cap, report recall and first-page quality, and charge both index builds. Confirm reranker behavior on the new pool before adopting the fusion.",
+      "scope": "C36 measured gains in recall@50 for BM25 plus BGE fusion against the TF-IDF control on three BEIR panels. Dense-only yielded higher nDCG@10 than the fusion on FiQA and ArguAna. These checks use a released checkpoint with unaudited pretraining overlap.",
+      "anchors": [],
+      "references": [
+        {
+          "kind": "primary_research",
+          "url": "https://doi.org/10.1145/1571941.1572114"
+        },
+        {
+          "kind": "primary_research",
+          "url": "https://github.com/moti4k/superml/blob/main/benchmarks/system/retrieval-candidates-c36-results.json"
+        }
+      ]
     }
   ]
 }

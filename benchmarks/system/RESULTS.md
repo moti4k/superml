@@ -187,3 +187,20 @@ The shared workflow now prepares a frozen lexical candidate pool, screens superv
 SciFact improved by 0.04184, with a paired interval of [0.02165, 0.06250]. All learned rerankers lost to the lexical control on FiQA development queries. In the held FiQA pool, 258 of 648 queries had no relevant candidate. This is a separate, post-hoc check on the candidate stage. Reranking can help the queries for which that stage retrieves relevant documents. [Per-panel development scores, candidate recall and oracle](sealed-retrieval-c35-results.json)
 
 Both runs resumed with the original result bytes and zero additional fits. The shared retrieval code also reproduced all ten ranking hashes and all numerical results from the earlier C16 ablation. The reported scores apply to these registered query splits. [Reproduction commands](README.md#run-a-document-retrieval-contract) · [Previous ablation](../campaign/RESULTS.md#c16--supervised-beir-reranking)
+
+
+## C36 — Compare candidate quality at the same retrieval depth
+
+Each method returned at most 50 candidates per query. The frozen arms were the previous word/character TF-IDF control, BM25, BGE-small and reciprocal-rank fusion of BM25 and BGE. The two fusion inputs used depth 100 and equal weights. SciFact and FiQA were reused panels. ArguAna tested a distinct retrieval domain. The released checkpoint's pretraining overlap with the benchmarks was not audited. [Protocol](retrieval-candidates-c36.json) · [BGE release](https://huggingface.co/BAAI/bge-small-en-v1.5) · [RRF paper](https://doi.org/10.1145/1571941.1572114)
+
+| Held collection | TF-IDF recall@50 | BM25 | BGE | BM25 + BGE fusion |
+|---|---:|---:|---:|---:|
+| SciFact, 300 queries | 91.02% | 86.37% | 91.27% | **93.83%** |
+| FiQA, 648 queries | 40.28% | 44.45% | 58.55% | **60.82%** |
+| ArguAna, 1,406 queries | 92.25% | 87.98% | 96.37% | **97.16%** |
+
+BGE and fusion both passed the gate for a separate workflow comparison. In FiQA, fusion recovered 130 queries that TF-IDF missed and lost six previously covered queries. The number of queries with zero relevant candidates fell from 258 to 134. A post-hoc paired comparison showed that the added candidates did not necessarily improve the first ten positions. BGE alone scored 0.3673 nDCG@10 on FiQA and 0.5797 on ArguAna, both higher than fusion. The paired fusion-minus-BGE intervals were [−0.0482, −0.0116] and [−0.0425, −0.0116]. [Metrics and query-paired comparisons](retrieval-candidates-c36-results.json)
+
+ArguAna's pinned judgments contain five relevant document IDs absent from its pinned corpus. The first grader rejected the mismatch before emitting scores. The grader was corrected to retain all 1,406 queries and count the absent positives as unreachable under every method. All ranked candidates still had to be present in the corpus. [BEIR issue](https://github.com/beir-cellar/beir/issues/172) · [Dataset audit](https://huggingface.co/datasets/Hyukkyu/beir-arguana)
+
+The full rankings took 101.2 and 97.3 seconds on the same RTX 4080 SUPER system and reproduced the prediction SHA256 and all scores. FiQA's dense index construction took 35.9 seconds in the first run, while BM25 index construction took 1.7 seconds. A separate grader accessed held labels after ranking was committed. The repeated ranking process passed all thirteen held-file denials and used a separate network namespace. The completed experiment measures fixed candidate depth and first-stage cost. [Reproduction commands](README.md#compare-sparse-and-dense-retrieval-candidate-pools)

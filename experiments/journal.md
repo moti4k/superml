@@ -365,3 +365,8 @@ The next collection batch checked 120 registered Kaggle contests. The verified i
 ## C35 Shared contract workflow for retrieval
 
 Added a retrieval adapter to the same entry point as tabular, text and forecasting. On SciFact, development selected random-negative reranking and held nDCG@10 rose by 0.04184. On FiQA, development kept the lexical control. The held candidate pool lacked a relevant document for 258 queries. Linux isolation and exact export replay passed, and both completed runs resumed with zero fits. [C35 evaluation](../benchmarks/system/RESULTS.md#c35--one-contract-for-document-retrieval)
+
+
+## C36 Fixed-depth retrieval candidate pool
+
+Measured TF-IDF, BM25, BGE-small and reciprocal-rank fusion on SciFact, FiQA and ArguAna at 50 candidates per query. The fused list raised FiQA recall from 40.28% to 60.82%. It had lower first-page nDCG than BGE alone on FiQA and ArguAna in the post-hoc comparison. Both dense options passed the registered candidate-stage gate for a workflow comparison. The first grader rejected five unreachable positives in ArguAna. The documented correction preserved the released judgments and predictions. Two isolated ranking runs reproduced the candidate bytes and independent grades. [C36 results](../benchmarks/system/RESULTS.md#c36--compare-candidate-quality-at-the-same-retrieval-depth)
