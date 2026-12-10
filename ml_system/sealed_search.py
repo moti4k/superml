@@ -76,7 +76,7 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     else:
         names = proposal["screen"][options["policy"]]
     finalists = min(options["finalists"], len(names))
-    refit_allowance = min(3, finalists) + int(len(names) > 1)
+    refit_allowance = min(len(names), min(3, finalists) + 1)
     worst_case = len(names) + finalists * (len(splits) - 1) + refit_allowance
     maximum = options.get("max_fits", worst_case)
     if type(maximum) is not int or maximum < worst_case:
