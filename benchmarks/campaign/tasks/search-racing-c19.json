@@ -1,0 +1,117 @@
+{
+  "experiment": "C19",
+  "technique": "adaptive-search-budget",
+  "inspiration": [
+    "https://jmlr.org/papers/v18/16-558.html",
+    "https://github.com/Tufalabs/arc-prize-2026/blob/19a186b0b2cb285e653ab7c8167aa7ec2a993644/arc2/packages/duck/src/duck/presets.py#L250-L269"
+  ],
+  "metric": "roc_auc",
+  "sources": [
+    {
+      "id": 151,
+      "name": "electricity",
+      "family": "energy-market",
+      "split": "chronological",
+      "exclude_features": [],
+      "version": 1,
+      "target": "class",
+      "source": "https://www.openml.org/d/151",
+      "url": "https://openml.org/datasets/0000/0151/dataset_151.arff",
+      "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2",
+      "bytes": 3092013
+    },
+    {
+      "id": 1461,
+      "name": "bank-marketing",
+      "family": "marketing-response",
+      "split": "stratified",
+      "exclude_features": [
+        "V12"
+      ],
+      "version": 1,
+      "target": "Class",
+      "source": "https://www.openml.org/d/1461",
+      "url": "https://openml.org/datasets/0000/1461/dataset_1461.arff",
+      "sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2",
+      "bytes": 3660226
+    },
+    {
+      "id": 1120,
+      "name": "MagicTelescope",
+      "family": "particle-imaging",
+      "split": "stratified",
+      "exclude_features": [
+        "ID"
+      ],
+      "version": 1,
+      "target": "class:",
+      "source": "https://www.openml.org/d/1120",
+      "url": "https://openml.org/datasets/0000/1120/dataset_1120.arff",
+      "sha256": "ff35972a47140925b0b698b3f0de8471d3d2f0ede19a553b2d3c58ba7caa19ee",
+      "bytes": 1580808
+    }
+  ],
+  "seeds": [
+    173,
+    491
+  ],
+  "bootstrap_trials": 300,
+  "budget_unit": "boosting iterations across candidates; compare actual iterations and wall time separately",
+  "candidate_grid": [
+    {
+      "num_leaves": 15,
+      "learning_rate": 0.035
+    },
+    {
+      "num_leaves": 15,
+      "learning_rate": 0.1
+    },
+    {
+      "num_leaves": 31,
+      "learning_rate": 0.035
+    },
+    {
+      "num_leaves": 31,
+      "learning_rate": 0.1
+    },
+    {
+      "num_leaves": 63,
+      "learning_rate": 0.035
+    },
+    {
+      "num_leaves": 63,
+      "learning_rate": 0.1
+    },
+    {
+      "num_leaves": 127,
+      "learning_rate": 0.035
+    },
+    {
+      "num_leaves": 127,
+      "learning_rate": 0.1
+    }
+  ],
+  "screen_rounds": 96,
+  "race_policy": [
+    {
+      "rounds": 48,
+      "survivors": 4
+    },
+    {
+      "rounds": 96,
+      "survivors": 2
+    },
+    {
+      "rounds": 192,
+      "survivors": 1
+    }
+  ],
+  "final_rounds": 192,
+  "partitions": {
+    "stratified": "Independent 20 percent held and 20 percent selection, stratified by label for each seed",
+    "chronological": "sort by date, period, row ID; cut at whole-day boundaries near the fractions. Seed 173 uses the earliest 82 percent with fit/selection/holdout of 60/20/20 percent. Seed 491 uses the full roster with the same fractions."
+  },
+  "features": "Electricity preserves published non-target attributes, ordered by date. This is a retrospective benchmark, not a forward deployment claim. Bank marketing omits duration V12 to test prediction before observing call length. Telescope omits the row ID.",
+  "gate": "Candidate must have paired AUC confidence intervals above zero in both repeats on at least two of three families and no credible regression.",
+  "scope": "Transfer test of staged compute allocation under a matched total iteration budget. The tabular recipe is separate from the ranked ARC systems and does not measure a contest place."
+}
