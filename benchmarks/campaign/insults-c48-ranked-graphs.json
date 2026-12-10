@@ -1,0 +1,100 @@
+[
+  {
+    "case": "detecting-insults-in-social-commentary",
+    "slug": "detecting-insults-in-social-commentary",
+    "role": "ranked_reference",
+    "rank": 2,
+    "team": "Dmitry S. (tuzzeg)",
+    "rank_evidence": "https://www.kaggle.com/competitions/detecting-insults-in-social-commentary/overview/winners",
+    "nodes": [
+      {
+        "id": "skipgrams",
+        "stage": "features",
+        "method": "bounded-token-skip-grams",
+        "label": "Generate bounded subsequences of stems or tags, including sorted variants",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/features.py#L79-L111"
+      },
+      {
+        "id": "chars",
+        "stage": "features",
+        "method": "token-boundary-character-ngrams",
+        "label": "Count lowercased character n-grams with explicit token boundaries",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/features.py#L57-L61"
+      },
+      {
+        "id": "counts",
+        "stage": "features",
+        "method": "smoothed-class-count-weights",
+        "label": "Use a smoothed class probability and a minimum support threshold for token features",
+        "requires": [
+          "skipgrams",
+          "chars"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/model.py#L318-L335"
+      },
+      {
+        "id": "logit",
+        "stage": "model",
+        "method": "logistic-regression",
+        "label": "Learn sparse logistic scoring for lexical and structural feature streams",
+        "requires": [
+          "counts"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/model.py#L17-L46"
+      },
+      {
+        "id": "pairs",
+        "stage": "training",
+        "method": "sampled-pairwise-logistic-ranking",
+        "label": "Sample positive and negative comments in both orders and learn on feature differences",
+        "requires": [
+          "counts"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/model.py#L48-L98"
+      },
+      {
+        "id": "sentences",
+        "stage": "inference",
+        "method": "sentence-score-pooling",
+        "label": "Train sentence branches using single-sentence positives and sentences from negative documents, then mean-pool scores",
+        "requires": [
+          "logit",
+          "pairs"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/model.py#L132-L157"
+      },
+      {
+        "id": "oof",
+        "stage": "ensemble",
+        "method": "stacking",
+        "label": "Build repeated fold-excluded base predictions and refit the base models on the full development sample",
+        "requires": [
+          "logit",
+          "pairs",
+          "sentences"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/stack.py#L179-L207"
+      },
+      {
+        "id": "head",
+        "stage": "model",
+        "method": "extra-trees",
+        "label": "Fit ExtraTreesRegressor on the out-of-fold columns and score the aligned full-fit columns",
+        "requires": [
+          "oof"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/stack.py#L174-L198"
+      }
+    ]
+  }
+]

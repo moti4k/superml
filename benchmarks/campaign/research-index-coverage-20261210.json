@@ -1,11 +1,11 @@
 {
   "portable": {
-    "sha256": "fcdf798390e8a7e10ea8a977319892ed1403e55d9d4cf78696a958f8c9112a5a",
+    "sha256": "4cd2513c3cb0ba66f25ffff0f04e16cfe6fe9ecff7ed3befd1dbcbbea5540b3c",
     "manifest": {
       "archive": null,
       "builder_sha256": "eba20559e01161c530ea1312369c05d8c1cfb9745524e66ba58058b8cd648c0d",
-      "catalog_sha256": "9082ff247de0a2bd9653da24afe20e2e18e6a5cb4cd6a2d123f254dc5c65ce30",
-      "guides_sha256": "64c598cfe987853e9820739447e941dbbfad808c46b4b867945f861befca4a7f",
+      "catalog_sha256": "81d227ba3f27a4453808fddac7f7ce579897a5444fafd94d77c82f5b03d62840",
+      "guides_sha256": "399044506262da126d6730b7beef8be2d4a75056bb63ab4cdf2eddc282ad29ac",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -14,23 +14,23 @@
       },
       "version": 1
     },
-    "method_guides": 187,
-    "curated_experiments": 59,
+    "method_guides": 192,
+    "curated_experiments": 61,
     "evidence_by_kind": {
-      "independent_experiment": 11,
-      "paper_analysis": 33,
+      "independent_experiment": 12,
+      "paper_analysis": 34,
       "primary_research": 8,
       "ranked_author_report": 119,
-      "ranked_code": 95,
+      "ranked_code": 103,
       "static_code_call": 3388,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 185,
-    "hypothesis_links": 58,
-    "reviewed_ranked_solutions": 49,
-    "reviewed_ranked_contests": 11,
+    "pipeline_transitions": 195,
+    "hypothesis_links": 62,
+    "reviewed_ranked_solutions": 50,
+    "reviewed_ranked_contests": 12,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 9,
+    "registered_with_reviewed_graph": 10,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 80,
     "default_provider_slots": 1580,
@@ -42,7 +42,7 @@
     "archive_labels_with_guide": 0
   },
   "with_local_archive": {
-    "sha256": "df5506796a32a86b28b440ddf6459d993a90ece8ed6796bb001371eef25df9a0",
+    "sha256": "27b807b773e2032c480d6438571ce8d8b53e5cf24a4a3b30c0ea2e79110994ef",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -54,8 +54,8 @@
         ]
       },
       "builder_sha256": "eba20559e01161c530ea1312369c05d8c1cfb9745524e66ba58058b8cd648c0d",
-      "catalog_sha256": "9082ff247de0a2bd9653da24afe20e2e18e6a5cb4cd6a2d123f254dc5c65ce30",
-      "guides_sha256": "64c598cfe987853e9820739447e941dbbfad808c46b4b867945f861befca4a7f",
+      "catalog_sha256": "81d227ba3f27a4453808fddac7f7ce579897a5444fafd94d77c82f5b03d62840",
+      "guides_sha256": "399044506262da126d6730b7beef8be2d4a75056bb63ab4cdf2eddc282ad29ac",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -64,23 +64,23 @@
       },
       "version": 1
     },
-    "method_guides": 187,
-    "curated_experiments": 59,
+    "method_guides": 192,
+    "curated_experiments": 61,
     "evidence_by_kind": {
-      "independent_experiment": 11,
-      "paper_analysis": 33,
+      "independent_experiment": 12,
+      "paper_analysis": 34,
       "primary_research": 8,
       "ranked_author_report": 119,
-      "ranked_code": 95,
+      "ranked_code": 103,
       "static_code_call": 3388,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 185,
-    "hypothesis_links": 58,
-    "reviewed_ranked_solutions": 49,
-    "reviewed_ranked_contests": 11,
+    "pipeline_transitions": 195,
+    "hypothesis_links": 62,
+    "reviewed_ranked_solutions": 50,
+    "reviewed_ranked_contests": 12,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 9,
+    "registered_with_reviewed_graph": 10,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 80,
     "default_provider_slots": 1580,

@@ -486,6 +486,25 @@
       "limitations": "Their forest implementation, target-scale normalization, CV design and relative RMSE differ from the scikit-learn C46 benchmark. Shared partitions still need a held target-specific check when outcomes have different predictive drivers.",
       "snapshot_url": "https://kt.ijs.si/DragiKocev/wikipage/lib/exe/fetch.php?media=2015ds_extra_pcts.pdf",
       "source_sha256": "380472abd8cbfcc2b6288fbb3f3632ea61c72d0ec188d92d49c018958f382d8e"
+    },
+    {
+      "id": "invective-feature-transfer",
+      "title": "Detecting Nastiness in Social Media",
+      "authors": "Safi Samghabadi, Maharjan, Sprague, Diaz-Sprague, Solorio",
+      "year": 2017,
+      "venue": "First Workshop on Abusive Language Online",
+      "version": "ACL proceedings",
+      "url": "https://aclanthology.org/W17-3010/",
+      "doi": "10.18653/v1/W17-3010",
+      "locator": "Sections 3.3, 5.3 and Tables 5–7",
+      "comparison": "Compare lexical, character, POS, embedding and linguistic feature blocks across a new Ask.fm corpus, the Kaggle Insults dataset and a Wikipedia corpus.",
+      "reported_finding": "On the Kaggle panel the authors report AUC 0.813 with word unigrams, 0.812 with character four-grams and 0.798 with their full feature bank. The ranking of individual feature groups differs across the datasets.",
+      "limitations": "The corpora use different annotation and sampling rules. The reported Kaggle population must be verified before comparing these figures with C48 or the competition verification board.",
+      "snapshot_url": "https://aclanthology.org/W17-3010.pdf",
+      "source_sha256": "667b6f3bb588d1781f03e2712b3ba69eaf2333300d05965e76bf7b6308918876",
+      "competitions": [
+        "detecting-insults-in-social-commentary"
+      ]
     }
   ]
 }

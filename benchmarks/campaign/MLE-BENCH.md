@@ -130,3 +130,54 @@ python -m benchmarks.campaign.mle_nomad_trial "$protocol" run \
 python -m benchmarks.campaign.mle_nomad_trial "$protocol" grade \
   /path/to/mle-bench /path/to/prepared /path/to/runs /path/to/leaderboard.csv /path/to/report.json
 ```
+
+## Detecting Insults in Social Commentary
+
+C48 reproduced all five prepared-file checksums from the pinned MLE-bench release. The training mirror matches the original bytes. A second mirror supplies the full test with its `Usage` column. Restoring CRLF line endings reproduces the benchmark's private-file digest. Both files are pinned in the protocol. Models use only comment text. The development folds keep comments with identical normalized text together, and the grading process reads releases after all candidate forecasts have frozen. [Frozen protocol and source files](tasks/mle-insults-c48.json) · [Official preparer](https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/detecting-insults-in-social-commentary/prepare.py)
+
+Five recipes share a word and character feature family and the same logistic estimator. The factorial comparison changes literal escape decoding and NB log-ratio weighting on binary features. The fifth recipe is a raw TF-IDF control. Each seed spends 15 development fits and five full refits on one CPU thread. Fit time for all 20 attempts was about 30–32 seconds per seed in the first execution. [NB weighting reference](https://aclanthology.org/P12-2018/)
+
+| Recipe | Development AUC range across seeds | Official held AUC, 2,647 comments |
+| --- | ---: | ---: |
+| Raw TF-IDF | 0.88782–0.89064 | **0.90414** |
+| Raw binary | 0.87636–0.88153 | 0.88624 |
+| Decoded binary | 0.87705–0.88343 | 0.88602 |
+| Raw NB weights | 0.89425–0.90107 | 0.89900 |
+| Decoded NB weights | 0.89448–0.90079 | 0.89858 |
+
+The OOF selector chose an NB recipe on all three seeds. Its held difference from TF-IDF was **−0.00514 to −0.00556 AUC**. The paired confidence intervals included zero, and the preregistered improvement criterion remained unmet. Decoding reduced held AUC slightly at both matched weighting settings. The TF-IDF ordering persisted in the 662-row public and 1,985-row private subsets of the original release, and after excluding 23 comments overlapping with normalized training text. Twenty test rows repeat exact comment IDs after their first occurrence. Each model produced identical probabilities for identical comments, which makes the official text-keyed sort safe for this comparison. [Report with all outcomes and replay hashes](reports/mle-insults-c48.json)
+
+The frozen development selections cleared the official MLE-bench gold threshold of **0.83321**. Kaggle selected the prize winners on a later verification set. C48 scored the full released test from the earlier stage. C48 is the fourth scored Lite task measured here and the first with a gold flag. The gold flag applies to this benchmark task and evaluation protocol. [Kaggle evaluation timeline and winners](https://www.kaggle.com/competitions/detecting-insults-in-social-commentary/overview/winners)
+
+Literal escape sequences appeared in 1,283 of 3,947 training comments and 865 of 2,647 held comments. A fresh preparation and run matched all 45 development prediction arrays and all 15 held CSVs byte for byte. Serialized model hashes differed. Their vocabularies, weights and transforms agreed, and inspection copies matched byte for byte after removing a process-local scikit-learn stop-word cache. [Replay receipt](reports/mle-insults-c48.json)
+
+### What the published solutions contribute
+
+The verified second-place source uses stem and POS subsequences, character features, supervised token scoring, separate logistic, ranking and sentence branches, and repeated OOF stacking. The inspected stack fits ExtraTrees. Its published README describes a random forest and max-pooling, while the pinned implementation uses ExtraTrees and mean-pools the sentence scores. These code anchors support distinct tests for pooling, the pairwise AUC training surrogate and the ensemble head. The author uses smoothed class probabilities. C48 tests NB log ratios. [Ranked pipeline](insults-c48-ranked-graphs.json) · [Pinned stack and refit code](https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/stack.py#L174-L207) · [Pinned sentence branch](https://github.com/tuzzeg/detect_insults/blob/b1def1678cd6cdfdfa7586e34ae19d137c153d89/model.py#L132-L157)
+
+Andrei Olariu's contemporary write-up describes word and character SVM branches and a distance-based directed-address score, combined with a small neural network. His placement claim comes from the author account. The directed-address score is a separate hypothesis about local context, with dictionary construction and external-data rules to be fixed before any matched evaluation. [Author report](https://webmining.olariu.org/my-first-kaggle-competition-and-how-i-ranked/)
+
+The separate study by Safi Samghabadi et al. compared feature groups across three corpora. Its reported Insults AUC was 0.813 with word unigrams and 0.798 with its full feature bank. The order varied across corpora. The populations differ in annotations and sampling, which limits comparisons with C48. [Paper, Table 6](https://aclanthology.org/W17-3010/)
+
+```mermaid
+flowchart LR
+   A["Stem and POS skip-grams"] --> C["Fit-only class token weights"]
+   B["Character n-grams"] --> C
+   C --> D["Pointwise and pairwise models"] --> E["Sentence and document streams"]
+   E --> F["Repeated OOF forecasts"] --> G["ExtraTrees stack"]
+   H["C48 raw or decoded text"] --> I["Word and character features"] --> J["Binary, NB or TF-IDF weighting"]
+```
+
+Reproduce with the pinned MLE-bench checkout and the package versions in the receipt. Download the two URLs from the protocol into the raw directory under their declared names. Keep the raw data, private preparation files and scoreboard out of the fit environment. On macOS, the trial verifies these denials and denies network access. Pass another `--hide-held-copy` for alternative copies of the labels on the same host.
+
+```bash
+protocol=benchmarks/campaign/tasks/mle-insults-c48.json
+curl -fLsS https://media.githubusercontent.com/media/openai/mle-bench/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/mlebench/competitions/detecting-insults-in-social-commentary/leaderboard.csv \
+  -o /path/to/leaderboard.csv
+python -m benchmarks.campaign.mle_insults_trial "$protocol" prepare \
+  /path/to/mle-bench /path/to/raw /path/to/prepared
+python -m benchmarks.campaign.mle_insults_trial "$protocol" run \
+  /path/to/raw /path/to/prepared /path/to/runs --hide-held-copy /path/to/leaderboard.csv
+python -m benchmarks.campaign.mle_insults_trial "$protocol" grade \
+  /path/to/mle-bench /path/to/prepared /path/to/runs /path/to/leaderboard.csv /path/to/report.json
+```

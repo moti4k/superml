@@ -99,6 +99,10 @@ Composition-group development selected a shared periodic geometry recipe. It red
 
 C46 compares shared and independent ExtraTrees under the same split and tree-vote budget on two unrelated regression tasks. The shared model won two of three Energy Efficiency development panels. It lost all three on the NOMAD training population, principally on formation energy. All 48 development and held prediction files matched on repeat, and exported predictions retained contract target order. [Results and reproduction](../system/MULTI-TARGET.md)
 
+### Detecting Insults scored Lite task
+
+C48 reproduced the released 2,647-row test at the pinned MLE-bench checksums. The OOF selector chose an NB-weighted recipe on all three seeds. Its held AUC was **0.89858–0.89900**, with the unmodified TF-IDF control at **0.90414**. The official grader assigned the selected models the benchmark gold flag. The released test precedes Kaggle's final verification stage. [Controlled comparison and ranked pipeline](MLE-BENCH.md#detecting-insults-in-social-commentary)
+
 ## Kaggriculture local tournament
 
 Three policies played 432 total matches in the pinned official interpreter, across development and confirmation seeds, both seats, and four local opponents on confirmation. The same 719 callback turns, daily quotes, action-trace hashes and terminal balances reproduced in a second execution. Causal price smoothing made no difference to decisions and had higher next-harvest price error than the current quote on all three crops.

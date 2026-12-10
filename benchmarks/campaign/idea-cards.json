@@ -8,7 +8,8 @@
     "optiver-c37-ranked-graphs.json",
     "airline-c40-ranked-graphs.json",
     "vision-materials-ranked-graphs-20261210.json",
-    "nomad-c45-ranked-graphs.json"
+    "nomad-c45-ranked-graphs.json",
+    "insults-c48-ranked-graphs.json"
   ],
   "cards": [
     {
@@ -1545,6 +1546,81 @@
       },
       "competitions": [
         "nomad2018-predict-transparent-conductors"
+      ]
+    },
+    {
+      "id": "escaped-text-and-nb-count-ablation",
+      "stage": "features",
+      "title": "Cross transport normalization with sparse class-count weighting",
+      "mechanism": "Restore literal byte and whitespace escapes without re-decoding intact Unicode. Compare presence counts and Naive Bayes log ratios using identical word and character feature families.",
+      "keywords": "binary text classification escaped unicode csv ngrams html normalization count ratios nbow transport NB-SVM sparse",
+      "requires": [
+        "text-input",
+        "supervised-classification",
+        "escaped-text-observed",
+        "binary-target"
+      ],
+      "conflicts": [
+        "verbatim-byte-sequence-target"
+      ],
+      "experiment": "Use grouped development splits based on normalized text. Compare raw and decoded inputs independently for binary and NB weights. Retain the common TF-IDF control and check errors separately on unseen text groups.",
+      "scope": "C48 selected an NB-weighted variant on all three grouped development seeds. The selected frozen forecasts achieved 0.89858 to 0.89900 AUC on the released 2,647-row MLE-bench test, compared with 0.90414 for raw TF-IDF. The paired intervals included zero. Decoding the transport escapes did not improve either matched held comparison. The same winner ordering held after excluding 23 normalized overlaps. The author's class-probability weights and this experiment's NB log ratios are separate implementations.",
+      "anchors": [
+        [
+          "detecting-insults-in-social-commentary",
+          2,
+          "counts"
+        ]
+      ],
+      "papers": [
+        "nbsvm",
+        "invective-feature-transfer"
+      ],
+      "transfer_report": "reports/mle-insults-c48.json",
+      "implementation": {
+        "module": "ml_system.campaign.insults",
+        "entry_points": [
+          "decode_text",
+          "text_group",
+          "learn"
+        ],
+        "reproduction": "python -m benchmarks.campaign.mle_insults_trial benchmarks/campaign/tasks/mle-insults-c48.json --help"
+      }
+    },
+    {
+      "id": "bounded-lexical-branches-and-ranking",
+      "stage": "training",
+      "title": "Compare short lexical contexts and a sampled pairwise ranking branch",
+      "mechanism": "Local token subsequences, word-boundary character n-grams and pairwise ordering can provide different evidence to a learned combiner.",
+      "keywords": "short text abuse classification insult pairwise AUC skip grams local context ExtraTrees stacking sentence pooling",
+      "requires": [
+        "text-input",
+        "supervised-classification",
+        "binary-target",
+        "auc-ranking-metric"
+      ],
+      "conflicts": [],
+      "experiment": "Keep vocabulary size and development folds fixed while comparing contiguous with bounded-skip features. For each feature stream compare logistic against pairwise logistic before evaluating equal mean and a tree stack on aligned OOF rows.",
+      "scope": "The second-place author code contains these branches. It uses ExtraTrees in the exposed implementation, with repeated shuffled folds. It does not isolate a paired improvement for the stack on C48. Measure shorter branches and a strong sparse control before expanding the ensemble.",
+      "anchors": [
+        [
+          "detecting-insults-in-social-commentary",
+          2,
+          "skipgrams"
+        ],
+        [
+          "detecting-insults-in-social-commentary",
+          2,
+          "pairs"
+        ],
+        [
+          "detecting-insults-in-social-commentary",
+          2,
+          "head"
+        ]
+      ],
+      "papers": [
+        "invective-feature-transfer"
       ]
     }
   ],

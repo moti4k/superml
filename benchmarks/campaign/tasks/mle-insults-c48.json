@@ -1,0 +1,48 @@
+{
+  "experiment": "C48",
+  "task": "detecting-insults-in-social-commentary",
+  "split": "low",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "raw": {
+    "train.csv": {
+      "url": "https://raw.githubusercontent.com/amueller/kaggle_insults/e4abac805be1d1e2b3201a978172bafd36cc01e3/train.csv",
+      "sha256": "523e0215c52ac483a4e6fe6ae078cd5d436221f07a89331edc572dca44e4c11e",
+      "line_endings": "preserve"
+    },
+    "test_with_solutions.csv": {
+      "url": "https://raw.githubusercontent.com/algorithmica-repository/datascience/367dcb497ea2fa1b90e12ef6da62bafb95073ad5/2014/kaggle/insult-detection/data/test_with_solutions.csv",
+      "sha256": "f61f424fa6c05cfceb37706e807d00bbb4a9c95841e57db0ccfd7ee813a62ab6",
+      "line_endings": "crlf"
+    }
+  },
+  "prepared_md5": {
+    "private": {
+      "gold_submission.csv": "937dc9172f07ab3f72f123c79e37652c",
+      "test.csv": "76d6e15e475a2fd634bdd8cdfb4746c0"
+    },
+    "public": {
+      "sample_submission_null.csv": "a0dcbebb9f3aa642325ec3b83dacafa1",
+      "test.csv": "6dd3e4189309b7b513fcf124be21c790",
+      "train.csv": "60f8ff55967759d144efd4f055f37673"
+    }
+  },
+  "seeds": [41, 42, 43],
+  "folds": 3,
+  "max_fits_per_seed": 22,
+  "bootstrap_trials": 400,
+  "recipes": {
+    "raw-tfidf": {"decode": false, "weight": "tfidf"},
+    "raw-binary": {"decode": false, "weight": "binary"},
+    "decoded-binary": {"decode": true, "weight": "binary"},
+    "raw-nb": {"decode": false, "weight": "nb"},
+    "decoded-nb": {"decode": true, "weight": "nb"}
+  },
+  "control": "raw-tfidf",
+  "word_max_features": 20000,
+  "char_max_features": 50000,
+  "min_df": 2,
+  "C": 1.0,
+  "hypothesis": "Separately measure deterministic decoding of literal transport escapes and Naive Bayes log-count reweighting on a fixed word and character feature family. Keep an unmodified TF-IDF control and select one recipe with pooled grouped out-of-fold AUC.",
+  "criterion": "Count positive transfer within this task when the selected recipe beats the TF-IDF control and the lower paired group-bootstrap gain is positive in every registered seed. Inspect factorial effects and normalized-overlap sensitivity separately.",
+  "scope": "One scored task of MLE-bench v1 Lite using the pinned full released test. Kaggle selected its winners on a later verification set. PublicTest and PrivateTest here describe the initial competition stage."
+}
