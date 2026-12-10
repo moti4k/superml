@@ -10,6 +10,7 @@ import tempfile
 
 from .techniques import LIMIT
 
+RATE_LIMIT = re.compile(rb"\b429\s+(?:client error|too many requests)", re.I)
 REF = re.compile(r"([a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+)(?:/(\d+))?")
 
 
@@ -27,6 +28,10 @@ def collect(entries, cache, kaggle):
                 result = subprocess.run([kaggle, "kernels", "pull", ref, "--path", directory, "--metadata"],
                                         capture_output=True, timeout=35, check=False)
                 if result.returncode:
+                    if RATE_LIMIT.search(result.stderr + result.stdout):
+                        failures.append({"contest": contest, "ref": ref, "kind": "rate_limited",
+                                         "detail": "Kaggle returned HTTP 429"})
+                        break
                     raise ValueError("CLI did not return this notebook")
                 root = Path(directory)
                 files = list(root.glob("*.ipynb")) + list(root.glob("*.py"))
@@ -45,11 +50,14 @@ def collect(entries, cache, kaggle):
                 if not destination.exists():
                     with destination.open("xb") as file:
                         file.write(code)
-                records.append({
+                record = {
                     "provider": "kaggle", "contest": contest, "source_type": "kaggle-notebook",
                     "repository": match[1], "commit": sha, "path": files[0].name, "local": name,
                     "sha256": sha, "notebook_version": match[2], "rank": None,
-                })
+                }
+                if entry.get("cited_in"):
+                    record["cited_in"] = entry["cited_in"]
+                records.append(record)
             except (OSError, ValueError, subprocess.SubprocessError) as error:
                 failures.append({"contest": contest, "ref": ref, "kind": type(error).__name__, "detail": str(error)})
     return records, failures

@@ -1,0 +1,418 @@
+{
+  "format": 1,
+  "flow_db_sha256": "5b793452716d605a06a7db1403995215f816234b9741f1833edfd7f25ad5c588",
+  "independent_location_check": {
+    "source_hashes_verified": 476,
+    "ast_call_locations_verified": 3506,
+    "source_sample_policy": "Up to three distinct contests per relation and same/different method strata, ordered by c52-audit-v1 digest",
+    "sample": [
+      {
+        "contest": "child-mind-institute-problematic-internet-use",
+        "url": "https://www.kaggle.com/code/ichigoe/lb0-494-with-tabnet",
+        "relation": "declared_step_order",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:relu",
+        "upstream_site": {
+          "api": "torch.nn.Linear",
+          "cell": 26,
+          "column": 12,
+          "end_column": 53,
+          "end_line": 25,
+          "line": 25
+        },
+        "downstream_site": {
+          "api": "torch.nn.ReLU",
+          "cell": 26,
+          "column": 12,
+          "end_column": 21,
+          "end_line": 26,
+          "line": 26
+        }
+      },
+      {
+        "contest": "2020-ai-exam-fashionmnist-4",
+        "url": "https://www.kaggle.com/code/mingxoxo/18011793-4",
+        "relation": "declared_step_order",
+        "upstream": "architecture:dropout",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "torch.nn.Dropout",
+          "cell": 14,
+          "column": 10,
+          "end_column": 33,
+          "end_line": 7,
+          "line": 7
+        },
+        "downstream_site": {
+          "api": "torch.nn.Linear",
+          "cell": 14,
+          "column": 10,
+          "end_column": 46,
+          "end_line": 5,
+          "line": 5
+        }
+      },
+      {
+        "contest": "recursion-cellular-image-classification",
+        "url": "https://github.com/maciej-sypetkowski/kaggle-rcic-1st/blob/fcc1622b2a6051c0f390eac39ecb3cdb2ad2178e/model.py",
+        "relation": "declared_step_order",
+        "upstream": "architecture:relu",
+        "downstream": "architecture:batch-normalization",
+        "upstream_site": {
+          "api": "torch.nn.ReLU",
+          "cell": null,
+          "column": 12,
+          "end_column": 33,
+          "end_line": 58,
+          "line": 58
+        },
+        "downstream_site": {
+          "api": "torch.nn.BatchNorm1d",
+          "cell": null,
+          "column": 12,
+          "end_column": 47,
+          "end_line": 59,
+          "line": 59
+        }
+      },
+      {
+        "contest": "drawing-with-llms",
+        "url": "https://www.kaggle.com/code/conormacamhlaoibh/new-team-name-1st-place-solution",
+        "relation": "declared_step_order",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "torch.nn.Linear",
+          "cell": 5,
+          "column": 12,
+          "end_column": 29,
+          "end_line": 13,
+          "line": 13
+        },
+        "downstream_site": {
+          "api": "torch.nn.Linear",
+          "cell": 5,
+          "column": 12,
+          "end_column": 28,
+          "end_line": 14,
+          "line": 14
+        }
+      },
+      {
+        "contest": "prediccin-del-precio-de-una-casa",
+        "url": "https://www.kaggle.com/code/marayaf/taller1-pytorch",
+        "relation": "declared_step_order",
+        "upstream": "architecture:affine-layer",
+        "downstream": "architecture:affine-layer",
+        "upstream_site": {
+          "api": "torch.nn.Linear",
+          "cell": 13,
+          "column": 8,
+          "end_column": 29,
+          "end_line": 8,
+          "line": 8
+        },
+        "downstream_site": {
+          "api": "torch.nn.Linear",
+          "cell": 13,
+          "column": 8,
+          "end_column": 29,
+          "end_line": 15,
+          "line": 15
+        }
+      },
+      {
+        "contest": "GEF2012-wind-forecasting",
+        "url": "https://www.kaggle.com/code/gmudit/time-series-analysis-ml-statmodel-tsa",
+        "relation": "passes_explicit_value",
+        "upstream": "validation:holdout-split",
+        "downstream": "model:lightgbm",
+        "upstream_site": {
+          "api": "sklearn.model_selection.train_test_split",
+          "cell": 100,
+          "column": 26,
+          "end_column": 54,
+          "end_line": 2,
+          "line": 2
+        },
+        "downstream_site": {
+          "api": "lightgbm.LGBMRegressor.fit",
+          "cell": 118,
+          "column": 0,
+          "end_column": 24,
+          "end_line": 2,
+          "line": 2
+        }
+      },
+      {
+        "contest": "toxic-comments-classification-apdl-2022",
+        "url": "https://www.kaggle.com/code/combobreaker/sample-and-baselines-submission",
+        "relation": "passes_explicit_value",
+        "upstream": "features:count-vectors",
+        "downstream": "model:logistic-regression",
+        "upstream_site": {
+          "api": "sklearn.feature_extraction.text.CountVectorizer.fit_transform",
+          "cell": 14,
+          "column": 6,
+          "end_column": 41,
+          "end_line": 2,
+          "line": 2
+        },
+        "downstream_site": {
+          "api": "sklearn.linear_model.LogisticRegression.fit",
+          "cell": 16,
+          "column": 0,
+          "end_column": 21,
+          "end_line": 2,
+          "line": 2
+        }
+      },
+      {
+        "contest": "autismdiagnosis",
+        "url": "https://www.kaggle.com/code/joseguzman/8-models-that-predict-autism-spectrum-disorder",
+        "relation": "passes_explicit_value",
+        "upstream": "validation:holdout-split",
+        "downstream": "model:extra-trees",
+        "upstream_site": {
+          "api": "sklearn.model_selection.train_test_split",
+          "cell": 91,
+          "column": 35,
+          "end_column": 106,
+          "end_line": 6,
+          "line": 6
+        },
+        "downstream_site": {
+          "api": "sklearn.ensemble.ExtraTreesClassifier.predict",
+          "cell": 111,
+          "column": 13,
+          "end_column": 39,
+          "end_line": 4,
+          "line": 4
+        }
+      },
+      {
+        "contest": "linking-writing-processes-to-writing-quality",
+        "url": "https://www.kaggle.com/code/kononenko/lgbm-x2-nn-fusion",
+        "relation": "passes_explicit_value",
+        "upstream": "features:table-join",
+        "downstream": "features:table-join",
+        "upstream_site": {
+          "api": "pandas.merge",
+          "cell": 109,
+          "column": 13,
+          "end_column": 42,
+          "end_line": 5,
+          "line": 5
+        },
+        "downstream_site": {
+          "api": "pandas.merge",
+          "cell": 109,
+          "column": 13,
+          "end_column": 48,
+          "end_line": 6,
+          "line": 6
+        }
+      },
+      {
+        "contest": "march-machine-learning-mania-2016",
+        "url": "https://www.kaggle.com/code/scirpus/genetic-programming-1",
+        "relation": "passes_explicit_value",
+        "upstream": "features:table-join",
+        "downstream": "features:table-join",
+        "upstream_site": {
+          "api": "pandas.merge",
+          "cell": null,
+          "column": 18,
+          "end_column": 54,
+          "end_line": 275,
+          "line": 271
+        },
+        "downstream_site": {
+          "api": "pandas.merge",
+          "cell": null,
+          "column": 18,
+          "end_column": 54,
+          "end_line": 280,
+          "line": 276
+        }
+      },
+      {
+        "contest": "learning-agency-lab-automated-essay-scoring-2",
+        "url": "https://github.com/syhen/2nd-place-solution-kaggle-learning-agency-lab-automated-essay-scoring-2.0/blob/1b44be72d2ca474cea04b253f031ce8e4a2b1971/training/train_ordinal.py",
+        "relation": "passes_explicit_value",
+        "upstream": "features:table-join",
+        "downstream": "features:table-join",
+        "upstream_site": {
+          "api": "DataFrame.merge",
+          "cell": null,
+          "column": 9,
+          "end_column": 51,
+          "end_line": 203,
+          "line": 203
+        },
+        "downstream_site": {
+          "api": "DataFrame.merge",
+          "cell": null,
+          "column": 9,
+          "end_column": 52,
+          "end_line": 205,
+          "line": 205
+        }
+      },
+      {
+        "contest": "playground-series-s5e12",
+        "url": "https://www.kaggle.com/code/masayakawamata/s5e12-eda-xgb-competition-starter",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:xgboost",
+        "downstream": "model:xgboost",
+        "upstream_site": {
+          "api": "xgboost.XGBClassifier.fit",
+          "cell": 27,
+          "column": 4,
+          "end_column": 5,
+          "end_line": 102,
+          "line": 97
+        },
+        "downstream_site": {
+          "api": "xgboost.XGBClassifier.predict_proba",
+          "cell": 27,
+          "column": 16,
+          "end_column": 42,
+          "end_line": 105,
+          "line": 105
+        }
+      },
+      {
+        "contest": "playground-series-s6e9",
+        "url": "https://www.kaggle.com/code/najiama/pure-lgbm-model-s6e9",
+        "relation": "uses_fitted_estimator",
+        "upstream": "preprocessing:target-encoding",
+        "downstream": "preprocessing:target-encoding",
+        "upstream_site": {
+          "api": "sklearn.preprocessing.TargetEncoder.fit_transform",
+          "cell": 9,
+          "column": 21,
+          "end_column": 78,
+          "end_line": 27,
+          "line": 27
+        },
+        "downstream_site": {
+          "api": "sklearn.preprocessing.TargetEncoder.transform",
+          "cell": 9,
+          "column": 21,
+          "end_column": 69,
+          "end_line": 29,
+          "line": 29
+        }
+      },
+      {
+        "contest": "playground-series-s5e1",
+        "url": "https://www.kaggle.com/code/cabaxiom/s5e1-eda-and-linear-regression-baseline",
+        "relation": "uses_fitted_estimator",
+        "upstream": "model:ridge-regression",
+        "downstream": "model:ridge-regression",
+        "upstream_site": {
+          "api": "sklearn.linear_model.Ridge.fit",
+          "cell": 95,
+          "column": 0,
+          "end_column": 15,
+          "end_line": 2,
+          "line": 2
+        },
+        "downstream_site": {
+          "api": "sklearn.linear_model.Ridge.predict",
+          "cell": 95,
+          "column": 8,
+          "end_column": 29,
+          "end_line": 3,
+          "line": 3
+        }
+      }
+    ]
+  },
+  "byte_exact_flow_replay": true,
+  "byte_exact_joined_index_replay": true,
+  "sources": {
+    "sources": 3582,
+    "sources_with_edges": 476,
+    "sources_with_cross_method_edges": 233,
+    "contests": 1409,
+    "contests_with_edges": 414,
+    "contests_with_cross_method_edges": 214,
+    "edges_by_relation": {
+      "declared_step_order": 450,
+      "passes_explicit_value": 566,
+      "uses_fitted_estimator": 737
+    },
+    "cross_cell_edges": 442,
+    "explicit_sources": 187,
+    "declared_sources": 93,
+    "distinct_method_pair_dependencies": 82,
+    "cited_sources": 1713,
+    "cited_sources_with_edges": 91,
+    "by_provider": [
+      {
+        "provider": "drivendata",
+        "sources": 9,
+        "contests": 8,
+        "rank_slots": 8
+      },
+      {
+        "provider": "kaggle",
+        "sources": 467,
+        "contests": 406,
+        "rank_slots": 6
+      }
+    ],
+    "issues": {
+      "unparsed_code_units": 242,
+      "ValueError": 2,
+      "restricted": 15,
+      "too_large": 1,
+      "duplicate_receipts_merged": 4
+    },
+    "distinct_graph_source_digests": 472
+  },
+  "github": {
+    "queued_contest_repository_pairs": 1368,
+    "eligible_after_name_filter": 633,
+    "selection_policy": "Contest round robin, followed by additional cited repositories. Repository name matched kaggle, solution or a five-character contest token. Existing pinned repositories were skipped.",
+    "states": {
+      "captured": 249,
+      "no_supported_source": 22,
+      "metadata_unavailable": 9
+    },
+    "captured_files_before_flow_filters": 1724,
+    "captured_contests": 202,
+    "receipt_sha256": "edc8fe2003e4a657d2b57927919f1cd13f861a9fcfef4f53b9bc8abf1b873f41"
+  },
+  "kaggle": {
+    "queued_contest_notebook_pairs": 1275,
+    "captured_files_before_flow_filters": 71,
+    "attempts": 366,
+    "failures": {
+      "CLI did not return this notebook": 291,
+      "Missing public competition source attribution": 4
+    },
+    "failed_rechecks_returning_http_429": 8
+  },
+  "reviewed_pipeline_counts": {
+    "reviewed_ranked_solutions": 79,
+    "reviewed_ranked_contests": 22,
+    "pipeline_transitions": 310
+  },
+  "merged_graph_backlog": {
+    "batch": 1,
+    "batch_size": 50,
+    "rank_slots": 3862,
+    "contests": 641,
+    "reviewed_graphs": 79,
+    "queued": 3783,
+    "queued_with_cited_source_graphs": 57,
+    "queued_with_cross_method_graphs": 26,
+    "batches": 76,
+    "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "snapshot_sha256": "efda0b78e056adc941b73daa9a018b13ea2a4ec8a9af9e6154f8018968723220"
+  },
+  "origin_scope": "A code citation identifies the citing team only. Partial graphs cover recognized operations and do not estimate causal benefit."
+}

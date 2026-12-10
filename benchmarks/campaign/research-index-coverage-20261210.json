@@ -1,11 +1,45 @@
 {
   "portable": {
-    "sha256": "3539d5f433da0b27328b1f1a46ce77d9d0faecdb02f1e24732abdc430451f8fb",
+    "sha256": "0ef0551c5bd79a8f7b65a9935a51c175fb1b3c74f92010c25351fc91a5ed0bd0",
     "manifest": {
       "archive": null,
-      "builder_sha256": "2d3788f36fed7b36546d298e985208332c23729ff7655d882812496625f0918c",
-      "catalog_sha256": "692c298667513e7036726fae6dfc73ac851df190a91742b45007618f5ecfe39f",
-      "guides_sha256": "6659cd2844fc2667e2ee77b14f3a06edb360e820bf4eaccdb3046eb121de96d1",
+      "builder_sha256": "15b952b153bcbfb93fb1b012ddf3424dbb3e34a40cb7cc23d11ccc570100f756",
+      "catalog_sha256": "b68183833aa1b2e809b01d35b9903264375a9006531ed87ee364b3cf88c606ca",
+      "code_flow_coverage": {
+        "by_provider": [
+          {
+            "contests": 8,
+            "provider": "drivendata",
+            "rank_slots": 8,
+            "sources": 9
+          },
+          {
+            "contests": 406,
+            "provider": "kaggle",
+            "rank_slots": 6,
+            "sources": 467
+          }
+        ],
+        "cited_sources": 1713,
+        "cited_sources_with_edges": 91,
+        "contests": 1409,
+        "contests_with_cross_method_edges": 214,
+        "contests_with_edges": 414,
+        "cross_cell_edges": 442,
+        "declared_sources": 93,
+        "distinct_method_pair_dependencies": 82,
+        "edges_by_relation": {
+          "declared_step_order": 450,
+          "passes_explicit_value": 566,
+          "uses_fitted_estimator": 737
+        },
+        "explicit_sources": 187,
+        "sources": 3582,
+        "sources_with_cross_method_edges": 233,
+        "sources_with_edges": 476
+      },
+      "flows_sha256": "5b793452716d605a06a7db1403995215f816234b9741f1833edfd7f25ad5c588",
+      "guides_sha256": "e47ec34681ee19c6af44e7e89904c5fcc3a19c583a7d5cbefd0525684415e457",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -14,44 +48,46 @@
       },
       "version": 1
     },
-    "method_guides": 255,
+    "method_guides": 279,
     "curated_experiments": 71,
     "evidence_by_kind": {
       "independent_experiment": 15,
       "paper_analysis": 39,
       "primary_research": 9,
-      "ranked_author_report": 211,
-      "ranked_code": 123,
+      "ranked_author_report": 213,
+      "ranked_code": 141,
       "static_code_call": 3388,
+      "static_code_dependency": 1753,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 290,
+    "pipeline_transitions": 310,
+    "static_code_transitions": 1753,
     "hypothesis_links": 77,
-    "reviewed_ranked_solutions": 76,
-    "reviewed_ranked_contests": 19,
+    "reviewed_ranked_solutions": 79,
+    "reviewed_ranked_contests": 22,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 11,
+    "registered_with_reviewed_graph": 14,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 95,
     "default_provider_slots": 1580,
-    "registered_competitions": 3271,
+    "registered_competitions": 3269,
     "archive_top10_slots": 0,
     "archive_top10_contests": 0,
     "archive_annotation_rows": 0,
     "archive_distinct_labels": 0,
     "archive_labels_with_guide": 0,
     "graph_review_backlog": {
-      "rank_slots": 1672,
-      "ranked_scopes": 173,
-      "reviewed": 76,
-      "pending": 1596,
+      "rank_slots": 1674,
+      "ranked_scopes": 175,
+      "reviewed": 79,
+      "pending": 1595,
       "pending_with_writeup_leads": 0,
       "pending_with_confirmed_placement_and_writeup": 0,
-      "pending_needing_placement_verification": 1542
+      "pending_needing_placement_verification": 1541
     }
   },
   "with_local_archive": {
-    "sha256": "3e690be8eab4a97436cd2c54cc0543b31837f1091e7712542aa4789164be32b8",
+    "sha256": "efda0b78e056adc941b73daa9a018b13ea2a4ec8a9af9e6154f8018968723220",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -62,9 +98,43 @@
           2026
         ]
       },
-      "builder_sha256": "2d3788f36fed7b36546d298e985208332c23729ff7655d882812496625f0918c",
-      "catalog_sha256": "692c298667513e7036726fae6dfc73ac851df190a91742b45007618f5ecfe39f",
-      "guides_sha256": "6659cd2844fc2667e2ee77b14f3a06edb360e820bf4eaccdb3046eb121de96d1",
+      "builder_sha256": "15b952b153bcbfb93fb1b012ddf3424dbb3e34a40cb7cc23d11ccc570100f756",
+      "catalog_sha256": "b68183833aa1b2e809b01d35b9903264375a9006531ed87ee364b3cf88c606ca",
+      "code_flow_coverage": {
+        "by_provider": [
+          {
+            "contests": 8,
+            "provider": "drivendata",
+            "rank_slots": 8,
+            "sources": 9
+          },
+          {
+            "contests": 406,
+            "provider": "kaggle",
+            "rank_slots": 6,
+            "sources": 467
+          }
+        ],
+        "cited_sources": 1713,
+        "cited_sources_with_edges": 91,
+        "contests": 1409,
+        "contests_with_cross_method_edges": 214,
+        "contests_with_edges": 414,
+        "cross_cell_edges": 442,
+        "declared_sources": 93,
+        "distinct_method_pair_dependencies": 82,
+        "edges_by_relation": {
+          "declared_step_order": 450,
+          "passes_explicit_value": 566,
+          "uses_fitted_estimator": 737
+        },
+        "explicit_sources": 187,
+        "sources": 3582,
+        "sources_with_cross_method_edges": 233,
+        "sources_with_edges": 476
+      },
+      "flows_sha256": "5b793452716d605a06a7db1403995215f816234b9741f1833edfd7f25ad5c588",
+      "guides_sha256": "e47ec34681ee19c6af44e7e89904c5fcc3a19c583a7d5cbefd0525684415e457",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -73,40 +143,42 @@
       },
       "version": 1
     },
-    "method_guides": 255,
+    "method_guides": 279,
     "curated_experiments": 71,
     "evidence_by_kind": {
       "independent_experiment": 15,
       "paper_analysis": 39,
       "primary_research": 9,
-      "ranked_author_report": 211,
-      "ranked_code": 123,
+      "ranked_author_report": 213,
+      "ranked_code": 141,
       "static_code_call": 3388,
+      "static_code_dependency": 1753,
       "static_code_heuristic": 3067
     },
-    "pipeline_transitions": 290,
+    "pipeline_transitions": 310,
+    "static_code_transitions": 1753,
     "hypothesis_links": 77,
-    "reviewed_ranked_solutions": 76,
-    "reviewed_ranked_contests": 19,
+    "reviewed_ranked_solutions": 79,
+    "reviewed_ranked_contests": 22,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 11,
+    "registered_with_reviewed_graph": 14,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 95,
     "default_provider_slots": 1580,
-    "registered_competitions": 3271,
-    "archive_top10_slots": 2374,
-    "archive_top10_contests": 428,
-    "archive_annotation_rows": 23876,
-    "archive_distinct_labels": 6356,
+    "registered_competitions": 3269,
+    "archive_top10_slots": 2361,
+    "archive_top10_contests": 426,
+    "archive_annotation_rows": 23735,
+    "archive_distinct_labels": 6267,
     "archive_labels_with_guide": 25,
     "graph_review_backlog": {
-      "rank_slots": 3613,
-      "ranked_scopes": 526,
-      "reviewed": 76,
-      "pending": 3537,
-      "pending_with_writeup_leads": 2329,
+      "rank_slots": 3600,
+      "ranked_scopes": 524,
+      "reviewed": 79,
+      "pending": 3521,
+      "pending_with_writeup_leads": 2313,
       "pending_with_confirmed_placement_and_writeup": 1,
-      "pending_needing_placement_verification": 3483
+      "pending_needing_placement_verification": 3467
     }
   },
   "provider_collection": {
@@ -141,5 +213,18 @@
         20127
       ]
     ]
+  },
+  "latest_primary_backlog": {
+    "batch": 1,
+    "batch_size": 50,
+    "rank_slots": 3862,
+    "contests": 641,
+    "reviewed_graphs": 79,
+    "queued": 3783,
+    "queued_with_cited_source_graphs": 57,
+    "queued_with_cross_method_graphs": 26,
+    "batches": 76,
+    "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "snapshot_sha256": "efda0b78e056adc941b73daa9a018b13ea2a4ec8a9af9e6154f8018968723220"
   }
 }

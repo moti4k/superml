@@ -1,0 +1,655 @@
+"""Find explicit ML data dependencies in pinned source snapshots without executing them."""
+
+import argparse
+import ast
+from collections import Counter
+from dataclasses import dataclass
+import hashlib
+import json
+import re
+from pathlib import Path
+import sqlite3
+import warnings
+
+from .harvest import RESTRICTED
+from .techniques import CALLS, LIMIT, code_units, provenance, source_receipts
+
+LIBRARIES = {"sklearn", "catboost", "lightgbm", "xgboost", "scipy", "numpy", "pandas", "torch"}
+TORCH_LAYERS = {
+    "BatchNorm1d": "batch-normalization", "BatchNorm2d": "batch-normalization",
+    "Dropout": "dropout", "Dropout1d": "dropout", "Dropout2d": "dropout",
+    "Linear": "affine-layer", "ReLU": "relu", "GELU": "gelu",
+    "LayerNorm": "layer-normalization", "Conv2d": "spatial-convolution",
+    "AdaptiveAvgPool2d": "adaptive-average-pooling", "Flatten": "flatten-tensor",
+}
+VALIDATORS = {"sklearn.model_selection.StratifiedKFold", "sklearn.model_selection.GroupKFold",
+              "sklearn.model_selection.StratifiedGroupKFold", "sklearn.model_selection.TimeSeriesSplit",
+              "sklearn.model_selection.KFold"}
+TRANSFORMS = {"features", "preprocessing"}
+ESTIMATORS = {"model", "ensemble", "postprocessing"}
+MERGES = {"numpy.concatenate", "numpy.column_stack", "numpy.hstack",
+          "scipy.sparse.hstack", "pandas.concat"}
+TUPLE_WRAPPERS = {"numpy.asarray", "numpy.array", "lightgbm.Dataset", "xgboost.DMatrix",
+                  "catboost.Pool"}
+LOW_LEVEL_TRAIN = {"lightgbm.train": "lightgbm", "xgboost.train": "xgboost"}
+MERGE_API = {"pandas.merge", "pandas.merge_asof", "DataFrame.merge"}
+PANDAS_READ = {"pandas.read_csv", "pandas.read_parquet", "pandas.read_feather", "pandas.DataFrame"}
+FRAME_COPIES = {"astype", "copy", "drop", "dropna", "reset_index", "rename",
+                "select_dtypes", "set_index", "sort_index", "sort_values"}
+FRAME_METHODS = {"merge", "diff", "fillna", "shift"}
+TABLE_WINDOWS = {"groupby", "rolling", "ewm", "resample"}
+WINDOW_REDUCTIONS = {"agg", "aggregate", "count", "max", "mean", "median", "min", "quantile",
+                     "size", "std", "sum", "transform", "var"}
+SCHEMA = """
+pragma foreign_keys=on;
+create table source (
+    id integer primary key, provider text not null, contest text not null,
+    repository text not null, revision text not null, path text not null,
+    url text not null, source_sha256 text not null, rank integer, rank_source text, cited_in text not null
+);
+create table dependency (
+    source_id integer not null references source(id), relation text not null,
+    upstream text not null, downstream text not null,
+    upstream_site text not null, downstream_site text not null,
+    primary key(source_id,relation,upstream_site,downstream_site)
+) without rowid;
+create index by_dependency on dependency(upstream,downstream);
+"""
+
+
+@dataclass(frozen=True)
+class Site:
+    method: str
+    api: str
+    cell: int | None
+    line: int
+    column: int
+    end_line: int
+    end_column: int
+
+    def locator(self):
+        return json.dumps({
+            "api": self.api, "cell": self.cell, "line": self.line, "column": self.column,
+            "end_line": self.end_line, "end_column": self.end_column,
+        }, sort_keys=True)
+
+
+@dataclass(frozen=True)
+class Instance:
+    constructor: Site
+    fitted: Site | None = None
+
+
+@dataclass(frozen=True)
+class Tabular:
+    sites: frozenset[Site] = frozenset()
+
+
+@dataclass(frozen=True)
+class Window:
+    frame: Tabular
+    stage: Site
+
+
+@dataclass(frozen=True)
+class Holdout:
+    parts: tuple[frozenset[Site], ...]
+
+
+@dataclass(frozen=True)
+class SplitIndex:
+    site: Site
+
+
+def library_method(api):
+    parts = api.split(".")
+    if len(parts) < 2 or parts[0] not in LIBRARIES:
+        return None
+    return CALLS.get(parts[-1])
+
+
+def argument(call, position, *keywords):
+    if any(isinstance(item, ast.Starred) for item in call.args[:position + 1]):
+        return None
+    if position < len(call.args):
+        return call.args[position]
+    return next((item.value for item in call.keywords if item.arg in keywords), None)
+
+
+class Bindings(ast.NodeVisitor):
+    """Names whose binding may change inside an opaque or repeated block."""
+
+    def __init__(self):
+        self.names = set()
+        self.unknown = False
+
+    def visit_Global(self, node):
+        self.names.update(node.names)
+
+    visit_Nonlocal = visit_Global
+
+    def visit_Name(self, node):
+        if isinstance(node.ctx, (ast.Store, ast.Del)):
+            self.names.add(node.id)
+
+    def visit_Import(self, node):
+        for alias in node.names:
+            if alias.name == "*":
+                self.unknown = True
+            else:
+                self.names.add(alias.asname or alias.name.split(".")[0])
+
+    visit_ImportFrom = visit_Import
+
+    def visit_FunctionDef(self, node):
+        self.names.add(node.name)
+
+    visit_AsyncFunctionDef = visit_FunctionDef
+    visit_ClassDef = visit_FunctionDef
+
+    def visit_ExceptHandler(self, node):
+        self.names.add(node.name)
+        self.generic_visit(node)
+
+    def visit_MatchAs(self, node):
+        self.names.add(node.name)
+        self.generic_visit(node)
+
+    visit_MatchStar = visit_MatchAs
+
+    def visit_MatchMapping(self, node):
+        self.names.add(node.rest)
+        self.generic_visit(node)
+
+
+class Trace:
+    def __init__(self):
+        self.cell = None
+        self.edges = set()
+
+    def site(self, method, api, node):
+        return Site(method, api, self.cell, node.lineno, node.col_offset, node.end_lineno, node.end_col_offset)
+
+    def edge(self, relation, upstream, downstream):
+        if upstream != downstream:
+            self.edges.add((relation, upstream, downstream))
+
+    def api(self, node, env):
+        if isinstance(node, ast.Name):
+            binding = env.get(node.id)
+            return binding if isinstance(binding, str) else ""
+        if isinstance(node, ast.Attribute):
+            base = self.api(node.value, env)
+            return f"{base}.{node.attr}" if base else ""
+        return ""
+
+    def sites(self, node, env, *, sequence=False):
+        if sequence and isinstance(node, (ast.List, ast.Tuple)):
+            return frozenset().union(*(self.sites(item, env) for item in node.elts))
+        value = self.value(node, env)
+        if isinstance(value, Tabular):
+            return value.sites
+        return value if isinstance(value, frozenset) else frozenset()
+
+    def data_operation(self, node, api, inputs, stage=None):
+        stage = stage or ":".join(CALLS[api.split(".")[-1]])
+        site = self.site(stage, api, node)
+        for origin in inputs:
+            self.edge("passes_explicit_value", origin, site)
+        return frozenset({site})
+
+    def frame_call(self, node, receiver, env):
+        method = node.func.attr
+        inplace = next((kw.value for kw in node.keywords if kw.arg in {"inplace", None}), None)
+        if inplace is not None and not (isinstance(inplace, ast.Constant) and inplace.value is False):
+            for name, binding in list(env.items()):
+                if binding is receiver:
+                    env.pop(name)
+            return None
+        if method in FRAME_COPIES:
+            return receiver
+        if method in TABLE_WINDOWS:
+            stage = ":".join(CALLS[method])
+            return Window(receiver, self.site(stage, "DataFrame." + method, node))
+        if method not in FRAME_METHODS:
+            return None
+        inputs = receiver.sites
+        if method == "merge":
+            inputs |= self.sites(argument(node, 0, "right"), env)
+        return Tabular(self.data_operation(node, "DataFrame." + method, inputs))
+
+    def apply_window(self, node, receiver):
+        method = node.func.attr
+        if method not in WINDOW_REDUCTIONS:
+            return None
+        result = self.data_operation(
+            node, receiver.stage.api + "." + method, receiver.frame.sites, receiver.stage.method)
+        return Tabular(result)
+
+    def pipe(self, node, env, api):
+        if api.endswith(".make_pipeline"):
+            steps = node.args
+        else:
+            declaration = argument(node, 0, "steps")
+            if not isinstance(declaration, (ast.List, ast.Tuple)):
+                return None
+            if any(not isinstance(item, ast.Tuple) or len(item.elts) != 2 or
+                   not isinstance(item.elts[0], ast.Constant) or type(item.elts[0].value) is not str
+                   for item in declaration.elts):
+                return None
+            if len({item.elts[0].value for item in declaration.elts}) != len(declaration.elts):
+                return None
+            steps = [item.elts[1] for item in declaration.elts]
+        if any(isinstance(step, ast.Starred) for step in steps):
+            return None
+        values = [self.value(step, env) for step in steps]
+        if len(values) < 2 or not all(isinstance(item, Instance) for item in values):
+            return None
+        if any(item.constructor.method.split(":")[0] not in TRANSFORMS for item in values[:-1]):
+            return None
+        for upstream, downstream in zip(values, values[1:]):
+            self.edge("declared_step_order", upstream.constructor, downstream.constructor)
+        return None
+
+    def sequential(self, node, env):
+        # Only accept a fully resolved sequence of explicitly registered layers.
+        values = [self.value(step, env) for step in node.args]
+        if (len(values) >= 2 and not node.keywords
+                and all(isinstance(item, Instance) and item.constructor.api.startswith("torch.nn.")
+                        for item in values)):
+            for upstream, downstream in zip(values, values[1:]):
+                self.edge("declared_step_order", upstream.constructor, downstream.constructor)
+        return None
+
+    def split(self, node, env):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute) or node.func.attr != "split":
+            return None
+        validator = self.value(node.func.value, env)
+        if not isinstance(validator, Instance) or validator.constructor.api not in VALIDATORS:
+            return None
+        api = validator.constructor.api
+        site = self.site(validator.constructor.method, api + ".split", node)
+        for origin in self.sites(argument(node, 0, "X"), env):
+            self.edge("passes_explicit_value", origin, site)
+        return site
+
+    def call(self, node, env):
+        api = self.api(node.func, env)
+        if api == "torch.nn.Sequential":
+            return self.sequential(node, env)
+        if api == "sklearn.model_selection.train_test_split":
+            if not node.args or any(isinstance(item, ast.Starred) for item in node.args):
+                return None
+            parts = []
+            site = self.site("validation:holdout-split", api, node)
+            for item in node.args:
+                for origin in self.sites(item, env):
+                    self.edge("passes_explicit_value", origin, site)
+                parts.extend([frozenset({site})] * 2)
+            return Holdout(tuple(parts))
+        if api in {"sklearn.pipeline.Pipeline", "sklearn.pipeline.make_pipeline"}:
+            return self.pipe(node, env, api)
+        if api in LOW_LEVEL_TRAIN:
+            site = self.site("model:" + LOW_LEVEL_TRAIN[api], api, node)
+            for origin in self.sites(argument(node, 1, "train_set", "dtrain"), env):
+                self.edge("passes_explicit_value", origin, site)
+            return Instance(site, fitted=site)
+        if api in MERGES:
+            return self.sites(argument(node, 0, "objs", "tup", "blocks", "arrays"), env, sequence=True)
+        if api in TUPLE_WRAPPERS:
+            return self.sites(argument(node, 0, "data", "a", "object"), env)
+        method = library_method(api)
+        if api.startswith("torch.nn.") and (layer := TORCH_LAYERS.get(api.split(".")[-1])):
+            return Instance(self.site("architecture:" + layer, api, node))
+        if api in VALIDATORS:
+            return Instance(self.site(":".join(method), api, node))
+        if api in PANDAS_READ:
+            return Tabular()
+        if api in MERGE_API:
+            inputs = (self.sites(argument(node, 0, "left"), env)
+                      | self.sites(argument(node, 1, "right"), env))
+            return Tabular(self.data_operation(node, api, inputs))
+        if api in {"pandas.get_dummies", "scipy.stats.rankdata"}:
+            inputs = self.sites(argument(node, 0, "data", "a"), env)
+            result = self.data_operation(node, api, inputs)
+            return Tabular(result) if api == "pandas.get_dummies" else result
+        if api in {"numpy.mean", "numpy.average"}:
+            axis = argument(node, 1, "axis")
+            data = argument(node, 0, "a")
+            if not isinstance(data, (ast.List, ast.Tuple)):
+                return None
+            origins = self.sites(data, env, sequence=True)
+            if (isinstance(axis, ast.Constant) and type(axis.value) is int and axis.value == 0
+                    and all(self.sites(item, env) for item in data.elts)
+                    and len(origins) >= 2 and all(site.api.endswith((".predict", ".predict_proba"))
+                                                  for site in origins)):
+                return self.data_operation(node, api, origins, "ensemble:score-averaging")
+            return None
+        if method and method[0] in TRANSFORMS | ESTIMATORS:
+            return Instance(self.site(":".join(method), api, node))
+        if not isinstance(node.func, ast.Attribute):
+            return None
+        receiver = self.value(node.func.value, env)
+        if isinstance(receiver, Tabular):
+            return self.frame_call(node, receiver, env)
+        if isinstance(receiver, Window):
+            return self.apply_window(node, receiver)
+        if not isinstance(receiver, Instance):
+            return None
+        operation = node.func.attr
+        stage = receiver.constructor.method.split(":")[0]
+        fit = (operation == "fit" or (operation == "fit_transform" and stage in TRANSFORMS)
+               or (operation == "fit_predict" and stage in ESTIMATORS))
+        transform = operation in {"transform", "fit_transform"} and stage in TRANSFORMS
+        predict = operation in {"predict", "predict_proba", "fit_predict"} and stage in ESTIMATORS
+        if not (fit or transform or predict):
+            return None
+        constructor = receiver.constructor
+        qualified_operation = constructor.api.rsplit(".", 1)[0] + "." + operation if (
+            constructor.api in LOW_LEVEL_TRAIN) else constructor.api + "." + operation
+        site = self.site(constructor.method, qualified_operation, node)
+        for origin in self.sites(argument(node, 0, "X", "x", "data", "raw_documents", "documents"), env):
+            self.edge("passes_explicit_value", origin, site)
+        if fit:
+            fitted = Instance(constructor, site)
+            # Replace bound aliases to the same estimator, leaving independent constructors alone.
+            for name, binding in list(env.items()):
+                if binding is receiver:
+                    env[name] = fitted
+        if transform or predict:
+            if not fit and receiver.fitted:
+                self.edge("uses_fitted_estimator", receiver.fitted, site)
+            return frozenset({site})
+        return fitted
+
+    def value(self, node, env):
+        if isinstance(node, ast.Name):
+            return env.get(node.id)
+        if isinstance(node, ast.Attribute):
+            return self.api(node, env) or None
+        if isinstance(node, ast.Subscript):
+            container = node.value
+            if isinstance(container, ast.Attribute) and container.attr in {"iloc", "loc"}:
+                container = container.value
+            value = self.value(container, env)
+            indices = node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
+            for index in indices:
+                split_index = env.get(index.id) if isinstance(index, ast.Name) else None
+                if isinstance(split_index, SplitIndex):
+                    origins = frozenset({split_index.site})
+                    if isinstance(value, Tabular):
+                        return Tabular(value.sites | origins)
+                    return (value if isinstance(value, frozenset) else frozenset()) | origins
+            if isinstance(value, Holdout) and isinstance(node.slice, ast.Constant):
+                offset = node.slice.value
+                if type(offset) is int and -len(value.parts) <= offset < len(value.parts):
+                    return value.parts[offset]
+            return value if isinstance(value, (Tabular, Window, frozenset)) else None
+        if isinstance(node, ast.Call):
+            return self.call(node, env)
+        return None
+
+    def container(self, node, env):
+        if isinstance(node, ast.ImportFrom) and (node.level or not node.module):
+            imports = [(alias.asname or alias.name, "") for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            imports = [(alias.asname or alias.name, f"{node.module}.{alias.name}") for alias in node.names]
+        else:
+            imports = [(alias.asname or alias.name.split(".")[0],
+                        alias.name if alias.asname else alias.name.split(".")[0])
+                       for alias in node.names]
+        for name, api in imports:
+            if name == "*":
+                env.clear()
+            elif api.split(".")[0] in LIBRARIES:
+                env[name] = api
+            else:
+                env.pop(name, None)
+
+    def block(self, statements, env):
+        for node in statements:
+            if isinstance(node, (ast.Break, ast.Continue, ast.Raise)):
+                break
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                self.container(node, env)
+            elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                value = self.value(node.value, env)
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                for target in targets:
+                    if isinstance(target, ast.Name):
+                        env[target.id] = value
+                    elif (isinstance(target, (ast.Tuple, ast.List)) and isinstance(value, Holdout)
+                          and len(target.elts) == len(value.parts)
+                          and all(isinstance(item, ast.Name) for item in target.elts)):
+                        for item, part in zip(target.elts, value.parts, strict=True):
+                            env[item.id] = part
+                    else:
+                        # Unresolved destructuring and mutation invalidate affected bindings.
+                        for item in ast.walk(target):
+                            if isinstance(item, ast.Name):
+                                self.invalidate(item.id, env)
+            elif isinstance(node, ast.Expr):
+                expression = node.value
+                self.value(expression, env)
+                if isinstance(expression, ast.Call) and isinstance(expression.func, ast.Attribute):
+                    if expression.func.attr in {"set_params", "load_model", "partial_fit", "update", "insert"}:
+                        receiver = expression.func.value
+                        if isinstance(receiver, ast.Name):
+                            self.invalidate(receiver.id, env)
+            elif isinstance(node, ast.Return):
+                self.value(node.value, env)
+                break
+            else:
+                self.nested(node, env)
+
+    @staticmethod
+    def invalidate(name, env):
+        value = env.pop(name, None)
+        if isinstance(value, (Instance, Tabular)):
+            for alias, bound in list(env.items()):
+                if value is bound:
+                    env.pop(alias)
+
+    def nested(self, node, env):
+        changes = Bindings()
+        changes.visit(node)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            bindings = Bindings()
+            for item in node.body:
+                bindings.visit(item)
+            parameters = {arg.arg for arg in ast.walk(node.args) if isinstance(arg, ast.arg)}
+            inner = {name: value for name, value in env.items()
+                     if isinstance(value, str) and name not in bindings.names | parameters}
+            self.block(node.body, inner)
+        else:
+            # Analyze blocks in isolation. Runtime ordering, branch merges, closure state and
+            # dependencies across iterations remain outside this pass.
+            inner = {name: value for name, value in env.items()
+                     if isinstance(value, str) and name not in changes.names}
+            if isinstance(node, ast.ClassDef):
+                self.block(node.body, inner)
+            else:
+                loop_body = inner.copy()
+                if (isinstance(node, ast.For) and isinstance(node.target, (ast.List, ast.Tuple))
+                        and len(node.target.elts) == 2 and all(isinstance(item, ast.Name) for item in node.target.elts)
+                        and (split := self.split(node.iter, env))):
+                    for target in node.target.elts:
+                        loop_body[target.id] = SplitIndex(split)
+                for attr in ("body", "orelse", "finalbody"):
+                    body = getattr(node, attr, None)
+                    if isinstance(body, list):
+                        self.block(body, loop_body if attr == "body" else inner.copy())
+                for handler in getattr(node, "handlers", ()):
+                    self.block(handler.body, inner.copy())
+                for case in getattr(node, "cases", ()):
+                    self.block(case.body, inner.copy())
+        if changes.unknown:
+            env.clear()
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            env.pop(node.name, None)
+        else:
+            # A control-flow join drops all prior value provenance, including possible mutations.
+            for name, binding in list(env.items()):
+                if name in changes.names or not isinstance(binding, str):
+                    env.pop(name)
+
+
+def extract(path, raw):
+    trace = Trace()
+    env = {}
+    errors = 0
+    notebook_cells = None
+    if path.suffix == ".ipynb":
+        notebook = json.loads(raw)
+        if not isinstance(notebook, dict) or not isinstance(notebook.get("cells"), list):
+            raise ValueError("Invalid notebook cell structure")
+        notebook_cells = notebook["cells"]
+    for cell, code in code_units(path, raw):
+        if notebook_cells is not None:
+            # Claim notebook order only as stored. Magic cells may mutate the namespace.
+            prior = notebook_cells[(trace.cell or 0):cell - 1]
+            original = notebook_cells[cell - 1]["source"]
+            original = "".join(original) if isinstance(original, list) else original
+            if any(line.lstrip().startswith(("%", "!", "?")) for line in original.splitlines()):
+                env.clear()
+                trace.cell = cell
+                continue
+            if any(isinstance(item, dict) and item.get("cell_type") == "code" for item in prior):
+                env.clear()
+        trace.cell = cell
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                tree = ast.parse(code)
+            trace.block(tree.body, env)
+        except (SyntaxError, RecursionError):
+            errors += 1
+            env.clear()
+    rows = sorted((relation, up.method, down.method, up.locator(), down.locator())
+                  for relation, up, down in trace.edges)
+    return rows, errors
+
+
+def summarize(db):
+    result = {}
+    for label, term in [("sources", "1"), ("contests", "distinct provider || '/' || contest")]:
+        result[label] = db.execute(f"select count({term}) from source").fetchone()[0]
+        result[label + "_with_edges"] = db.execute(
+            f"select count({term}) from source where exists "
+            "(select 1 from dependency where source_id=source.id)").fetchone()[0]
+        result[label + "_with_cross_method_edges"] = db.execute(
+            f"select count({term}) from source where exists "
+            "(select 1 from dependency where source_id=source.id and upstream!=downstream)"
+        ).fetchone()[0]
+    result["edges_by_relation"] = dict(db.execute("select relation,count(*) from dependency group by relation"))
+    result["cross_cell_edges"] = db.execute("""
+        select count(*) from dependency
+        where json_extract(upstream_site,'$.cell') != json_extract(downstream_site,'$.cell')
+    """).fetchone()[0]
+    for label, relation in [("explicit", "passes_explicit_value"), ("declared", "declared_step_order")]:
+        result[label + "_sources"] = db.execute(
+            "select count(distinct source_id) from dependency where relation=?", (relation,)).fetchone()[0]
+    result["distinct_method_pair_dependencies"] = db.execute("""
+        select count(*) from (select distinct upstream,downstream from dependency where upstream!=downstream)
+    """).fetchone()[0]
+    result["cited_sources"] = db.execute("select count(*) from source where cited_in!='[]'").fetchone()[0]
+    result["cited_sources_with_edges"] = db.execute("""
+        select count(distinct source.id) from source join dependency on source.id=source_id where cited_in!='[]'
+    """).fetchone()[0]
+    result["by_provider"] = [dict(zip(("provider", "sources", "contests", "rank_slots"), row))
+                             for row in db.execute("""
+        select provider,count(distinct source.id),count(distinct contest),count(distinct contest || '/' || rank)
+        from source join dependency on source.id=source_id group by provider order by provider
+    """)]
+    return result
+
+
+def build(manifest, cache, database, *, additional=()):
+    database = Path(database)
+    staging = database.with_suffix(database.suffix + ".building")
+    if database.exists():
+        raise FileExistsError(database)
+    with staging.open("xb"):
+        pass
+    issues = Counter()
+    seen = {}
+    try:
+        with sqlite3.connect(staging) as db:
+            db.executescript(SCHEMA)
+            for record, path in source_receipts([(manifest, cache), *additional]):
+                if RESTRICTED.search(record["contest"] + " " + record["repository"]):
+                    issues["restricted"] += 1
+                    continue
+                url = provenance(record)
+                key = (record["provider"], record["contest"], url, record["commit"])
+                try:
+                    with path.open("rb") as stream:
+                        raw = stream.read(LIMIT + 1)
+                    if len(raw) > LIMIT:
+                        issues["too_large"] += 1
+                        continue
+                    digest = hashlib.sha256(raw).hexdigest()
+                    if digest != record["sha256"]:
+                        raise RuntimeError(f"Source bytes changed: {url}")
+                    if key not in seen:
+                        rows, skipped_cells = extract(path, raw)
+                        issues["unparsed_code_units"] += skipped_cells
+                except (OSError, UnicodeError, ValueError, TypeError, KeyError) as error:
+                    issues[type(error).__name__] += 1
+                    continue
+                citations = []
+                for item in record.get("cited_in", []):
+                    topic = item["topic"]
+                    expected = f'https://www.kaggle.com/competitions/{record["contest"]}/discussion/{topic}'
+                    if (item["url"] != expected or not all(type(item[key]) is int and item[key] > 0
+                                                           for key in ("topic", "rank", "team_id"))
+                            or item["rank"] > 10 or not re.fullmatch(r"[a-f0-9]{64}", item["body_sha256"])):
+                        raise ValueError(f"Invalid source citation: {url}")
+                    citations.append({field: item[field] for field in ("topic", "rank", "team_id", "url", "body_sha256")})
+                if key in seen:
+                    prior_id, prior_digest = seen[key]
+                    if digest != prior_digest:
+                        raise ValueError(f"Inconsistent source receipts: {url}")
+                    prior_rank, rank_source, saved = db.execute(
+                        "select rank,rank_source,cited_in from source where id=?", (prior_id,)
+                    ).fetchone()
+                    incoming = record.get("rank")
+                    if prior_rank is not None and incoming is not None and prior_rank != incoming:
+                        raise ValueError(f"Conflicting source rank receipts: {url}")
+                    combined = {json.dumps(item, sort_keys=True) for item in [*json.loads(saved), *citations]}
+                    db.execute("update source set rank=?,rank_source=?,cited_in=? where id=?", (
+                        prior_rank or incoming, rank_source or record.get("rank_source"),
+                        "[" + ",".join(sorted(combined)) + "]", prior_id,
+                    ))
+                    issues["duplicate_receipts_merged"] += 1
+                    continue
+                source_id = db.execute("insert into source values (null,?,?,?,?,?,?,?,?,?,?)", (
+                    record["provider"], record["contest"], record["repository"], record["commit"],
+                    record["path"], url, digest, record.get("rank"), record.get("rank_source"),
+                    json.dumps(citations, sort_keys=True),
+                )).lastrowid
+                seen[key] = (source_id, digest)
+                db.executemany("insert into dependency values (?,?,?,?,?,?)",
+                               ((source_id, *row) for row in rows))
+            summary = summarize(db)
+            if db.execute("pragma integrity_check").fetchone()[0] != "ok" or db.execute(
+                    "pragma foreign_key_check").fetchone():
+                raise RuntimeError("Dependency database integrity check failed")
+        database.hardlink_to(staging)
+    finally:
+        staging.unlink()
+    return {**summary, "issues": dict(issues)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--additional", type=Path, action="append", nargs=2, default=[])
+    args = parser.parse_args()
+    print(json.dumps(build(args.manifest, args.cache, args.output, additional=args.additional), indent=2))
+
+
+if __name__ == "__main__":
+    main()

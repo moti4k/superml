@@ -1,0 +1,49 @@
+# Read pipeline dependencies from competition source
+
+SuperML now extracts partial graphs from pinned Python and notebook source. Each edge stores both method IDs, exact source coordinates and the SHA-256 of the file. The index records three kinds of observations.
+
+| Relation | Evidence required |
+| --- | --- |
+| `passes_explicit_value` | Python assignments or supported calls carry an intermediate value into another recognized step |
+| `declared_step_order` | A fully resolved scikit-learn Pipeline or PyTorch Sequential declares adjacent steps |
+| `uses_fitted_estimator` | A recognizable estimator binding carries a fit into a later transform or prediction |
+
+The extractor checks imports and assignment bindings. It handles scikit-learn holdouts and fold indices, selected pandas operations, explicit LightGBM and XGBoost input wrappers, and simple NumPy prediction averages. Notebook cells are read in stored order. Unknown control-flow joins and notebook magics stop value tracking. Dynamic calls, cross-file execution, custom layers and the identity of the actual submitted model still need source review. The analysis parses code without running it. See [scikit-learn Pipeline](https://scikit-learn.org/1.7/modules/generated/sklearn.pipeline.Pipeline.html), [GroupKFold](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GroupKFold.html) and [PyTorch Sequential](https://docs.pytorch.org/docs/stable/generated/torch.nn.Sequential.html).
+
+## Query the index
+
+```bash
+python -m ml_system.campaign.research_index code-graphs icecube-neutrinos-in-deep-ice
+python -m ml_system.campaign.research_index pipeline icecube-neutrinos-in-deep-ice 2
+python -m ml_system.campaign.research_index search 'grouped folds and out-of-fold history' \
+  --exclude amex-default-prediction
+```
+
+The first command returns one partial graph per pinned file, with occurrence nodes and typed edges. The second returns the reviewed competition pipeline. A cited source stores the writeup URL, team ID, rank and post hash in `cited_in`. The rank belongs to the citing team. The `--ranked-only` switch requires a separate placement attribution for the source. Search suppresses held-contest material and copies of its source that share the same digest or URL.
+
+## Ranked pipelines added
+
+- **American Express, first place.** Grouped statement models produce out-of-fold histories for customer models. The final submission combines four boosters and neural networks. The portable experiment is to add one out-of-fold history to a fixed aggregate control and hold out complete customers. [Team report](https://www.kaggle.com/competitions/amex-default-prediction/discussion/348111) · [Grouping and blend implementation](https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/tree/03b86f584bb61a34e31eb6343bd33ae753a92c02)
+- **IceCube, second place.** Similar-length batches reduce padding. The model learns a 3D direction and the ensemble blends vectors before translating them into angles. A matched comparison can test sampling efficiency independently of learning the direction. [Team report](https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/402882) · [Prediction implementation](https://github.com/drhb/icecube-2nd-place/blob/484cdcfed01af5255dce148122b095a7427ec1cb/predict.py#L117-L154)
+- **PlantTraits, first place.** Image and tabular features feed direct trait regression and auxiliary species classification. The team decodes class probabilities into trait predictions and blends the heads. Any reuse of target-derived classes requires forming the class vocabulary inside each fit fold. [Team report](https://www.kaggle.com/competitions/planttraits2024/discussion/510393) · [Model implementation](https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/src/fgvc/models/plant_traits_model.py#L218-L257)
+
+All three placements were matched to the team and original writeup through the verified Meta Kaggle join. [Reviewed graph records](c52-ranked-pipelines.json) · [Coverage and source audit](reports/code-flow-c52.json)
+
+## Rebuild or expand coverage
+
+The two plan commands read the local Meta Kaggle catalogue. The queues cycle through contests so that a first pass spreads across competitions. Keep a slice of each plan with its capture receipts.
+
+```bash
+python -m ml_system.campaign.ranked_sources linked-notebooks /path/to/primary-writeups.sqlite3 \
+  > linked-notebooks.json
+python -m ml_system.campaign.ranked_sources linked-repositories /path/to/primary-writeups.sqlite3 \
+  > linked-repositories.json
+
+python -m ml_system.campaign.collect_sources selected-repositories.json source-cache github-receipts.json \
+  --resolve-public-head --max-files-per-entry 8
+python -m ml_system.campaign.kaggle_sources selected-notebooks.json notebook-cache notebook-receipts.json
+python -m ml_system.campaign.code_flow github-receipts.json source-cache source-flow.sqlite3 \
+  --additional notebook-receipts.json notebook-cache
+```
+
+GitHub capture records full commits and verifies blob hashes. Kaggle capture requires competition attribution in notebook metadata and records the source digest. The notebook collector stops on HTTP 429. Use `--flows source-flow.sqlite3` together with the other [index build inputs](RESEARCH-INDEX.md#build-or-extend-the-snapshot). The bundled database carries the derived records. Raw writeups, notebook data and downloaded code are kept outside the repository.

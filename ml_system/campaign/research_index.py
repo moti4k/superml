@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from ml_system.archive import OFFICIAL, REAL_WRITEUP, PIN, SOURCE
 
+from .code_flow import summarize as summarize_flows
 from .harvest import RESTRICTED
 from .ideas import CATALOG, PAPER_STOP_WORDS, load_catalog, tags, terms
 
@@ -25,6 +26,7 @@ create table metadata(name text primary key, body text not null);
 create table method(id text primary key, stage text not null, title text not null, maturity text not null, body text not null);
 create table evidence(id text primary key, kind text not null, contest text, rank integer, url text not null, body text not null);
 create table method_evidence(method text references method(id), evidence text references evidence(id), primary key(method,evidence));
+create table source_scope(contest text not null, url text not null, digest text not null, primary key(contest,url,digest));
 create table transition(source text references method(id), destination text references method(id),
                         pipeline text not null, relation text not null, evidence text references evidence(id),
                         primary key(source,destination,pipeline,relation,evidence));
@@ -56,7 +58,8 @@ LEAD_LINKS = {
 }
 KIND_ORDER = (
     "ranked_code", "paper_analysis", "independent_experiment",
-    "ranked_author_report", "static_code_call", "static_code_heuristic", "primary_research",
+    "ranked_author_report", "static_code_dependency", "static_code_call", "static_code_heuristic",
+    "primary_research",
 )
 
 
@@ -160,14 +163,25 @@ def add_cards(db, base, cards):
             db.execute("insert into method_evidence values (?,?)", (key, ev))
 
 
+def load_source_scope(target, source):
+    target.executemany("insert or ignore into source_scope values (?,?,?)", (
+        (contest, url, digest)
+        for contest, url, digest in source.execute("select contest,url,source_sha256 from source order by id")
+        if not RESTRICTED.search(contest + " " + url)
+    ))
+
+
 def add_observations(db, index):
     valid = known_methods(db)
     with closing(connect(index)) as source:
+        load_source_scope(db, source)
         source.row_factory = sqlite3.Row
         rows = source.execute("""select s.provider,s.contest,s.rank,s.rank_source,s.url,s.source_sha256,
             s.repository,s.revision,s.path,o.stage,o.technique,o.call_name,o.cell,o.line,o.end_line,o.evidence,o.settings
             from source s join observation o on s.id=o.source_id order by s.id,o.cell,o.line,o.technique,o.call_name""")
         for idx, row in enumerate(rows):
+            if RESTRICTED.search(row["contest"] + " " + row["url"]):
+                continue
             key = f'{row["stage"]}:{row["technique"]}'
             if key not in valid:
                 raise ValueError(f"Observed technique needs a concrete guide: {key}")
@@ -181,6 +195,36 @@ def add_observations(db, index):
             "files": source.execute("select count(*) from source").fetchone()[0],
             "contests": source.execute("select count(*) from (select distinct provider,contest from source)").fetchone()[0],
         }
+
+
+def add_flows(db, index):
+    valid = known_methods(db)
+    with closing(connect(index)) as source:
+        load_source_scope(db, source)
+        source.row_factory = sqlite3.Row
+        rows = source.execute("""
+            select s.*,d.relation,d.upstream,d.downstream,d.upstream_site,d.downstream_site
+            from source s join dependency d on s.id=d.source_id
+            order by s.id,d.relation,d.upstream_site,d.downstream_site
+        """)
+        for idx, row in enumerate(rows):
+            item = dict(row)
+            path_id = item.pop("id")
+            if RESTRICTED.search(item["contest"] + " " + item["repository"]):
+                continue
+            upstream, downstream = item["upstream"], item["downstream"]
+            if not {upstream, downstream} <= valid:
+                raise ValueError(f"Code flow requires method guides: {upstream} → {downstream}")
+            for key in ("upstream_site", "downstream_site", "cited_in"):
+                item[key] = json.loads(item[key])
+            name = f"flow:{idx}"
+            pipeline = f'{item["contest"]}/code/{item["provider"]}/{path_id}'
+            add_evidence(db, name, "static_code_dependency", item["url"], item, item["contest"], item["rank"])
+            db.executemany("insert into method_evidence values (?,?)",
+                           ((method, name) for method in sorted({upstream, downstream})))
+            db.execute("insert into transition values (?,?,?,?,?)",
+                       (upstream, downstream, pipeline, item["relation"], name))
+        return summarize_flows(source)
 
 
 def add_archive(db, archive, since, until):
@@ -237,8 +281,8 @@ def add_boards(db, paths):
                                        "source_sha256": source_hash, "captured_at": available_at})))
 
 
-def build(output, *, catalog=CATALOG, guides=None, observations=None, archive=None, boards=(), registration=None,
-          since=2016, until=2026):
+def build(output, *, catalog=CATALOG, guides=None, observations=None, flows=None, archive=None, boards=(),
+          registration=None, since=2016, until=2026):
     if output.exists():
         raise FileExistsError(output)
     base = catalog.parent
@@ -255,6 +299,7 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, archive=No
             load_graphs(db, base, raw["graph_files"])
             add_cards(db, base, cards)
             static = add_observations(db, observations) if observations else {}
+            dependencies = add_flows(db, flows) if flows else {}
             if registration:
                 for contest in read(registration)["contests"]:
                     if not RESTRICTED.search(contest["slug"] + " " + contest["title"]):
@@ -265,6 +310,7 @@ def build(output, *, catalog=CATALOG, guides=None, observations=None, archive=No
             manifest = {
                 "version": VERSION, "catalog_sha256": card_sha, "guides_sha256": sha(guides),
                 "observations_sha256": sha(observations) if observations else None,
+                "flows_sha256": sha(flows) if flows else None, "code_flow_coverage": dependencies,
                 "registration_sha256": sha(registration) if registration else None,
                 "archive": {"url": SOURCE, "revision": PIN, "database_sha256": sha(archive),
                             "years": [since, until]} if archive else None,
@@ -289,6 +335,7 @@ def coverage(db):
         "curated_experiments": scalar("select count(*) from method where maturity='curated_experiment'"),
         "evidence_by_kind": dict(db.execute("select kind,count(*) from evidence group by kind")),
         "pipeline_transitions": scalar("select count(*) from transition where relation='feeds'"),
+        "static_code_transitions": scalar("select count(*) from evidence where kind='static_code_dependency'"),
         "hypothesis_links": scalar("select count(*) from transition where relation='supports_hypothesis'"),
         "reviewed_ranked_solutions": scalar(
             "select count(*) from (select distinct contest,rank from evidence where kind like 'ranked_%')"),
@@ -310,18 +357,31 @@ def coverage(db):
     }
 
 
-def evidence_for(db, key, exclude, limit):
+def held_source_identities(db, contests):
+    if not contests or not db.execute("select 1 from sqlite_master where name='source_scope'").fetchone():
+        return set(), set()
+    rows = db.execute("select contest,url,digest from source_scope")
+    urls, digests = set(), set()
+    for contest, url, digest in rows:
+        if contest in contests:
+            urls.add(url)
+            digests.add(digest)
+    return urls, digests
+
+
+def evidence_for(db, key, exclude, limit, *, held=(frozenset(), frozenset())):
     rows = db.execute("""select e.* from method_evidence m join evidence e on e.id=m.evidence
                          where m.method=? order by e.rank is null,e.rank,e.id""", (key,))
     seen, answer, available = set(), [], []
     for row in rows:
         item = dict(row)
-        if item["contest"] in exclude:
+        item["body"] = json.loads(item["body"])
+        if (item["contest"] in exclude or item["url"] in held[0]
+                or item["body"].get("source_sha256") in held[1]):
             continue
         signature = (item["kind"], item["contest"], item["rank"], item["url"])
         if signature not in seen:
             seen.add(signature)
-            item["body"] = json.loads(item["body"])
             available.append(item)
     for kind in KIND_ORDER:
         answer.extend([row for row in available if row["kind"] == kind][:limit])
@@ -335,6 +395,7 @@ def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=N
     if available & unavailable:
         raise ValueError("A capability cannot be both available and unavailable")
     excluded = set(exclude)
+    held = held_source_identities(db, excluded)
     db.row_factory = sqlite3.Row
     words = terms(description) - PAPER_STOP_WORDS
     matched = []
@@ -367,18 +428,27 @@ def lookup(db, description, *, available=(), unavailable=(), exclude=(), stage=N
         key = row["id"]
         if key in excluded_cards:
             continue
-        evidence = evidence_for(db, key, excluded, 6)
+        evidence = evidence_for(db, key, excluded, 6, held=held)
         if not evidence:
             continue
-        transitions = [dict(edge) for edge in db.execute(
-            """select source,destination,pipeline,relation from transition t join evidence e on t.evidence=e.id
-                where (source=? or destination=?) and e.contest is not null order by pipeline,source,destination""",
-            (key, key)) if edge["pipeline"].split("/")[0] not in excluded]
+        transitions = []
+        for edge in db.execute(
+            """select source,destination,pipeline,relation,e.contest as contest,e.url,
+                      json_extract(e.body,'$.source_sha256') as digest
+                from transition t join evidence e on t.evidence=e.id
+                where (source=? or destination=?) and e.contest is not null
+                order by e.kind='static_code_dependency',pipeline,source,destination""",
+            (key, key),
+        ):
+            if edge["contest"] not in excluded and edge["url"] not in held[0] and edge["digest"] not in held[1]:
+                transitions.append({field: edge[field] for field in ("source", "destination", "pipeline", "relation", "contest")})
+            if len(transitions) == 16:
+                break
         status = "blocked" if blocked else ("needs_data" if missing else
                  ("experimental_candidate" if row["maturity"] == "curated_experiment" else "review_source"))
         results.append({"id": key, "stage": row["stage"], "title": row["title"], "status": status,
                         "score": score, "blocked_by": blocked, "missing": missing, "guide": info,
-                        "sources": evidence, "transitions": transitions[:16]})
+                        "sources": evidence, "transitions": transitions})
         if len(results) >= limit:
             break
     return results
@@ -443,6 +513,23 @@ def review_queue(db, limit):
     """, (limit,))]
 
 
+def source_graph_citations(db):
+    result = {}
+    for contest, rank, team, topic, post, url, digest, edges, cross_method in db.execute("""
+        select e.contest, json_extract(c.value,'$.rank'), json_extract(c.value,'$.team_id'),
+               json_extract(c.value,'$.topic'), json_extract(c.value,'$.body_sha256'), e.url,
+               json_extract(e.body,'$.source_sha256'), count(*),
+               sum(json_extract(e.body,'$.upstream') != json_extract(e.body,'$.downstream'))
+        from evidence e, json_each(e.body,'$.cited_in') c
+        where e.kind='static_code_dependency'
+        group by 1,2,3,4,5,6,7 order by 1,2,3,4,5,9 desc,8 desc,6,7
+    """):
+        result.setdefault((contest, rank, team, topic, post), []).append({
+            "url": url, "source_sha256": digest, "edges": edges, "cross_method_edges": cross_method,
+        })
+    return result
+
+
 def graph_backlog(db, *, batch, size, primary=None):
     """Batch rank slots without counting alternative writeups as extra solutions."""
     if batch < 1 or size < 1:
@@ -465,6 +552,7 @@ def graph_backlog(db, *, batch, size, primary=None):
     """)
     slots = {(row["contest"], row["rank"]): dict(row) for row in rows}
     linked = {}
+    source_graphs = source_graph_citations(db) if primary is not None else {}
     if primary is not None:
         primary.row_factory = sqlite3.Row
         rows = primary.execute("""
@@ -472,15 +560,21 @@ def graph_backlog(db, *, batch, size, primary=None):
             from writeup order by contest,rank,team_id
         """)
         for row in rows:
+            if RESTRICTED.search(row["contest"] + " " + row["url"]):
+                continue
             key = row["contest"], row["rank"]
-            linked.setdefault(key, []).append(dict(row))
+            identity = (*key, row["team_id"], row["topic"], row["body_sha256"])
+            linked.setdefault(key, []).append({**dict(row), "cited_source_graphs": source_graphs.get(identity, [])})
             slots.setdefault(key, {"has_lead": False, "has_final_reference": False, "evidence_nodes": 0})
+
+    def cited_graphs(key):
+        return [g for link in linked.get(key, ()) for g in link["cited_source_graphs"]]
 
     def priority(key):
         slot, links = slots[key], linked.get(key, [])
         available = any(link["topic_status"] == "primary_text_available" for link in links)
-        return (not available, not bool(links), not slot["has_lead"], not slot["has_final_reference"],
-                key[1], key[0])
+        return (not available, not any(g["cross_method_edges"] for g in cited_graphs(key)),
+                not bool(links), not slot["has_lead"], not slot["has_final_reference"], key[1], key[0])
 
     queue = sorted((key for key, row in slots.items() if not row["evidence_nodes"]), key=priority)
     result = []
@@ -508,6 +602,9 @@ def graph_backlog(db, *, batch, size, primary=None):
     return {"batch": batch, "batch_size": size, "rank_slots": len(slots),
             "contests": len({key[0] for key in slots}),
             "reviewed_graphs": len(slots) - len(queue), "queued": len(queue),
+            "queued_with_cited_source_graphs": sum(bool(cited_graphs(key)) for key in queue),
+            "queued_with_cross_method_graphs": sum(any(g["cross_method_edges"] for g in cited_graphs(key))
+                                                    for key in queue),
             "batches": (len(queue) + size - 1) // size, "items": result}
 
 
@@ -532,6 +629,36 @@ def pipeline(db, slug, rank):
         "select body from evidence where contest=? and rank=? and kind like 'ranked_%' order by id", (slug, rank))],
         "transitions": [dict(row) for row in db.execute(
             "select * from transition where pipeline=? order by source,destination", (f"{slug}/{rank}",))]}
+
+
+def code_graphs(db, contest, *, ranked_only=False):
+    """Return one partial source graph per pinned file, with occurrence nodes."""
+    graphs = {}
+    for graph_id, payload in db.execute("""
+        select t.pipeline,e.body from transition t join evidence e on t.evidence=e.id
+        where e.kind='static_code_dependency' and e.contest=? and (?=0 or e.rank is not null)
+        order by t.pipeline,t.evidence
+    """, (contest, ranked_only)):
+        item = json.loads(payload)
+        if graph_id not in graphs:
+            graphs[graph_id] = {
+                "classification": "static_partial_source",
+                "source": {key: item[key] for key in (
+                    "provider", "contest", "repository", "revision", "path", "url",
+                    "source_sha256", "rank", "rank_source", "cited_in")},
+                "nodes": {}, "edges": [],
+            }
+        graph = graphs[graph_id]
+        endpoints = []
+        for term in ("upstream", "downstream"):
+            site = item[term + "_site"]
+            key = canonical(site)
+            node = graph["nodes"].setdefault(key, {
+                "id": len(graph["nodes"]) + 1, "method": item[term], **site,
+            })
+            endpoints.append(node["id"])
+        graph["edges"].append({"from": endpoints[0], "to": endpoints[1], "relation": item["relation"]})
+    return [{**graph, "nodes": list(graph["nodes"].values())} for graph in graphs.values()]
 
 
 def profile_index(profile):
@@ -564,7 +691,7 @@ def main():
     parser.add_argument("--db", type=Path, default=DEFAULT)
     commands = parser.add_subparsers(dest="action", required=True)
     importer = commands.add_parser("build")
-    for option in ("observations", "archive", "registration"):
+    for option in ("observations", "flows", "archive", "registration"):
         importer.add_argument(f"--{option}", type=Path)
     importer.add_argument("--board", type=Path, action="append", default=[])
     commands.add_parser("coverage")
@@ -584,6 +711,9 @@ def main():
     graph = commands.add_parser("pipeline")
     graph.add_argument("contest")
     graph.add_argument("rank", type=int, choices=range(1, 11))
+    source_graph = commands.add_parser("code-graphs")
+    source_graph.add_argument("contest")
+    source_graph.add_argument("--ranked-only", action="store_true")
     backlog = commands.add_parser("queue")
     backlog.add_argument("--limit", type=int, default=20)
     bulk = commands.add_parser("graph-backlog")
@@ -594,7 +724,7 @@ def main():
     missing.add_argument("contest")
     args = parser.parse_args()
     if args.action == "build":
-        build(args.db, observations=args.observations, archive=args.archive, boards=args.board,
+        build(args.db, observations=args.observations, flows=args.flows, archive=args.archive, boards=args.board,
               registration=args.registration)
     with closing(connect(args.db)) as db:
         if args.action in {"build", "coverage"}:
@@ -616,6 +746,8 @@ def main():
             value["snapshot_sha256"] = sha(args.db)
         elif args.action == "method":
             value = details(db, args.id)
+        elif args.action == "code-graphs":
+            value = code_graphs(db, args.contest, ranked_only=args.ranked_only)
         elif args.action == "pipeline":
             value = pipeline(db, args.contest, args.rank)
         else:

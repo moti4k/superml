@@ -13,6 +13,7 @@ import re
 import sqlite3
 
 from .harvest import RESTRICTED
+from .kaggle_sources import REF
 
 
 VERSION = 1
@@ -366,6 +367,37 @@ def entries(db, contest, rank, *, include_text=False):
     return result
 
 
+def linked_sources(db, source_type):
+    """Round-robin across contests. A citation never assigns the author's rank to a source."""
+    grouped = {}
+    for contest, rank, team_id, topic, url, body_sha, link in db.execute("""
+        select contest,rank,team_id,topic,url,body_sha256,value
+        from writeup,json_each(writeup.draft,'$.code_links')
+        where topic_status='primary_text_available'
+        order by contest,rank,team_id,value
+    """):
+        if RESTRICTED.search(contest + " " + link):
+            continue
+        if source_type == "notebooks":
+            match = re.fullmatch(r"https://(?:www\.)?kaggle\.com/(?:code|kernels)/(.+)", link, re.I)
+            if not match or not REF.fullmatch(match[1]):
+                continue
+            field, ref = "ref", match[1]
+        else:
+            match = re.fullmatch(r"https://github\.com/([\w.-]+/[\w.-]+)(?:/[^\s]+)?", link, re.I)
+            if not match or any(part in {".", ".."} for part in match[1].split("/")):
+                continue
+            field, ref = "repository", match[1].removesuffix(".git").lower()
+        entries = grouped.setdefault(contest, {})
+        entry = entries.setdefault(ref, {field: ref, "contest": contest, "cited_in": []})
+        origin = {"rank": rank, "team_id": team_id, "topic": topic, "url": url, "body_sha256": body_sha}
+        if origin not in entry["cited_in"]:
+            entry["cited_in"].append(origin)
+    ordered = [list(grouped[contest].values()) for contest in sorted(grouped)]
+    return [batch[index] for index in range(max(map(len, ordered), default=0))
+            for batch in ordered if index < len(batch)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -375,6 +407,9 @@ def main():
     create.add_argument("out", type=Path)
     create.add_argument("--topics-only", action="store_true")
     create.add_argument("--rank-topics", type=Path)
+    for source_type in ("notebooks", "repositories"):
+        links = commands.add_parser(f"linked-{source_type}")
+        links.add_argument("catalog", type=Path)
     status = commands.add_parser("coverage")
     status.add_argument("catalog", type=Path)
     inspect = commands.add_parser("inspect")
@@ -388,8 +423,12 @@ def main():
                        topics_only=args.topics_only, rank_topics=args.rank_topics)
     else:
         with closing(sqlite3.connect(args.catalog.resolve(strict=True).as_uri() + "?mode=ro", uri=True)) as db:
-            result = (coverage(db) if args.action == "coverage"
-                      else entries(db, args.contest, args.rank, include_text=args.include_text))
+            if args.action == "coverage":
+                result = coverage(db)
+            elif args.action.startswith("linked-"):
+                result = linked_sources(db, args.action.removeprefix("linked-"))
+            else:
+                result = entries(db, args.contest, args.rank, include_text=args.include_text)
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

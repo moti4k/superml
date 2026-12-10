@@ -1,6 +1,7 @@
 {
   "version": 1,
   "graph_files": [
+    "c52-ranked-pipelines.json",
     "m5-author-graphs.json",
     "fast-audit-references-20261210.json",
     "arc-audit-references-20261210.json",

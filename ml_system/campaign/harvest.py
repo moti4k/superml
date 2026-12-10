@@ -19,7 +19,8 @@ from .techniques import LIMIT
 SLUG = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]*")
 RESTRICTED = re.compile(
     r"agent.security|prompt.injection|tool.attack|jailbreak|penetration.test|offensive.cyber|"
-    r"malware.generation|exploit.generation|bio.weap|bioweap|synthesis.evasion",
+    r"malware.generation|exploit.generation|bio.weap|bioweap|synthesis.evasion|"
+    r"\bctf\b|capture.the.flag|ai.village",
     re.I,
 )
 PERMANENT = {"covered", "no_notebooks", "no_eligible_source"}

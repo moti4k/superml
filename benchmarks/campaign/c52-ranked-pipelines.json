@@ -1,0 +1,253 @@
+[
+  {
+    "case": "amex-default-prediction",
+    "slug": "amex-default-prediction",
+    "rank": 1,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/amex-default-prediction/leaderboard",
+    "nodes": [
+      {
+        "id": "customer-stats",
+        "stage": "features",
+        "method": "group-aggregation",
+        "label": "Aggregate full and recent account statements by customer",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S2_manual_feature.py#L20-L68"
+      },
+      {
+        "id": "split-customers",
+        "stage": "validation",
+        "method": "grouped-cv",
+        "label": "Group the statement-level LightGBM folds by account",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S3_series_feature.py#L59-L68"
+      },
+      {
+        "id": "statement-scores",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Predict the customer label from individual statements",
+        "requires": [
+          "split-customers"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S3_series_feature.py#L32-L68"
+      },
+      {
+        "id": "score-history",
+        "stage": "features",
+        "method": "oof-score-history",
+        "label": "Pad and pack chronological statement-level scores into one row per customer",
+        "requires": [
+          "statement-scores"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S4_feature_combined.py#L9-L39"
+      },
+      {
+        "id": "customer-booster",
+        "stage": "model",
+        "method": "aggregate-feature-boosting",
+        "label": "Fit customer-scale LightGBM models with and without the score history",
+        "requires": [
+          "customer-stats",
+          "score-history"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S5_LGB_main.py#L86-L91"
+      },
+      {
+        "id": "customer-net",
+        "stage": "model",
+        "method": "sequence-tabular-fusion",
+        "label": "Train customer networks with statement sequences and optional aggregated features",
+        "requires": [
+          "customer-stats",
+          "score-history"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S6_NN_main.py#L29-L43"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Blend the four tree and network customer predictions with fixed coefficients",
+        "requires": [
+          "customer-booster",
+          "customer-net"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/jxzly/kaggle-american-express-default-prediction-1st-solution/blob/03b86f584bb61a34e31eb6343bd33ae753a92c02/S7_ensemble.py#L11-L18"
+      }
+    ],
+    "team": "lucky shake"
+  },
+  {
+    "case": "icecube-neutrinos-in-deep-ice",
+    "slug": "icecube-neutrinos-in-deep-ice",
+    "rank": 2,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/leaderboard",
+    "nodes": [
+      {
+        "id": "length-buckets",
+        "stage": "data",
+        "method": "length-matched-batches",
+        "label": "Batch events of similar lengths from randomly sampled input chunks",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/drhb/icecube-2nd-place/blob/484cdcfed01af5255dce148122b095a7427ec1cb/train.py#L33-L62"
+      },
+      {
+        "id": "embed-hits",
+        "stage": "features",
+        "method": "fourier-event-embeddings",
+        "label": "Encode hit coordinates, time and other sensor features for event modeling",
+        "requires": [
+          "length-buckets"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/drhb/icecube-2nd-place/blob/484cdcfed01af5255dce148122b095a7427ec1cb/src/models.py#L291-L343"
+      },
+      {
+        "id": "event-model",
+        "stage": "model",
+        "method": "relative-attention-event-encoder",
+        "label": "Apply masked attention with relative encodings before regressing a three-dimensional direction",
+        "requires": [
+          "embed-hits"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/drhb/icecube-2nd-place/blob/484cdcfed01af5255dce148122b095a7427ec1cb/src/models.py#L516-L550"
+      },
+      {
+        "id": "loss",
+        "stage": "training",
+        "method": "angular-likelihood-curriculum",
+        "label": "Start with directional likelihood and switch to angle error with a likelihood term",
+        "requires": [
+          "event-model"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/icecube-neutrinos-in-deep-ice/discussion/402882"
+      },
+      {
+        "id": "vector-blend",
+        "stage": "ensemble",
+        "method": "direction-vector-blending",
+        "label": "Normalize the model weights and blend predicted vectors",
+        "requires": [
+          "loss"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/drhb/icecube-2nd-place/blob/484cdcfed01af5255dce148122b095a7427ec1cb/predict.py#L117-L143"
+      },
+      {
+        "id": "spherical",
+        "stage": "postprocessing",
+        "method": "vector-to-spherical-output",
+        "label": "Convert the blended prediction to azimuth and zenith",
+        "requires": [
+          "vector-blend"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/drhb/icecube-2nd-place/blob/484cdcfed01af5255dce148122b095a7427ec1cb/predict.py#L144-L154"
+      }
+    ],
+    "team": "IceMix"
+  },
+  {
+    "case": "planttraits2024",
+    "slug": "planttraits2024",
+    "rank": 1,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/planttraits2024/leaderboard",
+    "nodes": [
+      {
+        "id": "pseudo-species",
+        "stage": "data",
+        "method": "target-profile-auxiliary-labels",
+        "label": "Construct training species classes from shared trait profiles",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/planttraits2024/discussion/510393"
+      },
+      {
+        "id": "image-tokens",
+        "stage": "features",
+        "method": "pretrained-image-embedding",
+        "label": "Encode and pool pretrained image backbone features",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/src/fgvc/models/plant_traits_model.py#L241-L245"
+      },
+      {
+        "id": "fusion",
+        "stage": "features",
+        "method": "image-tabular-fusion",
+        "label": "Encode the tabular input and concatenate its embedding with image features",
+        "requires": [
+          "image-tokens"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/src/fgvc/models/plant_traits_model.py#L241-L256"
+      },
+      {
+        "id": "heads",
+        "stage": "model",
+        "method": "regression-with-classification-head",
+        "label": "Fit regression and auxiliary species classification heads on the fused representation",
+        "requires": [
+          "fusion",
+          "pseudo-species"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/src/fgvc/models/plant_traits_model.py#L218-L257"
+      },
+      {
+        "id": "rates",
+        "stage": "training",
+        "method": "layerwise-learning-rate-decay",
+        "label": "Use smaller learning rates for earlier pretrained layers",
+        "requires": [
+          "heads"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/src/fgvc/models/plant_traits_model.py#L371-L398"
+      },
+      {
+        "id": "species-decode",
+        "stage": "postprocessing",
+        "method": "class-probability-target-expectation",
+        "label": "Map species class predictions back to traits through posterior probabilities",
+        "requires": [
+          "rates"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/notebooks/plantTraits/run_submission.ipynb",
+        "cell": 8,
+        "line": 22,
+        "snapshot_sha256": "4e5f8b68af8d01b0ea3352e7ce3ade8ace5f3f32060d38c44d25ade4d37b7902"
+      },
+      {
+        "id": "final-blend",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Blend direct trait regression and species-derived trait predictions",
+        "requires": [
+          "species-decode",
+          "rates"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/dysdsyd/planttraits2024/blob/62bc55fa4735872fbc446f607c78579e938cc2bc/notebooks/plantTraits/run_submission.ipynb",
+        "cell": 8,
+        "line": 38,
+        "snapshot_sha256": "4e5f8b68af8d01b0ea3352e7ce3ade8ace5f3f32060d38c44d25ade4d37b7902"
+      }
+    ],
+    "team": "Daft Vader"
+  }
+]

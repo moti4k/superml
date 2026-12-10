@@ -51,14 +51,35 @@ def select_files(tree, spec, max_files):
     return chosen
 
 
-def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024):
+def public_commit(repository):
+    """Resolve the current commit of a public repository without cloning it."""
+    if not GITHUB_REPO.fullmatch(repository):
+        raise ValueError("Malformed GitHub repository reference")
+    metadata = github_api(f"repos/{repository}")
+    if metadata.get("private") is not False:
+        raise ValueError("Expected a public repository")
+    commit = github_api(f"repos/{repository}/commits/HEAD")["sha"]
+    if not COMMIT.fullmatch(commit):
+        raise ValueError("GitHub did not return an immutable commit")
+    return commit
+
+
+def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024, *, resolve_public_head=False):
     cache = Path(cache)
     cache.mkdir(parents=True, exist_ok=True)
     records, failures = [], []
     total_bytes = 0
     for spec in specs:
-        repository, commit = spec["repository"], spec["commit"]
-        if not GITHUB_REPO.fullmatch(repository) or not COMMIT.fullmatch(commit):
+        repository, commit = spec["repository"], spec.get("commit")
+        if not GITHUB_REPO.fullmatch(repository):
+            raise ValueError("Malformed GitHub repository reference")
+        if commit is None and resolve_public_head:
+            try:
+                commit = public_commit(repository)
+            except (OSError, KeyError, subprocess.SubprocessError, ValueError):
+                failures.append({"contest": spec["contest"], "repository": repository, "kind": "head_unavailable"})
+                continue
+        if not isinstance(commit, str) or not COMMIT.fullmatch(commit):
             raise ValueError(f"Pin a full GitHub commit in {repository}")
         try:
             snapshot = github_api(f"repos/{repository}/git/trees/{commit}?recursive=1")
@@ -91,12 +112,15 @@ def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024):
                     with destination.open("xb") as stream:
                         stream.write(data)
                 total_bytes += len(data)
-                records.append({
-                    "provider": spec["provider"], "contest": spec["contest"],
+                record = {
+                    "provider": spec.get("provider", "kaggle"), "contest": spec["contest"],
                     "repository": repository, "commit": commit, "path": path.as_posix(), "local": name,
                     "sha256": hashlib.sha256(data).hexdigest(), "rank": rank,
                     "rank_source": spec.get("rank_source") if rank is not None else None,
-                })
+                }
+                if spec.get("cited_in"):
+                    record["cited_in"] = spec["cited_in"]
+                records.append(record)
             except (OSError, ValueError) as error:
                 failures.append({"contest": spec["contest"], "path": path.as_posix(),
                                  "kind": type(error).__name__})
@@ -109,10 +133,12 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--max-files-per-entry", type=int, default=4)
+    parser.add_argument("--resolve-public-head", action="store_true")
     args = parser.parse_args()
     if args.max_files_per_entry < 1:
         parser.error("Provide a positive number of files per entry")
-    records, failures = fetch(json.loads(args.repositories.read_text()), args.cache, args.max_files_per_entry)
+    records, failures = fetch(json.loads(args.repositories.read_text()), args.cache, args.max_files_per_entry,
+                              resolve_public_head=args.resolve_public_head)
     with args.manifest.open("x", encoding="utf-8") as file:
         json.dump(records, file, ensure_ascii=False, indent=2)
         file.write("\n")

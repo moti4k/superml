@@ -402,3 +402,9 @@ Implemented binned naive Bayes and tree-augmented naive Bayes as CPU alternative
 ## C42 Verify a binary OOF stacking policy in the sealed workflow
 
 Added an opt-in logit stack with class and row alignment checks, fit-excluded fold receipts, matched probability and logit means, and a hard fit-attempt budget. Three identical refitted members serve all configurations. The main eight-panel comparison found one passing confirmation family, Phoneme. The held Electricity effect reversed across origins and one comparison regressed credibly. A separate diagnostic found that the best OOF-selected Extra Trees member beat the stack on both Phoneme held panels. The stack stays opt-in. The chronological workflow also resumed with zero new fits and an unchanged evaluation receipt. [C42 evidence](../benchmarks/campaign/RESULTS.md#c42--evaluate-oof-logit-stacking-against-two-fixed-means)
+
+## C52 Recover source code dependencies at competition scale
+
+Scanned 3,582 pinned source records and built partial graphs for 476 records in 414 contests. Of these, 233 files in 214 contests show a dependency between distinct methods. Independently mapped 3,506 edge endpoints to exact AST calls and verified the source digests. Both databases replayed byte-for-byte. The bundled search withholds held-contest code by scope, URL and digest.
+
+Reviewed the ranked American Express, IceCube and PlantTraits pipelines against original team reports and pinned code. The resulting index has 79 reviewed solution graphs in 22 evaluation scopes. Linked notebooks and repositories retain the identity of the citing team separately from the source attribution. Kaggle capped additional notebook requests with HTTP 429. GitHub capture remained available. [Measurements and locators](../benchmarks/campaign/reports/code-flow-c52.json)
