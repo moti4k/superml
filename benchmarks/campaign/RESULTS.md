@@ -276,3 +276,18 @@ LSA gains came from xarray and SymPy. Without an explicit edited file path in th
 The two server runs finished retrieval in 74.4 and 79.1 seconds with two workers. They reproduced prediction bytes and independent grades. The fitter used the query text, pinned source files and a separate network namespace. A probe verified that the original dataset and held targets in both run directories were unreadable. [Reproduction commands](README.md#reproduce-file-localization-on-open-repository-snapshots)
 
 Gemma's official score is the share of hidden issues whose submitted patches pass validation. C32 evaluated file retrieval and did not generate or test patches. The organizer's data listing was accessible, while the listed harness readme returned HTTP 403 and the documented public task path returned 404 when requested through the CLI. The official final standings are retained as reference. [Access receipt](reports/gemma-access-refresh-c32-20261210.json) · [Final standings](reports/gemma-final-references-20261210.json) · [Organizer scoring](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview)
+
+## C40 Airline satisfaction on the recovered competition training mirror
+
+The recovered S6E10 CSVs match the names and exact byte lengths in the official file list. The public mirror is pinned by commit and content hashes. Kaggle supplied no checksum for cross-provider byte comparison. The fit process used the three CSV files as data and did not execute mirror code. The recipe follows the first controlled hypothesis from the frozen anonymous plan. The other plan hypotheses remain separate. [Protocol](tasks/airline-s6e10-c40.json) · [Frozen anonymous plan](receipts/case-07.json)
+
+| Fixed LightGBM recipe | Development fold 1 | Fold 2 | Fold 3 | Held AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Ordered ratings | 0.956555 | 0.957712 | 0.957540 | 0.957267 |
+| Native unordered categories | 0.956409 | 0.957854 | 0.957363 | 0.957344 |
+
+Both arms used the same 150,000 labeled rows per development fit, the same tree budget, and the complete 524,726-row outer development partition for refit. The held panel has 174,909 rows. Native categories won one development fold. The registered selection kept ordered ratings. The held paired difference was +0.000077 with a post-hoc 95% row-bootstrap interval of [−0.000139, +0.000262]. This single split supports retaining the ordered control for this recipe. [Measured receipt](reports/airline-c40-20261210.json)
+
+The frozen selection also refit on all 699,635 available training rows and exported a probability for each of the 299,844 unlabeled IDs. The two outer models, held predictions, full-data model and submission reproduced byte-for-byte across isolated runs. Final standings and hosted test outcomes were outside fitting. This export has no official score or ranking. [Reproduction](README.md#reproduce-airline-satisfaction-from-the-pinned-csv-mirror) · [Final reference standings](airline-c40-final-top10.json)
+
+After locking the recipe, the winner audit found a class-conditional generative branch and aligned OOF logit stacking beyond the planned raw-tree baseline. Both entered the idea catalog as separately testable hypotheses. [Solution comparison](AIRLINE-SOLUTION-GRAPH.md)

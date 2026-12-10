@@ -147,15 +147,20 @@
       "blind_receipt": "receipts/case-07.json",
       "blind_plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
       "latest_platform_flag_submissions_disabled": false,
-      "measurement_scope": "source_only",
+      "measurement_scope": "competition_train_mirror_holdout",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Official training archive returned HTTP 403. The original airline data experiment used a different population.",
+      "scope_note": "Official file names and byte sizes match the pinned public mirror. Paired lightGBM comparison uses 174,909 held rows from the contest train mirror; full-train refit exports 299,844 ordered official-style test predictions. Hosted private test labels and equivalent late-score population remain unavailable.",
       "artifacts": [
-        "reports/airline-source-42.json"
+        "reports/airline-source-42.json",
+        "reports/airline-c40-20261210.json",
+        "airline-c40-final-top10.json",
+        "reports/airline-c40-method-delta.json"
       ],
       "official_source": "https://www.kaggle.com/competitions/playground-series-s6e10/data",
-      "access_artifact": "reports/cohort-access-refresh-20261210.json"
+      "access_artifact": "reports/cohort-access-refresh-20261210.json",
+      "mirror_protocol": "tasks/airline-s6e10-c40.json",
+      "mirror_report": "reports/airline-c40-20261210.json"
     },
     {
       "slug": "rsna-knee-abnormality-detection",

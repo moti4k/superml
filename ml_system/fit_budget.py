@@ -21,7 +21,8 @@ class FitBudget:
         self.maximum = maximum
 
     def records(self):
-        return [json.loads(path.read_bytes()) for path in sorted(self.directory.glob("*.json"))]
+        receipts = (path for path in self.directory.glob("*.json") if path.stem.isdecimal())
+        return [json.loads(path.read_bytes()) for path in sorted(receipts)]
 
     def attempt(self, *, phase, recipe, fold, suffix, produce):
         self.directory.mkdir(exist_ok=True)

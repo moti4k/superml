@@ -1,0 +1,23 @@
+{
+  "case": "playground-series-s6e10",
+  "evidence": "competition_train_mirror_holdout",
+  "blind_plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+  "source": "https://raw.githubusercontent.com/SaiabhijnaP/airline-passenger-satisfaction/0277a513a951bde4349fdf20fd71edf16160528d/",
+  "files": {
+    "train.csv": {"rows": 699635, "sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36"},
+    "test.csv": {"rows": 299844, "sha256": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6"},
+    "sample_submission.csv": {"rows": 299844, "sha256": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"}
+  },
+  "contract": {
+    "task": {"name": "playground-series-s6e10", "target": "satisfaction", "metric": "auc", "split": "iid", "drop": ["id"]},
+    "search": {"seed": 42, "folds": 3}
+  },
+  "service_block": ["Inflight wifi service", "Ease of Online booking", "Food and drink", "Online boarding", "Seat comfort", "Inflight entertainment", "On-board service", "Leg room service", "Baggage handling", "Checkin service", "Cleanliness"],
+  "recipes": ["ordered", "categorical"],
+  "learner": {"num_leaves": 31, "max_depth": 6, "n_estimators": 250, "learning_rate": 0.06, "min_child_samples": 35, "n_jobs": 4},
+  "screen_fit_rows": 150000,
+  "min_mean_auc_gain": 0.00015,
+  "minimum_winning_folds": 2,
+  "max_fits": 8,
+  "scope": "Fixed blind-plan representation comparison. Use the same LightGBM configuration and development rows for the service ratings encoded as numeric versus native unordered categories. Use numeric as control. Refits use all outer development rows. A separate export refits the frozen selection on all competition training rows. No external labeled data, mirror solution code, official held labels or contest score are used."
+}

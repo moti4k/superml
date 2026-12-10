@@ -1,0 +1,129 @@
+{
+  "comparisons": [
+    {
+      "case": "case-07",
+      "rank": 1,
+      "team": "Chris Deotte",
+      "shared": [
+        [
+          "model",
+          "raw-tree-control"
+        ],
+        [
+          "validation",
+          "stratified-development-folds"
+        ]
+      ],
+      "planned_only": [
+        [
+          "ensemble",
+          "equal-weight-blend"
+        ],
+        [
+          "features",
+          "explicit-missingness"
+        ],
+        [
+          "model",
+          "linear-challenger"
+        ],
+        [
+          "preprocessing",
+          "ordinal-versus-categorical"
+        ],
+        [
+          "training",
+          "fit-only-domain-weighting"
+        ]
+      ],
+      "reference_only": [
+        [
+          "ensemble",
+          "logit-oof-stack"
+        ],
+        [
+          "inference",
+          "aligned-oof-test-pairs"
+        ],
+        [
+          "model",
+          "label-conditional-order-aggregation"
+        ],
+        [
+          "training",
+          "source-domain-generative-pretraining"
+        ]
+      ],
+      "shared_dependencies": [],
+      "different_reference_dependencies": [
+        [
+          [
+            "validation",
+            "stratified-development-folds"
+          ],
+          [
+            "model",
+            "raw-tree-control"
+          ]
+        ]
+      ],
+      "code_anchored_methods": 6
+    }
+  ],
+  "reference_gaps": [
+    {
+      "case": "case-07",
+      "stage": "inference",
+      "method": "aligned-oof-test-pairs",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-07",
+      "stage": "model",
+      "method": "label-conditional-order-aggregation",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-07",
+      "stage": "ensemble",
+      "method": "logit-oof-stack",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    },
+    {
+      "case": "case-07",
+      "stage": "training",
+      "method": "source-domain-generative-pretraining",
+      "ranks": [
+        1
+      ],
+      "code_anchored_ranks": [
+        1
+      ]
+    }
+  ],
+  "score_evidence": "separate_evaluation_required",
+  "final_standings": {
+    "case-07": {
+      "reference_only": true,
+      "metric": "roc_auc",
+      "source": "https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard",
+      "fifth_score": "0.96292",
+      "tenth_score": "0.96254"
+    }
+  }
+}

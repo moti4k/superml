@@ -1,0 +1,83 @@
+[
+  {
+    "case": "case-07",
+    "slug": "playground-series-s6e10",
+    "role": "ranked_reference",
+    "rank": 1,
+    "team": "Chris Deotte",
+    "rank_evidence": "https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "stratified-development-folds",
+        "label": "Shared stratified folds",
+        "requires": [],
+        "evidence": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/common/data.py#L45-L52",
+        "evidence_kind": "code",
+        "snapshot_sha256": "2a904b6899efcdd714c9c2c711f823681ff583e6ea7789c3a123cfe43766e440"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "raw-tree-control",
+        "label": "Raw-feature XGBoost control",
+        "requires": [
+          "split"
+        ],
+        "evidence": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/xgboost_raw/train.py#L20-L49",
+        "evidence_kind": "code",
+        "snapshot_sha256": "881610d5f72a9b2f9e5294ef57fb37c3d1f0df269a83e01a3d6cc423ad231bb6"
+      },
+      {
+        "id": "replica",
+        "stage": "training",
+        "method": "source-domain-generative-pretraining",
+        "label": "Label-conditional generator trained on the original survey",
+        "requires": [],
+        "evidence": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_replica/train_replica.py#L66-L72",
+        "evidence_kind": "code",
+        "snapshot_sha256": "05049b072276ffcdb5e1d5bace4e8aeb59b330de74ccf0f2903c89178dc6f1c9"
+      },
+      {
+        "id": "likelihood",
+        "stage": "model",
+        "method": "label-conditional-order-aggregation",
+        "label": "Fold-local likelihood ratio across field orders",
+        "requires": [
+          "replica",
+          "split"
+        ],
+        "evidence": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/models/gpt2_target_first/train.py#L148-L170",
+        "evidence_kind": "code",
+        "snapshot_sha256": "d384c5668b25f609d0c7b130c555467a87800645831fbf362ee759ea1e46429b"
+      },
+      {
+        "id": "pairs",
+        "stage": "inference",
+        "method": "aligned-oof-test-pairs",
+        "label": "One aligned OOF/test pair per stream",
+        "requires": [
+          "split",
+          "tree",
+          "likelihood"
+        ],
+        "evidence": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/common/pairs.py#L36-L48",
+        "evidence_kind": "code",
+        "snapshot_sha256": "172d81397625aeeaf496e3d00eb8f7f072a03ea8cd86d8e1e99d9a30d49cbdd1"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "logit-oof-stack",
+        "label": "Logit transform and regularized OOF stack",
+        "requires": [
+          "pairs"
+        ],
+        "evidence": "https://github.com/cdeotte/kaggle-playground-solutions/blob/e5a03fffe08a8904feb40c66b85142abb1ec6cc7/s6e10_airline_satisfaction/stack/stack.py#L111-L139",
+        "evidence_kind": "code",
+        "snapshot_sha256": "098a38213c9f46bbe35d5fcac9961f6b373323310df16de7fbad2ff1a63043d5"
+      }
+    ]
+  }
+]

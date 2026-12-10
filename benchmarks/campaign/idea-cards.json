@@ -5,7 +5,8 @@
     "fast-audit-references-20261210.json",
     "arc-audit-references-20261210.json",
     "rsna-c31-ranked-graphs.json",
-    "optiver-c37-ranked-graphs.json"
+    "optiver-c37-ranked-graphs.json",
+    "airline-c40-ranked-graphs.json"
   ],
   "cards": [
     {
@@ -1144,6 +1145,53 @@
       "anchors": [],
       "papers": [
         "order-book-event-imbalance"
+      ]
+    },
+    {
+      "id": "label-conditional-row-likelihood",
+      "stage": "model",
+      "title": "Compare conditional likelihood with direct tabular classification",
+      "mechanism": "Fit class-conditional row likelihoods and use their contrast as an independent score. Compare order aggregation and direct classification at the same information and compute budget.",
+      "keywords": "tabular generative transformer Bayes likelihood permutation fields tree ranking",
+      "requires": [
+        "tabular-input",
+        "supervised-classification"
+      ],
+      "conflicts": [],
+      "experiment": "Screen independent field counts and class-conditional pair interactions first. On a separate locked split, compare likelihood, direct discrimination and an equal-weight blend. When testing order augmentation use the same token budget and report inference cost.",
+      "scope": "The winning code demonstrates one implementation on competition data with source pretraining. It does not isolate pretraining, order averaging, or the downstream stack.",
+      "anchors": [
+        [
+          "playground-series-s6e10",
+          1,
+          "likelihood"
+        ]
+      ]
+    },
+    {
+      "id": "aligned-oof-logit-stacking",
+      "stage": "ensemble",
+      "title": "Verify fit-excluded row alignment for logit stacking",
+      "mechanism": "Associate each prediction stream with scored IDs, fold membership, class order and the matching inference stream. Fit a small regularized stacker in an outer validation loop.",
+      "keywords": "ensemble out of fold nested stack paired out-of-fold predictions logistic clipped logits ids",
+      "requires": [
+        "matched-oof-predictions",
+        "independent-outer-holdout"
+      ],
+      "conflicts": [],
+      "experiment": "Compare equal probability mean, equal logit mean and a nested L2 logit stack. Measure gain by outer fold and include equal-budget own-only runs.",
+      "scope": "The winning implementation exports aligned pairs and fits a logistic stack. For redistribution or a new task, validate source permission, row identity and training exclusion before use.",
+      "anchors": [
+        [
+          "playground-series-s6e10",
+          1,
+          "pairs"
+        ],
+        [
+          "playground-series-s6e10",
+          1,
+          "stack"
+        ]
       ]
     }
   ],

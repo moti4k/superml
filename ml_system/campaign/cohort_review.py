@@ -158,6 +158,45 @@ def verify_localization(directory, entry, artifacts, scope, slug):
         raise ValueError("Localization evidence lacks a verified isolated replay")
 
 
+def verify_competition_mirror(directory, entry, artifacts, scope, slug):
+    protocol = read(relative(directory, entry["mirror_protocol"]))
+    report_path = relative(directory, entry["mirror_report"])
+    report = read(report_path)
+    frozen = report["frozen"]
+    registration = report["prepared"]
+    export = report["unlabeled_export"]
+    train = protocol["files"]["train.csv"]
+    test = protocol["files"]["test.csv"]
+    if (report_path not in artifacts or protocol["case"] != slug or report["case"] != slug
+            or protocol["evidence"] != scope or report["evaluation_scope"] != scope
+            or protocol["blind_plan_sha256"] != entry["blind_plan_sha256"]
+            or report["blind_plan_sha256"] != entry["blind_plan_sha256"]
+            or frozen["protocol_sha256"] != digest(protocol)
+            or registration["contract_sha256"] != digest(protocol["contract"])
+            or frozen["source_sha256"] != train["sha256"]
+            or registration["source_sha256"] != train["sha256"]):
+        raise ValueError("The mirror experiment differs from its protocol, source or sealed plan")
+    panels = registration["panels"]
+    held = report["held"]
+    if (panels["train"]["rows"] + held["rows"] != train["rows"]
+            or panels["holdout"]["rows"] != held["rows"]
+            or panels["holdout"]["ids_sha256"] != frozen["held_ids_sha256"]
+            or not 0 < held["positive"] < held["rows"]
+            or set(held["auc"]) != set(protocol["recipes"])
+            or any(not 0 <= score <= 1 for score in held["auc"].values())
+            or export["rows"] != test["rows"] or export["refit_rows"] != train["rows"]
+            or export["selected"] != frozen["selected"]
+            or export["ids_sha256"] != report["test"]["test_ids_sha256"]
+            or not SHA256.fullmatch(export["sha256"])):
+        raise ValueError("The mirror scores and test export do not match registered rows")
+    repeat = report["repeat"]
+    if (repeat["models"] != frozen["models"]
+            or repeat["predictions_sha256"] != frozen["predictions_sha256"]
+            or repeat["submission_sha256"] != export["sha256"]
+            or repeat["export_model_sha256"] != export["model_sha256"]):
+        raise ValueError("Independent repeat hashes differ from the mirror result")
+
+
 def keyed(rows):
     by_slug = {row["slug"]: row for row in rows}
     if len(by_slug) != len(rows):
@@ -217,6 +256,8 @@ def audit(ledger_path, seal_path):
                 and report.get("episodes", 0) > 0 and report.get("tasks", 0) > 0 for report in reports
             ):
                 raise ValueError("A published trace replay needs its own matching cohort receipt")
+        if scope == "competition_train_mirror_holdout":
+            verify_competition_mirror(directory, entry, artifacts, scope, slug)
         if scope == "external_e047_chromosome_holdout":
             verify_expression(directory, entry, artifacts, scope, slug)
         if scope == "external_kneemri_single_series_acl_holdout":

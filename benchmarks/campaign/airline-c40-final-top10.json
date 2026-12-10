@@ -1,0 +1,72 @@
+[
+  {
+    "case": "case-07",
+    "slug": "playground-series-s6e10",
+    "metric": "roc_auc",
+    "direction": "max",
+    "source": "https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard",
+    "retrieval": "Kaggle CLI 2.2.5 competitions leaderboard --show --csv, final prefix, 2026-12-10",
+    "teams": [
+      {
+        "rank": 1,
+        "team": "Chris Deotte",
+        "team_id": 17016534,
+        "score": "0.96318"
+      },
+      {
+        "rank": 2,
+        "team": "Prior",
+        "team_id": 17059754,
+        "score": "0.96308"
+      },
+      {
+        "rank": 3,
+        "team": "Christoffer Thimsen",
+        "team_id": 17022251,
+        "score": "0.96306"
+      },
+      {
+        "rank": 4,
+        "team": "Ole-Jakob",
+        "team_id": 17013295,
+        "score": "0.96304"
+      },
+      {
+        "rank": 5,
+        "team": "Abdelrahman mohsen",
+        "team_id": 17218419,
+        "score": "0.96292"
+      },
+      {
+        "rank": 6,
+        "team": "srikalyan",
+        "team_id": 17138199,
+        "score": "0.96280"
+      },
+      {
+        "rank": 7,
+        "team": "UIT - Loc & An",
+        "team_id": 17103695,
+        "score": "0.96263"
+      },
+      {
+        "rank": 8,
+        "team": "Maher el Ouahabi",
+        "team_id": 17012058,
+        "score": "0.96262"
+      },
+      {
+        "rank": 9,
+        "team": "Fritz Cremer",
+        "team_id": 17128127,
+        "score": "0.96259"
+      },
+      {
+        "rank": 10,
+        "team": "Vivillon",
+        "team_id": 17032917,
+        "score": "0.96254"
+      }
+    ]
+  }
+]

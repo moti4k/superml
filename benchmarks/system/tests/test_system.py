@@ -206,6 +206,19 @@ class SealedWorkflowTests(unittest.TestCase):
             sealed_grade(work, root / "grade.json")
 
 
+    def test_json_artifacts_are_excluded_from_fit_attempt_count(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            ledger = FitBudget(Path(scratch) / "attempts", maximum=2)
+            receipt = {"phase": "development", "recipe": "numeric", "fold": 0, "suffix": ".score.json"}
+            artifact = ledger.attempt(**receipt, produce=lambda path: path.write_text('{"score": 0.75}'))
+            producer = unittest.mock.Mock()
+            replay = ledger.attempt(**receipt, produce=producer)
+            self.assertEqual(artifact, replay)
+            producer.assert_not_called()
+            self.assertEqual(ledger.summary()["attempts"], 1)
+            ledger.attempt(**{**receipt, "fold": 1}, produce=lambda path: path.write_text('{"score": 0.76}'))
+            self.assertEqual(ledger.summary()["attempts"], 2)
+
     def test_interrupted_attempt_cannot_be_retried_after_budget_exhaustion(self):
         with tempfile.TemporaryDirectory() as scratch:
             directory = Path(scratch) / "attempts"

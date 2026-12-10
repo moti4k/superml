@@ -1,0 +1,177 @@
+{
+  "case": "playground-series-s6e10",
+  "evaluation_scope": "competition_train_mirror_holdout",
+  "frozen": {
+    "protocol_sha256": "06c6c12320a616000ba2ad8ba0e0a186ad3f3e1e71c28e428b4fabdc52744056",
+    "source_sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "held_ids_sha256": "4f9b4d937c2a95cddcd253ee14bdde1953306b573a0a6f0a945f38b7a847a125",
+    "development": {
+      "ordered": [
+        0.9565545767316359,
+        0.9577119127057696,
+        0.9575400447994944
+      ],
+      "categorical": [
+        0.9564086081651588,
+        0.9578543232113368,
+        0.9573626175569394
+      ]
+    },
+    "selected": "ordered",
+    "budget": {
+      "max_fits": 8,
+      "attempts": 8,
+      "development": {
+        "ok": 6,
+        "failed": 0,
+        "started": 0,
+        "seconds": 24.911362707964145
+      },
+      "refit": {
+        "ok": 2,
+        "failed": 0,
+        "started": 0,
+        "seconds": 13.29688937496394
+      }
+    },
+    "models": {
+      "ordered": "3d0307d4b03be0c1500148903dc23fbb7d7ddf973dad971c5de458f612e178f9",
+      "categorical": "72fc6f8b35d50d2f533e35d1d4ca2e988d9c335a13f80eff534082c2fdcbebe3"
+    },
+    "predictions_sha256": "647eee6ad61eb0bf4b651c685335be56159f614dac061310020a206fbdfcd84e",
+    "implementation_sha256": "1bec0cb4a387ec96c0a19d1d7dd677808592e0a3f80ca10052af5de88074527f",
+    "environment": {
+      "lightgbm": "4.6.0",
+      "scikit-learn": "1.7.2",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "pyarrow": "22.0.0"
+    }
+  },
+  "source": "https://raw.githubusercontent.com/SaiabhijnaP/airline-passenger-satisfaction/0277a513a951bde4349fdf20fd71edf16160528d/",
+  "blind_plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+  "held": {
+    "rows": 174909,
+    "positive": 77585,
+    "auc": {
+      "ordered": 0.9572668210913529,
+      "categorical": 0.9573441850944221
+    }
+  },
+  "prepared": {
+    "format_version": 2,
+    "contract": {
+      "task": {
+        "name": "playground-series-s6e10",
+        "target": "satisfaction",
+        "metric": "auc",
+        "split": "iid",
+        "drop": [
+          "id"
+        ]
+      },
+      "search": {
+        "seed": 42,
+        "folds": 3
+      }
+    },
+    "contract_sha256": "85b1d238a85d20e1c5f2407dbca4a6f45d165e94d70e138baf5ba10b7331720d",
+    "development_splits_sha256": "013b25bc6ebf3b3ff7fb79c76fabba78492d0fe2041529080ca184eeece6d1a2",
+    "source_sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "targets_sha256": "adf672fbdf3249dd9295780c56b6a8ae0e79f8ad97034b0bec8cadfdfcd379f6",
+    "panels": {
+      "train": {
+        "sha256": "e90783c98528e1a0ca09d76743c3dcc2343a482e972d0b3f085874239c7380e1",
+        "rows": 524726,
+        "ids_sha256": "427fb6aa2261c89696b2e60e4fcdfa77b03a772cb076e2bb6f3079b49011a35a"
+      },
+      "holdout": {
+        "sha256": "e88e36b12cf211afe0e296dc39048ce16075cce779c33c03a0289132609c1949",
+        "rows": 174909,
+        "ids_sha256": "4f9b4d937c2a95cddcd253ee14bdde1953306b573a0a6f0a945f38b7a847a125"
+      }
+    }
+  },
+  "test": {
+    "protocol_sha256": "06c6c12320a616000ba2ad8ba0e0a186ad3f3e1e71c28e428b4fabdc52744056",
+    "train_labeled_rows": 699635,
+    "test_ids_sha256": "1b7e39130f335941083106cec0df0dfff7de5731d2ef49f71e0cbf7becdcd9cb",
+    "columns": [
+      "Age",
+      "Flight Distance",
+      "Inflight wifi service",
+      "Departure/Arrival time convenient",
+      "Ease of Online booking",
+      "Gate location",
+      "Food and drink",
+      "Online boarding",
+      "Seat comfort",
+      "Inflight entertainment",
+      "On-board service",
+      "Leg room service",
+      "Baggage handling",
+      "Checkin service",
+      "Cleanliness",
+      "Departure Delay in Minutes",
+      "Arrival Delay in Minutes",
+      "Gender",
+      "Customer Type",
+      "Type of Travel",
+      "Class"
+    ],
+    "missing_training": {
+      "Arrival Delay in Minutes": 292
+    },
+    "exact_training_feature_duplicates": 0
+  },
+  "source_verification": {
+    "authority": "Kaggle CLI competitions files --csv, 2026-12-10",
+    "official_file_bytes": {
+      "sample_submission.csv": 8095804,
+      "test.csv": 27200964,
+      "train.csv": 67245068
+    },
+    "mirror_file_bytes": {
+      "sample_submission.csv": 8095804,
+      "test.csv": 27200964,
+      "train.csv": 67245068
+    },
+    "kaggle_published_hash_comparison": null
+  },
+  "unlabeled_export": {
+    "selected": "ordered",
+    "extra_refit": 1,
+    "refit_rows": 699635,
+    "rows": 299844,
+    "ids_sha256": "1b7e39130f335941083106cec0df0dfff7de5731d2ef49f71e0cbf7becdcd9cb",
+    "sha256": "9953d89a79d170ea51233f56051ab53c56e6c4f753f0d4d2745825d521933375",
+    "model_sha256": "52700f7d97c87c8ddb4cd50a046c227cac9d51d4c2bda931641808be969a4c2e",
+    "screen_receipt_sha256": "b18bc11e2574e452ff340b9c25b08c5a6a89dfece173cf708ab393c012365b98"
+  },
+  "repeat": {
+    "models": {
+      "ordered": "3d0307d4b03be0c1500148903dc23fbb7d7ddf973dad971c5de458f612e178f9",
+      "categorical": "72fc6f8b35d50d2f533e35d1d4ca2e988d9c335a13f80eff534082c2fdcbebe3"
+    },
+    "predictions_sha256": "647eee6ad61eb0bf4b651c685335be56159f614dac061310020a206fbdfcd84e",
+    "submission_sha256": "9953d89a79d170ea51233f56051ab53c56e6c4f753f0d4d2745825d521933375",
+    "export_model_sha256": "52700f7d97c87c8ddb4cd50a046c227cac9d51d4c2bda931641808be969a4c2e"
+  },
+  "execution": {
+    "backend": "macos",
+    "raw_source_held_targets_network_denied_during_fit": true,
+    "export_reload_exact": true,
+    "fit_budget_artifact_parser_resumed_first_attempt": true,
+    "fit_budget_sha256": "837ea821f6a1a991daa241f7fc5771c283917142a36643b76260944db0be8520"
+  },
+  "posthoc_paired_interval": {
+    "estimand": "categorical minus ordered AUC",
+    "draws": 200,
+    "seed": 42,
+    "unit": "row",
+    "ci_95": [
+      -0.00013943385852823454,
+      0.0002618649597553481
+    ]
+  }
+}

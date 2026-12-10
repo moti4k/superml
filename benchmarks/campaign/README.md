@@ -54,7 +54,7 @@ python -m ml_system.campaign.techniques inputs expanded.sqlite3 owner/notebook
 
 Kaggle harvesting uses the locally authenticated official Python SDK. The experiment ran with `kaggle==2.2.5`. The [DrivenData registration](source-repositories-drivendata-20261210.json) pins archive submodules to their recorded commits. Rows from the [Codabench public API](https://docs.codabench.org/latest/Participants/User_Participating-in-a-Competition/) carry public metadata and participant counts. They enter discovery without an inferred final rank, task score or claim that code was reviewed.
 
-The latest verified index contains 1,806 source files from 1,408 competitions and 6,455 code observations. Observations were found in 1,101 files from 946 competitions. The index includes 155 records with an attributed placement. The separate method audit contains 30 ranked solution graphs from seven competitions. Twenty-one graphs link to specific code. The first catalogue pass completed 3,271 of 3,271 registered Kaggle competitions. The pass requested at most one eligible public notebook per contest. [Coverage receipt](coverage-c37-20261210.json) · [Optiver source graphs](OPTIVER-SOLUTION-GRAPHS.md)
+The latest verified index contains 1,806 source files from 1,408 competitions and 6,455 code observations. Observations were found in 1,101 files from 946 competitions. The index includes 155 records with an attributed placement. The separate method audit contains 31 ranked solution graphs from eight competitions. Twenty-two graphs link to specific code. The first catalogue pass completed 3,271 of 3,271 registered Kaggle competitions. The pass requested at most one eligible public notebook per contest. [Coverage receipt](coverage-c37-20261210.json) · [Optiver source graphs](OPTIVER-SOLUTION-GRAPHS.md)
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
@@ -323,3 +323,18 @@ Prepare and rank again in a fresh sibling directory to reproduce the prediction 
 ## Scientific evidence and MLE-bench v1
 
 The scientific catalog links reviewed papers to task descriptions and data capabilities. The MLE-bench protocol records the pinned split, official grader, budget and task coverage. [Literature lookup](IDEA-LOOKUP.md#find-and-audit-scientific-papers) · [MLE-bench v1 pilot](MLE-BENCH.md)
+
+### Reproduce Airline Satisfaction from the pinned CSV mirror
+
+Install the [benchmark dependencies](../../ml_system/requirements-benchmark.txt). Fetch the three CSVs listed in the [protocol](tasks/airline-s6e10-c40.json) to a local directory. Every input is checked on registration and on the full-data export. Use a fresh output directory for each replay. The measured macOS fit and export verification ran with the raw CSV folder, held targets and network denied. Use the workflow sandbox helper to set those restrictions and run the isolation probe before fitting.
+
+```bash
+protocol=benchmarks/campaign/tasks/airline-s6e10-c40.json
+python -m benchmarks.campaign.airline_s6e10 "$protocol" register /path/to/csvs runs/airline
+python -m benchmarks.campaign.airline_s6e10 "$protocol" fit runs/airline
+python -m benchmarks.campaign.airline_s6e10 "$protocol" verify runs/airline
+python -m benchmarks.campaign.airline_s6e10 "$protocol" grade runs/airline runs/airline/grade.json
+python -m benchmarks.campaign.airline_s6e10 "$protocol" export /path/to/csvs runs/airline runs/airline/export
+```
+
+The last command carries out one predeclared full-data refit and needs read access to the three raw CSVs. It uses the recipe frozen by `fit`, reloads the exported model to check identical predictions and writes the local submission CSV. The holdout report and final standings remain excluded during refit. [Results and scope](RESULTS.md#c40-airline-satisfaction-on-the-recovered-competition-training-mirror)

@@ -1,0 +1,81 @@
+[
+  {
+    "case": "case-07",
+    "slug": "playground-series-s6e10",
+    "role": "superml_plan",
+    "frozen_plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "stratified-development-folds",
+        "label": "Stratified folds when time and entity keys are absent",
+        "requires": [],
+        "evidence": "receipts/case-07.json#/plan/validation"
+      },
+      {
+        "id": "tree",
+        "stage": "model",
+        "method": "raw-tree-control",
+        "label": "Shallow boosting control",
+        "requires": [],
+        "evidence": "receipts/case-07.json#/plan/baseline"
+      },
+      {
+        "id": "ratings",
+        "stage": "preprocessing",
+        "method": "ordinal-versus-categorical",
+        "label": "Matched change in rating representation",
+        "requires": [
+          "tree",
+          "split"
+        ],
+        "evidence": "receipts/case-07.json#/plan/hypotheses/0/controlled_change"
+      },
+      {
+        "id": "missing",
+        "stage": "features",
+        "method": "explicit-missingness",
+        "label": "Missingness indicators",
+        "requires": [
+          "tree",
+          "split"
+        ],
+        "evidence": "receipts/case-07.json#/plan/hypotheses/1/controlled_change"
+      },
+      {
+        "id": "linear",
+        "stage": "model",
+        "method": "linear-challenger",
+        "label": "Regularized logistic challenger",
+        "requires": [
+          "split"
+        ],
+        "evidence": "receipts/case-07.json#/plan/hypotheses/2/controlled_change"
+      },
+      {
+        "id": "shift",
+        "stage": "training",
+        "method": "fit-only-domain-weighting",
+        "label": "Clipped covariate-shift weights",
+        "requires": [
+          "tree",
+          "split"
+        ],
+        "evidence": "receipts/case-07.json#/plan/hypotheses/3/controlled_change"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "equal-weight-blend",
+        "label": "Fixed probability mean of complementary candidates",
+        "requires": [
+          "tree",
+          "linear",
+          "split"
+        ],
+        "evidence": "receipts/case-07.json#/plan/selection_and_ensemble"
+      }
+    ]
+  }
+]
