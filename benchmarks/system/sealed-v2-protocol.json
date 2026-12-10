@@ -1,0 +1,20 @@
+{
+  "experiment": "C22",
+  "hypothesis": "Reuse the prepared development folds and export a matched control under a counted fit budget. The registered path should perform fewer fits than the original sealed path.",
+  "search": {"seed": 42, "folds": 3, "slots": 3, "finalists": 2, "policy": "guided", "max_fits": 10},
+  "electricity": {
+    "filename": "electricity.csv",
+    "source": "https://openml.org/datasets/0000/0151/dataset_151.arff",
+    "source_arff_sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2",
+    "csv_sha256": "371ea0992c2c50bd9f63102dc5b7e1d486aa3203de2ec2eed12c5a05fe8cca1a",
+    "task": {"name": "electricity", "target": "class", "metric": "auc", "split": "time", "time": "date", "gap": 2}
+  },
+  "archived_cases": ["spaceship", "spam"],
+  "scopes": {
+    "electricity": "Chronological local holdout of OpenML Electricity.",
+    "spaceship": "Grouped local holdout by passenger party from the public training archive.",
+    "spam": "Grouped local holdout keeping duplicate normalized messages together."
+  },
+  "controls": "Same source, outer rows, registered search options and single-thread fits across versions. The legacy path determines an additional inner holdout and its fit count is measured. The registered path freezes the prepared CV and enforces the declared maximum including its baseline.",
+  "acceptance": "All three registered runs must finish within the declared fit count with exact selected and baseline export replay. Preserve all held metrics and any losses."
+}

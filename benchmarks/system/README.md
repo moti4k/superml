@@ -84,3 +84,16 @@ The archive is optional for training. [Source specifications](data.json) pin the
 The [benchmark report](RESULTS.md), [machine-readable runs](results.json), [promotion result](promotion-result.json) and [experiment journal](../../experiments/journal.md) document wins, regressions and reproduction limits.
 
 To reproduce the family reservation experiment, add `--diverse --profile-scope raw --flaml-seconds 0` for both seeds and use [the diversity promotion protocol](promotion-diverse.json). With `--diverse`, the default benchmark panel contains three previously evaluated tasks and two additional UCI archives. The CLI uses the corrected base-model profile. Benchmark `--profile-scope raw` preserves the old research setting.
+
+## Replay the budgeted sealed workflow
+
+The C22 comparison freezes the same outer panel and search configuration for the original sealed path and the registered path. The current path tracks every fit attempt and scores a matched control. The original path includes the additional inner holdout and its final refits in the fit count.
+
+Prepare the OpenML Electricity 151 CSV using the pinned [protocol](sealed-v2-protocol.json) and the conversion described in the [campaign instructions](../campaign/README.md#sealed-execution-from-one-contract). Use a separate cache for the pinned Spaceship and SMS inputs in [data.json](data.json). The replay fetches and verifies cached files if needed before starting the fitting stages.
+
+```bash
+python -m benchmarks.system.sealed_replay benchmarks/system/sealed-v2-protocol.json \
+  /path/to/electricity.csv /path/to/benchmark-cache runs/sealed-c22 --macos-sandbox
+```
+
+The macOS mode denies the source files, held labels and network for fitting and export verification. It probes each denial before starting. On other hosts, run under equivalent process isolation. A replay without `--macos-sandbox` records that the process boundary was not exercised. Results and prediction hashes apply to the pinned local holdouts.

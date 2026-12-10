@@ -1,0 +1,497 @@
+{
+  "protocol_sha256": "100dc9732596ac8b92c903fe22270d6fe1352d8af51ef2d88a00ea51f5ae4d3d",
+  "cases": {
+    "electricity": {
+      "scope": "Chronological local holdout of OpenML Electricity.",
+      "csv_sha256": "371ea0992c2c50bd9f63102dc5b7e1d486aa3203de2ec2eed12c5a05fe8cca1a",
+      "contract": {
+        "task": {
+          "name": "electricity",
+          "target": "class",
+          "metric": "auc",
+          "split": "time",
+          "time": "date",
+          "gap": 2
+        },
+        "search": {
+          "seed": 42,
+          "folds": 3,
+          "slots": 3,
+          "finalists": 2,
+          "policy": "guided",
+          "max_fits": 10
+        }
+      },
+      "registered_vs_legacy_gain": 0.015275761973875368,
+      "registered_vs_legacy_95_interval": [
+        0.006246282600080375,
+        0.023770163918262675
+      ],
+      "sandbox_check": "labels, source files and network denied",
+      "reports": {
+        "legacy": {
+          "task": "electricity",
+          "metric": "auc",
+          "metric_value": 0.8373144443743296,
+          "higher_is_better": true,
+          "evaluation_scope": "independent_local_holdout",
+          "held_rows": 11376,
+          "population_sha256": "be9019066221c40117d9dc3f755920af28fcec322783894c3f1f663d1c0fc208",
+          "targets_sha256": "43fcc6ba7b3974757613a3c2ba049ca2f2ff7718cac67302c23952f9973053af",
+          "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+          "sealed": {
+            "registration_sha256": "1d200eb10dec7c3b126e216a3124fa6168555744608f36dd7dc180eb2a9773c5",
+            "selection_sha256": "e12621d3c78d8eb05a03873b345b6367ef927ed6a943e796cf2ec95e5d3bb566",
+            "model_sha256": "eaf4b2121a24cbb8869ee5f929d0912460443a22369d73034aff714e47439ade",
+            "predictions_sha256": "95b1c690ebb6ad38baf2eb31e5fdd4acfb2ec4efe84ff9d615a3a3419cd31c3e",
+            "research_sha256": "03b01544550acc90c0a7ed7b944c0769522b5abcabf83040855957297bcc6046",
+            "policy": "guided",
+            "recipes": [
+              "linear_onehot"
+            ],
+            "refit_rows": 33840,
+            "prediction_rows": 11376,
+            "class_order": [
+              "DOWN",
+              "UP"
+            ]
+          },
+          "fit_seconds_wall": 7.188997416989878,
+          "export_replay": {
+            "registration_sha256": "1d200eb10dec7c3b126e216a3124fa6168555744608f36dd7dc180eb2a9773c5",
+            "receipt_sha256": "54e69fb85abb2c96cc3ba7312eca0ba97862841e82d80379cdb290a19bcc9cc5",
+            "checks": {
+              "selected": "exact"
+            },
+            "rows": 11376
+          },
+          "legacy_fit_count": {
+            "cv_attempts": 7,
+            "unused_nested_refits": 1,
+            "export_refits": 1,
+            "attempts": 9
+          }
+        },
+        "registered": {
+          "task": "electricity",
+          "metric": "auc",
+          "metric_value": 0.8525902063482049,
+          "higher_is_better": true,
+          "evaluation_scope": "independent_local_holdout",
+          "held_rows": 11376,
+          "population_sha256": "be9019066221c40117d9dc3f755920af28fcec322783894c3f1f663d1c0fc208",
+          "targets_sha256": "43fcc6ba7b3974757613a3c2ba049ca2f2ff7718cac67302c23952f9973053af",
+          "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+          "sealed": {
+            "format_version": 2,
+            "registration_sha256": "b1bb6d6dfd72c4fed9531e108dcbc6a1be409393e4831e168812beb00e2ab203",
+            "selection_sha256": "85b9db8f2f3c6e000af93077f939c04524033bd4a529832f646c26215e961044",
+            "plan_sha256": "266b64b38f4e771637e9bf98ee465c6cae344d5bd16606cbc0c53065d54c988c",
+            "research_sha256": "03b01544550acc90c0a7ed7b944c0769522b5abcabf83040855957297bcc6046",
+            "model_sha256": "11ada5780f8921fb2cd26ec5ad0a99ad4821ee066d30cb4930eb53ba2394e7bb",
+            "predictions_sha256": "8f2662fa20da83fe54cbff81926bea943c0aa7a16ca181aac2c5eea219bd27a4",
+            "baseline": {
+              "recipe": "linear_onehot",
+              "model_sha256": "e1d25e5f00f993f7b95fa118f4c2bfc3a21d201135598352aeb383a9021405e6",
+              "predictions_sha256": "95b1c690ebb6ad38baf2eb31e5fdd4acfb2ec4efe84ff9d615a3a3419cd31c3e"
+            },
+            "policy": "guided",
+            "recipes": [
+              "linear_onehot",
+              "hist_ordinal"
+            ],
+            "refit_rows": 33840,
+            "prediction_rows": 11376,
+            "class_order": [
+              "DOWN",
+              "UP"
+            ],
+            "fit_budget": {
+              "max_fits": 10,
+              "attempts": 9,
+              "development": {
+                "ok": 7,
+                "failed": 0,
+                "started": 0,
+                "seconds": 1.2819851230597124
+              },
+              "refit": {
+                "ok": 2,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.43027720891404897
+              }
+            },
+            "attempts_sha256": "ffe30a3818b0ff4e1824cd34b7a239060032aa6b018810b0724b0df4e28e89b8"
+          },
+          "baseline_metric_value": 0.8373144443743296,
+          "gain": 0.015275761973875368,
+          "paired_95_interval": [
+            0.006246282600080375,
+            0.023770163918262675
+          ],
+          "grader_sha256": "989b94bb85428d4c561428464cc966afca97eaa4c57bee9b6dbf5170b4e538e5",
+          "fit_seconds_wall": 3.292938333004713,
+          "export_replay": {
+            "registration_sha256": "b1bb6d6dfd72c4fed9531e108dcbc6a1be409393e4831e168812beb00e2ab203",
+            "receipt_sha256": "dea77c4f01692261397f8bfa137dab16359e92deffc040385430d0fea26db783",
+            "checks": {
+              "selected": "exact",
+              "baseline": "exact"
+            },
+            "rows": 11376
+          }
+        }
+      },
+      "replayed_source_fingerprint": "bf7ae764d77b781e17d7ea8f7a12da2cf7fac8ab82c1c9a86b17bacc041594e1",
+      "replayed_versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      },
+      "independent_process_replay": {
+        "scores_and_prediction_digests_identical": true,
+        "same_held_rows": true,
+        "same_registered_fit_attempt_count": true
+      }
+    },
+    "spaceship": {
+      "scope": "Grouped local holdout by passenger party from the public training archive.",
+      "csv_sha256": "46f7bab495d5fa3fa83d0e7c53801f03cd47dc260aec017712df6790b389e329",
+      "contract": {
+        "task": {
+          "name": "spaceship",
+          "target": "Transported",
+          "metric": "accuracy",
+          "split": "group",
+          "drop": [
+            "PassengerId",
+            "Name"
+          ],
+          "group": "TravelGroup",
+          "time": null,
+          "features": [],
+          "categorical": [],
+          "text": null,
+          "calendar": [],
+          "titanic": false,
+          "spaceship": true,
+          "gap": 0
+        },
+        "search": {
+          "seed": 42,
+          "folds": 3,
+          "slots": 3,
+          "finalists": 2,
+          "policy": "guided",
+          "max_fits": 10
+        }
+      },
+      "registered_vs_legacy_gain": -0.0022768670309654127,
+      "registered_vs_legacy_95_interval": [
+        -0.010357017609316049,
+        0.0068017319678355505
+      ],
+      "sandbox_check": "labels, source files and network denied",
+      "reports": {
+        "legacy": {
+          "task": "spaceship",
+          "metric": "accuracy",
+          "metric_value": 0.8123861566484517,
+          "higher_is_better": true,
+          "evaluation_scope": "independent_local_holdout",
+          "held_rows": 2196,
+          "population_sha256": "fb71de7397352e38d8569b783e7a40b3ece5c39049dfd52f059a4e025b5baca7",
+          "targets_sha256": "9ce8f28fe737f33fad6c3d33eb75bfb3b6a135c0145bd27782942c9816317162",
+          "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+          "sealed": {
+            "registration_sha256": "41370609bc8dc63c4140693bd5a77ece13044b40ae4258d966a46b949da7a6c9",
+            "selection_sha256": "01ae9cd39b917b5fd020160cea7979d858828516e1b9f2e7f053cf874de8b94b",
+            "model_sha256": "32f9b7da8c56f45720b2fd9fe05bb61956a58f73f4bbaa272591df5e76ac7de5",
+            "predictions_sha256": "b7e28b05d89539ac89a1d64c5804f5ead63e5e764f8a2fb1eec5c0970aaf742f",
+            "research_sha256": "6b76c09dadbf6ce6659233469cf948fbc5253857748a407a1043b8e64bee1636",
+            "policy": "guided",
+            "recipes": [
+              "hist_spaceship",
+              "linear_spaceship"
+            ],
+            "refit_rows": 6497,
+            "prediction_rows": 2196,
+            "class_order": [
+              false,
+              true
+            ]
+          },
+          "fit_seconds_wall": 5.121264915913343,
+          "export_replay": {
+            "registration_sha256": "41370609bc8dc63c4140693bd5a77ece13044b40ae4258d966a46b949da7a6c9",
+            "receipt_sha256": "865b09cd4c0a38254592c956666421d2f47242bcb8d92fdd56c7611f3a4cd1c1",
+            "checks": {
+              "selected": "exact"
+            },
+            "rows": 2196
+          },
+          "legacy_fit_count": {
+            "cv_attempts": 13,
+            "unused_nested_refits": 4,
+            "export_refits": 2,
+            "attempts": 19
+          }
+        },
+        "registered": {
+          "task": "spaceship",
+          "metric": "accuracy",
+          "metric_value": 0.8101092896174863,
+          "higher_is_better": true,
+          "evaluation_scope": "independent_local_holdout",
+          "held_rows": 2196,
+          "population_sha256": "fb71de7397352e38d8569b783e7a40b3ece5c39049dfd52f059a4e025b5baca7",
+          "targets_sha256": "9ce8f28fe737f33fad6c3d33eb75bfb3b6a135c0145bd27782942c9816317162",
+          "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+          "sealed": {
+            "format_version": 2,
+            "registration_sha256": "e80893e12c2e3d295c325a9b5890337f801ed1447a0a7cd4b9364f17be39cd15",
+            "selection_sha256": "6ad93fa81da12f4571a09a75281c76c513aa693c676e64c8b2b2e53cdd56730d",
+            "plan_sha256": "40d06f031390e1e676d1397f3759ef71c949a446aeac19316b54dc650b8c5b94",
+            "research_sha256": "6b76c09dadbf6ce6659233469cf948fbc5253857748a407a1043b8e64bee1636",
+            "model_sha256": "54f9e2a84623d5afb5a7fa35add9932b485ce12576019dc6f852e80b35298e2e",
+            "predictions_sha256": "36ab9986e80d927562e75a61cc33d20dc9c6aadd876faa14e3314d1c71c6a29c",
+            "baseline": {
+              "recipe": "linear_onehot",
+              "model_sha256": "a45a5077990a9d3f8123642bfe4b2187d0d89fc1fb5bbe38cbbbc37a61794fce",
+              "predictions_sha256": "f4d081debbd6fe64b4aa67bab196a7bfae5dc81834e8258c18214491ccea9d25"
+            },
+            "policy": "guided",
+            "recipes": [
+              "hist_spaceship"
+            ],
+            "refit_rows": 6497,
+            "prediction_rows": 2196,
+            "class_order": [
+              false,
+              true
+            ],
+            "fit_budget": {
+              "max_fits": 10,
+              "attempts": 9,
+              "development": {
+                "ok": 7,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.957078667008318
+              },
+              "refit": {
+                "ok": 2,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.3454185000155121
+              }
+            },
+            "attempts_sha256": "d98e00a3899e7fad7df73624f3a3fab22f0160228f65d55c05b10a4c68f41fcf"
+          },
+          "baseline_metric_value": 0.7987249544626593,
+          "gain": 0.011384335154826952,
+          "paired_95_interval": [
+            -0.0013729977116705427,
+            0.02539890370702877
+          ],
+          "grader_sha256": "989b94bb85428d4c561428464cc966afca97eaa4c57bee9b6dbf5170b4e538e5",
+          "fit_seconds_wall": 2.879459458985366,
+          "export_replay": {
+            "registration_sha256": "e80893e12c2e3d295c325a9b5890337f801ed1447a0a7cd4b9364f17be39cd15",
+            "receipt_sha256": "2b5e28769ed3b995eedd08087ded58ac0d3d50e85d6dc6d39279e34d8b88e47f",
+            "checks": {
+              "selected": "exact",
+              "baseline": "exact"
+            },
+            "rows": 2196
+          }
+        }
+      },
+      "replayed_source_fingerprint": "bf7ae764d77b781e17d7ea8f7a12da2cf7fac8ab82c1c9a86b17bacc041594e1",
+      "replayed_versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      },
+      "independent_process_replay": {
+        "scores_and_prediction_digests_identical": true,
+        "same_held_rows": true,
+        "same_registered_fit_attempt_count": true
+      }
+    },
+    "spam": {
+      "scope": "Grouped local holdout keeping duplicate normalized messages together.",
+      "csv_sha256": "5d9596d5890bbda2dbbebc5a34d0ecacf6e763c383e32959713ba40210608593",
+      "contract": {
+        "task": {
+          "name": "spam",
+          "target": "label",
+          "metric": "average_precision",
+          "split": "group",
+          "drop": [],
+          "group": "MessageGroup",
+          "time": null,
+          "features": [],
+          "categorical": [],
+          "text": "message",
+          "calendar": [],
+          "titanic": false,
+          "spaceship": false,
+          "gap": 0
+        },
+        "search": {
+          "seed": 42,
+          "folds": 3,
+          "slots": 3,
+          "finalists": 2,
+          "policy": "guided",
+          "max_fits": 10
+        }
+      },
+      "registered_vs_legacy_gain": 0.0,
+      "registered_vs_legacy_95_interval": [
+        0.0,
+        0.0
+      ],
+      "sandbox_check": "labels, source files and network denied",
+      "reports": {
+        "legacy": {
+          "task": "spam",
+          "metric": "average_precision",
+          "metric_value": 0.9838358827466616,
+          "higher_is_better": true,
+          "evaluation_scope": "independent_local_holdout",
+          "held_rows": 1410,
+          "population_sha256": "fe10a1df463614a94eee1fa20be43599c36b5b186f338f9a02f7b4a2cc62728e",
+          "targets_sha256": "d702cb73f7b9f365d892f0b23784304b527ee2de5e3e6c18e003d8829dba5e87",
+          "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+          "sealed": {
+            "registration_sha256": "938983a57d0079cdf1112324f4ce80cd374c0103252d466916237c880d503b88",
+            "selection_sha256": "24f7c0054ebea158c6770d1ba8cf73071f4e239f8c11e8ff5b4bc6e93a92073f",
+            "model_sha256": "7b42c4df486b735d80239977c3a7f09d58e160319b446bdbfd71481b20af9e99",
+            "predictions_sha256": "7bf0c0573c896bfaa441a411da8ff55a7cf33aafa4a0778a1ec9098549f2829b",
+            "research_sha256": "55f3704db6213edeb9c56833e1a0a912f1b443b8d288043c2e9047faae4dfc13",
+            "policy": "guided",
+            "recipes": [
+              "text_char"
+            ],
+            "refit_rows": 4164,
+            "prediction_rows": 1410,
+            "class_order": [
+              "ham",
+              "spam"
+            ]
+          },
+          "fit_seconds_wall": 6.942705541965552,
+          "export_replay": {
+            "registration_sha256": "938983a57d0079cdf1112324f4ce80cd374c0103252d466916237c880d503b88",
+            "receipt_sha256": "b250415b9e6a8027cf3b34c518db7b6b4ab4de7f6ffe58d9cb26e956a83b2721",
+            "checks": {
+              "selected": "exact"
+            },
+            "rows": 1410
+          },
+          "legacy_fit_count": {
+            "cv_attempts": 10,
+            "unused_nested_refits": 2,
+            "export_refits": 1,
+            "attempts": 13
+          }
+        },
+        "registered": {
+          "task": "spam",
+          "metric": "average_precision",
+          "metric_value": 0.9838358827466616,
+          "higher_is_better": true,
+          "evaluation_scope": "independent_local_holdout",
+          "held_rows": 1410,
+          "population_sha256": "fe10a1df463614a94eee1fa20be43599c36b5b186f338f9a02f7b4a2cc62728e",
+          "targets_sha256": "d702cb73f7b9f365d892f0b23784304b527ee2de5e3e6c18e003d8829dba5e87",
+          "evaluator_sha256": "ebafd66dc4b01be395ee6a63355cf1eb791474f7d6ff110c7335fa2484b513a0",
+          "sealed": {
+            "format_version": 2,
+            "registration_sha256": "96b120cd6d1753aaf259402b681cc82f212e19f5bce6a73f3c570ab58126b470",
+            "selection_sha256": "b4679e89ffa4b9f821b9f44a791da47079fa24ff25cca561106ff765d9e567ed",
+            "plan_sha256": "a4d4a10483bc38208529375abc7efe01f9b7d937aa15a651636c2acda1ddeef0",
+            "research_sha256": "55f3704db6213edeb9c56833e1a0a912f1b443b8d288043c2e9047faae4dfc13",
+            "model_sha256": "d2197e901713aff3410412bd29ef9936f00cb7a6d19acb45cbe06883c75d7731",
+            "predictions_sha256": "7bf0c0573c896bfaa441a411da8ff55a7cf33aafa4a0778a1ec9098549f2829b",
+            "baseline": {
+              "recipe": "text_word",
+              "model_sha256": "fc6641f37dc5b13b62a11c102bad497b4f28ae42fe58a1226edc04b74c465ef1",
+              "predictions_sha256": "298f850ade19ddbc3095dceb5754ea6fbf3852527d2613d4656cfff37fbc06ce"
+            },
+            "policy": "guided",
+            "recipes": [
+              "text_char"
+            ],
+            "refit_rows": 4164,
+            "prediction_rows": 1410,
+            "class_order": [
+              "ham",
+              "spam"
+            ],
+            "fit_budget": {
+              "max_fits": 10,
+              "attempts": 9,
+              "development": {
+                "ok": 7,
+                "failed": 0,
+                "started": 0,
+                "seconds": 3.010927541181445
+              },
+              "refit": {
+                "ok": 2,
+                "failed": 0,
+                "started": 0,
+                "seconds": 0.9063430409878492
+              }
+            },
+            "attempts_sha256": "96fee09070ec572828634d0d6b338a986173b9cc96ea592d3d904707a9bf38b7"
+          },
+          "baseline_metric_value": 0.9735630315689247,
+          "gain": 0.010272851177736908,
+          "paired_95_interval": [
+            0.0010654046813431822,
+            0.020151673023291256
+          ],
+          "grader_sha256": "989b94bb85428d4c561428464cc966afca97eaa4c57bee9b6dbf5170b4e538e5",
+          "fit_seconds_wall": 6.028687375015579,
+          "export_replay": {
+            "registration_sha256": "96b120cd6d1753aaf259402b681cc82f212e19f5bce6a73f3c570ab58126b470",
+            "receipt_sha256": "207775a3a1abc75e20a1aaf5dc55992a75bcc9811b2671c3c0be43339222d891",
+            "checks": {
+              "selected": "exact",
+              "baseline": "exact"
+            },
+            "rows": 1410
+          }
+        }
+      },
+      "replayed_source_fingerprint": "bf7ae764d77b781e17d7ea8f7a12da2cf7fac8ab82c1c9a86b17bacc041594e1",
+      "replayed_versions": {
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scikit-learn": "1.7.2",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0"
+      },
+      "independent_process_replay": {
+        "scores_and_prediction_digests_identical": true,
+        "same_held_rows": true,
+        "same_registered_fit_attempt_count": true
+      }
+    }
+  }
+}

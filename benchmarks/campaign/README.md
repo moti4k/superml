@@ -105,17 +105,20 @@ A candidate policy can be promoted only through a preregistered confirmation rec
 
 ## Sealed execution from one contract
 
-The [Electricity contract](tasks/sealed-electricity.json) specifies the task fields, time split, selection policy and research context. The same interface supports the tabular and text contracts used by the core runner, including group and time splits. The prepare stage reads the label source and commits hashes for the fit features, held features and held targets. The fit stage reads the public inputs, connects registered task traits to an optional techniques index and prior reports, and freezes the recipe. It refits the chosen recipe on the complete allowed training partition. Predictions come from loading the exported model.
+The [Electricity contract](tasks/sealed-electricity.json) specifies the task fields, split rules, search policy and research context. Prepare freezes the outer panels, held labels and exact development folds. Fit uses those folds, freezes the selected recipes, and refits the selection and its baseline on the complete allowed training partition. Use `verify-export` to reload trusted models and reproduce both sets of predictions exactly while held targets are still inaccessible. Grade reads the held targets and both sets of predictions. It checks row order, hashes and the links to the frozen plan without loading joblib models.
 
 ```bash
 pip install -r ml_system/requirements-benchmark.txt
 python -m ml_system.sealed prepare runs/electricity \
   --contract benchmarks/campaign/tasks/sealed-electricity.json --csv /path/to/electricity.csv
 python -m ml_system.sealed fit runs/electricity --code-index /path/to/techniques.sqlite3
+python -m ml_system.sealed verify-export runs/electricity --out runs/electricity/export-check.json
 python -m ml_system.sealed grade runs/electricity --out runs/electricity/grade.json
 ```
 
-The OpenML ARFF URL and checksum are in the [sealed evaluation report](reports/sealed-electricity-20261210.json). For the reference conversion, read the ARFF with `liac-arff`, create a DataFrame from the named attributes and write a CSV with `index=False`. Run fit under a label-denied, offline sandbox when independent isolation is required. The report records whether that boundary was tested. The fit command can resume export after a completed search checkpoint. It rejects modified panels, selection receipts and changed explicit evidence sources. The grader independently verifies target and prediction hashes and the exact row order before scoring.
+Set `search.max_fits` in the contract for a hard limit on model fit attempts, including the final refits. With no override, the upper bound covers all proposed screening fits, finalist fits and up to three final ensemble members plus the baseline. Add headroom if you expect interruptions. A started attempt counts against the bound. Rerunning fit reuses completed checkpoints after verifying their hashes, so an interrupted run can resume within the remaining budget. Use a fresh registration when changing the budget or fitting implementation. The fit limit counts model attempts. Measured seconds are reported for attempts that returned.
+
+The OpenML ARFF URL and checksum are in the [sealed evaluation report](reports/sealed-electricity-20261210.json). Read the ARFF with `liac-arff`, create a DataFrame from the named attributes and write a CSV with `index=False`. Run fit and export verification in an offline sandbox with the original source and held target paths denied. The [C22 replay protocol](../system/sealed-v2-protocol.json) fixes the previous and current paths, outer panels and provenance. [Replay instructions](../system/README.md#replay-the-budgeted-sealed-workflow)
 
 The cohort validator checks that the status ledger accounts for every registered case, that each anonymous plan matches its content hash, and that any reported official rank has comparable score and leaderboard receipts.
 

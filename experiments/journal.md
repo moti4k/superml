@@ -280,3 +280,9 @@ The Electricity contract passed the full workflow with held labels and the sourc
 
 
 The public notebook collector resumed from its existing ledger after a transient connection failure. The rebuilt code index verified 1,220 files across 826 competitions and 4,654 static observations, including nine code files audited for M5. One 14.4 MB M5 notebook remains covered by the manually-reviewed graph and is above the static index file cap. [Coverage receipt](../benchmarks/campaign/coverage-post-c20-20261210.json)
+
+## C22 sealed fit budget and export verification
+
+Replaced the additional inner holdout in the default sealed path with the prepared development folds. The registered path persists model-fit attempts, counts interrupted attempts and resumes from validated checkpoints. The selected recipe and matched baseline are refitted and exported before the grader reads held labels. An export check runs separately with the private targets, source files and network denied.
+
+Electricity, Spaceship Titanic and SMS Spam used the same held rows across versions. The fit counts changed from 9/19/13 to 9/9/9. Electricity AUC improved by 0.01528. Spaceship accuracy declined by 0.00228 and SMS average precision remained equal. The three experiments assess the workflow on three different local task structures. [C22 results](../benchmarks/system/RESULTS.md#c22--budgeted-sealed-execution)

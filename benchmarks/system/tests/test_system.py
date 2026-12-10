@@ -18,6 +18,7 @@ from ml_system.runner import predict_file, run
 from ml_system.sealed import fit as sealed_fit, grade as sealed_grade, prepare as sealed_prepare
 from ml_system.sealed import verify_export
 from ml_system import sealed_search
+from ml_system.fit_budget import FitBudget
 from ml_system.task import Task, feature_frame, make_splits, score
 
 
@@ -181,6 +182,22 @@ class SealedWorkflowTests(unittest.TestCase):
             self.assertLessEqual(receipt["fit_budget"]["attempts"], 7)
             self.assertEqual(first_receipt, (ledger / "00000001.json").read_bytes())
             sealed_grade(work, root / "grade.json")
+
+
+    def test_interrupted_attempt_cannot_be_retried_after_budget_exhaustion(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            directory = Path(scratch) / "attempts"
+            ledger = FitBudget(directory, maximum=1)
+            interrupted = unittest.mock.Mock(side_effect=KeyboardInterrupt)
+            context = {"phase": "development", "recipe": "linear", "fold": 0, "suffix": ".npy"}
+            with self.assertRaises(KeyboardInterrupt):
+                ledger.attempt(**context, produce=interrupted)
+            restarted = FitBudget(directory, maximum=1)
+            forbidden = unittest.mock.Mock()
+            with self.assertRaisesRegex(RuntimeError, "exhausted after 1 attempts"):
+                restarted.attempt(**context, produce=forbidden)
+            forbidden.assert_not_called()
+            self.assertEqual(restarted.summary()["attempts"], 1)
 
 
 class ArchiveTests(unittest.TestCase):

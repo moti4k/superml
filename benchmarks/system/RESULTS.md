@@ -62,3 +62,15 @@ The raw input included reserved identifier-like fields used only by domain featu
 The corrected profile puts the domain recipe in the experimental family reservation roster. It recovers Spaceship accuracy of **.81011 / .80903**, compared with **.79508 / .78936** under the same policy with the raw profile. On Titanic the corrected guided results rise to **.82096 / .81279**, up from **.80349 / .80365**. Corrected family reservation on Titanic scores **.81223 / .79452**, below neutral at both seeds. The correction aligns routing with the actual base inputs. These reused splits cannot independently confirm a general search policy.
 
 The CLI defaults to the corrected base profile. The historical benchmark rows above retain their original ordering for audit. [Corrected profile and matched reruns](results-profile.json)
+
+## C22 — Budgeted sealed execution
+
+Both workflows received the same labeled source and held rows. The new workflow reused the prepared development folds and recorded model-fit attempts before they started. It exported the selected solution and its matched baseline for independent grading. The previous workflow used an additional inner holdout and its fit counts include those otherwise unused refits.
+
+| Task | Held rows | Metric | Previous score | New score | Matched baseline | Previous → new fits |
+|---|---:|---|---:|---:|---:|---:|
+| OpenML Electricity | 11,376 | AUC | 0.83731 | 0.85259 | 0.83731 | 9 → 9 |
+| Spaceship Titanic | 2,196 | Accuracy | 0.81239 | 0.81011 | 0.79872 | 19 → 9 |
+| UCI SMS Spam | 1,410 | Average precision | 0.98384 | 0.98384 | 0.97356 | 13 → 9 |
+
+The new path made **27 fits across the suite**, versus **41** previously, within the ten-fit ceiling for each task. Electricity gained about 0.01528 AUC by selecting a linear/tree blend. Spaceship's single boosted model lost about 0.00228 accuracy against the previous blend. SMS selected the same character n-gram recipe and preserved the score. The paired interval for the Spaceship change was −0.01036 to +0.00680. The second run reproduced every score and all nine prediction file digests across legacy, selected and baseline exports. These local panels have no corresponding official leaderboard score. The fit limit counts attempts, and wall time also depends on the number of examples and estimator chosen. [Protocol](sealed-v2-protocol.json) · [Run and replay receipts](sealed-v2-results.json) · [Reproduction](README.md#replay-the-budgeted-sealed-workflow)
