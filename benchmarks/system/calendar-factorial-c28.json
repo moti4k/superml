@@ -1,0 +1,40 @@
+{
+  "experiment": "C28",
+  "source_manifest_sha256": "f86674ab7dd74b5375bf91ff2dba4e9ef3b415c97615da8389d139fea72f818e",
+  "reference_report_sha256": "a76c88a9660f1815885399d51baa3f5551a1061668dd97cd3845a63301653956",
+  "hypothesis": "C23's forecast regressions are attributable to changing learner family. The calendar basis can still improve a learner over its own unchanged control.",
+  "contexts": [
+    {"name": "bike", "scope": "C23 UCI Capital Bikeshare chronological holdout", "expected_reference": "C23"},
+    {"name": "metro_traffic", "scope": "C23 UCI I-94 traffic chronological holdout", "expected_reference": "C23"},
+    {"name": "seoul_bike", "scope": "Separate UCI Seoul Bikeshare chronological confirmation"}
+  ],
+  "split": {"seed": 42, "folds": 3},
+  "max_fits_per_context": 5,
+  "common_inputs": ["hour", "weekday", "month", "workingday"],
+  "arms": {
+    "linear_control": {"recipe": "linear_onehot"},
+    "linear_cyclic": {"recipe": "linear_calendar"},
+    "hist_control": {"recipe": "hist_ordinal"},
+    "hist_cyclic": {"recipe": "hist_calendar"},
+    "linear_hour_profile": {"recipe": "linear_onehot", "interaction": "hour_by_workingday"}
+  },
+  "contrasts": {
+    "cyclic_on_linear": {"linear_control": 1, "linear_cyclic": -1},
+    "cyclic_on_hist": {"hist_control": 1, "hist_cyclic": -1},
+    "linear_instead_of_hist_with_cyclic": {"hist_cyclic": 1, "linear_cyclic": -1},
+    "linear_instead_of_hist_without_cyclic": {"hist_control": 1, "linear_control": -1},
+    "cyclic_benefits_linear_more_than_hist": {"linear_control": 1, "linear_cyclic": -1, "hist_control": -1, "hist_cyclic": 1},
+    "hour_profile_on_linear": {"linear_control": 1, "linear_hour_profile": -1},
+    "hour_profile_instead_of_cyclic": {"linear_cyclic": 1, "linear_hour_profile": -1},
+    "linear_hour_profile_instead_of_hist_cyclic": {"hist_cyclic": 1, "linear_hour_profile": -1}
+  },
+  "estimation": "One full outer-training fit per arm, fixed learner settings and no development selection. All predictions use known future calendar values, without lagged targets or weather. The controls retain the raw calendar fields. Cyclic arms add the existing sinusoidal and commute features. The hour-profile arm instead retains the same Ridge settings and adds one categorical hour-by-working-day feature.",
+  "bootstrap": {"seed": 42, "draws": 5000},
+  "decision": "Use target-unit RMSE or RMSLE according to the existing contracts. Bootstrap identical blocks of seven observed dates across every contrast. Positive gain favors the named intervention. A portable feature effect requires a positive lower bound in all three contexts for the matched contrast. A candidate for changing shortlist allocation must also match or improve the histogram calendar control across contexts. Report working-day and nonworking-day slices and every regression. Do not select or refit from the held outcomes.",
+  "sources": [
+    "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume",
+    "https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand",
+    "https://otexts.com/fpp3/dynamic-regression.html"
+  ]
+}
