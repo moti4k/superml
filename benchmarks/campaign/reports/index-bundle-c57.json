@@ -1,0 +1,225 @@
+{
+  "experiment": "C57",
+  "scope": "Portability and sealed replay of an existing research index, including original SQLite identity and held predictions on two previously evaluated task families.",
+  "pack": {
+    "sqlite_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+    "sqlite_bytes": 56573952,
+    "gzip_sha256": "5d3fedd5c851e49969a39f187d3dc515a92d38ef7170866f9caae7823686c039",
+    "gzip_bytes": 6112592,
+    "byte_reduction_fraction": 0.8919539508217492,
+    "python": "3.12.7",
+    "zlib": "1.2.12",
+    "implementation_sha256": "f6e7665bc513dc93ab9a61add37742acae85cabc91a553a74b49e968a5eec5bf"
+  },
+  "replay_checks": {
+    "repeat_packing_identical": true,
+    "unpacked_matches_database": true,
+    "identical_cli_outputs_sha256": {
+      "coverage": "cc3e6a95eddd667d71ce82575312784aae6793ccedc76a13b0827c8de4f29bd4",
+      "method": "dbbadd313f9427002b1126168002d3ade41d44a8f8d9bc2c23b4c2846bfd1d64",
+      "pipeline": "14d8ea27cbf140247ec19ce8deca748a58498259d1d0585072318c72eb64b0c1",
+      "code-graphs": "f30c61dc13366e2ac4a8c0a0734a696bb178b9e788ae336a141ebea94eb56395",
+      "repository-graphs": "0b82cb41232dd074fca97395957b09a1bd41fb988dd086cc37b4013b1871af8a",
+      "graph-backlog": "8762949f4ab8389c4f0c2a80c12b565e84df40eaf2b8e4d128a8a68c306e0a4c",
+      "search": "3425185257297a6deea721ca06fc4114c17f67c8fc3e5b5e0beb5067746e2350"
+    }
+  },
+  "cli_latency": {
+    "scope": "Local repeated CLI coverage calls with independent Python processes and a warm filesystem",
+    "runs": 7,
+    "median_seconds": {
+      "sqlite": 0.14910391706507653,
+      "gzip": 0.24890712497290224
+    },
+    "samples_seconds": {
+      "sqlite": [
+        0.15033437497913837,
+        0.14910391706507653,
+        0.14639216696377844,
+        0.15312383405398577,
+        0.15111858304589987,
+        0.14789308398030698,
+        0.14889520802535117
+      ],
+      "gzip": [
+        0.22331287490669638,
+        0.3731149169616401,
+        0.22774654196109623,
+        0.3863504169275984,
+        0.24890712497290224,
+        0.3707666660193354,
+        0.23288641695398837
+      ]
+    }
+  },
+  "sealed_workflows": {
+    "experiment": "C47",
+    "protocol_sha256": "9eca89d6ba702e50a9a8ff9a48c27fd1740df420a3018cab5c2f85f605889ee2",
+    "trial_sha256": "280ca69d4df279e72603510226688671d083f288a845d974786e9514d25c8e8c",
+    "snapshot_inputs": {
+      "fresh_file_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+      "resumed_file_sha256": "5d3fedd5c851e49969a39f187d3dc515a92d38ef7170866f9caae7823686c039",
+      "sqlite_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+      "resumed_packed": true
+    },
+    "results": {
+      "seoul_bike": {
+        "metric": "rmsle",
+        "held_rows": 2184,
+        "population_sha256": "5a6162445aec9ff374130b7cec43fd104237e5682b4c28ad16cb138ebdce60d5",
+        "metric_value": 2.2128738776729993,
+        "baseline_metric_value": 2.2559378142226234,
+        "evaluation_scope": "independent_local_holdout",
+        "targets_sha256": "783949ed39db5092819f03ad7213cbfc1d421d8111683d6bf2573cc0682f2eb4",
+        "evaluator_sha256": "82ac6adbbf47f8b00da310f1235fff9001565ae7bb60d9d0ff5726a71379cc3a",
+        "grader_sha256": "d8d5c1e676ed3d5d0138c6423ee14c418dcb984c2861b9cf089bb0b8e84d8956",
+        "paired_screen": {
+          "recipe": "linear_hour_profile",
+          "control": "linear_onehot",
+          "recipe_score": 1.1874272154370964,
+          "control_score": 1.3043721579270153
+        },
+        "matched_files": {
+          "search/research.json": "b8c43ef8ccf83d6abe17148e86236e7f5291bad71775e88b87a87fbfce039dad",
+          "search/plan.json": "db226411a8eb0e6b05da02fcbd0694b779254d60a166e423067cf91139de8e2f",
+          "search/selection.json": "fa659459ed5148722db2ffe0f41d9c631188b1aac0ef5db5a78eec129738caf2",
+          "public/development-splits.json": "ea9011067b96996a2287be20ae8999eb8db4eab85ca216b6b0fb877aa3b5073c",
+          "sealed/predictions.parquet": "c0329835614fa10cae9c303889459816126d5fede8ed0c905bf8e3312617f300",
+          "sealed/predictions-baseline.parquet": "6e5c1d2b613d550e8181b870cab994e48acceb01162b8c2efe39ae2d54ecec58"
+        },
+        "research_index_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+        "idea_snapshot_sha256": "6e32e9bd47ff0799a42fd82362be8d9e80d7565ccb0db2146ed975d3fcc647f6",
+        "recipe_binding": {
+          "catalog_sha256": "ce4454207eef6c53ec280baf931c3e5111a13718b28330af7cb5eaab7d741c54",
+          "protected": [
+            "linear_onehot",
+            "hist_calendar"
+          ],
+          "status": "changed",
+          "idea": "hour-by-workingday-profile",
+          "recipe": "linear_hour_profile",
+          "matched_control": "linear_onehot",
+          "replaced": "linear_calendar",
+          "adaptation": "Add the hour-by-working-day feature while retaining the same Ridge settings and the guided tree challenger."
+        },
+        "fit_attempts": 9,
+        "export_checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "resumed_isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 10
+        },
+        "input_hashes": {
+          "source_sha256": "a3be17ccf6056f3d827560a465b8f27a3c44c98b840125279507f1ce0ba3f6ee",
+          "contract_sha256": "f586bfe096acc34e6b54a039146a775e37e2e16315beb1d3ba34cb4c5121081c",
+          "research_index_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+          "idea_snapshot_sha256": "6e32e9bd47ff0799a42fd82362be8d9e80d7565ccb0db2146ed975d3fcc647f6"
+        },
+        "serialized_estimator_hashes": {
+          "selected": [
+            "2a4cdaaae05e4ffcdfdbd874399389291a3e3a4f8ddbb46495ea52456678a1e4",
+            "2a4cdaaae05e4ffcdfdbd874399389291a3e3a4f8ddbb46495ea52456678a1e4"
+          ],
+          "baseline": [
+            "26116871247f0fb99016a74f79c06f4fb96ce323c5b8f364bf71866ae63291bc",
+            "26116871247f0fb99016a74f79c06f4fb96ce323c5b8f364bf71866ae63291bc"
+          ]
+        }
+      },
+      "sentiment": {
+        "metric": "f1",
+        "held_rows": 749,
+        "population_sha256": "2c62c786cbf71149482f36c170882fea233746b4d6cc8ae1a25b2a3523524bce",
+        "metric_value": 0.8183118741058655,
+        "baseline_metric_value": 0.792022792022792,
+        "evaluation_scope": "independent_local_holdout",
+        "targets_sha256": "f74cb93bcfa93cd7144b3994d64db90721e219b0ef2c021d47b4d1bbb45923ef",
+        "evaluator_sha256": "82ac6adbbf47f8b00da310f1235fff9001565ae7bb60d9d0ff5726a71379cc3a",
+        "grader_sha256": "d8d5c1e676ed3d5d0138c6423ee14c418dcb984c2861b9cf089bb0b8e84d8956",
+        "paired_screen": {
+          "recipe": "text_char_word_downweighted",
+          "control": "text_char",
+          "recipe_score": 0.8345864661654135,
+          "control_score": 0.8287153652392947
+        },
+        "matched_files": {
+          "search/research.json": "425e6e8acf90a0cddf536e7a185e242068d63060ce645dc425b81b9ff7d24a14",
+          "search/plan.json": "cc6e713ef1d31317f575022f6ff36caa8a387e45f4935cee9aa9c7a9250c2608",
+          "search/selection.json": "821be5e4bb7613d99668c4a40b5f4f7e681688da4f2e23058a679294a62c8fb1",
+          "public/development-splits.json": "62f1d36c730839b8f1f640405772a313f44b353f69a1c112fc574c0c52d6e4ad",
+          "sealed/predictions.parquet": "ae2cddd0341169fb1a5bb8aba33dbbac3e9a8d0e07320aa8ad9c94d93ce2a8b1",
+          "sealed/predictions-baseline.parquet": "9d9eb74d2e1fb0ba354c225f055adecbff6029db111a4b8e62c2a714a4c12224"
+        },
+        "research_index_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+        "idea_snapshot_sha256": "6e32e9bd47ff0799a42fd82362be8d9e80d7565ccb0db2146ed975d3fcc647f6",
+        "recipe_binding": {
+          "catalog_sha256": "ce4454207eef6c53ec280baf931c3e5111a13718b28330af7cb5eaab7d741c54",
+          "protected": [
+            "text_word",
+            "text_char"
+          ],
+          "status": "changed",
+          "idea": "mixed-word-character-features",
+          "recipe": "text_char_word_downweighted",
+          "matched_control": "text_char",
+          "replaced": "text_word_char",
+          "adaptation": "Use the character TF-IDF view at its original scale and add word TF-IDF at half its usual scale. Keep the character-only classifier for comparison."
+        },
+        "fit_attempts": 9,
+        "export_checks": {
+          "selected": "exact",
+          "baseline": "exact"
+        },
+        "resumed_isolation": {
+          "mode": "macos",
+          "filesystem_and_network_denials_probed": true,
+          "additional_held_denials_probed": 10
+        },
+        "input_hashes": {
+          "source_sha256": "5cccfdab409763f50d8561b42b28475e65edf9719a8c42345584cdac7ee46d07",
+          "contract_sha256": "58a724b218cb8186787bd30cd5640b83a18f42ce0f6ccfbedea707050b33c883",
+          "research_index_sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+          "idea_snapshot_sha256": "6e32e9bd47ff0799a42fd82362be8d9e80d7565ccb0db2146ed975d3fcc647f6"
+        },
+        "serialized_estimator_hashes": {
+          "selected": [
+            "97192107c91ae0d4afbc021665f199dc1930ad3492c336c8de37a6b208c21981",
+            "180efc36c6b5b387c016f14a1849a351cc64b7e54bdafa04b74369992c298b9a"
+          ],
+          "baseline": [
+            "26a9f478a46cae6b00df6a954d4114fed373b43fcd7f60ef343e0c474c326394",
+            "65e8ec0d006a491eb45ea1019418f41c91e6944c961f3b8ca9b38d9adc00a8ee"
+          ]
+        }
+      }
+    },
+    "scope": "Replay verification on existing grouped text and chronological forecasting panels. It measures the invariance of evidence resolution and sealed predictions under replacement of the external index, not a new held performance gain."
+  },
+  "text_estimator_serialization_diagnostic": {
+    "scikit_learn": "1.7.2",
+    "scope": "Local diagnostic on in-memory copies of freshly fitted exports. Stored artifacts are unchanged.",
+    "roles": {
+      "model.joblib": {
+        "stored_sha256": [
+          "97192107c91ae0d4afbc021665f199dc1930ad3492c336c8de37a6b208c21981",
+          "180efc36c6b5b387c016f14a1849a351cc64b7e54bdafa04b74369992c298b9a"
+        ],
+        "normalized_copy_sha256": "d5a65b9e51ab82b866bfd702ef9ad79e13c584eb810e3499da5635545e4e2a05",
+        "vectorizers_compared": 1,
+        "differing_attribute": "TfidfVectorizer._stop_words_id"
+      },
+      "model-baseline.joblib": {
+        "stored_sha256": [
+          "26a9f478a46cae6b00df6a954d4114fed373b43fcd7f60ef343e0c474c326394",
+          "65e8ec0d006a491eb45ea1019418f41c91e6944c961f3b8ca9b38d9adc00a8ee"
+        ],
+        "normalized_copy_sha256": "b2b9906095c9f821940756f5311ef4053d48a139a8d853c0c58ea7f5e399e955",
+        "vectorizers_compared": 1,
+        "differing_attribute": "TfidfVectorizer._stop_words_id"
+      }
+    }
+  }
+}

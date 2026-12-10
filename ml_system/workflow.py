@@ -14,7 +14,7 @@ from time import perf_counter
 
 from .campaign.blind import digest
 from .campaign.ideas import IDEA_SNAPSHOT_ENV, load_catalog
-from .campaign.research_index import profile_index
+from .campaign.research_index import materialize, profile_index, snapshot_checksum
 from .fit_budget import sha
 from .runner import write_json
 from .sealed import prepared, read
@@ -96,15 +96,6 @@ def command(arguments, *, prefix=(), capture=False, environment=None):
     return perf_counter() - start
 
 
-def snapshot_checksum(path):
-    if path is None:
-        return None
-    wal = path.with_name(path.name + "-wal")
-    if wal.exists() and wal.stat().st_size:
-        raise ValueError("Close or checkpoint the research index before taking a snapshot")
-    return sha(path)
-
-
 def run(contract, csv, location, *, isolation="auto", code_index=None, archive_index=None, reports=(), held_copies=()):
     contract, source, location = (Path(path).resolve() for path in (contract, csv, location))
     payload = read(contract)
@@ -167,10 +158,11 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
         seconds = {}
         input_path = location / "workflow-inputs.json"
         if not location.exists():
-            index = profile_index(payload.get("research", {}))
-            inputs["research_index_sha256"] = snapshot_checksum(index)
+            index_path = profile_index(payload.get("research", {}))
             cards, catalogue_sha = load_catalog()
-            with tempfile.TemporaryDirectory(prefix=f".{location.name}-prepare-", dir=location.parent) as temp:
+            with (materialize(index_path, directory=location.parent) as index,
+                  tempfile.TemporaryDirectory(prefix=f".{location.name}-prepare-", dir=location.parent) as temp):
+                inputs["research_index_sha256"] = snapshot_checksum(index)
                 staging = Path(temp) / "prepared"
                 seconds["prepare"] = command(("-m", module, "prepare", staging,
                                              "--contract", contract, data_option, source))

@@ -1,14 +1,17 @@
 """Build and query the joined catalogue of methods, evidence and pipeline steps."""
 
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 import csv
 from decimal import Decimal
+import gzip
 from hashlib import file_digest
 import json
 from os import environ
 from pathlib import Path
+from shutil import copyfileobj
 import sqlite3
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 from ml_system.archive import OFFICIAL, REAL_WRITEUP, PIN, SOURCE
@@ -18,7 +21,7 @@ from .file_flow import summarize as summarize_handoffs
 from .harvest import RESTRICTED
 from .ideas import CATALOG, PAPER_STOP_WORDS, load_catalog, tags, terms
 
-DEFAULT = CATALOG.with_name("research-index.sqlite3")
+DEFAULT = CATALOG.with_name("research-index.sqlite3.gz")
 VERSION = 1
 
 SCHEMA = """
@@ -79,6 +82,85 @@ def read(path):
 
 def connect(path):
     return sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+
+
+def snapshot_checksum(path):
+    if path is None:
+        return None
+    wal = path.with_name(path.name + "-wal")
+    if wal.exists() and wal.stat().st_size:
+        raise ValueError("Close or checkpoint the research index before taking a snapshot")
+    return sha(path)
+
+
+@contextmanager
+def materialize(path, *, directory=None):
+    """Provide a local SQLite path for a packed or unpacked research index."""
+    if path is None:
+        yield None
+        return
+    path = Path(path).expanduser().resolve(strict=True)
+    if path.suffix != ".gz":
+        yield path
+        return
+    with TemporaryDirectory(prefix="superml-research-index-", dir=directory) as temp:
+        database = Path(temp) / "research-index.sqlite3"
+        with gzip.open(path, "rb") as source, database.open("xb") as target:
+            header = source.read(16)
+            if header != b"SQLite format 3\0":
+                raise ValueError("Packed research index does not contain a SQLite database")
+            target.write(header)
+            copyfileobj(source, target, 1024 * 1024)
+        yield database
+
+
+def validate_snapshot(path):
+    try:
+        with closing(connect(path)) as db:
+            row = db.execute("select body from metadata where name='manifest'").fetchone()
+            manifest = json.loads(row[0]) if row is not None else None
+            valid = isinstance(manifest, dict) and manifest.get("version") == VERSION
+            if valid and db.execute("pragma quick_check").fetchone()[0] == "ok":
+                return
+    except (sqlite3.Error, json.JSONDecodeError) as error:
+        raise ValueError("Invalid research index") from error
+    raise ValueError("Invalid research index")
+
+
+def pack(source, output):
+    source = Path(source).expanduser().resolve(strict=True)
+    if source.suffix == ".gz" or output.suffix != ".gz":
+        raise ValueError("Pack a SQLite database to a .gz destination")
+    if output.exists():
+        raise FileExistsError(output)
+    checksum = snapshot_checksum(source)
+    validate_snapshot(source)
+    size = source.stat().st_size
+    with TemporaryDirectory(prefix=".superml-pack-", dir=output.parent) as temp:
+        staging = Path(temp) / "research-index.sqlite3.gz"
+        with source.open("rb") as stream, staging.open("xb") as target:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=target, mtime=0, compresslevel=9) as encoded:
+                copyfileobj(stream, encoded, 1024 * 1024)
+        with gzip.open(staging, "rb") as decoded:
+            if file_digest(decoded, "sha256").hexdigest() != checksum or snapshot_checksum(source) != checksum:
+                raise ValueError("The research index changed while packing")
+        output.hardlink_to(staging)
+    return {"sqlite_sha256": checksum, "sqlite_bytes": size,
+            "gzip_sha256": sha(output), "gzip_bytes": output.stat().st_size}
+
+
+def unpack(source, output, *, expected=None):
+    if Path(source).resolve().suffix != ".gz" or output.suffix == ".gz":
+        raise ValueError("Unpack a .gz research index to a SQLite destination")
+    if output.exists():
+        raise FileExistsError(output)
+    with materialize(source, directory=output.parent) as database:
+        checksum = sha(database)
+        if expected is not None and checksum != expected:
+            raise ValueError("The unpacked research index has a different SHA256")
+        validate_snapshot(database)
+        output.hardlink_to(database)
+    return {"sqlite_sha256": checksum, "sqlite_bytes": output.stat().st_size}
 
 
 def http_url(value):
@@ -729,22 +811,27 @@ def profile_lookup(profile, traits, contest):
     path = profile_index(profile)
     if path is None:
         return None
-    with closing(connect(path)) as db:
+    with materialize(path) as database, closing(connect(database)) as db:
         manifest = json.loads(db.execute("select body from metadata where name='manifest'").fetchone()[0])
         if manifest["version"] != VERSION:
             raise ValueError("Unsupported research index")
-        return {"sha256": sha(path), "references": lookup(db, profile["description"], available=traits,
+        return {"sha256": sha(database), "references": lookup(db, profile["description"], available=traits,
                 unavailable=profile.get("unavailable", []), exclude={contest}, limit=4)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=DEFAULT)
+    parser.add_argument("--db", type=Path, help="SQLite database or packed .gz snapshot")
     commands = parser.add_subparsers(dest="action", required=True)
     importer = commands.add_parser("build")
     for option in ("observations", "flows", "handoffs", "archive", "registration"):
         importer.add_argument(f"--{option}", type=Path)
     importer.add_argument("--board", type=Path, action="append", default=[])
+    packing = commands.add_parser("pack")
+    packing.add_argument("output", type=Path)
+    unpacking = commands.add_parser("unpack")
+    unpacking.add_argument("output", type=Path)
+    unpacking.add_argument("--sha256", help="Expected SHA256 of the unpacked SQLite database")
     commands.add_parser("coverage")
     query = commands.add_parser("search")
     query.add_argument("text")
@@ -776,10 +863,20 @@ def main():
     missing = commands.add_parser("gaps")
     missing.add_argument("contest")
     args = parser.parse_args()
+    if args.action == "pack":
+        if args.db is None:
+            parser.error("pack requires --db with the SQLite input path")
+        print(json.dumps(pack(args.db, args.output), indent=2))
+        return
+    if args.action == "unpack":
+        print(json.dumps(unpack(args.db or DEFAULT, args.output, expected=args.sha256), indent=2))
+        return
     if args.action == "build":
+        if args.db is None or args.db.suffix == ".gz":
+            parser.error("build requires --db with an unpacked SQLite output path")
         build(args.db, observations=args.observations, flows=args.flows, handoffs=args.handoffs,
               archive=args.archive, boards=args.board, registration=args.registration)
-    with closing(connect(args.db)) as db:
+    with materialize(args.db or DEFAULT) as database, closing(connect(database)) as db:
         if args.action in {"build", "coverage"}:
             value = coverage(db)
         elif args.action == "search":
@@ -791,12 +888,12 @@ def main():
             value = review_queue(db, args.limit)
         elif args.action == "graph-backlog":
             if args.primary_writeups:
-                with closing(connect(args.primary_writeups)) as primary:
+                with materialize(args.primary_writeups) as writeups, closing(connect(writeups)) as primary:
                     value = graph_backlog(db, batch=args.batch, size=args.size, primary=primary)
-                value["primary_writeups_sha256"] = sha(args.primary_writeups)
+                    value["primary_writeups_sha256"] = sha(writeups)
             else:
                 value = graph_backlog(db, batch=args.batch, size=args.size)
-            value["snapshot_sha256"] = sha(args.db)
+            value["snapshot_sha256"] = sha(database)
         elif args.action == "method":
             value = details(db, args.id)
         elif args.action == "code-graphs":

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ml_system.campaign.research_index import DEFAULT
+from ml_system.campaign.research_index import DEFAULT, materialize
 from ml_system.fit_budget import sha
 from ml_system.workflow import command, isolation_mode, run
 
@@ -69,9 +69,10 @@ class WorkflowTests(unittest.TestCase):
     def test_research_version_is_frozen_before_fit_and_survives_replacement(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            source_index = root / "index.sqlite3"
+            source_index = root / "index.sqlite3.gz"
             shutil.copyfile(DEFAULT, source_index)
-            checksum = sha(source_index)
+            with materialize(source_index) as database:
+                checksum = sha(database)
             csv = root / "input.csv"
             csv.write_text("x,y\n" + "".join(f"{i},{i * 3}\n" for i in range(24)))
             contract = root / "contract.json"

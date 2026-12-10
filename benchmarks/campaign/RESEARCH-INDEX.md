@@ -1,6 +1,6 @@
 # SuperML research index
 
-Use the bundled [SQLite snapshot](research-index.sqlite3) to research a task, inspect individual methods and follow the steps of ranked solutions. The [method guides](method-guides.tsv) record the data and inference conditions, the expected benefit, an implementation outline and a matched check. [Experiment cards](idea-cards.json) add machine-readable prerequisites and conflicts. The [paper records](research-papers.json) preserve the original comparison, result location and limitations.
+Use the bundled [compressed SQLite snapshot](research-index.sqlite3.gz) to research a task, inspect individual methods and follow the steps of ranked solutions. The [method guides](method-guides.tsv) record the data and inference conditions, the expected benefit, an implementation outline and a matched check. [Experiment cards](idea-cards.json) add machine-readable prerequisites and conflicts. The [paper records](research-papers.json) preserve the original comparison, result location and limitations.
 
 ## Search while planning a task
 
@@ -49,6 +49,18 @@ python -m ml_system.campaign.research_index search \
   --available square-image-tiles --available label-preserving-rotation-hypothesis
 python -m ml_system.campaign.research_index method idea:dihedral-augmentation-for-square-images
 ```
+
+## Pack or unpack a snapshot
+
+The CLI and `SUPERML_RESEARCH_INDEX_PATH` accept an unpacked SQLite file or a `.gz` snapshot. The bundled snapshot is unpacked locally in a temporary directory when queried. Workflows take a byte-for-byte SQLite copy inside the run directory before fit. The research hash in a run receipt identifies the database bytes, so it remains stable when a snapshot is packed.
+
+```bash
+python -m ml_system.campaign.research_index --db /path/to/index.sqlite3 \
+  pack /path/to/index.sqlite3.gz
+python -m ml_system.campaign.research_index unpack /path/to/research-index.sqlite3
+```
+
+The pack command reports the SQLite and gzip SHA256 values and sizes. The unpack command also accepts `--sha256` for the expected SQLite digest. Both commands publish a new file only after validation and preserve any existing destination. Timestamp and filename are excluded from compression metadata to allow byte-identical packing with the same zlib version. The bundled C56 database has the same SQLite SHA256 as the previous unpacked distribution. [Snapshot verification receipt](reports/index-bundle-c57.json) · [Python gzip format options](https://docs.python.org/3/library/gzip.html)
 
 ## Evidence and coverage
 

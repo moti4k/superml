@@ -106,6 +106,13 @@
       "pending_with_writeup_leads": 0,
       "pending_with_confirmed_placement_and_writeup": 0,
       "pending_needing_placement_verification": 1534
+    },
+    "bundle": {
+      "format": "gzip",
+      "file": "research-index.sqlite3.gz",
+      "sha256": "5d3fedd5c851e49969a39f187d3dc515a92d38ef7170866f9caae7823686c039",
+      "bytes": 6112592,
+      "unpacked_bytes": 56573952
     }
   },
   "with_local_archive": {

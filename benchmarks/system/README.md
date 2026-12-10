@@ -216,15 +216,19 @@ A second run uses a fresh directory. Pass `--hide /path/to/c36-run/private` when
 
 ### Reproduce a run after the index changes
 
-New sealed runs store `idea-catalog.json` and, when a research index is configured for the brief, `research-index.sqlite3` in the run directory before fit. Keep them with `workflow-inputs.json`. A resume uses the two stored files. Use the same frozen files for a fresh replay under a different directory. To run C47 on the C29 outputs from the previous section, use a fresh destination and the index hash recorded in its report.
+New sealed runs store `idea-catalog.json` and, when a research index is configured for the brief, `research-index.sqlite3` in the run directory before fit. Keep them with `workflow-inputs.json`. A resume uses the two stored files. Use the same frozen files for a fresh replay under a different directory. To reproduce the historical C47 run on the C29 outputs, use a fresh destination and the SQLite hash recorded in its report.
 
 ```bash
 python -m benchmarks.campaign.evidence_snapshot_trial \
   benchmarks/campaign/tasks/evidence-snapshot-c47.json /path/to/c29-output \
-  benchmarks/campaign/research-index.sqlite3 /path/to/c47-replay
+  /path/to/c47-research-index.sqlite3 /path/to/c47-replay
 ```
 
 The trial stops between preparation and fitting, removes the original index, resumes and verifies identical plans and held predictions against an uninterrupted run. Pass `--hide-held-copy` for additional data copies on the machine. [C47 replay and blind-scope checks](../campaign/reports/evidence-snapshot-c47.json)
+
+To compare an unpacked SQLite file to a gzip copy of the same snapshot, pass the gzip path via `--resume-index`. Both arms pin the uncompressed database hash. [Snapshot commands and C57 verification](../campaign/RESEARCH-INDEX.md#pack-or-unpack-a-snapshot)
+
+C57 used the same SQLite database in both arms. Seoul Bike and Sentiment produced identical held predictions, split receipts, research references and selection between an uninterrupted raw-index run and a run resumed after its external gzip file was deleted. Both arms reloaded and verified their saved estimators. On Sentiment, scikit-learn stored a process-local stop-word cache identifier, which changed the joblib file hashes. The report records each exported file hash and the matching prediction hashes. [C57 workflow evidence](../campaign/reports/index-bundle-c57.json) · [scikit-learn 1.7.2 source](https://github.com/scikit-learn/scikit-learn/blob/1.7.2/sklearn/feature_extraction/text.py)
 
 ### Use a pinned candidate snapshot
 

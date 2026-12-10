@@ -1,4 +1,5 @@
 import json
+import gzip
 import sqlite3
 from pathlib import Path
 import tempfile
@@ -75,6 +76,52 @@ class ResearchIndexTests(unittest.TestCase):
     def test_builder_never_overwrites_an_existing_snapshot(self):
         with self.assertRaises(FileExistsError):
             index.build(self.db)
+
+    def test_packed_index_preserves_database_and_lookup(self):
+        first = self.root / "first.sqlite3.gz"
+        second = self.root / "second.sqlite3.gz"
+        receipt = index.pack(self.db, first)
+        self.assertEqual(receipt, index.pack(self.db, second))
+        self.assertEqual(receipt["sqlite_sha256"], index.sha(self.db))
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        profile = {"description": "masked loss partial labels sparse targets"}
+        traits = ["multiple-targets", "partially-observed-targets"]
+        with patch.object(index, "DEFAULT", self.db):
+            raw = index.profile_lookup(profile, traits, "private-demo")
+        with patch.object(index, "DEFAULT", first):
+            bundled = index.profile_lookup(profile, traits, "private-demo")
+        self.assertEqual(raw, bundled)
+        extracted = self.root / "unpacked.sqlite3"
+        index.unpack(first, extracted, expected=receipt["sqlite_sha256"])
+        self.assertEqual(extracted.read_bytes(), self.db.read_bytes())
+        with self.assertRaises(FileExistsError):
+            index.pack(self.db, first)
+        with self.assertRaises(FileExistsError):
+            index.unpack(first, extracted)
+
+    def test_bad_packed_index_does_not_publish_a_database(self):
+        packed = self.root / "truncated.sqlite3.gz"
+        output = self.root / "should-not-exist.sqlite3"
+        index.pack(self.db, packed)
+        with self.assertRaisesRegex(ValueError, "different SHA256"):
+            index.unpack(packed, output, expected="0" * 64)
+        self.assertFalse(output.exists())
+        data = packed.read_bytes()
+        packed.write_bytes(data[:-5])
+        with self.assertRaises(EOFError):
+            index.unpack(packed, output)
+        self.assertFalse(output.exists())
+        packed.write_bytes(gzip.compress(b"not a database"))
+        with self.assertRaisesRegex(ValueError, "does not contain a SQLite database"):
+            index.unpack(packed, output)
+        self.assertFalse(output.exists())
+        unrelated = self.root / "other.sqlite3"
+        with closing(sqlite3.connect(unrelated)) as db:
+            db.execute("create table unrelated(x text)")
+        packed.write_bytes(gzip.compress(unrelated.read_bytes()))
+        with self.assertRaisesRegex(ValueError, "Invalid research index"):
+            index.unpack(packed, output)
+        self.assertFalse(output.exists())
 
     def test_archive_lead_and_board_do_not_become_method_claims(self):
         archive = self.root / "archive.sqlite3"
