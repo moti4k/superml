@@ -338,3 +338,18 @@ python -m benchmarks.campaign.airline_s6e10 "$protocol" export /path/to/csvs run
 ```
 
 The last command carries out one predeclared full-data refit and needs read access to the three raw CSVs. It uses the recipe frozen by `fit`, reloads the exported model to check identical predictions and writes the local submission CSV. The holdout report and final standings remain excluded during refit. [Results and scope](RESULTS.md#c40-airline-satisfaction-on-the-recovered-competition-training-mirror)
+
+### Reproduce the class-conditional ensemble comparison
+
+Use the [benchmark dependencies](../../ml_system/requirements-benchmark.txt) and save the four pinned source files under their registered names. Fit and reload use feature-only calibration and held panels. The measured run denied the source paths, private held outcomes and network in the macOS sandbox. Apply the workflow sandbox helper and isolation probe to `fit` and `verify` to reproduce that boundary.
+
+```bash
+protocol=benchmarks/campaign/tasks/conditional-transfer-c41.json
+python -m benchmarks.campaign.conditional_transfer "$protocol" prepare /path/to/data runs/conditional
+python -m benchmarks.campaign.conditional_transfer "$protocol" fit runs/conditional
+python -m benchmarks.campaign.conditional_transfer "$protocol" verify runs/conditional
+python -m benchmarks.campaign.conditional_transfer "$protocol" grade runs/conditional runs/conditional/report.json
+python -m benchmarks.campaign.conditional_auc_clusters "$protocol" runs/conditional runs/conditional/groups.json
+```
+
+The report links the ordered predictions, exported models, held population and attempted fits. The graded traces record the matched comparison and the independent group-resampling diagnostic. [Evaluation and scope](RESULTS.md#c41--test-class-conditional-likelihood-as-an-alternative-ensemble-member)

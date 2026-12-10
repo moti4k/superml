@@ -340,6 +340,33 @@
       "comparison": "The authors study the ranking of selected strategies across in-sample and out-of-sample partitions and introduce a measure of backtest overfitting.",
       "reported_finding": "Selecting over many strategies can yield an exceptional backtest whose out-of-sample rank is mediocre. Tracking all tried configurations makes the search burden visible.",
       "limitations": "This is an assessment framework and its resampling assumptions need examination. It is not a reason to randomly shuffle individual observations in a chronological market forecast."
+    },
+    {
+      "id": "tree-augmented-naive-bayes",
+      "title": "Bayesian Network Classifiers",
+      "authors": "Friedman, Geiger, and Goldszmidt",
+      "year": 1997,
+      "venue": "Machine Learning",
+      "version": "Published article",
+      "url": "https://link.springer.com/article/10.1023/A:1007465528199",
+      "doi": "10.1023/A:1007465528199",
+      "locator": "Sections 4.2 and 5",
+      "comparison": "Compare naive Bayes, restricted Bayesian networks, wrapper feature selection and C4.5 on UCI classification problems. TAN adds one feature parent per node in a tree.",
+      "reported_finding": "The authors report an advantage over naive Bayes across their UCI evaluation.",
+      "limitations": "The paper does not compare the C41 discretization, model budget or modern boosting ensembles. Ranking, probability calibration and blend utility need separate measurements."
+    },
+    {
+      "id": "great-tabular-generation",
+      "title": "Language Models are Realistic Tabular Data Generators",
+      "authors": "Borisov et al.",
+      "year": 2023,
+      "venue": "ICLR",
+      "version": "Conference paper",
+      "url": "https://arxiv.org/abs/2210.06280",
+      "locator": "Sections 3 and 4, Table 3",
+      "comparison": "Train an autoregressive model on serialized table rows and compare fidelity and downstream prediction utility with other synthetic-data generators. Ablate feature permutation and prior language-model training.",
+      "reported_finding": "GReaT supports generation conditioned on subsets of available fields and reached strong synthesis utility in the reported benchmarks.",
+      "limitations": "Synthesis and classifier ranking on untouched real cases are different endpoints. The competition winner additionally used labeled source data, class likelihood contrasts and numerous prediction streams."
     }
   ]
 }

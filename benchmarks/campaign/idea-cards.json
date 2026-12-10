@@ -1159,14 +1159,19 @@
       ],
       "conflicts": [],
       "experiment": "Screen independent field counts and class-conditional pair interactions first. On a separate locked split, compare likelihood, direct discrimination and an equal-weight blend. When testing order augmentation use the same token budget and report inference cost.",
-      "scope": "The winning code demonstrates one implementation on competition data with source pretraining. It does not isolate pretraining, order averaging, or the downstream stack.",
+      "scope": "The winning code demonstrates one implementation on competition data with source pretraining. It does not isolate pretraining, order averaging, or the downstream stack. C41 tested an independent binned likelihood and a one-parent tree on four families. The equal-weight tree-augmented blend failed the promotion rule against two boosted trees. The source-pretrained neural mechanism remains untested.",
       "anchors": [
         [
           "playground-series-s6e10",
           1,
           "likelihood"
         ]
-      ]
+      ],
+      "papers": [
+        "tree-augmented-naive-bayes",
+        "great-tabular-generation"
+      ],
+      "transfer_report": "reports/conditional-transfer-c41.json"
     },
     {
       "id": "aligned-oof-logit-stacking",

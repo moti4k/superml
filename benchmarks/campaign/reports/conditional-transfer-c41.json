@@ -1,0 +1,1293 @@
+{
+  "experiment": "C41",
+  "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+  "cases": {
+    "airline-s6e10-131": {
+      "registration": {
+        "positive_class": "True",
+        "family": "passenger-satisfaction",
+        "role": "development",
+        "total_rows": 699635,
+        "duplicate_feature_rows": 0,
+        "source_sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+        "truth_sha256": "befcde2cba00ef93d963240918b7d8192562feb1562f6f65871c55f152cd1b1d",
+        "panels": {
+          "fit": {
+            "sha256": "d57ee3b29f1789dab0d97b366ec17a983fa212a662aa8fb7ebe9d8f5a26a92fe",
+            "rows": 160000,
+            "ids_sha256": "7e935a69ea656fc35ef312c44901abd5f6b15fe97cd865eb86947efb4f923e63"
+          },
+          "calibration": {
+            "sha256": "be308bd6bc715a91d6883d3e87611812bd4fe9289c62a206c17c9a17ecc7e259",
+            "rows": 131182,
+            "ids_sha256": "1b84bbfedad1677776b8e34b20125dc8eaea4135fb783d0a0c0add99067d665c"
+          },
+          "held": {
+            "sha256": "ec8ba9ddb5d6851225e3f1b07a400b547d534bd1369e7db3521d40896c0e7897",
+            "rows": 174909,
+            "ids_sha256": "87099e44dfab8e43d6221e166d09f8e236c500f994328b496d68d0a04e92f5de"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "ab26e72e42459daf22e86afb3caf8c8b8f226cea46fce66ddd567d198af0754b",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "21ef0dc0e9162bd1c24f8c2b093167782c858199237dc2ab66a381e1ecb5feb1",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "a26fd2c1922c49542578ca4f9e3c7c5fb6002e76e917e62568ca4c99de436b33"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "f695d74ebaf6239788516a838f67254f068c87d8eb0e16e2dd32316f9dcc1b6b"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "e6ff4d858cb73573f293731c90f905ca612844525a293226f2eed14b58091b1c"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "73d37265a5929bd999bf0917c80ee793308b7fcad5b90ef00a9f3879c000298b"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 8.152217041002586
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 3.525150250061415,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "a26fd2c1922c49542578ca4f9e3c7c5fb6002e76e917e62568ca4c99de436b33"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 3.628179374965839,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "f695d74ebaf6239788516a838f67254f068c87d8eb0e16e2dd32316f9dcc1b6b"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.3382765830028802,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "e6ff4d858cb73573f293731c90f905ca612844525a293226f2eed14b58091b1c"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.660610832972452,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "73d37265a5929bd999bf0917c80ee793308b7fcad5b90ef00a9f3879c000298b"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.9577826923129439,
+        "second-tree": 0.9577573256754699,
+        "independent": 0.9312964668365773,
+        "conditional-tree": 0.9282478345902068,
+        "blend-second-tree": 0.9578515429403038,
+        "blend-independent": 0.9518818265844724,
+        "blend-conditional-tree": 0.9512910943784856
+      },
+      "brier": {
+        "tree": 0.062237542932152654,
+        "second-tree": 0.062189086844348825,
+        "independent": 0.10075468847190122,
+        "conditional-tree": 0.10833915959218186
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": -0.005969716355831434,
+          "ci_95": [
+            -0.006351079626429842,
+            -0.005588353085233025
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": -0.006560448561818047,
+          "ci_95": [
+            -0.006925970730517013,
+            -0.006194926393119081
+          ]
+        }
+      }
+    },
+    "airline-s6e10-541": {
+      "registration": {
+        "positive_class": "True",
+        "family": "passenger-satisfaction",
+        "role": "development",
+        "total_rows": 699635,
+        "duplicate_feature_rows": 0,
+        "source_sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+        "truth_sha256": "454bd046ffd21a013cb9389a773a90effb3e054edde7546df047f3fbdd602f4d",
+        "panels": {
+          "fit": {
+            "sha256": "17278ccc0afb91333687b24e09ebb0bc149b1a13c11289427eb61773f1ecb3ea",
+            "rows": 160000,
+            "ids_sha256": "d63a1195b2aef7385839b3201f7d00737b5ef316374903bc1e495d62bc369fde"
+          },
+          "calibration": {
+            "sha256": "03d308b5376215d3b8a86efe6494c6384e78d130718bf3f2b597b07ef4a11ed6",
+            "rows": 131182,
+            "ids_sha256": "2b2831e34798f85e20e71013aaf87900b9ab2ad6fb50a0e8ea539b23db0a1fad"
+          },
+          "held": {
+            "sha256": "b540f5801adb0223b32a079178f857d12189223c7590a34bcf04fabbaeb54765",
+            "rows": 174909,
+            "ids_sha256": "4989cfad91efd253b68473b3a167f235e30ccb148c77c9fa759babfa99195090"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "bf9cf2d9e161f2627b539c434336d318b5819168aa907f380a7b8b98e448c6ae",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "343666682798da61fe9583d08fe15bb2003888f5302fe2abb542628c9b8c9763",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "d5ca1bb28ad358ceef57a97623c43a2620955ed50f1dca39703a477eb5247814"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "0d57b19ee3f906f17c2e7368f1d0c92c5780c71d2b4dd8d91e9b3dd72f0da190"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "16f729102f4b6ccc95a54450c51ea8226f620b3ea905008e274bd8879910399e"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "b8e69eb2b6889115f7b083146c9d56a7336c0ab044e0ca6f111844ec2ac835fe"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 7.847516667097807
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 3.424107167054899,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "d5ca1bb28ad358ceef57a97623c43a2620955ed50f1dca39703a477eb5247814"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 3.436773334047757,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "0d57b19ee3f906f17c2e7368f1d0c92c5780c71d2b4dd8d91e9b3dd72f0da190"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.3274900410324335,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "16f729102f4b6ccc95a54450c51ea8226f620b3ea905008e274bd8879910399e"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.6591461249627173,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "b8e69eb2b6889115f7b083146c9d56a7336c0ab044e0ca6f111844ec2ac835fe"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.956278132224793,
+        "second-tree": 0.9564043176070912,
+        "independent": 0.9301527974768364,
+        "conditional-tree": 0.9284155850476254,
+        "blend-second-tree": 0.9564289084412111,
+        "blend-independent": 0.9504908364658523,
+        "blend-conditional-tree": 0.9504938196932937
+      },
+      "brier": {
+        "tree": 0.06281997852470707,
+        "second-tree": 0.06277632451603038,
+        "independent": 0.10135472783075816,
+        "conditional-tree": 0.10728078128420127
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": -0.00593807197535879,
+          "ci_95": [
+            -0.00632439924553715,
+            -0.00555174470518043
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": -0.005935088747917406,
+          "ci_95": [
+            -0.006309076177595084,
+            -0.005561101318239728
+          ]
+        }
+      }
+    },
+    "bank-marketing-131": {
+      "registration": {
+        "positive_class": "2",
+        "family": "marketing-response",
+        "role": "confirmation",
+        "total_rows": 45211,
+        "duplicate_feature_rows": 16,
+        "source_sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2",
+        "truth_sha256": "b6cb647c13612244e7761b621102d13518403327da18827e9c13101b9f7001ca",
+        "panels": {
+          "fit": {
+            "sha256": "73d924ba4aa832fc5dbe2f7879a419ce111b547d63fcfae7c97b5eb684f1595a",
+            "rows": 25430,
+            "ids_sha256": "009a37b7d5b8d6894da9d2a4353c12b0a45d138c9d7980eb04bc159664f21df6"
+          },
+          "calibration": {
+            "sha256": "07e38248320a248ceffd9e5796b479c081461b51abb168b14c41a4abc7e335db",
+            "rows": 8479,
+            "ids_sha256": "555675f3e8447d9f45778316e98d9383c7d10fdb39a15e6fb9369fec437a07e0"
+          },
+          "held": {
+            "sha256": "ce9d4e6c57f8c0b6f201d4e67b3414f9bd4286f98e8c26b9090821595e25c962",
+            "rows": 11302,
+            "ids_sha256": "34e5f1bcb73a45272a89017b963c22e57fb5eabbc815194877f1cfc29607b02e"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "f7a7c7fa2074069d124a23b6e4423b01152022d488babaa2a2abe249072a2b04",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "cf498032c5d55263401c1b451989475311a6087f219943f7d3140085a6eb69ac",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "b85ce630fc9c37b9a24bdbd4d12b249b98fc576ce8c883cf8d433a839eff013b"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "50f2f4eb6267c3c32cdef003098b53ce4a6d6707baa6c653a1923f9be3ab2cbe"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "dfa643cccc4cdf050eea0d519c7b451f774a52c498d447a16274f58fe46c9b86"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "3643ce23fd651b1ce75e4b767209358f20219274388199139cc31493ace2e5ac"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 1.9191652490990236
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.910541707999073,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "b85ce630fc9c37b9a24bdbd4d12b249b98fc576ce8c883cf8d433a839eff013b"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.9025685420492664,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "50f2f4eb6267c3c32cdef003098b53ce4a6d6707baa6c653a1923f9be3ab2cbe"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.0454062910284847,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "dfa643cccc4cdf050eea0d519c7b451f774a52c498d447a16274f58fe46c9b86"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.06064870802219957,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "3643ce23fd651b1ce75e4b767209358f20219274388199139cc31493ace2e5ac"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.7984351673407345,
+        "second-tree": 0.7969935367902307,
+        "independent": 0.7518936857788274,
+        "conditional-tree": 0.7877335863726705,
+        "blend-second-tree": 0.7987807213581486,
+        "blend-independent": 0.7889056651858286,
+        "blend-conditional-tree": 0.7999074099207104
+      },
+      "brier": {
+        "tree": 0.08213336076844702,
+        "second-tree": 0.08225006299928914,
+        "independent": 0.10408385938535124,
+        "conditional-tree": 0.09032753464469584
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": -0.009875056172320089,
+          "ci_95": [
+            -0.015174078317290047,
+            -0.0045760340273501305
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": 0.0011266885625616362,
+          "ci_95": [
+            -0.0029496336375102235,
+            0.0052030107626334955
+          ]
+        }
+      }
+    },
+    "bank-marketing-541": {
+      "registration": {
+        "positive_class": "2",
+        "family": "marketing-response",
+        "role": "confirmation",
+        "total_rows": 45211,
+        "duplicate_feature_rows": 16,
+        "source_sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2",
+        "truth_sha256": "8039bdafcc6e977845c40abe2b8fb35cda0d97bce5fa5cdce64cf54fb1f87ce6",
+        "panels": {
+          "fit": {
+            "sha256": "648b2717a4f2dfc592d5a69949aeaae82cde50c9dff62f69e2e71a7fd691d4cb",
+            "rows": 25431,
+            "ids_sha256": "91e49c70babfe714e78e3a1f568038af54dcf7e8e048f9f4fea33c0ffdc3a7d1"
+          },
+          "calibration": {
+            "sha256": "fd1d90d9ee4135d172268d2b1fb404882c2c0105087b2bc2ae3bfcba283f3c2d",
+            "rows": 8477,
+            "ids_sha256": "7bd93552ac05d7b01900851e1714d6ae0617b07cde4934ab14bafe9e922a7817"
+          },
+          "held": {
+            "sha256": "e3aefcfcd5e0ce195eab23829c5c71b7242ff728e8b56fd9089c6c1a55f3abff",
+            "rows": 11303,
+            "ids_sha256": "01ef3dedd152725714823c5ebd92dc849ecd372f91df26aae12777b3c7e9ded7"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "bfc31b89a5fd8b41a75c6b144d4ecf0b6fa865de6cb841eb69e01fd49c0e7ad1",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "d908868da3c1b131ef1fb0619fd13c55aaa3a5827ba1d4cfeb52a653e864c9e6",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "474d06c2d63839269b9e150e1e4c11bb39216912f0b037f1a820431843c43e41"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "165d5f3f8a1615d877cb0e0e8ebe71bf6af37c535231e1794d5a4c5b5457716a"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "fbac0dd92b2cca1774f6f90c0074feac4cc2bad5c53f32c7ff82d0df5b887cbf"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "831bdcf0da01324ce769abc12a58961f407980eaaee27db92f9575fa7da651c1"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 1.938732499955222
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.8942847499856725,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "474d06c2d63839269b9e150e1e4c11bb39216912f0b037f1a820431843c43e41"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.9350404579890892,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "165d5f3f8a1615d877cb0e0e8ebe71bf6af37c535231e1794d5a4c5b5457716a"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.04396575002465397,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "fbac0dd92b2cca1774f6f90c0074feac4cc2bad5c53f32c7ff82d0df5b887cbf"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.06544154195580631,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "831bdcf0da01324ce769abc12a58961f407980eaaee27db92f9575fa7da651c1"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.7989771481058978,
+        "second-tree": 0.8000496874205482,
+        "independent": 0.751746618581874,
+        "conditional-tree": 0.7772325715340231,
+        "blend-second-tree": 0.8004742125117276,
+        "blend-independent": 0.7887804285182559,
+        "blend-conditional-tree": 0.7949416835605386
+      },
+      "brier": {
+        "tree": 0.08177487852689103,
+        "second-tree": 0.08157177461550874,
+        "independent": 0.10526990444748863,
+        "conditional-tree": 0.09292503590213261
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": -0.011693783993471525,
+          "ci_95": [
+            -0.016898853872887993,
+            -0.006488714114055057
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": -0.005532528951188811,
+          "ci_95": [
+            -0.009874096856667212,
+            -0.0011909610457104093
+          ]
+        }
+      }
+    },
+    "magic-telescope-131": {
+      "registration": {
+        "positive_class": "h",
+        "family": "particle-imaging",
+        "role": "confirmation",
+        "total_rows": 19020,
+        "duplicate_feature_rows": 115,
+        "source_sha256": "ff35972a47140925b0b698b3f0de8471d3d2f0ede19a553b2d3c58ba7caa19ee",
+        "truth_sha256": "008bbc7b44456800ab1209aad8f707a1d093f204654cfa97686bbd0f0930e172",
+        "panels": {
+          "fit": {
+            "sha256": "bb17e3b7bc48be8f496f108aeefc226674a8c4b1c0e32b40cd199d80a77c836e",
+            "rows": 10706,
+            "ids_sha256": "f8dd3c80e0c11e9467509fed4d88075ac5e3e4a2a56a7c05913fa23da24283c5"
+          },
+          "calibration": {
+            "sha256": "24d8f9e3400b93bdb662d5783ed9c3c078a2f96e343c363e2375d2a32d2d7fee",
+            "rows": 3559,
+            "ids_sha256": "380e91197be64c8ba86d00754113704528bf163c2e448c21695ffb83acb52ef5"
+          },
+          "held": {
+            "sha256": "579a699c3e5a784fe4646badc1cd46fb63f80580a6723bdaf541c8652e2a30ae",
+            "rows": 4755,
+            "ids_sha256": "4eee92cc184244afe440469c89e2cc72289ee34024b976c1025afedcac167a8c"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "8290b4891cb82ef8d48a5e9d5a2a117bb2b867a1b8f465e18c4bc307b34c1de1",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "9aede11cbbd006668b1e63fba9e256a808ae9150b1ee8c79e596a6386de81673",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "5c648051c9bfbe0606bb52ea815d5233f9d1f08ca5f7e5215e542cf83368656b"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "f6db19853067205cf97854bc1584ba1f44a6a4c684bb5d7f384b1f29b5325fbf"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "3d9e5c505748c975e8ff2c5e720337f39157246414b24cebf596fed674a5da2a"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "f684b759f83cd64ab943dd4e4c4caaf9dd1a1ba76a59605976dfb49090ad7d09"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.9227103748125955
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.42945479194168,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "5c648051c9bfbe0606bb52ea815d5233f9d1f08ca5f7e5215e542cf83368656b"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.46025204192847013,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "f6db19853067205cf97854bc1584ba1f44a6a4c684bb5d7f384b1f29b5325fbf"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.013801915920339525,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "3d9e5c505748c975e8ff2c5e720337f39157246414b24cebf596fed674a5da2a"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.019201625022105873,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "f684b759f83cd64ab943dd4e4c4caaf9dd1a1ba76a59605976dfb49090ad7d09"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.9336120260048004,
+        "second-tree": 0.9342385733239764,
+        "independent": 0.8454444917269905,
+        "conditional-tree": 0.9060093179623477,
+        "blend-second-tree": 0.9344974484786358,
+        "blend-independent": 0.9120654919418838,
+        "blend-conditional-tree": 0.9286107393451268
+      },
+      "brier": {
+        "tree": 0.0905974057006227,
+        "second-tree": 0.08980958718992783,
+        "independent": 0.1623940304435701,
+        "conditional-tree": 0.11400482858738677
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": -0.022431956536751976,
+          "ci_95": [
+            -0.026567935032737897,
+            -0.018295978040766055
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": -0.005886709133508981,
+          "ci_95": [
+            -0.008775527062379695,
+            -0.0029978912046382676
+          ]
+        }
+      }
+    },
+    "magic-telescope-541": {
+      "registration": {
+        "positive_class": "h",
+        "family": "particle-imaging",
+        "role": "confirmation",
+        "total_rows": 19020,
+        "duplicate_feature_rows": 115,
+        "source_sha256": "ff35972a47140925b0b698b3f0de8471d3d2f0ede19a553b2d3c58ba7caa19ee",
+        "truth_sha256": "7f80456d690b224849c55ba99baf8ce81e33eee57eee232feb7e6c4d4465c9de",
+        "panels": {
+          "fit": {
+            "sha256": "c1ccffabc6c9851868b9b7e3ddddee19f56e824b57eb678aa294cd0e1346fe27",
+            "rows": 10685,
+            "ids_sha256": "21e1fb0084ab4d0b9d771398cbad2f4633467127bb0171128e6dcd2ff04b0cf7"
+          },
+          "calibration": {
+            "sha256": "cf9f4cfdce74224f8933af3f320fab243c3e51d5b6eaa9ef91bd40d59e7e14a2",
+            "rows": 3568,
+            "ids_sha256": "864782b299203f508ce4eb3bd02622e90a54e1115b358de719997bb3bec4eb82"
+          },
+          "held": {
+            "sha256": "ded7ef4123d3391f04e7d069fd99c01711a87d2498fed317e3d4c4e5aaea096b",
+            "rows": 4767,
+            "ids_sha256": "1a854fb3dd546960abf9655134bf51f9ed9d03f74b1fd4981273c4b6097e7a6f"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "9655c9268f8ced9e436632cf365f91828c906e4837fd8ba7b87daa408f625aa9",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "819bdb0246e64a7ddf733083d87d541c26b1dd8e954535ec4d2739808a94995a",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "d51002237cbb4df5aa334b7ba0d2df0b5c5f3ee7caf793e9b1c3770ad8f30a29"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "7495969f8943c1f0bc45534407339195e767c239b27d4bc9375955b9426f5ce9"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "cc63e94ae20ef48b65da159e4160c41540c46832d5ee0989d8a09ba343e8df6a"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "e886c3e0936d64fbc592bb0af0b6b74d14a3d9c4c18ab24625996c0c17805dc7"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 1.1811944589717314
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.5041158339008689,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "d51002237cbb4df5aa334b7ba0d2df0b5c5f3ee7caf793e9b1c3770ad8f30a29"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.6467042079893872,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "7495969f8943c1f0bc45534407339195e767c239b27d4bc9375955b9426f5ce9"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.013034209026955068,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "cc63e94ae20ef48b65da159e4160c41540c46832d5ee0989d8a09ba343e8df6a"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.01734020805452019,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "e886c3e0936d64fbc592bb0af0b6b74d14a3d9c4c18ab24625996c0c17805dc7"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.9351496856959198,
+        "second-tree": 0.9342433035748368,
+        "independent": 0.8515573587769242,
+        "conditional-tree": 0.9168632498599107,
+        "blend-second-tree": 0.9353130596895284,
+        "blend-independent": 0.9178657287167202,
+        "blend-conditional-tree": 0.935121629647952
+      },
+      "brier": {
+        "tree": 0.08953727563420953,
+        "second-tree": 0.08989142144088282,
+        "independent": 0.15975703396967225,
+        "conditional-tree": 0.10983389913960627
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": -0.01744733097280815,
+          "ci_95": [
+            -0.021582483037618748,
+            -0.013312178907997553
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": -0.0001914300415763898,
+          "ci_95": [
+            -0.0028543098250212074,
+            0.002471449741868428
+          ]
+        }
+      }
+    },
+    "credit-g-131": {
+      "registration": {
+        "positive_class": "good",
+        "family": "credit-outcomes",
+        "role": "confirmation",
+        "total_rows": 1000,
+        "duplicate_feature_rows": 0,
+        "source_sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+        "truth_sha256": "95709c2ec1131d26fd66bccbdf6844633efe262db17b84440228956dca97687e",
+        "panels": {
+          "fit": {
+            "sha256": "79f981d0cdf1ff8603ba75fd21971704b552dcc43179c1ba29eee460b818d1c9",
+            "rows": 562,
+            "ids_sha256": "09b2ace186383f287e6b9c758cde6f35bf375ecaab8eccdc97ce70adad61d369"
+          },
+          "calibration": {
+            "sha256": "e905675df09685c79dbfcd45416a75f1d19c56645d0d9498b58aba0455b50070",
+            "rows": 188,
+            "ids_sha256": "2da92b9f77dba60c40e9ebd92591b8a2acc4cc89851b9a492e3bb43366468e74"
+          },
+          "held": {
+            "sha256": "827ffc26b1976b668e537304a03f15b3be427a1e1451eb5a858ac1c0ab81c0e8",
+            "rows": 250,
+            "ids_sha256": "73cee1ccea3c890ec9f53134e2aa1af0126f68c5baef878152c0509aec14f93f"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "ccf54e7c5ef52dfe2995dfa576819f63d5da032aa58f47907f1c09d8bdb74335",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "b276df2db7df9c222fea735dbbec7709ceb62f2f905c3b5a12f5e4452310d5be",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "e56210c1faea6fa13e8f271840d9a4d8ecb5a5f9076b3758c797ae73eaed7ec7"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "2ec7ff5d4d549a6e37a5d835ecb8400aae02b70df696b12509be9b04d368ab43"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "eed5831790a79c2522b820a6128c1108e9b8e64e0a62a082ee129ffa3c601df5"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "a033c0c8f06c7561d1a0dc8db1d506bee37feace897b3b7a5b18c0fb999ebace"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.6816361250821501
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.3368262500735,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "e56210c1faea6fa13e8f271840d9a4d8ecb5a5f9076b3758c797ae73eaed7ec7"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.32438950007781386,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "2ec7ff5d4d549a6e37a5d835ecb8400aae02b70df696b12509be9b04d368ab43"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.008539166999980807,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "eed5831790a79c2522b820a6128c1108e9b8e64e0a62a082ee129ffa3c601df5"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.011881207930855453,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "a033c0c8f06c7561d1a0dc8db1d506bee37feace897b3b7a5b18c0fb999ebace"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.7442285714285715,
+        "second-tree": 0.7359238095238095,
+        "independent": 0.7417904761904762,
+        "conditional-tree": 0.6821333333333334,
+        "blend-second-tree": 0.739047619047619,
+        "blend-independent": 0.7552761904761904,
+        "blend-conditional-tree": 0.7415619047619048
+      },
+      "brier": {
+        "tree": 0.18349265053048527,
+        "second-tree": 0.1829052105583404,
+        "independent": 0.1853891726777304,
+        "conditional-tree": 0.24250913204590993
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": 0.01622857142857143,
+          "ci_95": [
+            -0.00923022353742117,
+            0.041687366394564024
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": 0.002514285714285714,
+          "ci_95": [
+            -0.04029262683082104,
+            0.045321198259392466
+          ]
+        }
+      }
+    },
+    "credit-g-541": {
+      "registration": {
+        "positive_class": "good",
+        "family": "credit-outcomes",
+        "role": "confirmation",
+        "total_rows": 1000,
+        "duplicate_feature_rows": 0,
+        "source_sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+        "truth_sha256": "0818a2f92449939ade4ab46eb28674fe795de63c284e0d1b7ba8726d5ed72b9b",
+        "panels": {
+          "fit": {
+            "sha256": "d1c4c81918c1bf4b8fac9dcc6818594c53ecebfdfca3483f94868f7312c05210",
+            "rows": 562,
+            "ids_sha256": "5314a3d0450db95a8fbe2ab8ebedbe5204bcdf93aff9e841fe2854478ae3fa8b"
+          },
+          "calibration": {
+            "sha256": "ca5dc089adc1658120522689db7cb545d52ddb053392a28527e9be8249c48962",
+            "rows": 188,
+            "ids_sha256": "f3ef8a29c0cdea91b81075295997fc0545ec65c1023aa61f61ce4cc862297b39"
+          },
+          "held": {
+            "sha256": "fdf22650b0cc38654d3ca81a787beffffe2b7e7f978237698b32ecba65e9b975",
+            "rows": 250,
+            "ids_sha256": "54f25d05f617bc692fd10841f10ca7c573853bbf610fee80c2fff6105df59269"
+          }
+        }
+      },
+      "receipt": {
+        "protocol_sha256": "1f80824bb42570fbe47d3ca5736713ba29c547f7905fa43c35ea1d904c4ca358",
+        "registration_sha256": "ccddf7bd402cb856dbcf93adb32db4fa4e32cf6d229e43dcdbee1d522da2e86b",
+        "implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c",
+        "predictions_sha256": "71f004537279b4976d47038583ac645a4850c9a6ce8d1fb7b04b3439e6aa91ed",
+        "models": {
+          "tree": {
+            "path": "attempts/00000001.joblib",
+            "sha256": "5d15e7cb2a237fd1a7526941a4712a4ba6ddbe798c28f06125fc8e0c49687d72"
+          },
+          "second-tree": {
+            "path": "attempts/00000002.joblib",
+            "sha256": "5c46b26dbec9813cbee4e34ffb22f2a22ffc2a012620f23d7c069483aae2b164"
+          },
+          "independent": {
+            "path": "attempts/00000003.joblib",
+            "sha256": "70c953c36f02477684bec731357da4f6a6cfb7bf8f4c4b2648f1c28af28e1bd4"
+          },
+          "conditional-tree": {
+            "path": "attempts/00000004.joblib",
+            "sha256": "f5398846bcf60460764c66a5e1e82585a571613e7c906127afc0211e024010e9"
+          }
+        },
+        "attempts": {
+          "max_fits": 4,
+          "attempts": 4,
+          "development": {
+            "ok": 0,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0
+          },
+          "refit": {
+            "ok": 4,
+            "failed": 0,
+            "started": 0,
+            "seconds": 0.6180386669002473
+          }
+        },
+        "attempt_detail": [
+          {
+            "phase": "refit",
+            "recipe": "tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.3052470829570666,
+            "artifact": "00000001.joblib",
+            "artifact_sha256": "5d15e7cb2a237fd1a7526941a4712a4ba6ddbe798c28f06125fc8e0c49687d72"
+          },
+          {
+            "phase": "refit",
+            "recipe": "second-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.2923302499111742,
+            "artifact": "00000002.joblib",
+            "artifact_sha256": "5c46b26dbec9813cbee4e34ffb22f2a22ffc2a012620f23d7c069483aae2b164"
+          },
+          {
+            "phase": "refit",
+            "recipe": "independent",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.009026292013004422,
+            "artifact": "00000003.joblib",
+            "artifact_sha256": "70c953c36f02477684bec731357da4f6a6cfb7bf8f4c4b2648f1c28af28e1bd4"
+          },
+          {
+            "phase": "refit",
+            "recipe": "conditional-tree",
+            "fold": null,
+            "status": "ok",
+            "seconds": 0.01143504201900214,
+            "artifact": "00000004.joblib",
+            "artifact_sha256": "f5398846bcf60460764c66a5e1e82585a571613e7c906127afc0211e024010e9"
+          }
+        ],
+        "environment": {
+          "lightgbm": "4.6.0",
+          "numpy": "2.5.5",
+          "pandas": "2.3.3",
+          "pyarrow": "22.0.0",
+          "scikit-learn": "1.7.2"
+        }
+      },
+      "auc": {
+        "tree": 0.8198857142857143,
+        "second-tree": 0.8210285714285714,
+        "independent": 0.8054857142857144,
+        "conditional-tree": 0.6984380952380952,
+        "blend-second-tree": 0.8216000000000001,
+        "blend-independent": 0.8334476190476191,
+        "blend-conditional-tree": 0.7861714285714285
+      },
+      "brier": {
+        "tree": 0.16006185056125408,
+        "second-tree": 0.1603918943396907,
+        "independent": 0.1706393285164649,
+        "conditional-tree": 0.258870686003079
+      },
+      "pairwise_vs_two_boosters": {
+        "independent": {
+          "auc_difference": 0.011847619047619056,
+          "ci_95": [
+            -0.01239924289242947,
+            0.036094480987667585
+          ]
+        },
+        "conditional-tree": {
+          "auc_difference": -0.03542857142857143,
+          "ci_95": [
+            -0.06833905705149462,
+            -0.002518085805648232
+          ]
+        }
+      }
+    }
+  },
+  "scope": "A CPU adaptation of the class-conditional scoring idea. This tests discrete naive Bayes and tree-augmented naive Bayes. It neither executes the winning GPT approach nor scores the original competition test.",
+  "positive_confirmation_families": 0,
+  "regressions": 3,
+  "promotion": false,
+  "repeat": {
+    "case_hashes": {
+      "airline-s6e10-131": {
+        "prediction_sha256": "21ef0dc0e9162bd1c24f8c2b093167782c858199237dc2ab66a381e1ecb5feb1",
+        "model_sha256": {
+          "tree": "a26fd2c1922c49542578ca4f9e3c7c5fb6002e76e917e62568ca4c99de436b33",
+          "second-tree": "f695d74ebaf6239788516a838f67254f068c87d8eb0e16e2dd32316f9dcc1b6b",
+          "independent": "e6ff4d858cb73573f293731c90f905ca612844525a293226f2eed14b58091b1c",
+          "conditional-tree": "73d37265a5929bd999bf0917c80ee793308b7fcad5b90ef00a9f3879c000298b"
+        }
+      },
+      "airline-s6e10-541": {
+        "prediction_sha256": "343666682798da61fe9583d08fe15bb2003888f5302fe2abb542628c9b8c9763",
+        "model_sha256": {
+          "tree": "d5ca1bb28ad358ceef57a97623c43a2620955ed50f1dca39703a477eb5247814",
+          "second-tree": "0d57b19ee3f906f17c2e7368f1d0c92c5780c71d2b4dd8d91e9b3dd72f0da190",
+          "independent": "16f729102f4b6ccc95a54450c51ea8226f620b3ea905008e274bd8879910399e",
+          "conditional-tree": "b8e69eb2b6889115f7b083146c9d56a7336c0ab044e0ca6f111844ec2ac835fe"
+        }
+      },
+      "bank-marketing-131": {
+        "prediction_sha256": "cf498032c5d55263401c1b451989475311a6087f219943f7d3140085a6eb69ac",
+        "model_sha256": {
+          "tree": "b85ce630fc9c37b9a24bdbd4d12b249b98fc576ce8c883cf8d433a839eff013b",
+          "second-tree": "50f2f4eb6267c3c32cdef003098b53ce4a6d6707baa6c653a1923f9be3ab2cbe",
+          "independent": "dfa643cccc4cdf050eea0d519c7b451f774a52c498d447a16274f58fe46c9b86",
+          "conditional-tree": "3643ce23fd651b1ce75e4b767209358f20219274388199139cc31493ace2e5ac"
+        }
+      },
+      "bank-marketing-541": {
+        "prediction_sha256": "d908868da3c1b131ef1fb0619fd13c55aaa3a5827ba1d4cfeb52a653e864c9e6",
+        "model_sha256": {
+          "tree": "474d06c2d63839269b9e150e1e4c11bb39216912f0b037f1a820431843c43e41",
+          "second-tree": "165d5f3f8a1615d877cb0e0e8ebe71bf6af37c535231e1794d5a4c5b5457716a",
+          "independent": "fbac0dd92b2cca1774f6f90c0074feac4cc2bad5c53f32c7ff82d0df5b887cbf",
+          "conditional-tree": "831bdcf0da01324ce769abc12a58961f407980eaaee27db92f9575fa7da651c1"
+        }
+      },
+      "magic-telescope-131": {
+        "prediction_sha256": "9aede11cbbd006668b1e63fba9e256a808ae9150b1ee8c79e596a6386de81673",
+        "model_sha256": {
+          "tree": "5c648051c9bfbe0606bb52ea815d5233f9d1f08ca5f7e5215e542cf83368656b",
+          "second-tree": "f6db19853067205cf97854bc1584ba1f44a6a4c684bb5d7f384b1f29b5325fbf",
+          "independent": "3d9e5c505748c975e8ff2c5e720337f39157246414b24cebf596fed674a5da2a",
+          "conditional-tree": "f684b759f83cd64ab943dd4e4c4caaf9dd1a1ba76a59605976dfb49090ad7d09"
+        }
+      },
+      "magic-telescope-541": {
+        "prediction_sha256": "819bdb0246e64a7ddf733083d87d541c26b1dd8e954535ec4d2739808a94995a",
+        "model_sha256": {
+          "tree": "d51002237cbb4df5aa334b7ba0d2df0b5c5f3ee7caf793e9b1c3770ad8f30a29",
+          "second-tree": "7495969f8943c1f0bc45534407339195e767c239b27d4bc9375955b9426f5ce9",
+          "independent": "cc63e94ae20ef48b65da159e4160c41540c46832d5ee0989d8a09ba343e8df6a",
+          "conditional-tree": "e886c3e0936d64fbc592bb0af0b6b74d14a3d9c4c18ab24625996c0c17805dc7"
+        }
+      },
+      "credit-g-131": {
+        "prediction_sha256": "b276df2db7df9c222fea735dbbec7709ceb62f2f905c3b5a12f5e4452310d5be",
+        "model_sha256": {
+          "tree": "e56210c1faea6fa13e8f271840d9a4d8ecb5a5f9076b3758c797ae73eaed7ec7",
+          "second-tree": "2ec7ff5d4d549a6e37a5d835ecb8400aae02b70df696b12509be9b04d368ab43",
+          "independent": "eed5831790a79c2522b820a6128c1108e9b8e64e0a62a082ee129ffa3c601df5",
+          "conditional-tree": "a033c0c8f06c7561d1a0dc8db1d506bee37feace897b3b7a5b18c0fb999ebace"
+        }
+      },
+      "credit-g-541": {
+        "prediction_sha256": "71f004537279b4976d47038583ac645a4850c9a6ce8d1fb7b04b3439e6aa91ed",
+        "model_sha256": {
+          "tree": "5d15e7cb2a237fd1a7526941a4712a4ba6ddbe798c28f06125fc8e0c49687d72",
+          "second-tree": "5c46b26dbec9813cbee4e34ffb22f2a22ffc2a012620f23d7c069483aae2b164",
+          "independent": "70c953c36f02477684bec731357da4f6a6cfb7bf8f4c4b2648f1c28af28e1bd4",
+          "conditional-tree": "f5398846bcf60460764c66a5e1e82585a571613e7c906127afc0211e024010e9"
+        }
+      }
+    },
+    "case_scores_exact": true,
+    "registration_sha256": "bf0df195da292c32d3cc124f6af035c6d75a2fb834e0f9e4d7490019b806c7b9",
+    "distinct_preparations": 2,
+    "isolated_training_runs": 3,
+    "final_implementation_sha256": "a820c011d549c8f487188bc5c63123c50f03894ccab5d43e4e56fc5f79a7d97c"
+  },
+  "isolation": {
+    "backend": "macos",
+    "network_source_files_and_held_targets_denials_probed": true,
+    "repeat_denied_original_run_and_result": true,
+    "reload_predictions_exact": true
+  },
+  "cluster_sensitivity": {
+    "evaluator_sha256": "9fa9122252813dba6aa991fafe61c406581a59f109d841743fa5c64f968637ca",
+    "scope": "Group-bootstrap sensitivity for the fixed C41 comparisons with duplicate source features",
+    "seed": 1901,
+    "trials": 300,
+    "panels": {
+      "bank-marketing-131": {
+        "predictions_sha256": "cf498032c5d55263401c1b451989475311a6087f219943f7d3140085a6eb69ac",
+        "groups": 11299,
+        "rows": 11302,
+        "ci_95": [
+          -0.0027809197793203983,
+          0.005114940076778909
+        ]
+      },
+      "bank-marketing-541": {
+        "predictions_sha256": "d908868da3c1b131ef1fb0619fd13c55aaa3a5827ba1d4cfeb52a653e864c9e6",
+        "groups": 11299,
+        "rows": 11303,
+        "ci_95": [
+          -0.010120274397911262,
+          -0.000847254232167108
+        ]
+      },
+      "magic-telescope-131": {
+        "predictions_sha256": "9aede11cbbd006668b1e63fba9e256a808ae9150b1ee8c79e596a6386de81673",
+        "groups": 4726,
+        "rows": 4755,
+        "ci_95": [
+          -0.008817216412214755,
+          -0.0029298631893540906
+        ]
+      },
+      "magic-telescope-541": {
+        "predictions_sha256": "819bdb0246e64a7ddf733083d87d541c26b1dd8e954535ec4d2739808a94995a",
+        "groups": 4726,
+        "rows": 4767,
+        "ci_95": [
+          -0.0026397179003777027,
+          0.0026694148508824038
+        ]
+      }
+    }
+  }
+}

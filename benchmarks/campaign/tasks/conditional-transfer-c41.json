@@ -1,0 +1,22 @@
+{
+  "experiment": "C41",
+  "idea": "label-conditional-row-likelihood",
+  "sources": [
+    {"name": "airline-s6e10", "family": "passenger-satisfaction", "role": "development", "file": "airline.csv", "target": "satisfaction", "drop": ["id"], "source": "https://raw.githubusercontent.com/SaiabhijnaP/airline-passenger-satisfaction/0277a513a951bde4349fdf20fd71edf16160528d/train.csv", "sha256": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36"},
+    {"name": "bank-marketing", "family": "marketing-response", "role": "confirmation", "file": "1461.arff", "target": "Class", "drop": ["V12"], "source": "https://openml.org/datasets/0000/1461/dataset_1461.arff", "sha256": "7381f5eec0cfcd20b70e70988ead1cff758fa1e9402e1f800ee8a4b59529e4b2"},
+    {"name": "magic-telescope", "family": "particle-imaging", "role": "confirmation", "file": "1120.arff", "target": "class:", "drop": ["ID"], "source": "https://openml.org/datasets/0000/1120/dataset_1120.arff", "sha256": "ff35972a47140925b0b698b3f0de8471d3d2f0ede19a553b2d3c58ba7caa19ee"},
+    {"name": "credit-g", "family": "credit-outcomes", "role": "confirmation", "file": "31.arff", "target": "class", "drop": [], "source": "https://www.openml.org/data/v1/download/31", "sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5"}
+  ],
+  "seeds": [131, 541],
+  "max_fit_rows": 160000,
+  "max_fits_per_panel": 4,
+  "numeric_bins": 16,
+  "category_cap": 32,
+  "parent_prior_strength": 4,
+  "trees": {"n_estimators": 250, "num_leaves": 31, "max_depth": 6, "learning_rate": 0.06, "min_child_samples": 25, "subsample": 0.9, "subsample_freq": 1, "colsample_bytree": 0.9, "n_jobs": 4},
+  "promotion_minimum_families": 2,
+  "partitions": "Identical feature rows stay together. For each seed use a stratified grouped outer quarter and an inner calibration quarter of the remainder. Fit all four arms on the same capped fit indices; calibration labels stay outside the candidate process.",
+  "blend": "Equal mean of empirical CDF scores fitted to each member on shared unlabeled calibration data. Compare a second seed of the same booster and two likelihood branches under the same two-fit budget. Report training cost separately.",
+  "decision": "Tree-augmented likelihood blend must beat the two-booster control with a positive lower bound of a paired 95% DeLong interval in both seeds in at least two confirmation families, with no credible negative interval on any confirmation panel.",
+  "scope": "A CPU adaptation of the class-conditional scoring idea. This tests discrete naive Bayes and tree-augmented naive Bayes. It neither executes the winning GPT approach nor scores the original competition test."
+}

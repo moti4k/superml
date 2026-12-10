@@ -291,3 +291,27 @@ Both arms used the same 150,000 labeled rows per development fit, the same tree 
 The frozen selection also refit on all 699,635 available training rows and exported a probability for each of the 299,844 unlabeled IDs. The two outer models, held predictions, full-data model and submission reproduced byte-for-byte across isolated runs. Final standings and hosted test outcomes were outside fitting. This export has no official score or ranking. [Reproduction](README.md#reproduce-airline-satisfaction-from-the-pinned-csv-mirror) · [Final reference standings](airline-c40-final-top10.json)
 
 After locking the recipe, the winner audit found a class-conditional generative branch and aligned OOF logit stacking beyond the planned raw-tree baseline. Both entered the idea catalog as separately testable hypotheses. [Solution comparison](AIRLINE-SOLUTION-GRAPH.md)
+
+## C41 — Test class-conditional likelihood as an alternative ensemble member
+
+A follow-up to the [Airline solution graph](AIRLINE-SOLUTION-GRAPH.md) implemented two inexpensive alternatives to sequence likelihood. Discrete naive Bayes assumes conditional independence between fields. Tree-augmented naive Bayes learns a maximum spanning tree using conditional mutual information and estimates one additional parent per field. Both use the same fit-only binning, bounded categorical dictionaries and explicit missing state. The conditional tables back off to class marginals. The full language-model, source-pretraining and order-averaging pipeline is outside this experiment. [Friedman, Geiger and Goldszmidt](https://link.springer.com/article/10.1023/A:1007465528199) · [GReaT](https://arxiv.org/abs/2210.06280)
+
+The [registered protocol](tasks/conditional-transfer-c41.json) fixes four model fits per split. Each blend uses the same primary booster and one additional model. The same-family control uses a second booster with a different seed. Individual members contribute equally through percentile scores computed against an unlabeled calibration fold. The exported percentile mapping can score one incoming row independently. AUC uses the same held rows and paired DeLong intervals. For sources with duplicate feature rows, a group bootstrap checks sensitivity to within-group dependence. [DeLong et al.](https://pubmed.ncbi.nlm.nih.gov/3203132/) · [Evaluation receipt](reports/conditional-transfer-c41.json)
+
+| Family | Seed | Held rows | Two boosters | Booster + independent counts | Booster + conditional tree | Conditional-tree delta, 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Airline | 131 | 174,909 | 0.95785 | 0.95188 | 0.95129 | −0.00656 [−0.00693, −0.00619] |
+| Airline | 541 | 174,909 | 0.95643 | 0.95049 | 0.95049 | −0.00594 [−0.00631, −0.00556] |
+| Bank Marketing | 131 | 11,302 | 0.79878 | 0.78891 | 0.79991 | +0.00113 [−0.00295, +0.00520] |
+| Bank Marketing | 541 | 11,303 | 0.80047 | 0.78878 | 0.79494 | −0.00553 [−0.00987, −0.00119] |
+| MAGIC Telescope | 131 | 4,755 | 0.93450 | 0.91207 | 0.92861 | −0.00589 [−0.00878, −0.00300] |
+| MAGIC Telescope | 541 | 4,767 | 0.93531 | 0.91787 | 0.93512 | −0.00019 [−0.00285, +0.00247] |
+| German Credit | 131 | 250 | 0.73905 | 0.75528 | 0.74156 | +0.00251 [−0.04029, +0.04532] |
+| German Credit | 541 | 250 | 0.82160 | 0.83345 | 0.78617 | −0.03543 [−0.06834, −0.00252] |
+
+The conditional likelihood helped its independent-count parent on Marketing and Telescope. That improvement did not translate to a repeatable advantage against two boosters. The registered gate required positive lower bounds in both repeats in at least two confirmation families, with no credible regression. Zero families passed and three confirmation panels had negative upper bounds. The duplicate-group bootstrap preserved the verdicts for the four panels it covered. The two Airline estimates use already exposed contest-training data. The two seeds per source share some rows, so report each repeat without treating them as independent studies.
+
+Training plus calibration scoring on the 160,000-row Airline fit took about 0.7 seconds for the conditional tables and 3.5–3.6 seconds for the extra booster on the measured Mac. The equal budget counts model fits. Timing and actual AUC are reported separately. The experiment leaves the default recipe bank unchanged.
+
+Across two isolated runs, all 32 model files, eight prediction files and independent metric values reproduced exactly. The second fit also denied the first run directory and grade report.
+A final run after making the optional benchmark imports lazy reproduced the same 32 model files and eight prediction files on the frozen panels.
