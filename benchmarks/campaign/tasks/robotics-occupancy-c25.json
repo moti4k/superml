@@ -1,0 +1,118 @@
+{
+  "experiment": "C25",
+  "case": "build-with-ai-smart-automation-robotics-and-vision",
+  "blind_plan": "receipts/case-05.json",
+  "blind_plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
+  "evaluation_scope": "synthetic_clip_component",
+  "scope": "A software-only component test of occupied, clear or abstain decisions on rendered clips. No hardware commands, VLM or organizer scoring.",
+  "shape": [
+    40,
+    56
+  ],
+  "roi": [
+    10,
+    30,
+    14,
+    42
+  ],
+  "frames_per_clip": 16,
+  "min_usable_frames": 8,
+  "clips_per_condition": 6,
+  "conditions": [
+    "normal",
+    "lighting",
+    "transient",
+    "short",
+    "frame_loss",
+    "mixed",
+    "invalid"
+  ],
+  "panels": {
+    "train": {
+      "seed": 832,
+      "sessions": 10,
+      "stress": false
+    },
+    "development": {
+      "seed": 1713,
+      "sessions": 8,
+      "stress": false
+    },
+    "held": {
+      "seed": 6101,
+      "sessions": 12,
+      "stress": false
+    },
+    "stress": {
+      "seed": 7361,
+      "sessions": 12,
+      "stress": true
+    }
+  },
+  "pixel_delta": 18,
+  "clip_fraction": 0.1875,
+  "diff_thresholds": [
+    0.015,
+    0.025,
+    0.04,
+    0.06,
+    0.09,
+    0.12,
+    0.17,
+    0.25,
+    0.35,
+    0.5
+  ],
+  "probability_thresholds": [
+    0.15,
+    0.25,
+    0.33,
+    0.4,
+    0.5,
+    0.6,
+    0.67,
+    0.75,
+    0.85
+  ],
+  "shape_c": 1.0,
+  "bootstrap": {
+    "seed": 42,
+    "draws": 4000
+  },
+  "recipes": {
+    "baseline": {
+      "reference": "raw",
+      "signal": "area",
+      "pool": "fraction"
+    },
+    "normalized": {
+      "reference": "normalized",
+      "signal": "area",
+      "pool": "fraction"
+    },
+    "persistence": {
+      "reference": "raw",
+      "signal": "area",
+      "pool": "consecutive"
+    },
+    "shape": {
+      "reference": "raw",
+      "signal": "component",
+      "pool": "fraction"
+    },
+    "normalized_persistence": {
+      "reference": "normalized",
+      "signal": "area",
+      "pool": "consecutive"
+    },
+    "normalized_shape": {
+      "reference": "normalized",
+      "signal": "component",
+      "pool": "fraction"
+    }
+  },
+  "purpose": "Isolate scene-wide brightness correction, contiguous event aggregation and connected-component features on independent sessions.",
+  "selection": "Fit references and frame models on train. Choose frame thresholds by pooled development clip macro-F1 with first registered threshold on ties. Compare to the same controls on development sessions. Select the highest development recipe with a positive lower bound against baseline, or use baseline. Freeze before both held label panels.",
+  "promotion": "Positive paired lower bound versus baseline on held and stress, no higher false-negative count on normal or short occupied clips, and identical coverage.",
+  "label_rules": "Occupancy means the simulated object is present in any prescribed frame, even when some observations are missing. Invalid observations always abstain. Some invalid clips have indeterminate truth and enter coverage only."
+}
