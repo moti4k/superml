@@ -11,7 +11,7 @@ from pathlib import Path
 import sqlite3
 import warnings
 
-from . import keras_flow
+from . import keras_flow, vision_flow
 from .harvest import RESTRICTED
 from .techniques import CALLS, LIMIT, argument, code_units, provenance, source_receipts
 
@@ -283,9 +283,47 @@ class Trace:
         if (len(values) >= 2 and not node.keywords
                 and all(isinstance(item, Instance) and item.constructor.api.startswith("torch.nn.")
                         for item in values)):
+            sequence = self.site("architecture:sequential-layer-stack", "torch.nn.Sequential", node)
             for upstream, downstream in zip(values, values[1:]):
                 self.edge("declared_step_order", upstream.constructor, downstream.constructor)
+            for layer in values:
+                self.edge("declared_component", layer.constructor, sequence)
+            return Instance(sequence)
         return None
+
+    def vision_recipe(self, node, env, api):
+        steps = argument(node, 0, "transforms")
+        if not isinstance(steps, (ast.List, ast.Tuple)):
+            return None
+        values = [self.value(step, env) for step in steps.elts]
+        known = [value.constructor if isinstance(value, Instance) and self.vision_transform(value.constructor)
+                 else None for value in values]
+        method = ("preprocessing:image-transform-selection" if api in vision_flow.CHOICES
+                  else "preprocessing:composed-image-transforms")
+        recipe = self.site(method, api, node)
+        if api in vision_flow.ORDERED:
+            for upstream, downstream in zip(known, known[1:]):
+                if upstream and downstream:
+                    self.edge("declared_step_order", upstream, downstream)
+        parts = [part for part in known if part is not None]
+        if len(parts) >= 2:
+            relation = "declared_candidate" if api in vision_flow.CHOICES else "declared_component"
+            for part in parts:
+                self.edge(relation, part, recipe)
+        return Instance(recipe) if parts and len(parts) == len(values) else None
+
+    @staticmethod
+    def vision_transform(site):
+        return site.api.startswith(vision_flow.PREFIXES)
+
+    def apply_vision(self, node, env, recipe):
+        input_name = "image" if recipe.api.startswith("albumentations.") else "img"
+        origins = self.sites(argument(node, 0, input_name), env)
+        site = self.site(recipe.method, recipe.api + ".__call__", node)
+        self.edge("uses_declared_recipe", recipe, site)
+        for origin in origins:
+            self.edge("passes_explicit_value", origin, site)
+        return frozenset({site})
 
     def split(self, node, env):
         if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute) or node.func.attr != "split":
@@ -324,9 +362,13 @@ class Trace:
             api = layer.constructor.api + ".forward"
             value = self.data_operation(node, api, self.sites(argument(node, 0, "input"), env),
                                         layer.constructor.method)
+            if layer.constructor.api == "torch.nn.Sequential":
+                self.edge("uses_declared_recipe", layer.constructor, next(iter(value)))
             if layer.constructor.method in {"architecture:lstm", "architecture:gru"}:
                 return OutputTuple((value, value))
             return value
+        if isinstance(layer, Instance) and self.vision_transform(layer.constructor):
+            return self.apply_vision(node, env, layer.constructor)
         return None
 
     def cross_validation(self, node, env, api):
@@ -354,6 +396,15 @@ class Trace:
             return keras_value
         if api == "torch.nn.Sequential":
             return self.sequential(node, env)
+        if api in vision_flow.ORDERED | vision_flow.CHOICES:
+            return self.vision_recipe(node, env, api)
+        if stage := vision_flow.method(api):
+            return Instance(self.site(stage, api, node))
+        if api in vision_flow.READERS:
+            return self.data_operation(node, api, (), "data:image-file-input")
+        if api == "cv2.cvtColor":
+            return self.data_operation(node, api, self.sites(argument(node, 0, "src"), env),
+                                       "preprocessing:image-color-conversion")
         if api == "sklearn.model_selection.train_test_split":
             if not node.args or any(isinstance(item, ast.Starred) for item in node.args):
                 return None
@@ -431,7 +482,7 @@ class Trace:
             return None
         if method and method[0] in TRANSFORMS | ESTIMATORS:
             return Instance(self.site(":".join(method), api, node))
-        if isinstance(node.func, (ast.Name, ast.Attribute)) and (value := self.torch_call(node, env, api)) is not None:
+        if isinstance(node.func, (ast.Name, ast.Attribute, ast.Call)) and (value := self.torch_call(node, env, api)) is not None:
             return value
         if not isinstance(node.func, ast.Attribute):
             return None
@@ -535,7 +586,7 @@ class Trace:
         for name, api in imports:
             if name == "*":
                 env.clear()
-            elif api.partition(".")[0] in LIBRARIES | keras_flow.ROOTS or api == "builtins.enumerate":
+            elif api.partition(".")[0] in LIBRARIES | keras_flow.ROOTS | vision_flow.ROOTS or api == "builtins.enumerate":
                 env[name] = api
             else:
                 env.pop(name, None)
@@ -566,8 +617,12 @@ class Trace:
                 expression = node.value
                 self.value(expression, env)
                 if isinstance(expression, ast.Call) and isinstance(expression.func, ast.Attribute):
-                    if expression.func.attr in {"set_params", "load_model", "partial_fit", "update", "insert"}:
+                    if expression.func.attr in {"set_params", "load_model", "partial_fit", "update", "insert",
+                                                "append", "extend", "pop", "clear", "reverse", "sort",
+                                                "add_module", "set_submodule"}:
                         receiver = expression.func.value
+                        if isinstance(receiver, ast.Attribute) and receiver.attr == "transforms":
+                            receiver = receiver.value
                         if isinstance(receiver, ast.Name):
                             self.invalidate(receiver.id, env)
             elif isinstance(node, ast.Return):

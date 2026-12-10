@@ -7,6 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
 
@@ -121,8 +122,17 @@ def fetch(specs, cache, max_files=4, max_bytes=40 * 1024 * 1024, *, resolve_publ
                 if git_digest != blobs[path.as_posix()]:
                     raise ValueError("Git blob hash did not match the repository tree")
                 if not destination.exists():
-                    with destination.open("xb") as stream:
-                        stream.write(data)
+                    with NamedTemporaryFile(dir=cache, suffix=".part", delete=False) as stream:
+                        staging = Path(stream.name)
+                        try:
+                            stream.write(data)
+                            stream.close()
+                            destination.hardlink_to(staging)
+                        except FileExistsError:
+                            # A parallel collector may already have published this verified blob.
+                            pass
+                        finally:
+                            staging.unlink()
                 total_bytes += len(data)
                 record = {
                     "provider": spec.get("provider", "kaggle"), "contest": spec["contest"],

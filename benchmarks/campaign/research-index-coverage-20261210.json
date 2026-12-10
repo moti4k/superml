@@ -1,62 +1,65 @@
 {
   "portable": {
-    "sha256": "4c69a9bd7dd82c15806f622b28f1ecb0e37cb70b0bc39cc52ac1086edd851871",
+    "sha256": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
     "manifest": {
       "archive": null,
       "builder_sha256": "4b711f2aa4539639cad52d818768f52ab593d97aea85f5d354ada87061179aff",
-      "catalog_sha256": "aa809a63f26c15eedd5ed4e7987d3c643e1fa5947b4055807ed43a230ea66391",
+      "catalog_sha256": "ce4454207eef6c53ec280baf931c3e5111a13718b28330af7cb5eaab7d741c54",
       "code_flow_coverage": {
         "by_provider": [
           {
-            "contests": 21,
+            "contests": 28,
             "provider": "drivendata",
-            "rank_slots": 25,
-            "sources": 36
+            "rank_slots": 34,
+            "sources": 49
           },
           {
-            "contests": 730,
+            "contests": 762,
             "provider": "kaggle",
             "rank_slots": 10,
-            "sources": 1437
+            "sources": 2117
           }
         ],
-        "cited_sources": 6246,
-        "cited_sources_with_edges": 794,
+        "cited_sources": 9554,
+        "cited_sources_with_edges": 1454,
         "contests": 1413,
-        "contests_with_cross_method_edges": 662,
-        "contests_with_edges": 751,
-        "cross_cell_edges": 1231,
-        "declared_sources": 435,
-        "distinct_method_pair_dependencies": 436,
+        "contests_with_cross_method_edges": 703,
+        "contests_with_edges": 790,
+        "cross_cell_edges": 1262,
+        "declared_sources": 860,
+        "distinct_method_pair_dependencies": 603,
         "edges_by_relation": {
-          "declared_model_output": 81,
-          "declared_step_order": 3177,
-          "declared_training_setting": 423,
-          "passes_explicit_value": 5616,
-          "scores_predictions": 89,
+          "declared_candidate": 343,
+          "declared_component": 5770,
+          "declared_model_output": 91,
+          "declared_step_order": 5767,
+          "declared_training_setting": 425,
+          "passes_explicit_value": 6940,
+          "scores_predictions": 91,
           "uses_declared_estimator": 38,
+          "uses_declared_recipe": 506,
           "uses_declared_splitter": 25,
-          "uses_fitted_estimator": 1089,
+          "uses_fitted_estimator": 1138,
           "wraps_declared_layer": 52
         },
-        "explicit_sources": 1016,
-        "sources": 8102,
-        "sources_with_cross_method_edges": 1273,
-        "sources_with_edges": 1473
+        "explicit_sources": 1393,
+        "sources": 11410,
+        "sources_with_cross_method_edges": 1932,
+        "sources_with_edges": 2166
       },
       "file_flow_coverage": {
-        "contests_with_handoffs": 9,
-        "handoffs": 33,
+        "contests_with_handoffs": 14,
+        "handoffs": 45,
         "io_by_direction": {
-          "read": 1093,
-          "write": 203
+          "read": 1325,
+          "write": 232
         },
-        "repositories_with_handoffs": 10,
-        "source_files": 6457
+        "repositories_with_handoffs": 15,
+        "source_files": 9765
       },
-      "flows_sha256": "b1505b6a48b5c7f2d9a202ecf7c923911c133adc85bcc0804ab51a1d340b9cd2",
-      "guides_sha256": "55f47ccef17779baa64227fb2355a6ced7147046d4080154434ca4ad1ca343f0",
-      "handoffs_sha256": "39ee150d799da18c3341ef83fc115f443a98ea304bebfbc40e3197d01f3f7949",
+      "flows_sha256": "23e12d00919baefe33d1cab89f4edb5f9373d539d2ddf9f3ffab2fa6aa53be44",
+      "guides_sha256": "41705a2f2625a9158c8fd5f2a12262b3ae4f8688bfcebb3f0c3575b617335dee",
+      "handoffs_sha256": "8362ec5b88507b29f0f7103906735a86e29805ad78fd1cac00eaa0f064383443",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -65,27 +68,27 @@
       },
       "version": 1
     },
-    "method_guides": 403,
-    "curated_experiments": 73,
+    "method_guides": 450,
+    "curated_experiments": 75,
     "evidence_by_kind": {
       "independent_experiment": 15,
-      "paper_analysis": 41,
+      "paper_analysis": 42,
       "primary_research": 9,
-      "ranked_author_report": 286,
-      "ranked_code": 190,
+      "ranked_author_report": 362,
+      "ranked_code": 196,
       "static_code_call": 3388,
-      "static_code_dependency": 10590,
+      "static_code_dependency": 21186,
       "static_code_heuristic": 3067,
-      "static_file_handoff": 33
+      "static_file_handoff": 45
     },
-    "pipeline_transitions": 414,
-    "static_code_transitions": 10590,
-    "static_file_handoffs": 33,
-    "hypothesis_links": 82,
-    "reviewed_ranked_solutions": 102,
-    "reviewed_ranked_contests": 34,
+    "pipeline_transitions": 479,
+    "static_code_transitions": 21186,
+    "static_file_handoffs": 45,
+    "hypothesis_links": 89,
+    "reviewed_ranked_solutions": 121,
+    "reviewed_ranked_contests": 37,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 26,
+    "registered_with_reviewed_graph": 29,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 95,
     "default_provider_slots": 1580,
@@ -96,17 +99,17 @@
     "archive_distinct_labels": 0,
     "archive_labels_with_guide": 0,
     "graph_review_backlog": {
-      "rank_slots": 1692,
-      "ranked_scopes": 182,
-      "reviewed": 102,
-      "pending": 1590,
+      "rank_slots": 1709,
+      "ranked_scopes": 184,
+      "reviewed": 121,
+      "pending": 1588,
       "pending_with_writeup_leads": 0,
       "pending_with_confirmed_placement_and_writeup": 0,
-      "pending_needing_placement_verification": 1536
+      "pending_needing_placement_verification": 1534
     }
   },
   "with_local_archive": {
-    "sha256": "3d62b7a08767d2515c9a23e5eb799b33dbeb2358b622d0f83e7f423ecc3357bc",
+    "sha256": "d57a0481338a04cb6b7e151aec2852ab27bbfaf982827f043127a760ace58a07",
     "manifest": {
       "archive": {
         "database_sha256": "f838d0c6491b5a12421442ad7133afc990f9515ee0a9e3e6a48af6bbe28ecb8d",
@@ -118,59 +121,62 @@
         ]
       },
       "builder_sha256": "4b711f2aa4539639cad52d818768f52ab593d97aea85f5d354ada87061179aff",
-      "catalog_sha256": "aa809a63f26c15eedd5ed4e7987d3c643e1fa5947b4055807ed43a230ea66391",
+      "catalog_sha256": "ce4454207eef6c53ec280baf931c3e5111a13718b28330af7cb5eaab7d741c54",
       "code_flow_coverage": {
         "by_provider": [
           {
-            "contests": 21,
+            "contests": 28,
             "provider": "drivendata",
-            "rank_slots": 25,
-            "sources": 36
+            "rank_slots": 34,
+            "sources": 49
           },
           {
-            "contests": 730,
+            "contests": 762,
             "provider": "kaggle",
             "rank_slots": 10,
-            "sources": 1437
+            "sources": 2117
           }
         ],
-        "cited_sources": 6246,
-        "cited_sources_with_edges": 794,
+        "cited_sources": 9554,
+        "cited_sources_with_edges": 1454,
         "contests": 1413,
-        "contests_with_cross_method_edges": 662,
-        "contests_with_edges": 751,
-        "cross_cell_edges": 1231,
-        "declared_sources": 435,
-        "distinct_method_pair_dependencies": 436,
+        "contests_with_cross_method_edges": 703,
+        "contests_with_edges": 790,
+        "cross_cell_edges": 1262,
+        "declared_sources": 860,
+        "distinct_method_pair_dependencies": 603,
         "edges_by_relation": {
-          "declared_model_output": 81,
-          "declared_step_order": 3177,
-          "declared_training_setting": 423,
-          "passes_explicit_value": 5616,
-          "scores_predictions": 89,
+          "declared_candidate": 343,
+          "declared_component": 5770,
+          "declared_model_output": 91,
+          "declared_step_order": 5767,
+          "declared_training_setting": 425,
+          "passes_explicit_value": 6940,
+          "scores_predictions": 91,
           "uses_declared_estimator": 38,
+          "uses_declared_recipe": 506,
           "uses_declared_splitter": 25,
-          "uses_fitted_estimator": 1089,
+          "uses_fitted_estimator": 1138,
           "wraps_declared_layer": 52
         },
-        "explicit_sources": 1016,
-        "sources": 8102,
-        "sources_with_cross_method_edges": 1273,
-        "sources_with_edges": 1473
+        "explicit_sources": 1393,
+        "sources": 11410,
+        "sources_with_cross_method_edges": 1932,
+        "sources_with_edges": 2166
       },
       "file_flow_coverage": {
-        "contests_with_handoffs": 9,
-        "handoffs": 33,
+        "contests_with_handoffs": 14,
+        "handoffs": 45,
         "io_by_direction": {
-          "read": 1093,
-          "write": 203
+          "read": 1325,
+          "write": 232
         },
-        "repositories_with_handoffs": 10,
-        "source_files": 6457
+        "repositories_with_handoffs": 15,
+        "source_files": 9765
       },
-      "flows_sha256": "b1505b6a48b5c7f2d9a202ecf7c923911c133adc85bcc0804ab51a1d340b9cd2",
-      "guides_sha256": "55f47ccef17779baa64227fb2355a6ced7147046d4080154434ca4ad1ca343f0",
-      "handoffs_sha256": "39ee150d799da18c3341ef83fc115f443a98ea304bebfbc40e3197d01f3f7949",
+      "flows_sha256": "23e12d00919baefe33d1cab89f4edb5f9373d539d2ddf9f3ffab2fa6aa53be44",
+      "guides_sha256": "41705a2f2625a9158c8fd5f2a12262b3ae4f8688bfcebb3f0c3575b617335dee",
+      "handoffs_sha256": "8362ec5b88507b29f0f7103906735a86e29805ad78fd1cac00eaa0f064383443",
       "observations_sha256": "d4d111a96d256f6a9d83f324854d20bf7242467051236b96ae5fe765d65e30bb",
       "registration_sha256": "56e0eab32174d8befbbd590e3f798322f6478f8c403ef994b15dffa33ee1a396",
       "static_coverage": {
@@ -179,27 +185,27 @@
       },
       "version": 1
     },
-    "method_guides": 403,
-    "curated_experiments": 73,
+    "method_guides": 450,
+    "curated_experiments": 75,
     "evidence_by_kind": {
       "independent_experiment": 15,
-      "paper_analysis": 41,
+      "paper_analysis": 42,
       "primary_research": 9,
-      "ranked_author_report": 286,
-      "ranked_code": 190,
+      "ranked_author_report": 362,
+      "ranked_code": 196,
       "static_code_call": 3388,
-      "static_code_dependency": 10590,
+      "static_code_dependency": 21186,
       "static_code_heuristic": 3067,
-      "static_file_handoff": 33
+      "static_file_handoff": 45
     },
-    "pipeline_transitions": 414,
-    "static_code_transitions": 10590,
-    "static_file_handoffs": 33,
-    "hypothesis_links": 82,
-    "reviewed_ranked_solutions": 102,
-    "reviewed_ranked_contests": 34,
+    "pipeline_transitions": 479,
+    "static_code_transitions": 21186,
+    "static_file_handoffs": 45,
+    "hypothesis_links": 89,
+    "reviewed_ranked_solutions": 121,
+    "reviewed_ranked_contests": 37,
     "registered_with_board": 162,
-    "registered_with_reviewed_graph": 26,
+    "registered_with_reviewed_graph": 29,
     "unavailable_provider_boards": 3,
     "official_reference_slots": 95,
     "default_provider_slots": 1580,
@@ -212,11 +218,11 @@
     "graph_review_backlog": {
       "rank_slots": 3600,
       "ranked_scopes": 524,
-      "reviewed": 102,
-      "pending": 3498,
-      "pending_with_writeup_leads": 2292,
+      "reviewed": 121,
+      "pending": 3479,
+      "pending_with_writeup_leads": 2273,
       "pending_with_confirmed_placement_and_writeup": 1,
-      "pending_needing_placement_verification": 3444
+      "pending_needing_placement_verification": 3425
     }
   },
   "provider_collection": {
@@ -257,12 +263,12 @@
     "batch_size": 4000,
     "rank_slots": 3862,
     "contests": 641,
-    "reviewed_graphs": 102,
-    "queued": 3760,
-    "queued_with_cited_source_graphs": 295,
-    "queued_with_cross_method_graphs": 254,
+    "reviewed_graphs": 121,
+    "queued": 3741,
+    "queued_with_cited_source_graphs": 394,
+    "queued_with_cross_method_graphs": 354,
     "batches": 1,
     "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
-    "snapshot_sha256": "3d62b7a08767d2515c9a23e5eb799b33dbeb2358b622d0f83e7f423ecc3357bc"
+    "snapshot_sha256": "d57a0481338a04cb6b7e151aec2852ab27bbfaf982827f043127a760ace58a07"
   }
 }

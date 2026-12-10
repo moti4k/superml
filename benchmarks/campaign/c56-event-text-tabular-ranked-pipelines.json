@@ -1,0 +1,1059 @@
+[
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "shimacos vs. sakami vs. kami",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "signal",
+        "stage": "features",
+        "method": "repeat-window-indicator",
+        "label": "Mark repeated watch signal segments as an observable feature",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715"
+      },
+      {
+        "id": "sequence",
+        "stage": "model",
+        "method": "downsample-recurrent-upsampler",
+        "label": "Downsample with convolutions, mix temporal context with residual GRUs and upsample event scores",
+        "requires": [
+          "signal"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715"
+      },
+      {
+        "id": "overlap",
+        "stage": "inference",
+        "method": "overlap-window-averaging",
+        "label": "Offset successive inference windows and aggregate aligned per-series predictions",
+        "requires": [
+          "sequence"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/sakami0000/child-mind-institute-detect-sleep-states-1st-place/blob/d50865a396c466281c1853f893da4c18005e08a3/kami/run/cv_inference.py#L215-L250"
+      },
+      {
+        "id": "peaks",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Find peaks on the minute-level average and extract nearby event spans for the second model",
+        "requires": [
+          "overlap"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715"
+      },
+      {
+        "id": "score",
+        "stage": "model",
+        "method": "local-event-candidate-rescoring",
+        "label": "Rescore candidates using nearby first-stage probabilities and observed sensor measurements",
+        "requires": [
+          "peaks"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715"
+      },
+      {
+        "id": "decode",
+        "stage": "postprocessing",
+        "method": "tolerance-mass-event-decoding",
+        "label": "Rank events by probability mass inside evaluation tolerances and discount already covered mass",
+        "requires": [
+          "score"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "K_mat",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "net",
+        "stage": "model",
+        "method": "temporal-unet-event-prediction",
+        "label": "Use a one-dimensional U-Net to predict event and sleep-state signals",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459627"
+      },
+      {
+        "id": "peaks",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Extract first-stage event candidates from the dense predictions",
+        "requires": [
+          "net"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459627"
+      },
+      {
+        "id": "context",
+        "stage": "model",
+        "method": "local-event-candidate-rescoring",
+        "label": "Learn candidate confidences from daily event constraints and longer-term context",
+        "requires": [
+          "peaks"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459627"
+      },
+      {
+        "id": "fuse",
+        "stage": "ensemble",
+        "method": "aligned-temporal-candidate-fusion",
+        "label": "Fuse candidates from the two independently rescored model families",
+        "requires": [
+          "context"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459627"
+      },
+      {
+        "id": "shift",
+        "stage": "postprocessing",
+        "method": "candidate-offset-expansion",
+        "label": "Generate shifted candidates around base events and apply the learned score model",
+        "requires": [
+          "fuse"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459627"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Quants and poets",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "repeat-window-indicator",
+        "label": "Supply repeated-sensor indicators alongside the window features",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599"
+      },
+      {
+        "id": "gru",
+        "stage": "architecture",
+        "method": "gru",
+        "label": "Predict onset and wakeup scores with a recurrent branch",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599"
+      },
+      {
+        "id": "unet",
+        "stage": "model",
+        "method": "temporal-unet-event-prediction",
+        "label": "Predict event scores with a one-dimensional U-Net branch",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599"
+      },
+      {
+        "id": "boost",
+        "stage": "model",
+        "method": "lightgbm",
+        "label": "Train an alternative event-scoring branch with engineered features",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Blend the recurrent, U-Net and LightGBM predictions for the highest private result reported by the team",
+        "requires": [
+          "gru",
+          "unet",
+          "boost"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599"
+      },
+      {
+        "id": "peaks",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Use distance-separated peak selection to decode event scores",
+        "requires": [
+          "blend"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 4,
+    "role": "ranked_reference",
+    "team": "penguin46 &  NikhilMishra",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "patch",
+        "stage": "features",
+        "method": "sequence-patch-projection",
+        "label": "Patch the long sensor sequence before the lower-rate temporal encoder",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459637"
+      },
+      {
+        "id": "model",
+        "stage": "model",
+        "method": "temporal-unet-event-prediction",
+        "label": "Use transformer and recurrent blocks inside the U-Net and reshape outputs to the original event grid",
+        "requires": [
+          "patch"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459637"
+      },
+      {
+        "id": "decode",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Generate peaks with score-weighted local windows and neighbor suppression",
+        "requires": [
+          "model"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459637"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "aligned-temporal-candidate-fusion",
+        "label": "Fuse aligned predictions across teammates using a weighted box fusion variant",
+        "requires": [
+          "decode"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459637"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 5,
+    "role": "ranked_reference",
+    "team": "Ruby",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "candidate",
+        "stage": "postprocessing",
+        "method": "inactivity-boundary-candidates",
+        "label": "Propose events around the boundaries of quiet or repeated sensor segments",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459766"
+      },
+      {
+        "id": "offset",
+        "stage": "model",
+        "method": "event-offset-regression",
+        "label": "Use grouped fit folds to learn a LightGBM correction of candidate event times",
+        "requires": [
+          "candidate"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://www.kaggle.com/code/w5833946/cmi-lgb-v9-train-reproduce",
+        "cell": 23,
+        "line": 24,
+        "snapshot_sha256": "b1301edff49fdba96f82234768caebfd4516b49e36df8f01c1b592c7bb8cc8fe"
+      },
+      {
+        "id": "score",
+        "stage": "model",
+        "method": "local-event-candidate-rescoring",
+        "label": "Use held-fold offsets to train the second model on proximity targets",
+        "requires": [
+          "offset"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://www.kaggle.com/code/w5833946/cmi-lgb-v9-train-reproduce",
+        "cell": 24,
+        "line": 44,
+        "snapshot_sha256": "b1301edff49fdba96f82234768caebfd4516b49e36df8f01c1b592c7bb8cc8fe"
+      },
+      {
+        "id": "decode",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Suppress duplicate candidates conditionally on distance and relative confidence",
+        "requires": [
+          "score"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459766"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 6,
+    "role": "ranked_reference",
+    "team": "Fritz Cremer",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "repeat-window-indicator",
+        "label": "Detect repeated sensor runs on shifted, padded daily windows",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459604"
+      },
+      {
+        "id": "net",
+        "stage": "model",
+        "method": "temporal-unet-event-prediction",
+        "label": "Use bidirectional LSTMs and transformer mixing in a temporal U-Net",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459604"
+      },
+      {
+        "id": "multi",
+        "stage": "training",
+        "method": "multi-tolerance-event-targets",
+        "label": "Predict event occurrence under five temporal radii with weighted binary losses",
+        "requires": [
+          "net"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459604"
+      },
+      {
+        "id": "peak",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Sum the event-radius scores, select the maximum and suppress a local neighborhood",
+        "requires": [
+          "multi"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459604"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 7,
+    "role": "ranked_reference",
+    "team": "Rob & Ahmet",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "feature",
+        "stage": "features",
+        "method": "rolling-window",
+        "label": "Summarize short and long local volatility in minute-level windows",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459598"
+      },
+      {
+        "id": "encoder",
+        "stage": "architecture",
+        "method": "dilated-temporal-stack",
+        "label": "Mix convolutional receptive fields with WaveNet-style blocks and day-scale pooling",
+        "requires": [
+          "feature"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459598"
+      },
+      {
+        "id": "heads",
+        "stage": "training",
+        "method": "multi-tolerance-event-targets",
+        "label": "Supervise separate exact and window-event heads and mask selected near misses",
+        "requires": [
+          "encoder"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459598"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 8,
+    "role": "ranked_reference",
+    "team": "Chau YH",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "offset",
+        "stage": "model",
+        "method": "event-offset-regression",
+        "label": "Use a Huber-trained event-time regressor to generate an offset vote distribution",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460617"
+      },
+      {
+        "id": "density",
+        "stage": "model",
+        "method": "event-time-density",
+        "label": "Predict a distribution over onset and wakeup times from overlapping sensor windows",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460617"
+      },
+      {
+        "id": "candidates",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Extract proposals by finding peaks in the accumulated votes",
+        "requires": [
+          "offset"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460617"
+      },
+      {
+        "id": "score",
+        "stage": "postprocessing",
+        "method": "conditional-event-proximity-scoring",
+        "label": "Renormalize the learned time density on the proposed events and weight by event existence probability",
+        "requires": [
+          "candidates",
+          "density"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460617"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 9,
+    "role": "ranked_reference",
+    "team": "tomo & shu & chris & youri",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "split",
+        "stage": "validation",
+        "method": "stratified-grouped-cv",
+        "label": "Keep complete series within a fold while stratifying by the sleep annotation",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460372"
+      },
+      {
+        "id": "minute",
+        "stage": "model",
+        "method": "dual-resolution-gru-detector",
+        "label": "Use convolutional downsampling and GRU backbones for full-rate and minute-binned streams",
+        "requires": [
+          "split"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459613"
+      },
+      {
+        "id": "member",
+        "stage": "architecture",
+        "method": "gru",
+        "label": "Train recurrent temporal members including a deeper GRU variant",
+        "requires": [
+          "split"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460276"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Combine the team members’ event outputs before their shared postprocessing",
+        "requires": [
+          "minute",
+          "member"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460372"
+      }
+    ]
+  },
+  {
+    "case": "child-mind-institute-detect-sleep-states",
+    "slug": "child-mind-institute-detect-sleep-states",
+    "rank": 10,
+    "role": "ranked_reference",
+    "team": "ohkawa3",
+    "rank_evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "repeat-window-indicator",
+        "label": "Include exact duplicate flags and timestamp phase features with sensor differences",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459894"
+      },
+      {
+        "id": "target",
+        "stage": "training",
+        "method": "multi-tolerance-event-targets",
+        "label": "Mix narrow and wide Gaussian target envelopes to cover different event tolerances",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459894"
+      },
+      {
+        "id": "model",
+        "stage": "model",
+        "method": "temporal-unet-event-prediction",
+        "label": "Predict dense event heatmaps with one-dimensional U-Net and GRU models",
+        "requires": [
+          "features",
+          "target"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459894"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Aggregate predictions from a large collection of model fits",
+        "requires": [
+          "model"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459894"
+      },
+      {
+        "id": "decode",
+        "stage": "postprocessing",
+        "method": "temporal-peak-candidates",
+        "label": "Smooth model scores and retain maxima plus additional separated proposals",
+        "requires": [
+          "blend"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459894"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "Team Hydrogen",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "mark",
+        "stage": "preprocessing",
+        "method": "discourse-boundary-markers",
+        "label": "Mark each discourse span in a full essay with ordered boundary tokens",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/ybabakhin/kaggle-feedback-effectiveness-1st-place-solution/blob/fe5522b0a3240485b4893cc74cb410a7b55f1e68/datasets/feedback_essay_ds.py#L159-L187"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Read all discourse spans through one text encoder and pool their representations",
+        "requires": [
+          "mark"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/ybabakhin/kaggle-feedback-effectiveness-1st-place-solution/blob/fe5522b0a3240485b4893cc74cb410a7b55f1e68/models/feedback_essay_model.py#L177-L197"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "document-context-stacking",
+        "label": "Use held predictions and essay-level aggregates to train second-stage boosters and neural models",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347536"
+      },
+      {
+        "id": "pseudo",
+        "stage": "training",
+        "method": "pseudo-label-training",
+        "label": "Use ensemble probabilities on permitted earlier essays as fold-specific soft supervision",
+        "requires": [
+          "stack"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347536"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "SKT",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "mark",
+        "stage": "preprocessing",
+        "method": "discourse-boundary-markers",
+        "label": "Insert typed boundaries and line up token offsets with discourse indices",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/shujun-he/teamskt-feedback-prize---predicting-effective-arguments-2nd-place-solution/blob/e88553963a7c9348a68bdf1d3f78ea4826b2b506/Shujun_solution/src/Feedback_Prize/Dataset.py#L138-L175"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Encode each full essay and pool spans before classification",
+        "requires": [
+          "mark"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347359"
+      },
+      {
+        "id": "student",
+        "stage": "training",
+        "method": "pseudo-label-pretrain-then-finetune",
+        "label": "Repeat soft-target pretraining on permitted earlier essays followed by labeled fine-tuning",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347359"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "document-context-stacking",
+        "label": "Fit LightGBM on out-of-fold predictions, neighbors and essay statistics",
+        "requires": [
+          "student"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347359"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 3,
+    "role": "ranked_reference",
+    "team": "Darjeeling Tea",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "span",
+        "stage": "training",
+        "method": "contiguous-span-masked-language-modeling",
+        "label": "Pretrain on essays using contiguous blocked masking with a higher mask fraction",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347433"
+      },
+      {
+        "id": "synthetic",
+        "stage": "training",
+        "method": "conditioned-span-text-resampling",
+        "label": "Generate context-conditioned discourse text and mix the selected variants into labeled training",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347433"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Fine-tune a transformer with mean discourse-span pooling and span interactions",
+        "requires": [
+          "span",
+          "synthetic"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347433"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "document-context-stacking",
+        "label": "Train LSTM and LightGBM meta-models on out-of-fold probabilities",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347433"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 4,
+    "role": "ranked_reference",
+    "team": "…",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "span",
+        "stage": "training",
+        "method": "essay-domain-mlm",
+        "label": "Adapt DeBERTa to the essay domain with masked-language-model training",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347692"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Read first or last span boundary states through alternative heads",
+        "requires": [
+          "span"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347692"
+      },
+      {
+        "id": "aux",
+        "stage": "training",
+        "method": "auxiliary-ordinal-head",
+        "label": "Add effectiveness rank or topic supervision for selected heads",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347692"
+      },
+      {
+        "id": "soft",
+        "stage": "training",
+        "method": "mixed-labeled-pseudo-label-batches",
+        "label": "Fit supervised models on essay labels plus earlier essay soft targets with higher weight on true labels",
+        "requires": [
+          "aux"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347692"
+      },
+      {
+        "id": "stack",
+        "stage": "ensemble",
+        "method": "document-context-stacking",
+        "label": "Train LightGBM on averaged second-stage predictions and essay context features",
+        "requires": [
+          "soft"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347692"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 5,
+    "role": "ranked_reference",
+    "team": "H & Y.N & R & 鲲 & T",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "mark",
+        "stage": "preprocessing",
+        "method": "discourse-boundary-markers",
+        "label": "Attach discourse types and boundary markers to tokens",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347387"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Train token and sequence classifiers over the discourse text",
+        "requires": [
+          "mark"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347387"
+      },
+      {
+        "id": "sequence",
+        "stage": "architecture",
+        "method": "lstm",
+        "label": "Model the sequence of first-stage probabilities with a recurrent stack",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347387"
+      },
+      {
+        "id": "boost",
+        "stage": "model",
+        "method": "xgboost",
+        "label": "Apply a third stacking stage to the recurrent model predictions",
+        "requires": [
+          "sequence"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347387"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 6,
+    "role": "ranked_reference",
+    "team": "Good Ineffective",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "mark",
+        "stage": "preprocessing",
+        "method": "discourse-boundary-markers",
+        "label": "Combine discourse elements into one essay input separated by type and segment markers",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/352458"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Fine-tune DeBERTa models for discourse effectiveness with a multi-dropout head",
+        "requires": [
+          "mark"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/352458"
+      },
+      {
+        "id": "soft",
+        "stage": "training",
+        "method": "pseudo-label-training",
+        "label": "Include model-generated labels for permitted prior competition essays",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/352458"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "score-averaging",
+        "label": "Use a simple weighted fusion of the essay transformers",
+        "requires": [
+          "soft"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/352458"
+      }
+    ]
+  },
+  {
+    "case": "feedback-prize-effectiveness",
+    "slug": "feedback-prize-effectiveness",
+    "rank": 7,
+    "role": "ranked_reference",
+    "team": "Now You See Me",
+    "rank_evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/leaderboard",
+    "nodes": [
+      {
+        "id": "mark",
+        "stage": "preprocessing",
+        "method": "discourse-boundary-markers",
+        "label": "Insert observable type and boundary tokens into whole essays",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347891"
+      },
+      {
+        "id": "mask",
+        "stage": "training",
+        "method": "boundary-token-masked-language-modeling",
+        "label": "Mask and predict boundary tokens in essay-domain pretraining",
+        "requires": [
+          "mark"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347891"
+      },
+      {
+        "id": "pool",
+        "stage": "model",
+        "method": "contextual-discourse-pooling",
+        "label": "Classify discourse spans with selected boundary or mean representations",
+        "requires": [
+          "mask"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347891"
+      },
+      {
+        "id": "soft",
+        "stage": "training",
+        "method": "pseudo-label-training",
+        "label": "Add soft pseudo labels from earlier essays",
+        "requires": [
+          "pool"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347891"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Blend several contextual transformer models",
+        "requires": [
+          "soft"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347891"
+      }
+    ]
+  },
+  {
+    "case": "cat-in-the-dat-ii",
+    "slug": "cat-in-the-dat-ii",
+    "rank": 1,
+    "role": "ranked_reference",
+    "team": "Zetyun.com - DT",
+    "rank_evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/leaderboard",
+    "nodes": [
+      {
+        "id": "categories",
+        "stage": "preprocessing",
+        "method": "ordinal-encoding",
+        "label": "Encode categorical fields and preserve explicit ordinal values alongside them",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140465"
+      },
+      {
+        "id": "interactions",
+        "stage": "model",
+        "method": "categorical-neural-interactions",
+        "label": "Train several categorical neural interaction models with CIN, cross layers, PNN and attention",
+        "requires": [
+          "categories"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140465"
+      },
+      {
+        "id": "trees",
+        "stage": "model",
+        "method": "catboost",
+        "label": "Fit a separate categorical boosting branch",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140465"
+      },
+      {
+        "id": "blend",
+        "stage": "ensemble",
+        "method": "multi-model-blending",
+        "label": "Combine four neural models, CatBoost and selected public outputs",
+        "requires": [
+          "interactions",
+          "trees"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140465"
+      }
+    ]
+  },
+  {
+    "case": "cat-in-the-dat-ii",
+    "slug": "cat-in-the-dat-ii",
+    "rank": 2,
+    "role": "ranked_reference",
+    "team": "Changhao Lee",
+    "rank_evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/leaderboard",
+    "nodes": [
+      {
+        "id": "features",
+        "stage": "features",
+        "method": "categorical-field-structure",
+        "label": "Derive missing counts and component fields from categorical values",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140383"
+      },
+      {
+        "id": "models",
+        "stage": "model",
+        "method": "categorical-neural-interactions",
+        "label": "Compare explicit categorical interaction layers and retain CIN and xDeepFM",
+        "requires": [
+          "features"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140383"
+      },
+      {
+        "id": "combination",
+        "stage": "ensemble",
+        "method": "stacking",
+        "label": "Stack the selected interaction models after a wider stack was dropped",
+        "requires": [
+          "models"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140383"
+      }
+    ]
+  }
+]

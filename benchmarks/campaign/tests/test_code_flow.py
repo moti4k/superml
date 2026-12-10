@@ -20,6 +20,38 @@ def extract(code):
 
 
 class CodeFlowTests(unittest.TestCase):
+    def test_pinned_file_receipt_survives_parallel_cache_publish(self):
+        body = b"import pandas\n"
+        blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body, usedforsecurity=False).hexdigest()
+        tree = {"tree": [{"path": "train.py", "type": "blob", "size": len(body), "sha": blob}]}
+        spec = {"contest": "task", "repository": "example/repo", "commit": "a" * 40}
+        link = Path.hardlink_to
+
+        def finish_parallel_write(destination, staging):
+            link(destination, staging)
+            raise FileExistsError(destination)
+
+        with tempfile.TemporaryDirectory() as temp, patch.object(collect_sources, "github_api", return_value=tree), \
+                patch.object(collect_sources, "urlopen", return_value=io.BytesIO(body)), \
+                patch.object(Path, "hardlink_to", finish_parallel_write):
+            records, errors = collect_sources.fetch([spec], temp)
+            self.assertEqual(errors, [])
+            record, = records
+            self.assertEqual((Path(temp) / record["local"]).read_bytes(), body)
+            self.assertEqual(list(Path(temp).glob("*.part")), [])
+
+    def test_mutated_vision_pipeline_loses_its_prior_call_binding(self):
+        actual = extract("""
+            import torchvision.transforms as T
+            from PIL import Image
+            recipe = T.Compose([T.Resize(32), T.ToTensor()])
+            alias = recipe
+            alias.transforms.append(user_transform)
+            tensor = recipe(Image.open(path))
+        """)
+        self.assertIn(("declared_step_order", "preprocessing:image-resizing", "preprocessing:image-to-tensor"), actual)
+        self.assertFalse(any(relation in {"passes_explicit_value", "uses_declared_recipe"} for relation, _, _ in actual))
+
     def test_expanding_a_repository_only_skips_identically_attributed_pinned_files(self):
         body = b"import pandas\n"
         blob = hashlib.sha1(f"blob {len(body)}\0".encode() + body, usedforsecurity=False).hexdigest()
@@ -105,7 +137,66 @@ class CodeFlowTests(unittest.TestCase):
             ("declared_step_order", "preprocessing:standardization", "model:ridge-regression"),
             ("declared_step_order", "architecture:affine-layer", "architecture:relu"),
             ("declared_step_order", "architecture:relu", "architecture:dropout"),
+            ("declared_component", "architecture:affine-layer", "architecture:sequential-layer-stack"),
+            ("declared_component", "architecture:relu", "architecture:sequential-layer-stack"),
+            ("declared_component", "architecture:dropout", "architecture:sequential-layer-stack"),
         })
+
+    def test_nested_augmentation_order_keeps_random_alternatives_unordered(self):
+        actual = extract("""
+            import albumentations as aug
+            from albumentations.pytorch import ToTensorV2 as ToTensor
+            import cv2
+
+            render = aug.Compose([
+                aug.Resize(128, 128),
+                aug.OneOf([aug.GaussNoise(), aug.HorizontalFlip()]),
+                aug.Normalize(),
+                ToTensor(),
+            ])
+            image = cv2.cvtColor(cv2.imread(path), cv2.COLOR_BGR2RGB)
+            tensor = render(image=image)["image"]
+            partial = aug.Compose([aug.Resize(96, 96), custom, aug.PadIfNeeded(128, 128)])
+        """)
+        self.assertIn(("declared_candidate", "preprocessing:image-noise-augmentation",
+                       "preprocessing:image-transform-selection"), actual)
+        self.assertIn(("declared_candidate", "preprocessing:image-reflection",
+                       "preprocessing:image-transform-selection"), actual)
+        self.assertIn(("declared_step_order", "preprocessing:image-transform-selection",
+                       "preprocessing:image-channel-normalization"), actual)
+        self.assertIn(("passes_explicit_value", "data:image-file-input", "preprocessing:image-color-conversion"), actual)
+        self.assertIn(("passes_explicit_value", "preprocessing:image-color-conversion",
+                       "preprocessing:composed-image-transforms"), actual)
+        self.assertNotIn(("declared_step_order", "preprocessing:image-noise-augmentation",
+                          "preprocessing:image-reflection"), actual)
+        self.assertNotIn(("declared_step_order", "preprocessing:image-resizing", "preprocessing:image-padding"), actual)
+
+    def test_applied_sequential_tracks_input_and_architecture_boundaries(self):
+        actual = extract("""
+            from PIL import Image
+            from torch import nn
+            from torchvision.transforms import v2
+
+            class Model(nn.Module):
+                def __init__(self):
+                    self.conv = nn.Conv2d(3, 8, 3)
+                    self.head = nn.Sequential(nn.ReLU(), nn.Dropout(.2))
+                    self.tail = nn.Flatten()
+
+                def forward(self, sample):
+                    return self.tail(self.head(self.conv(sample)))
+
+            pixels = v2.Compose([v2.Resize((32, 32)), v2.ToImage()])(Image.open(path))
+            opaque = v2
+            opaque = user_library
+            hidden = opaque.Compose([opaque.Resize(32), opaque.ToImage()])
+        """)
+        self.assertIn(("uses_declared_recipe", "architecture:sequential-layer-stack",
+                       "architecture:sequential-layer-stack"), actual)
+        self.assertIn(("passes_explicit_value", "architecture:spatial-convolution",
+                       "architecture:sequential-layer-stack"), actual)
+        self.assertIn(("passes_explicit_value", "architecture:sequential-layer-stack", "architecture:flatten-tensor"), actual)
+        self.assertIn(("passes_explicit_value", "data:image-file-input", "preprocessing:composed-image-transforms"), actual)
 
     def test_explicit_tensor_flow_through_module_fields_and_functional_calls(self):
         actual = extract("""

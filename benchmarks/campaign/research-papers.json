@@ -613,6 +613,21 @@
       "limitations": "This is a fixed TPU v3 and compiler collection. The best setting and the metric can change across collections. The competition composite score differs from these benchmark metrics.",
       "snapshot_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ded1a89e2b3b925444ada973af66336e-Paper-Datasets_and_Benchmarks.pdf",
       "source_sha256": "05ef094b23f8e63f4b2fdaa8009aaeff66c77c642406ab313a0a3661af567672"
+    },
+    {
+      "id": "spanbert",
+      "title": "SpanBERT: Improving Pre-training by Representing and Predicting Spans",
+      "authors": "Joshi et al.",
+      "year": 2020,
+      "venue": "Transactions of the Association for Computational Linguistics",
+      "version": "Published article",
+      "url": "https://aclanthology.org/2020.tacl-1.5/",
+      "locator": "Sections 6.1 and 6.2, Tables 6 and 7",
+      "comparison": "Table 6 compares alternative masking schemes using the same bi-sequence next-sentence-prediction training. Table 7 separately varies sequence setup and the boundary objective.",
+      "reported_finding": "On SQuAD 2.0 development, geometric span masking scored 85.4 F1 versus 83.8 for subword masking. Development coreference scored 76.4 versus 77.7 under the same comparison.",
+      "limitations": "The comparison used a fixed model, text mixture and ablation checkpoint with masking near 15 percent. It does not isolate a higher masking rate or article domain adaptation.",
+      "snapshot_url": "https://aclanthology.org/2020.tacl-1.5.pdf",
+      "source_sha256": "86bad382bd3ba3bb1cae16636da6867a5846e10f7d881516af0e1ccd67a5925b"
     }
   ]
 }

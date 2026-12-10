@@ -5,7 +5,7 @@ SuperML extracts partial graphs from pinned Python and notebook source. Each edg
 | Relation | Evidence required |
 | --- | --- |
 | `passes_explicit_value` | Python assignments or supported calls carry an intermediate value into another recognized step |
-| `declared_step_order` | Adjacent supported objects appear in a scikit-learn pipeline or a PyTorch or Keras sequence |
+| `declared_step_order` | Adjacent supported objects appear in a declared pipeline or sequence, including vision transforms |
 | `uses_fitted_estimator` | A recognizable estimator binding carries a fit into a later transform or prediction |
 | `declared_model_output` | A functional model lists outputs whose known symbolic roots match its input declaration |
 | `wraps_declared_layer` | A supported wrapper receives an explicit Keras layer |
@@ -13,6 +13,9 @@ SuperML extracts partial graphs from pinned Python and notebook source. Each edg
 | `uses_declared_estimator` | A supported cross-validation API receives a known estimator constructor |
 | `uses_declared_splitter` | A supported cross-validation API receives a known splitter |
 | `scores_predictions` | A recognized scorer receives a tracked prediction in its prediction argument |
+| `declared_component` | A recognized layer or transform is explicitly included in an ordered container |
+| `declared_candidate` | A recognized transform is explicitly listed in a stochastic choice or random-order container |
+| `uses_declared_recipe` | A call resolves to the same tracked transform or sequence declaration |
 
 The extractor checks imports and assignment bindings. For direct PyTorch modules, it follows recognized layer fields from initialization into forward calls, including supported functional transforms and tensor merges. It handles scikit-learn holdouts and fold indices, selected pandas operations, explicit LightGBM and XGBoost input wrappers, and simple NumPy prediction averages. Notebook cells are read in stored order. Unknown control-flow joins and notebook magics stop value tracking. Dynamic calls, custom layers, control-flow joins and the exact submitted configuration still need source review. The analysis parses code without running it. See [scikit-learn Pipeline](https://scikit-learn.org/1.7/modules/generated/sklearn.pipeline.Pipeline.html), [GroupKFold](https://scikit-learn.org/1.7/modules/generated/sklearn.model_selection.GroupKFold.html) and [PyTorch modules](https://docs.pytorch.org/docs/2.12/generated/torch.nn.Module.html).
 
@@ -63,6 +66,12 @@ On the same 6,469 pinned files, the expanded tracer found 1,244 partial graphs a
 
 The ranked index includes the complete [Google Fast or Slow top ten](RUNTIME-RANKED-GRAPHS.md). The set covers compact tabular and MLP baselines alongside graph pruning, candidate-conditioned attention, and multiple ranking objectives.
 
+## Vision transform and model compositions
+
+The parser recognizes supported Torchvision and Albumentations transforms, explicit nested composition, direct image decoding, and calls through tracked recipe bindings. Stochastic choice and randomized ordering have dedicated membership edges. A known ordered step separated by an opaque transform has no direct order edge to the step beyond it. PyTorch sequential model fields can pass data from a known input layer through the stack to the next call. [Torchvision transforms](https://docs.pytorch.org/vision/stable/transforms.html) · [Albumentations pipelines](https://albumentations.ai/docs/2-core-concepts/pipelines/) · [PyTorch Sequential](https://docs.pytorch.org/docs/2.12/generated/torch.nn.Sequential.html)
+
+On the same 8,102 pinned source records, partial graph coverage rose from 1,473 to 1,673. Capturing 3,311 additional file receipts from pinned repositories raised coverage to 2,166 source graphs across 790 contests, representing 2,067 distinct source digests. The replay matched 42,372 endpoints to parsed calls. [C56 source, recovery and replay receipts](reports/code-flow-c56.json)
+
 ## Rebuild or expand coverage
 
 The two plan commands read the local Meta Kaggle catalogue. The queues cycle through contests so that a first pass spreads across competitions. Keep a slice of each plan with its capture receipts.
@@ -82,5 +91,7 @@ python -m ml_system.campaign.file_flow github-receipts.json source-cache file-fl
 ```
 
 To extend a prior capture, use the [pinned repository plan](source-repositories-expanded-c55.json) and supply the earlier manifests as repeated `--prior-receipts` arguments. The higher file limit selects a larger prefix of each repository tree. Only files with missing receipts at the exact revision and attribution are downloaded.
+
+The [next pinned batch](source-repositories-expanded-c56.json) uses the same file limit of 22 per repository scope. Its measured run used a separate 4 MiB incremental cap per scope and rechecked cache races and transient fetch errors. See the collection receipts for the remaining capped paths.
 
 GitHub capture records full commits and verifies blob hashes. Kaggle capture requires competition attribution in notebook metadata and records the source digest. The notebook collector stops on HTTP 429. Use `--flows source-flow.sqlite3` and `--handoffs file-flow.sqlite3` together with the other [index build inputs](RESEARCH-INDEX.md#build-or-extend-the-snapshot). The bundled database carries the derived records. Raw writeups, notebook data and downloaded code are kept outside the repository.

@@ -1,6 +1,7 @@
 {
   "version": 1,
   "graph_files": [
+    "c56-event-text-tabular-ranked-pipelines.json",
     "c55-runtime-ranked-pipelines.json",
     "c54-ranked-pipelines.json",
     "c53-ranked-pipelines.json",
@@ -2019,6 +2020,84 @@
         "tpugraphs"
       ],
       "keywords": "learning to rank ranking candidate slate compiler runtime shortlist regret group pairwise hinge ListMLE pointwise loss optimizer budget"
+    },
+    {
+      "id": "matched-event-decoding-with-tolerance-cost",
+      "stage": "postprocessing",
+      "title": "Decode temporal events against explicit time-tolerance decisions",
+      "keywords": "event detection temporal peak recall multi tolerance timestamp average precision event candidates nonmaximum suppression probability mass",
+      "requires": [
+        "timestamped-event-labels",
+        "held-series-split",
+        "tolerance-matching-metric",
+        "candidate-event-probabilities"
+      ],
+      "conflicts": [
+        "no-event-timestamps"
+      ],
+      "mechanism": "Candidates compete for matching the same events. Integrating mass over tolerance windows and discounting previously covered timestamps changes that competition without changing the backbone.",
+      "experiment": "Freeze candidate times and score streams on held series. Compare fixed-distance suppression with a tolerance-mass decoder using the same top-k and latency. Score exact AP per event type and tolerance, candidate recall before decoding, and cluster bootstrap by series. Include one causal version when real-time inference is required.",
+      "scope": "The cited solutions used complete recordings. A benefit on offline series would require separate confirmation under causal inference and distinct recording conditions.",
+      "anchors": [
+        [
+          "child-mind-institute-detect-sleep-states",
+          1,
+          "decode"
+        ],
+        [
+          "child-mind-institute-detect-sleep-states",
+          5,
+          "decode"
+        ],
+        [
+          "child-mind-institute-detect-sleep-states",
+          6,
+          "peak"
+        ],
+        [
+          "child-mind-institute-detect-sleep-states",
+          8,
+          "score"
+        ],
+        [
+          "child-mind-institute-detect-sleep-states",
+          10,
+          "decode"
+        ]
+      ]
+    },
+    {
+      "id": "matched-contiguous-token-masking-for-document-spans",
+      "stage": "training",
+      "title": "Compare contiguous span masking and independent token masking at fixed budget",
+      "keywords": "spanbert masked language modeling span corruption contiguous tokens whole word discourse entity boundaries document",
+      "requires": [
+        "text-input",
+        "allowed-unlabeled-text",
+        "labeled-document-spans",
+        "document-group-split"
+      ],
+      "conflicts": [
+        "unlabeled-source-not-permitted"
+      ],
+      "mechanism": "Masking contiguous spans changes how much context the encoder can use for reconstruction. Boundary prediction and raising the masking rate are separate interventions.",
+      "experiment": "Hold out entire documents. Freeze tokenizer, fit-only text, total masked tokens and updates. Compare independent token masking with span masking at the same rate. Test the rate and an auxiliary boundary objective separately. Evaluate log loss or span F1 on held documents with matched time budgets.",
+      "scope": "The paper measured language understanding and reading comprehension development results. The cited competition team used a higher rate, synthetic essays and other changes. The contribution on a new document task remains open.",
+      "anchors": [
+        [
+          "feedback-prize-effectiveness",
+          3,
+          "span"
+        ],
+        [
+          "feedback-prize-effectiveness",
+          7,
+          "mask"
+        ]
+      ],
+      "papers": [
+        "spanbert"
+      ]
     }
   ],
   "paper_catalog": "research-papers.json"

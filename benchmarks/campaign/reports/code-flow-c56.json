@@ -1,0 +1,493 @@
+{
+  "format": 1,
+  "matched_corpus": {
+    "previous": {
+      "sources": 8102,
+      "sources_with_edges": 1473,
+      "sources_with_cross_method_edges": 1273,
+      "contests": 1413,
+      "contests_with_edges": 751,
+      "contests_with_cross_method_edges": 662,
+      "edges_by_relation": {
+        "declared_model_output": 81,
+        "declared_step_order": 3177,
+        "declared_training_setting": 423,
+        "passes_explicit_value": 5616,
+        "scores_predictions": 89,
+        "uses_declared_estimator": 38,
+        "uses_declared_splitter": 25,
+        "uses_fitted_estimator": 1089,
+        "wraps_declared_layer": 52
+      },
+      "cross_cell_edges": 1231,
+      "explicit_sources": 1016,
+      "declared_sources": 435,
+      "distinct_method_pair_dependencies": 436,
+      "cited_sources": 6246,
+      "cited_sources_with_edges": 794,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 36,
+          "contests": 21,
+          "rank_slots": 25
+        },
+        {
+          "provider": "kaggle",
+          "sources": 1437,
+          "contests": 730,
+          "rank_slots": 10
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 531,
+        "ValueError": 2,
+        "restricted": 18,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 18
+      }
+    },
+    "new_tracer": {
+      "sources": 8102,
+      "sources_with_edges": 1673,
+      "sources_with_cross_method_edges": 1465,
+      "contests": 1413,
+      "contests_with_edges": 784,
+      "contests_with_cross_method_edges": 697,
+      "edges_by_relation": {
+        "declared_candidate": 185,
+        "declared_component": 3859,
+        "declared_model_output": 81,
+        "declared_step_order": 4264,
+        "declared_training_setting": 423,
+        "passes_explicit_value": 5914,
+        "scores_predictions": 89,
+        "uses_declared_estimator": 38,
+        "uses_declared_recipe": 344,
+        "uses_declared_splitter": 25,
+        "uses_fitted_estimator": 1089,
+        "wraps_declared_layer": 52
+      },
+      "cross_cell_edges": 1250,
+      "explicit_sources": 1101,
+      "declared_sources": 605,
+      "distinct_method_pair_dependencies": 581,
+      "cited_sources": 6246,
+      "cited_sources_with_edges": 961,
+      "by_provider": [
+        {
+          "provider": "drivendata",
+          "sources": 49,
+          "contests": 28,
+          "rank_slots": 34
+        },
+        {
+          "provider": "kaggle",
+          "sources": 1624,
+          "contests": 756,
+          "rank_slots": 10
+        }
+      ],
+      "issues": {
+        "unparsed_code_units": 531,
+        "ValueError": 2,
+        "restricted": 18,
+        "too_large": 1,
+        "UnicodeDecodeError": 1,
+        "duplicate_receipts_merged": 18
+      }
+    }
+  },
+  "expanded_corpus": {
+    "sources": 11410,
+    "sources_with_edges": 2166,
+    "sources_with_cross_method_edges": 1932,
+    "contests": 1413,
+    "contests_with_edges": 790,
+    "contests_with_cross_method_edges": 703,
+    "edges_by_relation": {
+      "declared_candidate": 343,
+      "declared_component": 5770,
+      "declared_model_output": 91,
+      "declared_step_order": 5767,
+      "declared_training_setting": 425,
+      "passes_explicit_value": 6940,
+      "scores_predictions": 91,
+      "uses_declared_estimator": 38,
+      "uses_declared_recipe": 506,
+      "uses_declared_splitter": 25,
+      "uses_fitted_estimator": 1138,
+      "wraps_declared_layer": 52
+    },
+    "cross_cell_edges": 1262,
+    "explicit_sources": 1393,
+    "declared_sources": 860,
+    "distinct_method_pair_dependencies": 603,
+    "cited_sources": 9554,
+    "cited_sources_with_edges": 1454,
+    "by_provider": [
+      {
+        "provider": "drivendata",
+        "sources": 49,
+        "contests": 28,
+        "rank_slots": 34
+      },
+      {
+        "provider": "kaggle",
+        "sources": 2117,
+        "contests": 762,
+        "rank_slots": 10
+      }
+    ],
+    "issues": {
+      "unparsed_code_units": 665,
+      "ValueError": 2,
+      "restricted": 18,
+      "too_large": 1,
+      "UnicodeDecodeError": 4,
+      "duplicate_receipts_merged": 18
+    },
+    "distinct_graph_source_digests": 2067
+  },
+  "git_collection": {
+    "batches": [
+      {
+        "repositories": 180,
+        "new_files": 1698,
+        "errors": {
+          "byte_budget": 1,
+          "FileExistsError": 5
+        }
+      },
+      {
+        "repositories": 158,
+        "new_files": 1604,
+        "errors": {
+          "TimeoutError": 3,
+          "byte_budget": 1,
+          "URLError": 1
+        }
+      }
+    ],
+    "recovery": {
+      "repositories_rechecked": 338,
+      "new_files": 9,
+      "errors": [
+        {
+          "kind": "byte_budget",
+          "contest": "vinbigdata-chest-xray-abnormalities-detection"
+        },
+        {
+          "kind": "byte_budget",
+          "contest": "rsna-2023-abdominal-trauma-detection"
+        }
+      ]
+    },
+    "new_files": 3311,
+    "repositories_with_new_files": 293,
+    "contests_with_new_files": 132,
+    "maximum_files_per_repository": 22,
+    "maximum_source_bytes_per_repository": 4194304,
+    "plan_sha256": "7faf70927c3f8de0d18f734b96c425d2c2aad76754d74315ddd502e1501d9faf",
+    "batch_receipt_digests": [
+      "e05b3a0d0e90e4a427b32cffeb821a506928dc51448332c184898c84fcfcc2ac",
+      "ae5c6eb9d9cdc2be3ec12afb757bc7615fe3704f8b095c6c85ee137868bccf83",
+      "2579979c590fdae87154c7d5df6da3a0d1f161db319f7bfe26b4b20a8ca4407d"
+    ]
+  },
+  "file_handoffs": {
+    "source_files": 9765,
+    "io_by_direction": {
+      "read": 1325,
+      "write": 232
+    },
+    "handoffs": 45,
+    "repositories_with_handoffs": 15,
+    "contests_with_handoffs": 14,
+    "issues": {
+      "unparsed_code_units": 571,
+      "ValueError": 2,
+      "cwd_changes_discarded": 74,
+      "too_large": 1,
+      "UnicodeDecodeError": 4
+    }
+  },
+  "ranked_primary": {
+    "primary_writeups": [
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 1,
+        "team_id": 10972377,
+        "team": "shimacos vs. sakami vs. kami",
+        "topic": 459715,
+        "first_post": 2550872,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459715",
+        "body_sha256": "5f52c3cf6056505ac453a7d2e38da2cc7872fff4be75da9dbd3c08284df710fc"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 2,
+        "team_id": 11008610,
+        "team": "K_mat",
+        "topic": 459627,
+        "first_post": 2550443,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459627",
+        "body_sha256": "ff970b592ffba1ae96f70b799d85d259c5b52703ee34971daf2efb2d9f4eeb07"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 3,
+        "team_id": 10872957,
+        "team": "Quants and poets",
+        "topic": 459599,
+        "first_post": 2550295,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459599",
+        "body_sha256": "69be5e174b68efa720bd6c8a5f33a4ae834df8f9aed1473f59faa0c4ab87e5ea"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 4,
+        "team_id": 10887172,
+        "team": "penguin46 &  NikhilMishra",
+        "topic": 459637,
+        "first_post": 2550489,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459637",
+        "body_sha256": "07cc6090171b82b4ce9242586f2b2ac3ac1e12b1a5d712b138f5fb4aa0d80574"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 5,
+        "team_id": 10873322,
+        "team": "Ruby",
+        "topic": 459766,
+        "first_post": 2551210,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459766",
+        "body_sha256": "413f0a5af4bb01c0c20f7ca06afbbe854261c5ca3df56d8672ffeb10a4433086"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 6,
+        "team_id": 10875109,
+        "team": "Fritz Cremer",
+        "topic": 459604,
+        "first_post": 2550320,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459604",
+        "body_sha256": "8b642ef10ff361024dae78a42abfa889afa48e53e6c12b8875c36c3d28d5dcb0"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 7,
+        "team_id": 10872420,
+        "team": "Rob & Ahmet",
+        "topic": 459598,
+        "first_post": 2550283,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459598",
+        "body_sha256": "c9bb86f2941f96d3aafe274f29c0f36ad71f0bcceabc2f8ede3325d34ee1a0d9"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 8,
+        "team_id": 10945526,
+        "team": "Chau YH",
+        "topic": 460617,
+        "first_post": 2555883,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460617",
+        "body_sha256": "28a76974d8a834a8619e7e39b96384d28193cde7fa33cc6b95a680197b336461"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 9,
+        "team_id": 11052094,
+        "team": "tomo & shu & chris & youri",
+        "topic": 460372,
+        "first_post": 2554234,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/460372",
+        "body_sha256": "95b8f2f0a3d3cdf14f9e0429aa859b9b124715164192dac7c5735d7e82ee854e"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 10,
+        "team_id": 10913573,
+        "team": "ohkawa3",
+        "topic": 459894,
+        "first_post": 2551756,
+        "url": "https://www.kaggle.com/competitions/child-mind-institute-detect-sleep-states/discussion/459894",
+        "body_sha256": "df95a7238afdbc9012b0be8013d506c0232fc4438d92214b67e0ddb39e26f466"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 1,
+        "team_id": 8682044,
+        "team": "Team Hydrogen",
+        "topic": 347536,
+        "first_post": 1912155,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347536",
+        "body_sha256": "998ee1ae03951ab726737b73bb43b0a53e2049f6b3bdc44fe49f58ec92b6eb1d"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 2,
+        "team_id": 8703342,
+        "team": "SKT",
+        "topic": 347359,
+        "first_post": 1911130,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347359",
+        "body_sha256": "9cb6604950af9675161bd87262a6bd839469749bb46180446214516ba151bbcb"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 3,
+        "team_id": 8801764,
+        "team": "Darjeeling Tea",
+        "topic": 347433,
+        "first_post": 1911419,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347433",
+        "body_sha256": "898e513de048bbbd4b31e65326bc1e56bb15c8a5873858d0468d8f96a32f6636"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 4,
+        "team_id": 8672631,
+        "team": "…",
+        "topic": 347692,
+        "first_post": 1913108,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347692",
+        "body_sha256": "7b0266a695046d0f1e0a14657c07dd3df9f6a7a87bed771dcb9d2b79fe0f1cae"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 5,
+        "team_id": 8674999,
+        "team": "H & Y.N & R & 鲲 & T",
+        "topic": 347387,
+        "first_post": 1911236,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347387",
+        "body_sha256": "c2f8c89593679a056caba6565be802049d3f78d0522ca45e825e027563362fff"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 6,
+        "team_id": 8997842,
+        "team": "Good Ineffective",
+        "topic": 352458,
+        "first_post": 1938929,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/352458",
+        "body_sha256": "b087343d55ed523efede8bcd9e6b11e9ac3e5e6e0680c72f63a6f60cba7eb5f7"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 7,
+        "team_id": 8672529,
+        "team": "Now You See Me",
+        "topic": 347891,
+        "first_post": 1914198,
+        "url": "https://www.kaggle.com/competitions/feedback-prize-effectiveness/discussion/347891",
+        "body_sha256": "b858d03c8dcaabe187d86873b34593e9d8d86ed6b48053f6c0b18468ae314e0e"
+      },
+      {
+        "contest": "cat-in-the-dat-ii",
+        "rank": 1,
+        "team_id": 4277049,
+        "team": "Zetyun.com - DT",
+        "topic": 140465,
+        "first_post": 794566,
+        "url": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140465",
+        "body_sha256": "c47b75bf524c023a55daa6bcc38aaa6ce13d0a9b5ff357f593128f394449de93"
+      },
+      {
+        "contest": "cat-in-the-dat-ii",
+        "rank": 2,
+        "team_id": 4250947,
+        "team": "Changhao Lee",
+        "topic": 140383,
+        "first_post": 794105,
+        "url": "https://www.kaggle.com/competitions/cat-in-the-dat-ii/discussion/140383",
+        "body_sha256": "ea6faade396fcc1fd5e184378a34ff9b36b24753eb7a8a21e8d8a5dac42a4f12"
+      }
+    ],
+    "code_anchors": [
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 1,
+        "node": "overlap",
+        "path": "kami/run/cv_inference.py",
+        "sha256": "b4f2ad659dcba2c41f848fabaf533d75eb038793f3c329d653f1d0b85531e693",
+        "evidence": "https://github.com/sakami0000/child-mind-institute-detect-sleep-states-1st-place/blob/d50865a396c466281c1853f893da4c18005e08a3/kami/run/cv_inference.py#L215-L250"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 5,
+        "node": "offset",
+        "path": "cmi-lgb-v9-train-reproduce.ipynb",
+        "sha256": "b1301edff49fdba96f82234768caebfd4516b49e36df8f01c1b592c7bb8cc8fe",
+        "evidence": "https://www.kaggle.com/code/w5833946/cmi-lgb-v9-train-reproduce"
+      },
+      {
+        "contest": "child-mind-institute-detect-sleep-states",
+        "rank": 5,
+        "node": "score",
+        "path": "cmi-lgb-v9-train-reproduce.ipynb",
+        "sha256": "b1301edff49fdba96f82234768caebfd4516b49e36df8f01c1b592c7bb8cc8fe",
+        "evidence": "https://www.kaggle.com/code/w5833946/cmi-lgb-v9-train-reproduce"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 1,
+        "node": "mark",
+        "path": "datasets/feedback_essay_ds.py",
+        "sha256": "15c3c8485c4c34f2baf8362cedda4e366e98fd63eac9570ccb0276f91046e7a7",
+        "evidence": "https://github.com/ybabakhin/kaggle-feedback-effectiveness-1st-place-solution/blob/fe5522b0a3240485b4893cc74cb410a7b55f1e68/datasets/feedback_essay_ds.py#L159-L187"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 1,
+        "node": "pool",
+        "path": "models/feedback_essay_model.py",
+        "sha256": "a6e578d0c136f3baedc81689e64037e496670c8d1db1e33a9df4a297ef3946b2",
+        "evidence": "https://github.com/ybabakhin/kaggle-feedback-effectiveness-1st-place-solution/blob/fe5522b0a3240485b4893cc74cb410a7b55f1e68/models/feedback_essay_model.py#L177-L197"
+      },
+      {
+        "contest": "feedback-prize-effectiveness",
+        "rank": 2,
+        "node": "mark",
+        "path": "Shujun_solution/src/Feedback_Prize/Dataset.py",
+        "sha256": "a52dacc73ab3efc6417cecdd7be21552af80a663b8bda35c9884fa00532d12d1",
+        "evidence": "https://github.com/shujun-he/teamskt-feedback-prize---predicting-effective-arguments-2nd-place-solution/blob/e88553963a7c9348a68bdf1d3f78ea4826b2b506/Shujun_solution/src/Feedback_Prize/Dataset.py#L138-L175"
+      }
+    ]
+  },
+  "ranked_counts": {
+    "reviewed_ranked_solutions": 121,
+    "reviewed_ranked_contests": 37,
+    "pipeline_transitions": 479
+  },
+  "graph_review_backlog": {
+    "batch": 1,
+    "batch_size": 4000,
+    "rank_slots": 3862,
+    "contests": 641,
+    "reviewed_graphs": 121,
+    "queued": 3741,
+    "queued_with_cited_source_graphs": 394,
+    "queued_with_cross_method_graphs": 354,
+    "batches": 1,
+    "primary_writeups_sha256": "76bc9274dc76b8ffe152d2999d4e65134b48695c0bcaa2e72617b30054d673d5",
+    "snapshot_sha256": "d57a0481338a04cb6b7e151aec2852ab27bbfaf982827f043127a760ace58a07"
+  },
+  "source_location_audit": {
+    "hashes_verified": 2166,
+    "call_locations_verified": 42372
+  },
+  "artifact_sha256": {
+    "expanded-flow": "23e12d00919baefe33d1cab89f4edb5f9373d539d2ddf9f3ffab2fa6aa53be44",
+    "file-flow": "8362ec5b88507b29f0f7103906735a86e29805ad78fd1cac00eaa0f064383443",
+    "index": "bc66ac21a1e29baf5b1f7d58c7a6fa2fada98ed9abe0627830ec1282e93db1ec",
+    "index-with-archive": "d57a0481338a04cb6b7e151aec2852ab27bbfaf982827f043127a760ace58a07"
+  },
+  "byte_exact_replay": {
+    "code_flow": true,
+    "file_flow": true,
+    "joined_index": true
+  }
+}

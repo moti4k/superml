@@ -54,12 +54,12 @@ python -m ml_system.campaign.research_index method idea:dihedral-augmentation-fo
 
 | Signal | Current coverage | What it establishes |
 |---|---:|---|
-| Applicability and implementation | 403 method guides and 73 experimental hypotheses | An implementable comparison or a research starting point |
-| Ranked solution graphs | 102 solutions in 34 ranked evaluation scopes, with 414 pipeline dependencies | Documented pipeline steps, including 190 code anchors and 286 author-reported observations |
-| Scientific research | 41 paper analyses | Comparators, reported results and limits of each claim |
+| Applicability and implementation | 450 method guides and 75 experimental hypotheses | An implementable comparison or a research starting point |
+| Ranked solution graphs | 121 solutions in 37 ranked evaluation scopes, with 479 pipeline dependencies | Documented pipeline steps, including 196 code anchors and 362 author-reported observations |
+| Scientific research | 42 paper analyses | Comparators, reported results and limits of each claim |
 | Static source inspection | 6,455 observations across a corpus of 1,806 files and 1,408 contests | Source locations, calls and settings for review |
-| Partial source graphs | 1,473 pinned source records in 751 contests, with 1,437 distinct file digests and 10,590 edges. 1,273 records in 662 contests have edges between distinct methods | Exact code positions for explicit value flow, declared step order, model construction, training and scoring |
-| File handoff graphs | 33 links across ten repository revisions in nine contests | Potential producer and consumer paths with exact I/O locations |
+| Partial source graphs | 2,166 pinned source records in 790 contests, with 2,067 distinct file digests and 21,186 edges. 1,932 records in 703 contests have edges between distinct methods | Exact code positions for explicit value flow, declared step order, augmentation choices, model construction, training and scoring |
+| File handoff graphs | 45 links across 15 repository revisions in 14 contests | Potential producer and consumer paths with exact I/O locations |
 | Ranked slots | 1,580 API placements plus 95 separately verified reference slots | Captured standings. The API can return the provider-default board, so these rows carry their own scope |
 | Frozen catalogue | 3,269 contests, 162 with a captured board in scope | Queryable coverage and known gaps |
 | Local historical archive | 23,735 annotations for 2,361 attributed top-ten slots in 426 contests | Third-party writeups and tags awaiting primary-source review |
@@ -70,7 +70,7 @@ The expanded graph batch covers speech recognition, raster segmentation and poly
 
 ### Review thousands of placements in batches
 
-Use the private index with the historical archive and the optional verified Meta Kaggle writeup catalogue. The combined queue has **3,862 distinct rank slots in 641 ranked scopes**, with **102 reviewed graphs**. The Meta Kaggle join recovers **2,495 original first posts** using the direct team and topic IDs. Candidate text and code links help triage source review. Code dependencies are available immediately as partial source evidence. Review authorship and actual usage before publishing a ranked pipeline. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
+Use the private index with the historical archive and the optional verified Meta Kaggle writeup catalogue. The combined queue has **3,862 distinct rank slots in 641 ranked scopes**, with **121 reviewed graphs**. The Meta Kaggle join recovers **2,495 original first posts** using the direct team and topic IDs. Candidate text and code links help triage source review. Code dependencies are available immediately as partial source evidence. Review authorship and actual usage before publishing a ranked pipeline. [Source coverage and reproducible commands](RANKED-WRITEUP-REVIEW.md)
 
 ```bash
 python -m ml_system.campaign.research_index \
@@ -78,9 +78,11 @@ python -m ml_system.campaign.research_index \
   --primary-writeups /path/to/primary-writeups.sqlite3 --batch 1 --size 50
 ```
 
-Each result contains the alternative writeups for one rank, observed placements and the next review step. Keep the listed database digests with pending work. Publishing a reviewed graph removes that slot on the next research snapshot. The current queue has source graphs cited by 295 of the remaining entries, including 254 with dependencies between distinct methods. The batch matches citations to the exact team, topic and post digest, then prioritizes those 254 entries.
+Each result contains the alternative writeups for one rank, observed placements and the next review step. Keep the listed database digests with pending work. Publishing a reviewed graph removes that slot on the next research snapshot. The current queue has source graphs cited by 394 of the remaining entries, including 354 with dependencies between distinct methods. The batch matches citations to the exact team, topic and post digest, then prioritizes those entries.
 
 The Google Fast or Slow audit includes every final placement from 1 to 10. Several teams used candidate-level ranking, but they made different choices about graph reduction, fusion, and shortlist metrics. The audit includes nine pinned code anchors and a controlled transfer hypothesis. [Ten solution diagrams](RUNTIME-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c55.json)
+
+The latest audit includes all ten Sleep States placements, seven Feedback Prize solutions from the primary log-loss board and the two leading categorical encoding solutions. It registers separate comparisons for time-tolerance event decisions and contiguous masking. [Nineteen solution diagrams](EVENT-TEXT-TABULAR-RANKED-GRAPHS.md) · [Coverage and source receipts](reports/code-flow-c56.json)
 
 See [code flow extraction and examples](CODE-FLOW-GRAPHS.md) for reproduction and coverage limits.
 
