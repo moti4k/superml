@@ -1,0 +1,17 @@
+{
+  "experiment": "C16",
+  "derived_from": "case-201 retrieved-hard-negatives",
+  "populations": ["scifact", "fiqa"],
+  "fit": "BEIR official train qrels only; unsupervised TF-IDF over the supplied search corpus",
+  "evaluate": "BEIR official test qrels, disjoint query IDs, with a fixed set of 50 candidates per query",
+  "candidate_pool": 50,
+  "candidate_pool_word_weight": 0.5,
+  "negatives_per_query": 5,
+  "seeds": [41, 83],
+  "comparison": "Sort unjudged or zero-rated candidates by lexical rank for the hard arm; sample without replacement from the identical pool for the random arm. Include every judged positive in fit and exclude all of them from both negative pools.",
+  "scorer": "StandardScaler + fixed LogisticRegression(C=1); word and character TF-IDF similarities, exact query token coverage and log document length",
+  "metric": "Mean query-level nDCG@10 with linear relevance gains and ideal ranking across all qrels",
+  "paired_bootstrap_draws": 4000,
+  "selection_rule": "Promote only if both seeds show strictly positive paired 95% intervals in both collections; no test-time tuning.",
+  "scope": "Supervised lexical reranking ablation on public BEIR; no Eedi score, zero-shot comparison or claim about embedding training."
+}
