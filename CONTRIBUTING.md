@@ -9,6 +9,12 @@
 - **Runner or adapter.** Add a small contract and deterministic tests covering the split, budget, train-only preprocessing, export replay and invalid inputs. Use a held panel to measure model changes.
 - **Skill.** Submit one behavior change with a discriminating case. Run the [paired review protocol](benchmarks/kaggle/README.md) with your own model account when appropriate. Keep the rubric and arm assignment hidden from the reviewer.
 
+## Share changes through a pull request
+
+Start a branch from the latest `main` for each independent change. Commit and push at meaningful checkpoints so reviewers can follow the work. Open a draft pull request if tests or experiments are still running. Push follow-up commits to the same branch and update the description when results arrive.
+
+Use the [pull request template](.github/pull_request_template.md) to explain the change and how to verify it. For a model comparison, include the control, candidate, metric direction, evaluation split and compute cost. For documentation or maintenance, omit the experiment section.
+
 ## Verify locally
 
 Activate the [Python 3.12 environment](README.md#run-a-real-experiment) and run from the repository root.
