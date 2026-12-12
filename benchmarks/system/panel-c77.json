@@ -1,0 +1,8 @@
+{
+  "seed": 41, "max_fits": 52, "folds": 3, "windows": 36,
+  "groups": {
+    "Hourly": {"period":24, "cycle":24, "horizon":48, "lookback":168},
+    "Weekly": {"period":1, "cycle":1, "horizon":13, "lookback":26},
+    "Daily":  {"period":1, "cycle":7, "horizon":14, "lookback":28}
+  }
+}

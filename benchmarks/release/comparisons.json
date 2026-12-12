@@ -1,0 +1,647 @@
+{
+  "revision": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "pilot_sha256": "413e2c271a1a0c3dd7fd8a3f557578e0769f6d260efb4ca7e05d571f2ae13a6c",
+  "reviews": {
+    "codex": {
+      "model": "gpt-6.2-sol",
+      "superml": 23,
+      "plain": 21,
+      "possible": 24,
+      "pairs": 3,
+      "wins": 2,
+      "ties": 1,
+      "losses": 0
+    },
+    "historical_claude_ml": {
+      "superml": 450,
+      "plain": 282,
+      "possible": 510,
+      "pairs": 34,
+      "wins": 32,
+      "ties": 0,
+      "losses": 2
+    },
+    "historical_claude_control": {
+      "superml": 30,
+      "plain": 31,
+      "possible": 60,
+      "pairs": 4,
+      "wins": 2,
+      "ties": 0,
+      "losses": 2
+    }
+  },
+  "numerical": {
+    "neutral_vs_baseline": {
+      "pairs": 14,
+      "wins": 13,
+      "ties": 0,
+      "losses": 1
+    },
+    "neutral_vs_flaml": {
+      "pairs": 10,
+      "wins": 5,
+      "ties": 0,
+      "losses": 5
+    },
+    "guided_vs_neutral": {
+      "pairs": 14,
+      "wins": 6,
+      "ties": 2,
+      "losses": 6
+    }
+  },
+  "shared_task_medians": {
+    "SuperML pilots": [
+      0.40848,
+      0.06297,
+      0.05747,
+      0.89858,
+      0.99884,
+      0.69676
+    ],
+    "Famou-Agent 2.0": [
+      0.24801,
+      0.00186,
+      0.05679,
+      0.95789,
+      1.0,
+      0.70079
+    ],
+    "AIBuildAI": [
+      0.22503,
+      0.00375,
+      0.06255,
+      0.93539,
+      1.0,
+      0.79324
+    ],
+    "MARS+": [
+      0.25858,
+      0.0,
+      0.04993,
+      0.95484,
+      1.0,
+      0.70917
+    ],
+    "MLEvolve": [
+      0.22212,
+      0.00449,
+      0.05979,
+      0.95405,
+      1.0,
+      0.69719
+    ],
+    "Thesis": [
+      0.25761,
+      0.00895,
+      0.06019,
+      0.94839,
+      1.0,
+      null
+    ],
+    "MLE-STAR-Pro-1.5": [
+      0.28116,
+      0.01193,
+      0.06088,
+      0.94967,
+      1.0,
+      0.67572
+    ],
+    "R&D-Agent": [
+      0.26729,
+      0.00444,
+      0.06074,
+      0.91753,
+      1.0,
+      0.78955
+    ]
+  },
+  "shared_task_order": [
+    "spooky-author-identification",
+    "leaf-classification",
+    "nomad2018-predict-transparent-conductors",
+    "detecting-insults-in-social-commentary",
+    "aerial-cactus-identification",
+    "random-acts-of-pizza"
+  ],
+  "reference": {
+    "boards": [
+      {
+        "task": "spooky-author-identification",
+        "sha256": "1087afc671c8eddcca7f8dc792a4d55877213ce86ac9d1f8c7b280edd0eb2514",
+        "rows": 1242,
+        "positions": [
+          [
+            694,
+            694
+          ],
+          [
+            584,
+            584
+          ],
+          [
+            584,
+            584
+          ]
+        ]
+      },
+      {
+        "task": "leaf-classification",
+        "sha256": "d5f3dc57f971ea476f1e43ea68ec5f184f0ecb41f56528335d0a1add5eeb19a9",
+        "rows": 1596,
+        "positions": [
+          [
+            682,
+            682
+          ],
+          [
+            682,
+            682
+          ],
+          [
+            682,
+            682
+          ]
+        ]
+      },
+      {
+        "task": "nomad2018-predict-transparent-conductors",
+        "sha256": "e076672052acbaf323557cce20ab40cdde6310b66cf680c90982a29d8cb28ab5",
+        "rows": 879,
+        "positions": [
+          [
+            18,
+            19
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            18,
+            19
+          ]
+        ]
+      },
+      {
+        "task": "detecting-insults-in-social-commentary",
+        "sha256": "1a5eadf7d4ce0fa626f407131a1efa7bf8aacedbe835820d448adc599428f936",
+        "rows": 50,
+        "positions": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "task": "aerial-cactus-identification",
+        "sha256": "cdb280161eca63c9ab1f937dcfb715b710fd222afe4c65f13a763d64e4c48318",
+        "rows": 1221,
+        "positions": [
+          [
+            631,
+            631
+          ],
+          [
+            597,
+            597
+          ],
+          [
+            660,
+            660
+          ]
+        ]
+      },
+      {
+        "task": "random-acts-of-pizza",
+        "sha256": "ec6a5554c698d891e78b01a5da2a824f61956b1684b3d79b0ed8debb6abaefcf",
+        "rows": 462,
+        "positions": [
+          [
+            91,
+            91
+          ],
+          [
+            91,
+            91
+          ],
+          [
+            91,
+            91
+          ]
+        ]
+      }
+    ],
+    "agents": {
+      "Famou-Agent 2.0": {
+        "model": "Gemini 3 Pro Preview",
+        "suite_percent": "64.44",
+        "passes_on_shared_tasks": 18,
+        "scores": {
+          "spooky-author-identification": [
+            0.23693,
+            0.24801,
+            0.26373
+          ],
+          "leaf-classification": [
+            0.00714,
+            0.00186,
+            0.0
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.06422,
+            0.0549,
+            0.05679
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.95968,
+            0.95789,
+            0.95533
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.70211,
+            0.70079,
+            0.69563
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/famou-agent_group7/grading_report_group_7.json",
+            "sha256": "37047a02d6b6c7d8f307686672d51da03460b4aec01e64c3bea28191c7fe93d1",
+            "reported": 75,
+            "medals": 48
+          },
+          {
+            "file": "runs/famou-agent_group8/grading_report_group_8.json",
+            "sha256": "3cbdef0de987687cd34f99cfcc79ed94d22e58b7e246f09bb05603fc0c0da4b8",
+            "reported": 75,
+            "medals": 47
+          },
+          {
+            "file": "runs/famou-agent_group9/grading_report_group_9.json",
+            "sha256": "6bb3520c4f72d7c1f8cf44eeb73f6d9d5a736a9d739660e0e7459c7a84f92438",
+            "reported": 75,
+            "medals": 50
+          }
+        ]
+      },
+      "AIBuildAI": {
+        "model": "Claude Opus 4.6",
+        "suite_percent": "63.11",
+        "passes_on_shared_tasks": 18,
+        "scores": {
+          "spooky-author-identification": [
+            0.27328,
+            0.22503,
+            0.22188
+          ],
+          "leaf-classification": [
+            0.01321,
+            0.00375,
+            0.00366
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.06255,
+            0.06339,
+            0.05309
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.95169,
+            0.93539,
+            0.89713
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.79539,
+            0.79324,
+            0.78067
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/aba_group1/grading_report_group_1.json",
+            "sha256": "268e69fe8605ca745b25142eebaa51c101d0d0c072b267cee554553d46278a12",
+            "reported": 75,
+            "medals": 48
+          },
+          {
+            "file": "runs/aba_group2/grading_report_group_2.json",
+            "sha256": "1a5c130be32ccc6b6900feb85ac50de595e43faf08b1dc64fedb191d50f76a63",
+            "reported": 75,
+            "medals": 47
+          },
+          {
+            "file": "runs/aba_group3/grading_report_group_3.json",
+            "sha256": "d9a7a7abad0a82f64539a493a15120c36e7507ab82d3720f916f127e1335c51f",
+            "reported": 75,
+            "medals": 47
+          }
+        ]
+      },
+      "MARS+": {
+        "model": "Gemini 3 Pro Preview",
+        "suite_percent": "62.67",
+        "passes_on_shared_tasks": 18,
+        "scores": {
+          "spooky-author-identification": [
+            0.25858,
+            0.28852,
+            0.23242
+          ],
+          "leaf-classification": [
+            0.0,
+            0.0,
+            0.00028
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.04906,
+            0.04993,
+            0.05148
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.95567,
+            0.95484,
+            0.95483
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.70572,
+            0.70917,
+            0.71002
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/mars_plus_group1/grading_report_group_1.json",
+            "sha256": "34b708486ed9488ff978439637b79127370d63f83cd1cbbfe5ab2900526ba859",
+            "reported": 75,
+            "medals": 48
+          },
+          {
+            "file": "runs/mars_plus_group2/grading_report_group_2.json",
+            "sha256": "5f41eaa17371c06fb175dd3f0886c29d1b8f2ec1f8795471c509ae92c1c2ddd6",
+            "reported": 75,
+            "medals": 47
+          },
+          {
+            "file": "runs/mars_plus_group3/grading_report_group_3.json",
+            "sha256": "cdb1405164d7427a1b7eab7ed48c599cca75eabbfca02321372fcdd22a516808",
+            "reported": 75,
+            "medals": 46
+          }
+        ]
+      },
+      "MLEvolve": {
+        "model": "Gemini 3 Pro Preview",
+        "suite_percent": "61.33",
+        "passes_on_shared_tasks": 18,
+        "scores": {
+          "spooky-author-identification": [
+            0.19718,
+            0.22395,
+            0.22212
+          ],
+          "leaf-classification": [
+            0.00449,
+            4e-05,
+            0.01206
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.05979,
+            0.05999,
+            0.05623
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.94796,
+            0.95962,
+            0.95405
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.69719,
+            0.69633,
+            0.70788
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/mlevolve_group1/grading_report_group_1.json",
+            "sha256": "a1b0dab08c425ac2700b3b672ad3703dfbe0246f33dde7a379b3f9fff4c5cc08",
+            "reported": 73,
+            "medals": 48
+          },
+          {
+            "file": "runs/mlevolve_group2/grading_report_group_2.json",
+            "sha256": "b8014f46cdeda002053cffe3b3ace52dbe880f46cf9ff3cbcde7027cf3fedcca",
+            "reported": 74,
+            "medals": 45
+          },
+          {
+            "file": "runs/mlevolve_group3/grading_report_group_3.json",
+            "sha256": "77df1667afa3aa45fb791439228a4e62de889e095a2173bbb7e0510bbd3d465a",
+            "reported": 74,
+            "medals": 45
+          }
+        ]
+      },
+      "Thesis": {
+        "model": "GPT-5-Codex",
+        "suite_percent": "48.44",
+        "passes_on_shared_tasks": 17,
+        "scores": {
+          "spooky-author-identification": [
+            0.25761,
+            0.27067,
+            0.25494
+          ],
+          "leaf-classification": [
+            0.0,
+            0.00895,
+            0.01206
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.05911,
+            0.06436,
+            0.06019
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.94839,
+            0.93091,
+            0.94919
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.72026,
+            null,
+            0.78306
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/thesis_group1/grading_report_group_1.json",
+            "sha256": "f1bbb431fa88870dc3c76ba60772f15dc3f51b257d1c54fa8649f3149d1dda6c",
+            "reported": 75,
+            "medals": 40
+          },
+          {
+            "file": "runs/thesis_group2/grading_report_group_2.json",
+            "sha256": "33a15e6aeb3b64dc8541f6f47fbd91584894e5e2a339f32c2d62f1a2ca0884ae",
+            "reported": 75,
+            "medals": 31
+          },
+          {
+            "file": "runs/thesis_group3/grading_report_group_3.json",
+            "sha256": "5ac87b04958cb5d18500f130b0cb6e350f4b16b354f9b8317af68f8b92f8286e",
+            "reported": 75,
+            "medals": 38
+          }
+        ]
+      },
+      "MLE-STAR-Pro-1.5": {
+        "model": "Gemini 2.5 Pro",
+        "suite_percent": "44.00",
+        "passes_on_shared_tasks": 16,
+        "scores": {
+          "spooky-author-identification": [
+            0.28539,
+            0.2776,
+            0.28116
+          ],
+          "leaf-classification": [
+            0.01193,
+            0.01194,
+            0.00035
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.06088,
+            0.06152,
+            0.06084
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.94967,
+            0.94866,
+            0.95195
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.74862,
+            0.67488,
+            0.67572
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/mle_star_pro_group4/grading_report_group_4.json",
+            "sha256": "c6d9178d6963c5c786540306e789955fc31f39f004297b1cb287670fa15726d4",
+            "reported": 75,
+            "medals": 32
+          },
+          {
+            "file": "runs/mle_star_pro_group5/grading_report_group_5.json",
+            "sha256": "b510fd67e01c789082f6bcd9316a9c5eb77966a316b3475cd6a5f030d88ac696",
+            "reported": 75,
+            "medals": 32
+          },
+          {
+            "file": "runs/mle_star_pro_group6/grading_report_group_6.json",
+            "sha256": "8ed03c24c0b27e252a82d7c14239bf8485ffd668a87c158e7ebb97d564c2f6df",
+            "reported": 75,
+            "medals": 35
+          }
+        ]
+      },
+      "R&D-Agent": {
+        "model": "GPT-5",
+        "suite_percent": "35.11",
+        "passes_on_shared_tasks": 16,
+        "scores": {
+          "spooky-author-identification": [
+            0.22926,
+            0.27918,
+            0.26729
+          ],
+          "leaf-classification": [
+            0.01946,
+            0.00444,
+            0.00158
+          ],
+          "nomad2018-predict-transparent-conductors": [
+            0.06199,
+            0.06074,
+            0.05833
+          ],
+          "detecting-insults-in-social-commentary": [
+            0.91753,
+            0.91726,
+            0.94918
+          ],
+          "aerial-cactus-identification": [
+            1.0,
+            0.99995,
+            1.0
+          ],
+          "random-acts-of-pizza": [
+            0.77188,
+            0.78955,
+            0.79623
+          ]
+        },
+        "files": [
+          {
+            "file": "runs/rdagent_group9/grading_report_group_9.json",
+            "sha256": "a9632101aa9174dad35b9a6ef5fa50559d30976d07f37f2e72262f31e1a2df29",
+            "reported": 75,
+            "medals": 26
+          },
+          {
+            "file": "runs/rdagent_group10/grading_report_group_10.json",
+            "sha256": "26c578360674c8656a09485a23f3b9c62eb3e6d45262039de74c291fc3aaecb4",
+            "reported": 75,
+            "medals": 26
+          },
+          {
+            "file": "runs/rdagent_group11/grading_report_group_11.json",
+            "sha256": "ea87540f744527a81fd280633b4f9163d990b99550a5e5b7d11f2d1446ef828c",
+            "reported": 75,
+            "medals": 27
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "daily-series",
+  "origin": "2020-03-01",
+  "mode": "forecast",
+  "metric": "rmse",
+  "horizon": 28,
+  "gap": 1,
+  "train_rows": 728,
+  "offset_days": {"recent":[105,70,35],"season":[1092,728,364],"spread":[1183,819,182]},
+  "output_policy": "recent",
+  "candidates": ["linear_calendar","hist_calendar","extra_trees_ordinal"],
+  "seed": 743,
+  "minimum_gain": 0.001,
+  "max_fits": 30,
+  "research": {
+    "contest": "daily-series",
+    "description": "Direct daily demand forecasts using only historical targets and a known calendar."
+  }
+}

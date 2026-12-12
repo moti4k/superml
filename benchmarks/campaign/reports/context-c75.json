@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "gain": "positive means improvement",
+  "trials": [
+    {
+      "id": "C73-style",
+      "topic": "idea:mixed-word-character-features",
+      "relation": "matched component comparison in the same pipeline",
+      "requires": [
+        "short-text-variation",
+        "binary-target",
+        "tabular-input",
+        "text-input"
+      ],
+      "terms": "request metadata narrative style text binary TFIDF character word просьба текст",
+      "sources": [
+        "random-acts-of-pizza"
+      ],
+      "study": "C73",
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/tasks/mle-pizza-c73.json",
+          "sha256": "41940518a5619d1f18fff2aff3f8681eca5949f1ba44eab084d0ebf2bd94f706"
+        },
+        {
+          "path": "benchmarks/campaign/reports/pizza-c73/results.json",
+          "sha256": "33e120a6531ff007eb032fcdcdb2a860269302309bbca3d8908460312df809b6"
+        }
+      ],
+      "code": [
+        {
+          "file": "benchmarks/campaign/mle_pizza_trial.py",
+          "sha256": "ee2d4451e7fae744c122e1f373a739848bfb8ec36f49681b4274e530f5158592",
+          "function": "row",
+          "lines": [
+            28,
+            54
+          ]
+        },
+        {
+          "file": "ml_system/views.py",
+          "sha256": "bcf2973c1b2755c7c65817f7f6dc6030461579473b572b2054e2a3c75dccefee",
+          "function": "build",
+          "lines": [
+            94,
+            110
+          ]
+        }
+      ],
+      "research": "https://arxiv.org/abs/1405.3282",
+      "mechanism": "Add posting-time narrative and length descriptors.",
+      "control": "metadata",
+      "candidate": "style",
+      "observations": [
+        {
+          "seed": 41,
+          "control": 0.66179,
+          "candidate": 0.68703,
+          "gain": 0.02524,
+          "development_gains": [
+            -0.002823460064839467,
+            0.014074309528855133,
+            0.014676113360323928
+          ],
+          "predictions": [
+            "8b9e0f0fb1735b5b96f195d869bdb5a02f29458c1660878cbcdcd5f2260dbc6b",
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf"
+          ]
+        },
+        {
+          "seed": 42,
+          "control": 0.66179,
+          "candidate": 0.68703,
+          "gain": 0.02524,
+          "development_gains": [
+            0.015705777248361974,
+            0.014972001178897854,
+            0.021248339973439556
+          ],
+          "predictions": [
+            "8b9e0f0fb1735b5b96f195d869bdb5a02f29458c1660878cbcdcd5f2260dbc6b",
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf"
+          ]
+        },
+        {
+          "seed": 43,
+          "control": 0.66179,
+          "candidate": 0.68703,
+          "gain": 0.02524,
+          "development_gains": [
+            0.02098980064904954,
+            -0.004002422040569331,
+            0.025228169014084645
+          ],
+          "predictions": [
+            "8b9e0f0fb1735b5b96f195d869bdb5a02f29458c1660878cbcdcd5f2260dbc6b",
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf"
+          ]
+        }
+      ],
+      "rows": 1162,
+      "metric": "auc",
+      "seed_fit_budget": 20,
+      "scope": "One shared held panel. These component effects are descriptive. The registered primary contrast was selected versus metadata.",
+      "decision": "test_only"
+    },
+    {
+      "id": "C73-word",
+      "topic": "idea:mixed-word-character-features",
+      "relation": "matched component comparison in the same pipeline",
+      "requires": [
+        "short-text-variation",
+        "binary-target",
+        "tabular-input",
+        "text-input"
+      ],
+      "terms": "request metadata narrative style text binary TFIDF character word просьба текст",
+      "sources": [
+        "random-acts-of-pizza"
+      ],
+      "study": "C73",
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/tasks/mle-pizza-c73.json",
+          "sha256": "41940518a5619d1f18fff2aff3f8681eca5949f1ba44eab084d0ebf2bd94f706"
+        },
+        {
+          "path": "benchmarks/campaign/reports/pizza-c73/results.json",
+          "sha256": "33e120a6531ff007eb032fcdcdb2a860269302309bbca3d8908460312df809b6"
+        }
+      ],
+      "code": [
+        {
+          "file": "benchmarks/campaign/mle_pizza_trial.py",
+          "sha256": "ee2d4451e7fae744c122e1f373a739848bfb8ec36f49681b4274e530f5158592",
+          "function": "row",
+          "lines": [
+            28,
+            54
+          ]
+        },
+        {
+          "file": "ml_system/views.py",
+          "sha256": "bcf2973c1b2755c7c65817f7f6dc6030461579473b572b2054e2a3c75dccefee",
+          "function": "build",
+          "lines": [
+            94,
+            110
+          ]
+        }
+      ],
+      "research": "https://arxiv.org/abs/1405.3282",
+      "mechanism": "Add sparse word and phrase weights.",
+      "control": "style",
+      "candidate": "word",
+      "observations": [
+        {
+          "seed": 41,
+          "control": 0.68703,
+          "candidate": 0.69676,
+          "gain": 0.00973,
+          "development_gains": [
+            0.027008547008547046,
+            0.0024016387652748827,
+            0.013590046854387472
+          ],
+          "predictions": [
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf",
+            "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b"
+          ]
+        },
+        {
+          "seed": 42,
+          "control": 0.68703,
+          "candidate": 0.69676,
+          "gain": 0.00973,
+          "development_gains": [
+            0.009017272185824932,
+            0.004279398762157438,
+            0.014591352105701616
+          ],
+          "predictions": [
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf",
+            "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b"
+          ]
+        },
+        {
+          "seed": 43,
+          "control": 0.68703,
+          "candidate": 0.69676,
+          "gain": 0.00973,
+          "development_gains": [
+            0.009585071859063543,
+            0.012455343627005733,
+            0.02160563380281688
+          ],
+          "predictions": [
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf",
+            "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b"
+          ]
+        }
+      ],
+      "rows": 1162,
+      "metric": "auc",
+      "seed_fit_budget": 20,
+      "scope": "One shared held panel. These component effects are descriptive. The registered primary contrast was selected versus metadata.",
+      "decision": "test_only"
+    },
+    {
+      "id": "C73-mixed",
+      "topic": "idea:mixed-word-character-features",
+      "relation": "direct",
+      "requires": [
+        "short-text-variation",
+        "binary-target",
+        "tabular-input",
+        "text-input"
+      ],
+      "terms": "request metadata narrative style text binary TFIDF character word просьба текст",
+      "sources": [
+        "random-acts-of-pizza"
+      ],
+      "study": "C73",
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/tasks/mle-pizza-c73.json",
+          "sha256": "41940518a5619d1f18fff2aff3f8681eca5949f1ba44eab084d0ebf2bd94f706"
+        },
+        {
+          "path": "benchmarks/campaign/reports/pizza-c73/results.json",
+          "sha256": "33e120a6531ff007eb032fcdcdb2a860269302309bbca3d8908460312df809b6"
+        }
+      ],
+      "code": [
+        {
+          "file": "benchmarks/campaign/mle_pizza_trial.py",
+          "sha256": "ee2d4451e7fae744c122e1f373a739848bfb8ec36f49681b4274e530f5158592",
+          "function": "row",
+          "lines": [
+            28,
+            54
+          ]
+        },
+        {
+          "file": "ml_system/views.py",
+          "sha256": "bcf2973c1b2755c7c65817f7f6dc6030461579473b572b2054e2a3c75dccefee",
+          "function": "build",
+          "lines": [
+            94,
+            110
+          ]
+        }
+      ],
+      "research": "https://arxiv.org/abs/1405.3282",
+      "mechanism": "Add character features to the word and numeric model.",
+      "control": "word",
+      "candidate": "mixed",
+      "observations": [
+        {
+          "seed": 41,
+          "control": 0.69676,
+          "candidate": 0.6902,
+          "gain": -0.00656,
+          "development_gains": [
+            0.004886531093427515,
+            -0.009053236325963443,
+            -0.008011872810808285
+          ],
+          "predictions": [
+            "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b",
+            "6ed2ebff9e2d89ffc6485938187fdce2d4ef7e27bcb97bda934979e43bbd65b5"
+          ]
+        },
+        {
+          "seed": 42,
+          "control": 0.69676,
+          "candidate": 0.6902,
+          "gain": -0.00656,
+          "development_gains": [
+            -0.0022632519356758918,
+            -0.006690244621279096,
+            -0.003736466563126206
+          ],
+          "predictions": [
+            "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b",
+            "6ed2ebff9e2d89ffc6485938187fdce2d4ef7e27bcb97bda934979e43bbd65b5"
+          ]
+        },
+        {
+          "seed": 43,
+          "control": 0.69676,
+          "candidate": 0.6902,
+          "gain": -0.00656,
+          "development_gains": [
+            -0.0006548446917012951,
+            -0.002942779291553066,
+            0.0010591549295773106
+          ],
+          "predictions": [
+            "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b",
+            "6ed2ebff9e2d89ffc6485938187fdce2d4ef7e27bcb97bda934979e43bbd65b5"
+          ]
+        }
+      ],
+      "rows": 1162,
+      "metric": "auc",
+      "seed_fit_budget": 20,
+      "scope": "One shared held panel. These component effects are descriptive. The registered primary contrast was selected versus metadata.",
+      "decision": "test_only"
+    },
+    {
+      "id": "C73-trees",
+      "topic": "idea:mixed-word-character-features",
+      "relation": "matched component comparison in the same pipeline",
+      "requires": [
+        "short-text-variation",
+        "binary-target",
+        "tabular-input",
+        "text-input"
+      ],
+      "terms": "request metadata narrative style text binary TFIDF character word просьба текст",
+      "sources": [
+        "random-acts-of-pizza"
+      ],
+      "study": "C73",
+      "evidence": [
+        {
+          "path": "benchmarks/campaign/tasks/mle-pizza-c73.json",
+          "sha256": "41940518a5619d1f18fff2aff3f8681eca5949f1ba44eab084d0ebf2bd94f706"
+        },
+        {
+          "path": "benchmarks/campaign/reports/pizza-c73/results.json",
+          "sha256": "33e120a6531ff007eb032fcdcdb2a860269302309bbca3d8908460312df809b6"
+        }
+      ],
+      "code": [
+        {
+          "file": "benchmarks/campaign/mle_pizza_trial.py",
+          "sha256": "ee2d4451e7fae744c122e1f373a739848bfb8ec36f49681b4274e530f5158592",
+          "function": "row",
+          "lines": [
+            28,
+            54
+          ]
+        },
+        {
+          "file": "ml_system/views.py",
+          "sha256": "bcf2973c1b2755c7c65817f7f6dc6030461579473b572b2054e2a3c75dccefee",
+          "function": "build",
+          "lines": [
+            94,
+            110
+          ]
+        }
+      ],
+      "research": "https://arxiv.org/abs/1405.3282",
+      "mechanism": "Replace the linear learner with boosted trees on numeric descriptors.",
+      "control": "style",
+      "candidate": "trees",
+      "observations": [
+        {
+          "seed": 41,
+          "control": 0.68703,
+          "candidate": 0.67683,
+          "gain": -0.0102,
+          "development_gains": [
+            0.006955496610669076,
+            -0.008717713263167948,
+            -0.013601419278533422
+          ],
+          "predictions": [
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf",
+            "63ca0411588d00e2cb78fe3c6b04e1b985819eee28a4efa6b45d6931eeec404d"
+          ]
+        },
+        {
+          "seed": 42,
+          "control": 0.68703,
+          "candidate": 0.67683,
+          "gain": -0.0102,
+          "development_gains": [
+            -0.0162179868969623,
+            -0.01991158267020332,
+            -0.004541157404281182
+          ],
+          "predictions": [
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf",
+            "63ca0411588d00e2cb78fe3c6b04e1b985819eee28a4efa6b45d6931eeec404d"
+          ]
+        },
+        {
+          "seed": 43,
+          "control": 0.68703,
+          "candidate": 0.67683,
+          "gain": -0.0102,
+          "development_gains": [
+            -0.006200741770978069,
+            -0.017026945201332078,
+            -0.023701408450704342
+          ],
+          "predictions": [
+            "e0632bb7d0e065f4430db393448b592a19e188aaba6da40c3d7004895bd6a0cf",
+            "63ca0411588d00e2cb78fe3c6b04e1b985819eee28a4efa6b45d6931eeec404d"
+          ]
+        }
+      ],
+      "rows": 1162,
+      "metric": "auc",
+      "seed_fit_budget": 20,
+      "scope": "One shared held panel. These component effects are descriptive. The registered primary contrast was selected versus metadata.",
+      "decision": "test_only"
+    },
+    {
+      "id": "C70-season",
+      "topic": "idea:direct-horizon",
+      "relation": "validation comparison",
+      "requires": [
+        "multi-step-forecast",
+        "target-history",
+        "time-order",
+        "daily-frequency"
+      ],
+      "terms": "direct horizon forecasting validation window seasonal time series прогноз сезон",
+      "sources": [
+        "births",
+        "bridge",
+        "demand",
+        "melbourne"
+      ],
+      "study": "C70",
+      "evidence": [
+        {
+          "path": "benchmarks/system/origins-c70.json",
+          "sha256": "b03a54d3a6e7addf03c42a535a1a8c30a3344b369b589a461aa7e8ab62cfc28d"
+        },
+        {
+          "path": "benchmarks/system/origins-c70-results.json",
+          "sha256": "9db871bdb073f73d2998e2b731be459e8d95433eb71b7e83f3bd5883aaf30b75"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/origins.py",
+          "sha256": "e95eb7efa8da43c45c6d56bb715a9da707ec246b6bf8bc70770729eb3b40d69e",
+          "function": "make",
+          "lines": [
+            86,
+            115
+          ]
+        }
+      ],
+      "metric": "rmse",
+      "mechanism": "Validate at target weekday and annual phase on 28-day horizons.",
+      "control": "recent",
+      "candidate": "season",
+      "observations": {
+        "births": {
+          "gain": 109.70058986297988,
+          "interval": [
+            51.80868757637586,
+            222.27306999893392
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 0
+        },
+        "melbourne": {
+          "gain": 0.013268628025795426,
+          "interval": [
+            0.0,
+            0.04166461508942332
+          ],
+          "wins": 1,
+          "ties": 3,
+          "losses": 0
+        },
+        "demand": {
+          "gain": -1.3450965718254224,
+          "interval": [
+            -13.72724399568147,
+            8.53622128175732
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 2
+        },
+        "bridge": {
+          "gain": -17.199696788274878,
+          "interval": [
+            -32.800421167280206,
+            -0.7909966870138305
+          ],
+          "wins": 0,
+          "ties": 1,
+          "losses": 3
+        }
+      },
+      "scope": "Four dependent origins per dataset. Matching selected the seasonal schedule every time.",
+      "fits": 480,
+      "decision": "failed_transfer_gate"
+    },
+    {
+      "id": "C71-annual",
+      "topic": "idea:lag-features",
+      "relation": "postprocessing of lag and direct forecasts",
+      "requires": [
+        "multi-step-forecast",
+        "target-history",
+        "historical-fold-predictions",
+        "daily-frequency"
+      ],
+      "terms": "annual weight seasonal naive 364 lag RMSE blend forecast прогноз год вес",
+      "sources": [
+        "births",
+        "bridge",
+        "demand",
+        "melbourne"
+      ],
+      "study": "C71",
+      "evidence": [
+        {
+          "path": "benchmarks/system/anchor-c71.json",
+          "sha256": "91e5b51bcc8a77554eb911346a805672d4abf80a3b5fb513d5d3d7d8a4888fe4"
+        },
+        {
+          "path": "benchmarks/system/anchor-c71-results.json",
+          "sha256": "482dce4fa8ca4e2dd610688474efadeb2cf4638a8964820b0437a8b747131688"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/anchor.py",
+          "sha256": "6f7209a4771457dd7ac7d0e3735d4e021094a81606d133c5bc3779e3250c5120",
+          "function": "weight",
+          "lines": [
+            16,
+            22
+          ]
+        },
+        {
+          "file": "benchmarks/system/anchor_trial.py",
+          "sha256": "376ede73383d4d7dd34c939fd66c75a672e644d478025d2e6d2287e5517dfd79",
+          "function": "build",
+          "lines": [
+            19,
+            43
+          ]
+        }
+      ],
+      "metric": "rmse",
+      "control": "model",
+      "candidate": "recent_weight",
+      "mechanism": "Fit a convex weight between a recent model and lag 364 on three historical forecast windows.",
+      "observations": {
+        "births": {
+          "control": 805.6745332782572,
+          "candidate": 723.4592707657902,
+          "gain": 82.215262512467,
+          "interval": [
+            -29.155180217843053,
+            390.415741817304
+          ]
+        },
+        "melbourne": {
+          "control": 2.6845288441583848,
+          "candidate": 2.711639823291684,
+          "gain": -0.027110979133299296,
+          "interval": [
+            -0.08372106981948191,
+            0.0
+          ]
+        },
+        "demand": {
+          "control": 94.87012913153828,
+          "candidate": 89.49555666040906,
+          "gain": 5.374572471129213,
+          "interval": [
+            0.26891857854089096,
+            8.615296940416954
+          ]
+        },
+        "bridge": {
+          "control": 593.9320118962739,
+          "candidate": 585.275284587396,
+          "gain": 8.656727308877976,
+          "interval": [
+            0.25117088079036876,
+            18.32128508665005
+          ]
+        }
+      },
+      "fits": 0,
+      "scope": "Reused C70 data.",
+      "decision": "exploratory"
+    },
+    {
+      "id": "C72-annual",
+      "topic": "idea:lag-features",
+      "relation": "postprocessing of lag and direct forecasts",
+      "requires": [
+        "multi-step-forecast",
+        "target-history",
+        "historical-fold-predictions",
+        "daily-frequency"
+      ],
+      "terms": "annual weight seasonal naive 364 lag RMSE blend forecast прогноз год вес",
+      "sources": [
+        "bitcoin",
+        "river",
+        "sun",
+        "wiki"
+      ],
+      "study": "C72",
+      "evidence": [
+        {
+          "path": "benchmarks/system/anchor-c72.json",
+          "sha256": "eccf99192b832702c6ae4a3b1dada063064d2e05a34444517606cb0173ba5186"
+        },
+        {
+          "path": "benchmarks/system/transfer-c72/results.json",
+          "sha256": "c39d630522503dc227f0453f1ff4edaed2a48f93b4435fe9c3e9387f08ec684c"
+        }
+      ],
+      "code": [
+        {
+          "file": "ml_system/anchor.py",
+          "sha256": "6f7209a4771457dd7ac7d0e3735d4e021094a81606d133c5bc3779e3250c5120",
+          "function": "weight",
+          "lines": [
+            16,
+            22
+          ]
+        },
+        {
+          "file": "benchmarks/system/anchor_trial.py",
+          "sha256": "376ede73383d4d7dd34c939fd66c75a672e644d478025d2e6d2287e5517dfd79",
+          "function": "build",
+          "lines": [
+            19,
+            43
+          ]
+        }
+      ],
+      "metric": "rmse",
+      "control": "model",
+      "candidate": "recent_weight",
+      "mechanism": "Fit a convex weight between a recent model and lag 364 on three historical forecast windows.",
+      "observations": {
+        "wiki": {
+          "control": 0.5172215389463025,
+          "candidate": 0.5265194756274271,
+          "gain": -0.009297936681124552,
+          "interval": [
+            -0.06203945867681249,
+            0.0443832043425455
+          ]
+        },
+        "sun": {
+          "control": 46.5157514736634,
+          "candidate": 46.5157514736634,
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "river": {
+          "control": 7017.111668511265,
+          "candidate": 6616.522096214438,
+          "gain": 400.5895722968271,
+          "interval": [
+            -940.2232135592858,
+            2602.3293285710515
+          ]
+        },
+        "bitcoin": {
+          "control": 79084.73279491768,
+          "candidate": 82394.81379907744,
+          "gain": -3310.081004159758,
+          "interval": [
+            -8563.089438756782,
+            -8.361153026591637
+          ]
+        }
+      },
+      "fits": 480,
+      "scope": "Four further sources.",
+      "decision": "failed_transfer_gate"
+    }
+  ]
+}

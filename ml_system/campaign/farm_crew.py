@@ -21,6 +21,7 @@ class CrewPolicy(CropPolicy):
         self.max_plants = crew["plants"]
         self.target_hands = crew["hands"]
         self.fixed_crop = crew.get("crop")
+        self.crops = tuple(crew.get("crops", CROPS))
         config = engine.specification["configuration"]
         self.shed_capacity = config["shedCapacity"]["default"]
         self.hire_multiplier = config["farmHandCostMult"]["default"]
@@ -51,7 +52,7 @@ class CrewPolicy(CropPolicy):
         return pending, free, maintenance
 
     def choose_crop(self, private, market, pending, day, cash):
-        allowed = (self.fixed_crop,) if self.fixed_crop else CROPS
+        allowed = (self.fixed_crop,) if self.fixed_crop else self.crops
         viable = [
             crop for crop in allowed
             if day + self.crop_rules[crop]["max_yield_day"] <= 28
@@ -61,6 +62,18 @@ class CrewPolicy(CropPolicy):
             return None
         best = max(viable, key=lambda crop: (self.crop_score(crop, market, pending), private["seeds"][crop]))
         return best if self.crop_score(best, market, pending) > 0 else None
+
+    def maintenance_order(self, positions, idle, jobs, nearest_shed, day, hour):
+        options = []
+        for worker in sorted(idle):
+            pos = positions[worker]
+            for tile, operation, priority in jobs:
+                steps = distance(pos, tile)
+                if day == 29:
+                    steps += distance(tile, nearest_shed(tile)) + 1
+                if steps < 23 - hour:
+                    options.append((priority - 3 * distance(pos, tile), worker, tile, operation))
+        return sorted(options, key=lambda item: (-item[0], item[1], item[2]))
 
     def __call__(self, observation):
         day, hour = observation["day"], observation["hour"]
@@ -92,16 +105,7 @@ class CrewPolicy(CropPolicy):
                     actions[worker] = walk(pos, deposit)
 
         # Greedily assign the highest-value reachable job and prevent tile duplication.
-        options = []
-        for worker in sorted(idle):
-            pos = positions[worker]
-            for tile, operation, priority in maintenance:
-                steps = distance(pos, tile)
-                if day == 29:
-                    steps += distance(tile, nearest_shed(tile)) + 1
-                if steps < 23 - hour:
-                    options.append((priority - 3 * distance(pos, tile), worker, tile, operation))
-        for _, worker, tile, operation in sorted(options, key=lambda item: (-item[0], item[1], item[2])):
+        for _, worker, tile, operation in self.maintenance_order(positions, idle, maintenance, nearest_shed, day, hour):
             if worker in idle and tile not in assigned_tiles:
                 actions[worker] = [operation] if positions[worker] == tile else walk(positions[worker], tile)
                 idle.remove(worker)
@@ -144,11 +148,11 @@ class CrewPolicy(CropPolicy):
                         continue
                     actions[worker] = action
                     assigned_tiles.add(tile)
-        market_orders = [["SELL", crop, shed_counts[crop]] for crop in CROPS if shed_counts[crop] > 0]
+        market_orders = [["SELL", crop, shed_counts[crop]] for crop in self.crops if shed_counts[crop] > 0]
         market_orders.extend(hires)
         market_orders.extend([["BUY_SEED", crop, count] for crop, count in purchases.items()])
         if hour == 0:
-            for crop in CROPS:
+            for crop in self.crops:
                 self.quotes[crop].append(market["prices"][crop])
         if len(market_orders) > self.order_limit:
             raise ValueError("The controller created more market orders than the registered simulator allows")

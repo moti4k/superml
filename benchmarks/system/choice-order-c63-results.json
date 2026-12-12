@@ -1,0 +1,110 @@
+{
+  "protocol_sha256": "b21e242b74d35abec057f34ab75ecd28903f8a39301e8eec3df4142f3eb92b2a",
+  "votes_sha256": "2bd7c4accea582a6231e690d2dbd7089b560bd0da8525254a150f20921649c99",
+  "script_sha256": "0b5b6b993a9eab2d5be645f739c8fd732e80d0334fe89c659a0bb5d69d3f539d",
+  "new_votes": 144,
+  "tokens": 928518,
+  "seconds": 77.4911,
+  "stable": 2,
+  "choices": [
+    {
+      "case": "vehicles",
+      "arm": "original",
+      "winners": {
+        "original": "linear_rare_log_count",
+        "reverse": "hist_ordinal",
+        "sha256-1": "hist_ordinal",
+        "sha256-2": "hist_frequency"
+      },
+      "stable": false
+    },
+    {
+      "case": "comments",
+      "arm": "original",
+      "winners": {
+        "original": "text_char_stable",
+        "reverse": "text_char_word_downweighted",
+        "sha256-1": "text_char_word_downweighted",
+        "sha256-2": "text_char_word_downweighted"
+      },
+      "stable": false
+    },
+    {
+      "case": "energy",
+      "arm": "original",
+      "winners": {
+        "original": "linear_calendar",
+        "reverse": "linear_calendar",
+        "sha256-1": "linear_calendar",
+        "sha256-2": "linear_calendar"
+      },
+      "stable": true
+    },
+    {
+      "case": "vehicles",
+      "arm": "current",
+      "winners": {
+        "original": "hist_ordinal",
+        "reverse": "hist_frequency",
+        "sha256-1": "hist_frequency",
+        "sha256-2": "hist_frequency"
+      },
+      "stable": false
+    },
+    {
+      "case": "comments",
+      "arm": "current",
+      "winners": {
+        "original": "text_word_char",
+        "reverse": "text_char",
+        "sha256-1": "text_char",
+        "sha256-2": "text_char"
+      },
+      "stable": false
+    },
+    {
+      "case": "energy",
+      "arm": "current",
+      "winners": {
+        "original": "linear_calendar",
+        "reverse": "hist_calendar",
+        "sha256-1": "hist_calendar",
+        "sha256-2": "hist_calendar"
+      },
+      "stable": false
+    },
+    {
+      "case": "vehicles",
+      "arm": "indexed",
+      "winners": {
+        "original": "hist_frequency",
+        "reverse": "hist_frequency",
+        "sha256-1": "hist_ordinal",
+        "sha256-2": "hist_ordinal"
+      },
+      "stable": false
+    },
+    {
+      "case": "comments",
+      "arm": "indexed",
+      "winners": {
+        "original": "text_word_char",
+        "reverse": "text_char",
+        "sha256-1": "text_word_char",
+        "sha256-2": "text_word_char"
+      },
+      "stable": false
+    },
+    {
+      "case": "energy",
+      "arm": "indexed",
+      "winners": {
+        "original": "linear_hour_profile",
+        "reverse": "linear_hour_profile",
+        "sha256-1": "linear_hour_profile",
+        "sha256-2": "linear_hour_profile"
+      },
+      "stable": true
+    }
+  ]
+}

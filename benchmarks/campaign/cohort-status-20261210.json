@@ -194,12 +194,17 @@
       "measurement_scope": "organizer_simulator",
       "official_superml_score": null,
       "official_top_five": null,
-      "scope_note": "Platform reports submissions disabled. Official interpreter replay used a fixed local opponent pool instead of the competition rating population.",
+      "scope_note": "Official interpreter replay holds out map seeds, both seats and a stronger local opponent panel. The C60 2-by-2 compares assignment and crop support. The hosted final match population remains unavailable.",
       "artifacts": [
         "reports/kaggriculture-c15-20261210.json",
-        "reports/kaggriculture-c20-20261210.json"
+        "reports/kaggriculture-c20-20261210.json",
+        "reports/kaggriculture-dispatch-c60.json",
+        "reports/kaggriculture-dispatch-c60-development.jsonl.gz",
+        "reports/kaggriculture-dispatch-c60-confirmation.jsonl.gz"
       ],
-      "official_source": "https://www.kaggle.com/competitions/kaggriculture/overview"
+      "official_source": "https://www.kaggle.com/competitions/kaggriculture/overview",
+      "dispatch_protocol": "tasks/kaggriculture-dispatch-c60.json",
+      "dispatch_report": "reports/kaggriculture-dispatch-c60.json"
     }
   ]
 }

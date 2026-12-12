@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 104" preserveAspectRatio="xMidYMid slice">
+  <title>SuperML</title>
+  <rect y="2" width="100" height="100" rx="21" fill="#081827"/>
+  <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M75 26H38a13 13 0 0 0 0 26h24a13 13 0 0 1 0 26H25" stroke="#61ecd4"/>
+    <path d="M73 26 58 41M27 78l15-15" stroke="#61ecd4"/>
+    <circle cx="25" cy="78" r="7" stroke="none" fill="#ffb57d"/>
+    <circle cx="75" cy="26" r="7" stroke="none" fill="#f3f9ff"/>
+  </g>
+</svg>

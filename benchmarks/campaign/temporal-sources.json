@@ -1,0 +1,345 @@
+{
+  "m5-shift": {
+    "name": "1. preprocessing.ipynb",
+    "sha256": "1cb75053374d17f19d5973827cc90c38c56d14f9be60c64457e3afbd000969a8",
+    "url": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/1.%20preprocessing/1.%20preprocessing.ipynb",
+    "kind": "pinned repository",
+    "locator": "23.15",
+    "transfer": "Shift by series before rolling. Use only a forecastable prefix."
+  },
+  "m5-recur": {
+    "name": "1-1. recursive_store_PREDICT.ipynb",
+    "sha256": "d46cf72b3c91a57e3d2b4e01d475f4f93cf2edcc3cdae5f4c946f6fc6ef2377a",
+    "url": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/3.%20predict/1-1.%20recursive_store_PREDICT.ipynb",
+    "kind": "pinned repository",
+    "locator": "9.52–60, 14.44",
+    "transfer": "Refresh the recursive state with predictions. Never inject observed future demand."
+  },
+  "m5-direct": {
+    "name": "2-1. nonrecursive_store_TRAIN.ipynb",
+    "sha256": "83a91d3eabd6ad9b9d15f9d3be965d380dafaadcc0f18563a455213e3cbdef6e",
+    "url": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/2.%20train/2-1.%20nonrecursive_store_TRAIN.ipynb",
+    "kind": "pinned repository",
+    "locator": "11.14–16, 12.15",
+    "transfer": "Keep a direct lagged feature branch as a separate comparator."
+  },
+  "m5-blend": {
+    "name": "3-1. Final ensemble.ipynb",
+    "sha256": "5886a75db8a45db862aba79bf1d8f8e0804a1ab33f497550962e9439a3c3104a",
+    "url": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A1/3.%20code/3.%20predict/3-1.%20Final%20ensemble.ipynb",
+    "kind": "pinned repository",
+    "locator": "8.1–7, 9.1",
+    "transfer": "Align by ID and average six forecasts. The joint result cannot identify an optimal weight."
+  },
+  "m5-nbeats": {
+    "name": "M5_NBEATS_TopLevel.ipynb",
+    "sha256": "a91bc5d86a7f0001ac54cda3bbfa26f167e063dc7e3ee45ce4e72237f73093aa",
+    "url": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/M5_NBEATS_TopLevel.ipynb",
+    "kind": "pinned repository",
+    "locator": "8.3, 9.7–10",
+    "transfer": "Measure aggregate errors with their own scale. Aggregate models do not justify label feedback."
+  },
+  "m5-align": {
+    "name": "m5-alignandsubmit.ipynb",
+    "sha256": "770f1392eaabec04659e0b194cd36e22cb7321aa48c56b2bb0e7c12488090117",
+    "url": "https://github.com/Mcompetitions/M5-methods/blob/18e4e776cfa1ded3b387fabe008c6c2c44922007/Code%20of%20Winning%20Methods/A2/m5-alignandsubmit.ipynb",
+    "kind": "pinned repository",
+    "locator": "10, 14.1, 17.1",
+    "transfer": "Keep previously disclosed validation rows separate from a genuinely future horizon."
+  },
+  "jane-update": {
+    "name": "solution.md",
+    "sha256": "7f2cc3ed2c4a89bd9fe5b1818239508a03b57024800e48fa6d7b9ea779847a04",
+    "url": "https://github.com/evgeniavolkova/kagglejanestreet/blob/8598feb3ae28e470d1ed65661261f6f035a6e002/solution.md",
+    "kind": "pinned repository",
+    "locator": "solution.md lines 3–26, 74–82",
+    "transfer": "Standardization, grouped rolling features and a later update with released targets. An update needs a documented release clock."
+  },
+  "latency": {
+    "name": "latency_models.rst",
+    "sha256": "9cf3df207bbe95fde933bfa506f05d4518bcf0d2752d260fdec90eab935e188e",
+    "url": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/docs/latency_models.rst",
+    "kind": "pinned repository",
+    "locator": "latency_models.rst lines 7–23",
+    "transfer": "Keep receipt, order arrival and acknowledgement separate. The offline proxy omits acknowledgements."
+  },
+  "maker-example": {
+    "name": "Market Making with Alpha - Order Book Imbalance.ipynb",
+    "sha256": "d72c022a3c8fd03fd899e15e20e3762884e26375ad21b34d0b6861eae03dfb0b",
+    "url": "https://github.com/nkaz001/hftbacktest/blob/5f3ec40b2afb764e0fea112f941ed85523ef4e88/examples/Market%20Making%20with%20Alpha%20-%20Order%20Book%20Imbalance.ipynb",
+    "kind": "pinned repository",
+    "locator": "2.37, 2.70–74",
+    "transfer": "Rolling normalization of depth imbalance. A quote alone does not identify a passive fill."
+  },
+  "nlinear": {
+    "name": "NLinear.py",
+    "sha256": "cabdcf5ac2658faa45b8887846182d222eb0a98c42059079c533df0fe689d879",
+    "url": "https://github.com/cure-lab/LTSF-Linear/blob/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6/models/NLinear.py",
+    "kind": "pinned repository",
+    "locator": "NLinear.py lines 28–40",
+    "transfer": "Subtract the last level and restore after projection. C77 uses scaled ridge, not pretrained NLinear."
+  },
+  "patch": {
+    "name": "PatchTST_backbone.py",
+    "sha256": "df67173153787c2356bdfb6491159cd754332ef7382986efe879e1fbea8ebf26",
+    "url": "https://github.com/yuqinie98/PatchTST/blob/204c21efe0b39603ad6e2ca640ef5896646ab1a9/PatchTST_supervised/layers/PatchTST_backbone.py",
+    "kind": "pinned repository",
+    "locator": "PatchTST_backbone.py line 70",
+    "transfer": "Unfold a prefix into overlapping local patches. Check that the right boundary never enters a held region."
+  },
+  "nhits": {
+    "name": "nhits.py",
+    "sha256": "24ed2ed1d85463d6cad588dd16541a4a899e377044c821d410374fd475e48ddb",
+    "url": "https://github.com/Nixtla/neuralforecast/blob/97cb69fc51876964d28c782b52aa292f29168888/neuralforecast/models/nhits.py",
+    "kind": "pinned repository",
+    "locator": "nhits.py lines 112,147–163",
+    "transfer": "Multi-rate pooling of past values. C77 tests moments with a linear head, not a replication."
+  },
+  "chronos": {
+    "name": "model.py",
+    "sha256": "bbd3477510e6e6db449347429bd665c18fa884a27ebd38c5531d92b22c79710a",
+    "url": "https://github.com/amazon-science/chronos-forecasting/blob/1a7d34998c115116fd8aafb91e40741f1a07b709/src/chronos/chronos2/model.py",
+    "kind": "pinned repository",
+    "locator": "model.py lines 117–125",
+    "transfer": "Group membership affects attention. A shared inference clock is required. No checkpoint is used in this study."
+  },
+  "m4-eval": {
+    "name": "Benchmarks and Evaluation.R",
+    "sha256": "6db966a146d8754d2d69e6655b68fb650903cf18f30bda0ef2d0b53039e8eace",
+    "url": "https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/256%20-%20ekiztugce/Benchmarks%20and%20Evaluation.R",
+    "kind": "pinned repository",
+    "locator": "Benchmarks and Evaluation.R lines 24–35",
+    "transfer": "Use in-sample seasonal differences to scale each series. Score complete horizons per ID."
+  },
+  "crypto": {
+    "name": "cstein06/tutorial-to-the-g-research-crypto-competition",
+    "sha256": "ae26b167d6f1aea97dc13463b2fe55841ab902f615cd5676b74d38d528ad5d9c",
+    "url": "https://www.kaggle.com/code/cstein06/tutorial-to-the-g-research-crypto-competition",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "44.10",
+    "transfer": "Windowed BTC/ETH correlation motivates a delayed peer comparison. Contemporaneous association alone cannot justify a trade."
+  },
+  "stock-schema": {
+    "name": "sytuannguyen/short-term-stock-price-forecasting",
+    "sha256": "1cff7b4b934699dc895f36b4ec11a19dd078f3c7d6e557f42d8decf42fcc56b0",
+    "url": "https://www.kaggle.com/code/sytuannguyen/short-term-stock-price-forecasting",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "3–5",
+    "transfer": "Check input labels and column types before modeling. Introductory data inspection only."
+  },
+  "jane-interface": {
+    "name": "ryanholbrook/jane-street-rmf-demo-submission",
+    "sha256": "68722f9c71c4f2661d6b72761e77c55e082ac067a5487f4822ec349786585f49",
+    "url": "https://www.kaggle.com/code/ryanholbrook/jane-street-rmf-demo-submission",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "3.1–11, 5.9",
+    "transfer": "The inference interface supplies lags separately. Never fill delayed targets from the complete table."
+  },
+  "m5-starter": {
+    "name": "robikscube/m5-forecasting-starter-data-exploration",
+    "sha256": "dde72e1a95aa27e81af0405360e76b8833aaefe3b41b71cc758030f047218cbe",
+    "url": "https://www.kaggle.com/code/robikscube/m5-forecasting-starter-data-exploration",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "16.5–18",
+    "transfer": "Inspect day-of-week and month patterns on train only. A period in an aggregate is not an individual forecast."
+  },
+  "m5-uncertainty": {
+    "name": "allunia/m5-sales-uncertainty-prediction",
+    "sha256": "203522648fe4212a905d324c6a730e86201f5c9e6bb2df9ba6e78ca9a233ed02",
+    "url": "https://www.kaggle.com/code/allunia/m5-sales-uncertainty-prediction",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "17.7–13, 110.5",
+    "transfer": "Separate hierarchical aggregation from quantiles. Measure held coverage rather than claiming calibration."
+  },
+  "optiver-risk": {
+    "name": "jiashenliu/introduction-to-financial-concepts-and-data",
+    "sha256": "05d626782ca4b57fbbd6bb266eb5ebf199c743e33396720ad47d0fd45fabe599",
+    "url": "https://www.kaggle.com/code/jiashenliu/introduction-to-financial-concepts-and-data",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "32.1, 37.1, 56.2",
+    "transfer": "Compare with last-window volatility. The C79 target uses midpoint returns rather than the competition weighted price."
+  },
+  "optiver-interface": {
+    "name": "sohier/optiver-2023-basic-submission-demo",
+    "sha256": "00b3595f4f066fdfee8d1992bcc733d07b1453e2cbca7c78f7e7891dcc5ca42b",
+    "url": "https://www.kaggle.com/code/sohier/optiver-2023-basic-submission-demo",
+    "kind": "Kaggle example, rank unverified",
+    "locator": "1.3, 2.2",
+    "transfer": "Respect the sequential reveal interface. Check exactly when each label is provided."
+  },
+  "local-global": {
+    "name": "Locality and globality",
+    "url": "https://arxiv.org/abs/2008.00444v3",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Train one model across comparable histories. An improvement on related series need not transfer to unrelated series."
+  },
+  "linear": {
+    "name": "Are Transformers Effective for Time Series Forecasting?",
+    "url": "https://arxiv.org/abs/2205.13504v3",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Include a direct linear comparator before allocating transformer compute."
+  },
+  "patch-paper": {
+    "name": "PatchTST",
+    "url": "https://arxiv.org/abs/2211.14730v2",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Patches and sharing across channels motivate a context-length control. The local pooling experiment does not test attention."
+  },
+  "nhits-paper": {
+    "name": "N-HiTS",
+    "url": "https://arxiv.org/abs/2201.12886v6",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Compare temporal scales under the same horizon and fits. Pooling alone is not hierarchical interpolation."
+  },
+  "gift": {
+    "name": "GIFT-Eval",
+    "url": "https://arxiv.org/abs/2410.10393v2",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Report frequency and horizon specific scores and contamination risks. A sample of M4 cannot represent all forecasting."
+  },
+  "chronos-paper": {
+    "name": "Chronos-2",
+    "url": "https://arxiv.org/abs/2510.15821v1",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Separate known future covariates and historical context. Audit pretraining overlap before treating a frozen checkpoint as a clean control."
+  },
+  "blend": {
+    "name": "On the Forecast Combination Puzzle",
+    "url": "https://arxiv.org/abs/1505.00475v1",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Use an equal-weight control. Test weighting on a later period rather than assuming diversification."
+  },
+  "aci": {
+    "name": "Adaptive Conformal Inference Under Distribution Shift",
+    "url": "https://arxiv.org/abs/2106.00170v3",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Online calibration requires realized residuals. Delayed outcomes and overlapping horizons require separate empirical checks."
+  },
+  "adaptive": {
+    "name": "Conformal Inference for Online Prediction with Arbitrary Distribution Shifts",
+    "url": "https://arxiv.org/abs/2208.08401v3",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Track local coverage as well as overall coverage. Do not equate long-run coverage with conditional coverage per regime."
+  },
+  "queue": {
+    "name": "Queue imbalance and next price move",
+    "url": "https://arxiv.org/abs/1512.03492v1",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Queue asymmetry was tested on Nasdaq at the next movement. Compare on a fixed clock under a separate fee model."
+  },
+  "ofi": {
+    "name": "The Price Impact of Order Book Events",
+    "url": "https://arxiv.org/abs/1011.6402v3",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Event flow and depth explain contemporaneous movement. Test lagged returns before drawing a forecast conclusion."
+  },
+  "cross": {
+    "name": "Cross-Impact of Order Flow Imbalance in Equity Markets",
+    "url": "https://arxiv.org/abs/2112.13213v4",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Separate delayed peer forecasts from contemporaneous cross-impact. The work uses equities and deeper books."
+  },
+  "bitcoin": {
+    "name": "Fragmentation, Price Formation, and Cross-Impact in Bitcoin Markets",
+    "url": "https://arxiv.org/abs/2108.09750v1",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Test peer effects after delay and fees. Cross-venue Bitcoin leadership differs from two assets on one venue."
+  },
+  "maker": {
+    "name": "The Market Maker’s Dilemma",
+    "url": "https://arxiv.org/abs/2502.18625v2",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Selection into fills matters. Separate post-fill markout from probability of filling. Never treat a touch as a fill."
+  },
+  "lob": {
+    "name": "Deep Limit Order Book Forecasting",
+    "url": "https://arxiv.org/abs/2403.09267v4",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Report completed trades and inventory outcomes in addition to predictive accuracy."
+  },
+  "pooled-lob": {
+    "name": "Universal features of price formation",
+    "url": "https://arxiv.org/abs/1803.06917v1",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Test held instruments before claiming transferable price dynamics. Time transfer is a different experiment."
+  },
+  "explain": {
+    "name": "Explainable Patterns in Cryptocurrency Microstructure",
+    "url": "https://arxiv.org/abs/2602.00776v1",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Stable importance can nominate ablations. It cannot establish a net edge or the causal effect of a feature."
+  },
+  "har": {
+    "name": "HAR-RV",
+    "url": "https://doi.org/10.1093/jjfinec/nbp001",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Try several trailing risk windows. Intraminute features adapted from a longer-scale mechanism require their own comparison."
+  },
+  "pbo": {
+    "name": "Probability of Backtest Overfitting",
+    "url": "https://escholarship.org/uc/item/4w1110bb",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Preserve the entire tried family. A date bootstrap is not a correction for searching that family."
+  },
+  "proper": {
+    "name": "Strictly Proper Scoring Rules",
+    "url": "https://doi.org/10.1198/016214506000001437",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "Score probabilities against matched outcomes. Separately test fills, cash and settlement."
+  },
+  "esrnn": {
+    "name": "Exponential smoothing and RNNs",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0169207019301153",
+    "kind": "paper",
+    "locator": "Abstract",
+    "transfer": "A local seasonal representation can complement a shared nonlinear learner. C78 is a different algorithm."
+  },
+  "polymarket": {
+    "name": "Polymarket",
+    "url": "https://docs.polymarket.com/concepts/order-lifecycle",
+    "kind": "documentation",
+    "locator": "Order types",
+    "transfer": "Track partial FAK fills and remaining exposure before evaluating a hedge."
+  },
+  "kalshi": {
+    "name": "Kalshi",
+    "url": "https://docs.kalshi.com/api-reference/historical/get-historical-market-candlesticks",
+    "kind": "documentation",
+    "locator": "yes_bid and yes_ask",
+    "transfer": "Candles provide quotes, not confirmation of queue depth or fills."
+  },
+  "tardis": {
+    "name": "Tardis",
+    "url": "https://docs.tardis.dev/downloadable-csv-files/data-types",
+    "kind": "documentation",
+    "locator": "Quotes",
+    "transfer": "Reconstructed top updates have exchange and local timestamps. Use receipt cutoffs."
+  },
+  "hft": {
+    "name": "HftBacktest",
+    "url": "https://hftbacktest.readthedocs.io/en/latest/order_fill.html",
+    "kind": "documentation",
+    "locator": "Queue models",
+    "transfer": "Market replay does not feed simulated impact back into the tape. Size and fill quality need explicit tests."
+  }
+}

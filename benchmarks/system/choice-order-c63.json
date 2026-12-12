@@ -1,0 +1,7 @@
+{
+  "experiment": "C63",
+  "parent_registration_sha256": "399652b262d0c49d7bba6572fad343d09c75bf9444b290cc301893df5d98c05f",
+  "orders": ["reverse", "sha256-1", "sha256-2"],
+  "design": "Keep the C61 brief, inputs, recipe descriptions, Qwen weights and mean-logit rule fixed. Reverse alphabetical order and two seeded SHA256 orders each generate a full cycle, separately balanced at each letter. Reject duplicate cycles. Compare each winner with C61. Retain all outcomes and never rerank with held scores.",
+  "criterion": "Call an arm choice stable on this check only if the winner agrees on every balanced cycle including the original. Report all disagreements. This is post hoc sensitivity analysis of choices and does not change the C61 promotion rule or estimate new held performance."
+}

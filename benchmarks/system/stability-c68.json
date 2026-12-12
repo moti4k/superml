@@ -1,0 +1,42 @@
+{
+  "id":"C68",
+  "hypothesis":"Keeping the incumbent when an equal pair's gain reverses after omitting a fold reduces harmful replacements on new datasets.",
+  "arms":["incumbent","unrestricted","stable"],
+  "selection":"Use the existing best single versus full equal blend as incumbent. Unrestricted adds all equal pairs with the same positive majority and pooled margin over the single. Stable accepts the replacement only when it beats the incumbent on pooled rows and on each fold omission, and also on the last validation window for chronological splits. No fallback search.",
+  "search":{"policy":"registered","slots":3,"finalists":3,"folds":3,"minimum_gain":0.001,"max_fits":12},
+  "primary":["stable","incumbent"],
+  "secondary":["stable","unrestricted"],
+  "gate":"Require a strictly positive lower paired 95% bound on both panels of at least two different families for both comparisons and no negative upper bound anywhere. No automatic promotion. Count ties and report missing panels. Equal actual fits via shared OOF predictions and full refits of the same three models, including baseline. Freeze all exports before any holdout grading.",
+  "resamples":1000,
+  "menus":{
+    "tabular":["linear_onehot","extra_trees_ordinal","hist_ordinal"],
+    "calendar":["linear_onehot","linear_calendar","hist_calendar"],
+    "text":["text_word","text_char","text_word_char"]
+  },
+  "cases":[
+    {"name":"airfoil","family":"tabular-regression","menu":"tabular","seeds":[307,919],
+     "url":"https://archive.ics.uci.edu/static/public/291/airfoil+self+noise.zip","sha256":"5c7767ba53ad827d3f48ba1eb9434117f4892df8f10bc4c99e118a9e8a7ae07c",
+     "task":{"name":"airfoil","target":"pressure","metric":"rmse","split":"group","group":"setting"},
+     "brief":"Predict sound pressure at unseen tunnel settings. Keep all frequencies for the same angle, chord, speed and thickness in one group."},
+    {"name":"wine","family":"tabular-regression","menu":"tabular","seeds":[307,919],
+     "url":"https://archive.ics.uci.edu/static/public/186/wine+quality.zip","sha256":"3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+     "task":{"name":"wine","target":"quality","metric":"rmse","split":"group","group":"profile"},
+     "brief":"Regress sensory quality on chemistry of white wines only. Group identical profiles across all eleven predictors."},
+    {"name":"notes","family":"tabular-classification","menu":"tabular","seeds":[307,919],
+     "url":"https://archive.ics.uci.edu/static/public/267/banknote+authentication.zip","sha256":"1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227",
+     "task":{"name":"notes","target":"label","metric":"log_loss","split":"group","group":"profile"},
+     "brief":"Classify banknote images from their four provided wavelet features. Group exactly identical feature tuples."},
+    {"name":"reviews","family":"text-classification","menu":"text","seeds":[307,919],
+     "url":"https://archive.ics.uci.edu/static/public/461/drug+review+dataset+druglib+com.zip","sha256":"3500936fb8473414b731c89d8c4395ab2dd65e2a99e9d79ee998328408a7ddcc",
+     "task":{"name":"reviews","target":"label","metric":"log_loss","split":"group","group":"product","features":["text"],"text":"text"},
+     "brief":"Classify a reviewer's rating of at least 8 from three free-text review fields on the supplied training partition. Group by product and connect identical normalized reviews. Exclude all structured ratings and identifiers from features."},
+    {"name":"climate","family":"time","menu":"calendar","seeds":[307],"years":[2015,2016],
+     "url":"https://storage.googleapis.com/tensorflow/tf-keras-datasets/jena_climate_2009_2016.csv.zip","sha256":"63d757501e92284a7de7cdbef0337f03b24e13ead7ac2b5b8c86a18d8e38ba5b",
+     "task":{"name":"climate","target":"value","metric":"rmse","split":"time","time":"date","gap":1,"calendar":["hour","weekday","workingday","month"],"features":["hour","weekday","workingday","month"]},
+     "brief":"Forecast Jena hourly temperature from calendar alone. Use the complete six-reading hourly mean. One observed-day gap before each window, last quarter of dates held."},
+    {"name":"household","family":"time","menu":"calendar","seeds":[307],"years":[2008,2009],
+     "url":"https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip","sha256":"9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+     "task":{"name":"household","target":"value","metric":"rmse","split":"time","time":"date","gap":1,"calendar":["hour","weekday","workingday","month"],"features":["hour","weekday","workingday","month"]},
+     "brief":"Forecast a household's hourly mean global active power with calendar inputs only. Require 60 valid minute readings. One observed-day gap and the last quarter of dates held."}
+  ]
+}

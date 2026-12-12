@@ -1,6 +1,7 @@
 {
   "version": 1,
   "graph_files": [
+    "kaggriculture-ranked-graphs-c60.json",
     "ecg-ranked-graphs-c59.json",
     "otto-top-ten-ranked-graphs.json",
     "c56-event-text-tabular-ranked-pipelines.json",
@@ -2209,6 +2210,94 @@
           8,
           "rectify"
         ]
+      ]
+    },
+    {
+      "id": "matched-game-resource-coverage-and-worker-assignment",
+      "stage": "inference",
+      "title": "Cross resource-menu expansion with worker-to-job assignment",
+      "keywords": "multi agent simulator jobs worker crew crop portfolio assignment matching scheduling terminal bank paired games",
+      "requires": [
+        "observable-game-state",
+        "multiple-actors",
+        "bounded-action-budget",
+        "seeded-simulator"
+      ],
+      "conflicts": [
+        "no-executable-simulator"
+      ],
+      "mechanism": "Opening more resource choices can change long-run production. Matching workers to distinct tasks independently changes local execution.",
+      "experiment": "Cross the resource menu with greedy versus joint assignment while keeping job priorities, inventory, crew size and action budget fixed. Mirror seats and hold out opponent policies and seeds. Score win-equivalents before terminal balance and report each held opponent.",
+      "scope": "C60 expanded the crop menu under both dispatch rules and gained 22.92 held win-equivalent points. Joint assignment improved terminal margin at both menus without changing any arm-level win counts. The strongest scripted rival remained undefeated.",
+      "anchors": [
+        [
+          "kaggriculture",
+          1,
+          "teacher"
+        ],
+        [
+          "kaggriculture",
+          7,
+          "unit"
+        ]
+      ],
+      "transfer_report": "reports/kaggriculture-dispatch-c60.json"
+    },
+    {
+      "id": "matched-executed-action-labels-for-imitation",
+      "stage": "training",
+      "title": "Compare logged commands with executed-action supervision",
+      "keywords": "behavior cloning imitation learning blocked invalid executed actions simulator labels legal outcomes transition",
+      "requires": [
+        "action-logs",
+        "verified-simulator-transitions",
+        "game-group-split",
+        "deployable-action-space"
+      ],
+      "conflicts": [
+        "no-executed-action-evidence"
+      ],
+      "mechanism": "An action log can contain commands that were dropped or truncated. Reconstructing executed quantities can align the imitation objective with actual state transitions.",
+      "experiment": "Replay the same held-out split through the pinned engine and prove state parity. Fit matched policies using raw or executed labels while holding the body, data records and optimization budget fixed. Compare validity, calibration and closed-loop performance on new opponent policies.",
+      "scope": "Ranks 4 and 7 report using executed information. The reported Farmcore gain also changed a feeding rule, so it leaves the isolated label effect open.",
+      "anchors": [
+        [
+          "kaggriculture",
+          4,
+          "normalized"
+        ],
+        [
+          "kaggriculture",
+          7,
+          "labels"
+        ]
+      ]
+    },
+    {
+      "id": "matched-function-preserving-growth",
+      "stage": "training",
+      "title": "Test function-preserving growth against random expansion",
+      "keywords": "Net2Net function preserving initialization identity residual model growth warm start compute teacher student",
+      "requires": [
+        "trainable-checkpoint",
+        "compatible-expanded-architecture",
+        "matched-resource-budget"
+      ],
+      "conflicts": [
+        "architecture-cannot-preserve-function"
+      ],
+      "mechanism": "Initializing additional width or depth to reproduce the parent function can retain a working predictor while the larger model begins training.",
+      "experiment": "Verify parent and child output parity across representative data and masks. Compare function-preserving growth, randomly initialized added blocks with the same parent and training the large model directly. Charge parent and continuation compute separately and report both time to threshold and held score.",
+      "scope": "Net2Net measured Inception classifiers. The Kaggriculture winner described growth in a broader imitation and self-play pipeline. Transfer and total compute savings require a matched comparison.",
+      "anchors": [
+        [
+          "kaggriculture",
+          1,
+          "grow"
+        ]
+      ],
+      "papers": [
+        "net2net"
       ]
     }
   ],

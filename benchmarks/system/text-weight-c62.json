@@ -1,0 +1,14 @@
+{
+  "experiment": "C62",
+  "hypothesis": "The indexed supervised NB log ratio may reduce lexical noise relative to binary word and character indicators on short texts. Check whether it also beats the TF-IDF reference.",
+  "idea": "nb-log-ratios-for-text",
+  "recipe_source": "../campaign/tasks/mle-insults-c48.json",
+  "recipes": ["raw-tfidf", "raw-binary", "raw-nb"],
+  "seeds": [271, 811],
+  "max_fits_per_panel": 3,
+  "cases": ["comments", "spam", "sentiment"],
+  "primary": "raw-nb vs raw-binary",
+  "secondary": "raw-nb vs raw-tfidf",
+  "scope": "Fixed recipe transfer to two spam sources and one sentiment source. No supervised data enter planning. Group by normalized comment text, report average precision on spam and F1 on sentiment. Prior benchmark exposure and overlapping seeds prevent independent replication claims.",
+  "gate": "Require positive lower paired groups bootstrap bounds against both controls on each source at both seeds before considering default use. Keep the C61 comparison unchanged."
+}

@@ -1,0 +1,177 @@
+{
+  "frozen_cases": 10,
+  "verified_blind_plans": 10,
+  "verified_official_ranks": 0,
+  "measurement_scopes": {
+    "competition_train_mirror_holdout": 1,
+    "external_e047_chromosome_holdout": 1,
+    "external_kneemri_single_series_acl_holdout": 1,
+    "external_swebench_snapshot_file_localization": 1,
+    "external_trace_replay": 1,
+    "organizer_open_replay": 2,
+    "organizer_simulator": 1,
+    "synthetic_clip_component": 1,
+    "train_holdout": 1
+  },
+  "cases": [
+    {
+      "case": "case-01",
+      "slug": "gemma-4-developer-agent",
+      "blind_plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
+      "scope": "external_swebench_snapshot_file_localization",
+      "scope_note": "C32 measures edited Python file retrieval on 50 independent public issues from seven SWE-bench Verified repositories. The original task data and hosted private issue pass rate are unavailable.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 2,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/gemma-localization-c32-20261210.json": "cc0ed34fbeca0c94cf4b7529a4a1e186cbbc963034940025de02197b6b854774",
+        "reports/gemma-final-references-20261210.json": "c1ad1f5e8367fc2c9a0f4c2db8419e648402b9a6bdfd998f75d5fc30ab56ad19"
+      }
+    },
+    {
+      "case": "case-02",
+      "slug": "playground-series-s6e11",
+      "blind_plan_sha256": "2638100efa8e1b9d7353bf68bd084335d97c1df48855a82bbdff792d6ff31016",
+      "scope": "train_holdout",
+      "scope_note": "Test predictions frozen. Equivalent final-grade population for a late score remains unverified.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 3,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/s6e11-scale-42.json": "2f277324ccb4b2c945a764e5859436ba378622ba4206cd42436b2b14c3d3ce4b",
+        "final-s6e11-top10.json": "c2b7cfedcb6c291cffe82aae5c5911bb2b57b13e708db9bf5e94e2bdb98c03fb",
+        "reports/source-lookups-c50.json": "6a9400dbbc02cb4af9580b381f2bc3217f5a699638cc4f3e0837b3bdde433ddb"
+      }
+    },
+    {
+      "case": "case-03",
+      "slug": "a-tour-of-machine-learning-2021",
+      "blind_plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
+      "scope": "external_e047_chromosome_holdout",
+      "scope_note": "External Roadmap E047 chromosome-held expression-window ablation. The original competition archive returned HTTP 403.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 6,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/tour-expression-c30-20261210.json": "9165bd73de9827eb19809a28ecf48e3bbd926c0e76c1209a8c67cb8ec6f26f59",
+        "reports/tour-expression-c30-fold-0-predictions.npz": "c2cd6bd2109d4bdb0192acf197635e38671dff3361651f1dfd87ddb2ef74253b",
+        "reports/tour-expression-c30-fold-1-predictions.npz": "3d8c84625aecf29c5b40906fb4ab3f9ba930a874a39ce24111febb11d5dba958",
+        "reports/tour-expression-c30-fold-2-predictions.npz": "c6b7b295e3c0dc12db0fb3d22d3b6f2a6f9da04ed6891623d77f289c493b76ff",
+        "reports/tour-expression-c30-fold-3-predictions.npz": "b6b247deae85e70cf525b5fc4f4c8ec902599a0b064286a494f486fddffbdc89",
+        "reports/tour-expression-c30-fold-4-predictions.npz": "2fc0f6d719b7ba9482863be4b75029154bda61490a33096d24d49af412c8c16f"
+      }
+    },
+    {
+      "case": "case-04",
+      "slug": "build-with-ai-smart-automation-robotics-and-vision",
+      "blind_plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
+      "scope": "synthetic_clip_component",
+      "scope_note": "Sealed synthetic perception ablation and a separate external CDnet motion transfer on three videos. The competition evaluated complete projects via judging.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 8,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/robotics-occupancy-c25-20261210.json": "af7564888e93290fc15f7e4d6b0bdd7bf73c357ff78cb26a2389bc34c4e402d2",
+        "reports/robotics-occupancy-c25-model.json": "afd460983e0a172dfe85830e99e4bfee0f1349ee31690adf40cd35334ed6255a",
+        "reports/robotics-occupancy-c25-predictions-held.npz": "0827d6e614558c5bc691bec30f826b694035c48ca6bd5ae6bab84c656bb86544",
+        "reports/robotics-occupancy-c25-predictions-stress.npz": "3e2a74f1e8ca7aaf4ac0462f108cecc2c758a5b4f73a42e4997bc40be729d23d",
+        "reports/cdnet-occupancy-transfer-c26-20261210.json": "c1d5eeca2d2acbfe42d547b00b5f3938ae86aa149ff7dfa73bdb67dea0df10e1",
+        "reports/cdnet-occupancy-transfer-c26-predictions-office.npz": "3c54c3a5f017158479689bb66ee561acccde1f1edfab013f6584a6ddd343b9c5",
+        "reports/cdnet-occupancy-transfer-c26-predictions-pedestrians.npz": "9a48adf3b413da95c4534eeb01039c6a994ca5e6e47e94610b87bbbe5289954d",
+        "reports/cdnet-occupancy-transfer-c26-predictions-backdoor.npz": "efa61334428a29f6abd7b45f72123574aeb8d645d110b762b1d3e2d7eab39155"
+      }
+    },
+    {
+      "case": "case-05",
+      "slug": "gemma-4-developer-agent-paper",
+      "blind_plan_sha256": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4",
+      "scope": "external_trace_replay",
+      "scope_note": "C24 independently replays author calibration verdicts on 150 tasks and holds out repositories when choosing settings. Jury scores and the authors\u2019 sealed task panel are unavailable.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 1,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/gemma-trace-audit-c24-20261210.json": "62160b71c835509ce36e0f1d6909ffada7a11704c566b6d29c9e8bb087065e73"
+      }
+    },
+    {
+      "case": "case-06",
+      "slug": "arc-prize-2026-arc-agi-2",
+      "blind_plan_sha256": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128",
+      "scope": "organizer_open_replay",
+      "scope_note": "Platform reports submissions disabled. The organizer-public evaluations omit the final private tasks.",
+      "submissions_disabled_at_snapshot": true,
+      "artifact_count": 4,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/arc-agi-2-c17-20261210.json": "352af4cc621600e24c33257a1e15121a2afdf43f95b282acee0af26e3bcd2a66",
+        "reports/arc-agi-2-c18-20261210.json": "93ede462d935524354691fe5443c136b3d4733bdc3d5ab57fba9f4ebc991f3ab",
+        "final-arc-agi-2-top10-20261210.json": "14ccdce8a371b540cad5617f09f0aacc4f644e6f0d1b0b935de8d3fbec2ae303",
+        "reports/arc-method-audit-20261210.json": "373f150f227b560d5da8be0ba95f2b522b3df80c95b394e052fe95bf6fdbae60"
+      }
+    },
+    {
+      "case": "case-07",
+      "slug": "arc-prize-2026-arc-agi-3",
+      "blind_plan_sha256": "bbe288447c4bff3c49d2299c207369fc8dfbd852129477d772c0f21971cbeb81",
+      "scope": "organizer_open_replay",
+      "scope_note": "Platform reports submissions disabled. The organizer-public game panels omit the private environments.",
+      "submissions_disabled_at_snapshot": true,
+      "artifact_count": 3,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/arc-agi-3-c12-20261210.json": "f262b23afba1819bbc41ff0e3254605afa165c606abed4a3140061c488da2d8b",
+        "reports/arc-agi-3-c13-20261210.json": "9739b170aa4c621cd5d6b8a80dad1706065d92b9ebbc990f816aa8106fd204fa",
+        "final-arc-agi-3-top10.json": "7d8c041dc996f2eef7ea833dd08da6f26470c7390238639cfd822525b33973e3"
+      }
+    },
+    {
+      "case": "case-08",
+      "slug": "playground-series-s6e10",
+      "blind_plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+      "scope": "competition_train_mirror_holdout",
+      "scope_note": "Official file names and byte sizes match the pinned public mirror. Paired lightGBM comparison uses 174,909 held rows from the contest train mirror; full-train refit exports 299,844 ordered official-style test predictions. Hosted private test labels and equivalent late-score population remain unavailable.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 5,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/airline-source-42.json": "88e8c2b9f07b2d60ac4ad6857c24c60fb35d1f4cc720f210be5e645836fd5bb9",
+        "reports/airline-c40-20261210.json": "f85b7d02ca5fe10d4f1caeb308187abd3e7ac5b1f7df234f2d23dbd1002472c7",
+        "airline-c40-final-top10.json": "605523ce7db1f3fa4b5ae26b5025c3edb2be87d139882a9ea1148d2fc206e260",
+        "reports/airline-c40-method-delta.json": "7b625502dc42a3272fb05462d4dba28547d6fb8b702b079be8e4cb82b71678bd",
+        "reports/source-lookups-c50.json": "6a9400dbbc02cb4af9580b381f2bc3217f5a699638cc4f3e0837b3bdde433ddb"
+      }
+    },
+    {
+      "case": "case-09",
+      "slug": "rsna-knee-abnormality-detection",
+      "blind_plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
+      "scope": "external_kneemri_single_series_acl_holdout",
+      "scope_note": "C31 evaluated 909 external KneeMRI exams, one sagittal series and one ACL outcome. A direct download of the original Kaggle train.csv returned HTTP 403. The official twelve-label score and ranking are unmeasured.",
+      "submissions_disabled_at_snapshot": false,
+      "artifact_count": 2,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/rsna-kneemri-c31-20261210.json": "7fae8389ac9219f553df83bb72416d51f798dba2c945b04b0e6216f5361e082d",
+        "reports/rsna-c31-method-delta-20261210.json": "d47111fb47a0a476eb3c11dfcbdacb4ee2a9ef7aeccd43f6546b842f4654e3e1"
+      }
+    },
+    {
+      "case": "case-10",
+      "slug": "kaggriculture",
+      "blind_plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+      "scope": "organizer_simulator",
+      "scope_note": "Official interpreter replay holds out map seeds, both seats and a stronger local opponent panel. The C60 2-by-2 compares assignment and crop support. The hosted final match population remains unavailable.",
+      "submissions_disabled_at_snapshot": true,
+      "artifact_count": 5,
+      "rank": null,
+      "artifacts_sha256": {
+        "reports/kaggriculture-c15-20261210.json": "bf2af61e736307c459da0ebe81869fdb3c5574de5ed6e1ee56a47808e3a10de4",
+        "reports/kaggriculture-c20-20261210.json": "79a088a5542e6ee08169ef307d4e778be15387859b500b97a69d19a21bde7cef",
+        "reports/kaggriculture-dispatch-c60.json": "8e99f84b57a7a8ddb8ca3a582c72137f6f2eba6e8c9f491db545a95190366b09",
+        "reports/kaggriculture-dispatch-c60-development.jsonl.gz": "400ba1840e4ea8a2b02cc2f96ad7250deb52f151cebe41e46f0f72b94d300fa0",
+        "reports/kaggriculture-dispatch-c60-confirmation.jsonl.gz": "f7f8bee72fe1e9780b7564f2c5d02658c8e9d5e9933c7bed0702b8bcf1005250"
+      }
+    }
+  ]
+}

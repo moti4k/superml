@@ -1,4 +1,8 @@
-# Campaign results, 10 December 2026
+# Campaign results
+
+On 12 December, [C73](PIZZA.md) scored .69676 AUC on the official Random Acts of Pizza MLE-bench population. [C74](MLE-BENCH.md#measured-coverage) verified 18 threshold assignments across six tasks. [C75](RESEARCH-INDEX.md#search-while-planning-a-task) links successful and failed comparisons to method lookup. The benchmark tasks and the submission-deadline cohort have separate denominators.
+
+The [submission-deadline scorecard](SCORECARD.md) supersedes the earlier closure-based selection for the ten-case audit. It covers ten verified plans and zero comparable official ranks. The early archive statistics below describe the first snapshot. See the [research index](RESEARCH-INDEX.md) for subsequent coverage.
 
 ## Coverage and task access
 
@@ -128,6 +132,10 @@ Five policies played **660 matches** in the pinned interpreter. Development rank
 The selected arm passed the registered local gate. Its increase of **37.50 percentage points** versus the control was identical across all 12 seed-level aggregates, so the seed-only bootstrap interval is degenerate. The fixed opponent suite limits generalization. New routing alone lost 12.50 points. The second worker added 22.92 points relative to one worker at the same plant limit. Raising the cap added 2.08 points with a seed-paired interval of 0.00 to 6.25 points. Both two-worker variants lost all 24 games to the strongest flexible opponent. Raising the cap against that opponent worsened mean bank margin from −1,903 to −3,631.
 
 A second run reproduced all 660 action hashes, daily quotes, outcomes, terminal balances and operation counts. The independent audit checked every outcome against its terminal banks. There were zero policy calls over the local one-second budget. The registered per-arm `crew.*.plants` values define the capacities (9 or 15). The inherited `dense_max_plants` field belongs to C15's separate `instant-dense` mode, which C20 does not instantiate. The tournament measures performance in the simulator against the listed scripts. [Registration](tasks/kaggriculture-crew-c20.json) · [Results and replay hashes](reports/kaggriculture-c20-20261210.json) · [Development traces](reports/kaggriculture-c20-development-20261210.jsonl.gz) · [Confirmation traces](reports/kaggriculture-c20-confirmation-20261210.jsonl.gz)
+
+### C60 — Crop support and joint maintenance assignment
+
+On the frozen 96-game confirmation panel per arm, expanding from three to five crops increased win-equivalents from 50.00% to 72.92% under both dispatch rules. Across the two menus, joint worker-to-tile assignment improved mean bank margins by about 98 and 58 coins, with zero change in wins. The selected variant still lost all 24 matches against the stronger joint, flexible rival. All 576 action and terminal-state receipts replayed. Comparison with five ranked solutions exposes further differences in replay labels, phase-conditioned policies and opponent coverage. [Matched experiment, ranked diagrams and reproduction](KAGGRICULTURE-RANKED-GRAPHS.md)
 
 ## Blind mechanism audit
 

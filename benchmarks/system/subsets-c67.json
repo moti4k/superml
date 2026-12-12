@@ -1,0 +1,11 @@
+{
+  "experiment": "C67",
+  "scope": "Exploratory follow-up on all nine previously graded C66 registered panels. No independent confirmation or automatic promotion.",
+  "reference": "859ca3480c2f3a9ce6291d16d2023fc854bc5facad3cc8dd15533de27c5572ad",
+  "hypothesis": "Equal pairs may preserve complementary predictions diluted by the third finalist.",
+  "decision": "Keep the best pooled single as anchor. Evaluate all three pairs and the triple in ranked order, without changing models or folds. Require improvement over the single strictly above the original margin and positive gains in a strict majority of folds. Choose highest oriented pooled score among eligible sets, prefer smaller sets on exact ties. Freeze all choices before regrading.",
+  "margin": 0.001,
+  "max_fits": 15,
+  "resamples": 1000,
+  "comparison": "Reuse identical exports for unchanged decisions. Refit changed sets once on development, count all extra fits and verify exports. Report signed within-panel gains and paired intervals by original units. Report every regression and unchanged panel."
+}

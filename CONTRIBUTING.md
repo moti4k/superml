@@ -1,7 +1,24 @@
 # Contributing to SuperML
 
-Report issues and send changes through [GitHub](https://github.com/moti4k/superml/issues). Include the skill, a minimal input, observed behavior, and expected behavior.
+[Report an issue](https://github.com/moti4k/superml/issues) or propose a change with a small reproducible example. Include the skill or command, Python and host versions, expected outcome and observed behavior. Keep credentials, private prompts, restricted datasets and fitted models out of issues and commits.
 
-Keep factual checks tied to a source or a reproducible measurement. To add a competition case, record the task, source-linked evidence, and a rubric that can be scored independently of the prompt. Label author reports, interpretations, and new hypotheses separately.
+## What makes a useful contribution?
 
-Run `bash scripts/publish.sh` after changing skill metadata. Use `bash scripts/publish.sh --check` to verify the generated files. For competition changes, use the [paired review benchmark](benchmarks/kaggle/README.md).
+- **Method or paper.** Give the primary source and a precise locator, the comparator, data requirements, failure modes and a test that could disprove the proposed transfer. See the [research index](benchmarks/campaign/RESEARCH-INDEX.md).
+- **Competition solution.** Identify the contest, split, team and ranking evidence. Trace inputs through evaluation and inference. Mark inferred steps, unsuccessful ideas and unresolved dependencies. See the [competition protocol](benchmarks/campaign/README.md).
+- **Runner or adapter.** Add a small contract and deterministic tests covering the split, budget, train-only preprocessing, export replay and invalid inputs. Use a held panel to measure model changes.
+- **Skill.** Submit one behavior change with a discriminating case. Run the [paired review protocol](benchmarks/kaggle/README.md) with your own model account when appropriate. Keep the rubric and arm assignment hidden from the reviewer.
+
+## Verify locally
+
+Activate the [Python 3.12 environment](README.md#run-a-real-experiment) and run from the repository root.
+
+```bash
+bash scripts/check.sh
+```
+
+The offline check verifies the generated files, published summaries and historical planning receipts. It runs the CPU demo twice, checks the selected recipe, then runs the system and campaign suites. Vision and tensor loss tests require the optional `ml_system/requirements-vision.txt` packages. The [GitHub workflow](.github/workflows/checks.yml) uses the core environment on repositories with Actions enabled.
+
+If skill metadata changes, use `bash scripts/publish.sh` to regenerate the README table, Gemini context and Cursor manifest. Review the diff before committing. `bash scripts/publish.sh --check` verifies them without modifying your checkout.
+
+Use [full reference verification](BENCHMARKS.md#reproduce) for changes to MLE-bench summaries. Keep the raw external downloads outside the repository. When a comparison fails, preserve the observation and explain whether the change was rejected or remains experimental.

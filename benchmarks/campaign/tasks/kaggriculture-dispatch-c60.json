@@ -1,0 +1,186 @@
+{
+  "experiment": "C60",
+  "task": "kaggriculture",
+  "evaluation_scope": "organizer_simulator",
+  "repository": "https://github.com/Kaggle/kaggle-environments",
+  "commit": "28b6d8af3ce73926b3d0fda1410c1ddd8384ab8c",
+  "files": {
+    "kaggle_environments/utils.py": "537b627b11784d424147ef57ebb0369b039bf83c9f891e81f10486b1f552334b",
+    "kaggle_environments/errors.py": "957836cef36d5a37f02f53c62081435e24cc08d67be832989e3a01ef2347c4a8",
+    "kaggle_environments/status_codes.json": "e9af07b92fd5b61f795b47f67e8bf6d502dd45f03729b8b352f8ca989858b417",
+    "kaggle_environments/schemas.json": "cc6ccbca1a8f747e90434778f12acfe4b29bbeea69aeb5af81f4017ab2ea9a1c",
+    "kaggle_environments/envs/kaggriculture/kaggriculture.py": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "kaggle_environments/envs/kaggriculture/kaggriculture.json": "a82c89c1a2315b93f39775d8e025471a01b738647c9772658368ee6b1b6f4867"
+  },
+  "previous_engine_commit": "5a4a7282b5d49fca7eb72efac00aa3781ec780ec",
+  "previous_protocol_sha256": "5e9718fd37ceefaf86cdf4f11975a447fb3af4ae554fea276f1e5c43956aa818",
+  "blind_plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+  "source_scope": "Follow-up after source review. No participant actions, trained weights or private match archives are loaded.",
+  "hypothesis": "A joint work assignment and an expanded crop menu can each improve terminal bank balances and win-equivalents under the same crew, plant cap, costs and scheduler limits.",
+  "candidates": [
+    "greedy-three",
+    "joint-three",
+    "greedy-five",
+    "joint-five"
+  ],
+  "control": "greedy-three",
+  "seed_development": [
+    60101,
+    60102,
+    60103,
+    60104,
+    60105,
+    60106,
+    60107,
+    60108
+  ],
+  "seed_confirmation": [
+    60201,
+    60202,
+    60203,
+    60204,
+    60205,
+    60206,
+    60207,
+    60208,
+    60209,
+    60210,
+    60211,
+    60212
+  ],
+  "development_opponents": [
+    "fixed-melon",
+    "rival-melon-three",
+    "rival-tomato-three"
+  ],
+  "confirmation_opponents": [
+    "rival-tomato-four",
+    "rival-strawberry-four",
+    "rival-legacy-flex-four",
+    "rival-joint-flex-four"
+  ],
+  "crew": {
+    "greedy-three": {
+      "hands": 2,
+      "plants": 15
+    },
+    "joint-three": {
+      "hands": 2,
+      "plants": 15,
+      "joint": true
+    },
+    "greedy-five": {
+      "hands": 2,
+      "plants": 15,
+      "crops": [
+        "WHEAT",
+        "CARROT",
+        "MELON",
+        "TOMATO",
+        "STRAWBERRY"
+      ]
+    },
+    "joint-five": {
+      "hands": 2,
+      "plants": 15,
+      "crops": [
+        "WHEAT",
+        "CARROT",
+        "MELON",
+        "TOMATO",
+        "STRAWBERRY"
+      ],
+      "joint": true
+    },
+    "rival-melon-three": {
+      "hands": 2,
+      "plants": 15,
+      "crop": "MELON",
+      "spot": true
+    },
+    "rival-tomato-three": {
+      "hands": 2,
+      "plants": 15,
+      "crop": "TOMATO",
+      "crops": [
+        "WHEAT",
+        "CARROT",
+        "MELON",
+        "TOMATO",
+        "STRAWBERRY"
+      ],
+      "spot": true
+    },
+    "rival-tomato-four": {
+      "hands": 3,
+      "plants": 17,
+      "crop": "TOMATO",
+      "crops": [
+        "WHEAT",
+        "CARROT",
+        "MELON",
+        "TOMATO",
+        "STRAWBERRY"
+      ],
+      "spot": true
+    },
+    "rival-strawberry-four": {
+      "hands": 3,
+      "plants": 17,
+      "crop": "STRAWBERRY",
+      "crops": [
+        "WHEAT",
+        "CARROT",
+        "MELON",
+        "TOMATO",
+        "STRAWBERRY"
+      ],
+      "spot": true
+    },
+    "rival-legacy-flex-four": {
+      "hands": 3,
+      "plants": 17,
+      "spot": true
+    },
+    "rival-joint-flex-four": {
+      "hands": 3,
+      "plants": 17,
+      "crops": [
+        "WHEAT",
+        "CARROT",
+        "MELON",
+        "TOMATO",
+        "STRAWBERRY"
+      ],
+      "joint": true
+    }
+  },
+  "cash_reserve": 100,
+  "max_plants": 9,
+  "dense_max_plants": 12,
+  "max_action_seconds": 1.0,
+  "workers": 4,
+  "bootstrap_trials": 8000,
+  "selection": "Development win-equivalents followed by mean bank margin and the earliest registered candidate.",
+  "promotion": "The selected variant must beat the control on paired seed-clustered win-equivalents with a positive lower 95% bound. Any held opponent delta below minus 0.10 or any fallback due to timeout fails promotion.",
+  "contrasts": [
+    [
+      "joint-three",
+      "greedy-three"
+    ],
+    [
+      "greedy-five",
+      "greedy-three"
+    ],
+    [
+      "joint-five",
+      "greedy-five"
+    ],
+    [
+      "joint-five",
+      "joint-three"
+    ]
+  ],
+  "metric": "Game win-equivalent gives one for a win and half for a tie. The simulator winner is the sign of the terminal bank difference.",
+  "replay": "Both seats for every map seed and opponent. Rerun exact matches with a new run directory. Timing is excluded from deterministic episode hashes."
+}

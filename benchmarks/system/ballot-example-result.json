@@ -1,0 +1,196 @@
+{
+  "plan": {
+    "contract_sha256": "b71194801a171ae0adaa5612b06a447e8256c9f7e9272b4f52a5d43782f7978a",
+    "data_sha256": "629547ac2c4d0c3a7559e2191098e81146e2d52c32588dec3356fa09369c413b",
+    "registered_sha256": "e08f2e3b8b5c27d30ffbab1e0cacaca6882cf7942f6f3ccf9da046450618b07f",
+    "votes_sha256": "b1f200918723c24bd733cfcfb386adb488192f8833be067c9ea39ef293991d0c"
+  },
+  "candidates": [
+    "linear_onehot",
+    "linear_rare_log_count",
+    "hist_ordinal"
+  ],
+  "wins": {
+    "linear_rare_log_count": 3,
+    "hist_frequency": 1
+  },
+  "disagreement": true,
+  "sources": [
+    "idea:boosted-tree-tuning-control"
+  ],
+  "selection": {
+    "selection_sha256": "1b440487ccba8665d90baa839b0d5bf01d091fe734d1c3846e2e0ab9017f9aa1",
+    "development_sha256": "aed19ebb7f9250255a27f5faa83c620982736fb4b46f2d00e1d824dfb7a0b908",
+    "metric": "rmse",
+    "selected": [
+      "hist_ordinal",
+      "linear_rare_log_count",
+      "linear_onehot"
+    ],
+    "pooled_oof": {
+      "hist_ordinal": 2.193294630307241,
+      "linear_rare_log_count": 2.2568956868698358,
+      "linear_onehot": 2.25693925509678
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "fit_rows": 2088,
+        "rows": 1044,
+        "scores": {
+          "hist_ordinal": 2.202569067598131,
+          "linear_rare_log_count": 2.3104535460765097,
+          "linear_onehot": 2.310500073771524
+        },
+        "selected_score": 2.1846345473345736,
+        "best_singles": [
+          "hist_ordinal"
+        ]
+      },
+      {
+        "fold": 1,
+        "fit_rows": 2088,
+        "rows": 1044,
+        "scores": {
+          "hist_ordinal": 2.2040022748047194,
+          "linear_rare_log_count": 2.269475566656041,
+          "linear_onehot": 2.269479504576195
+        },
+        "selected_score": 2.1802464758736217,
+        "best_singles": [
+          "hist_ordinal"
+        ]
+      },
+      {
+        "fold": 2,
+        "fit_rows": 2088,
+        "rows": 1044,
+        "scores": {
+          "hist_ordinal": 2.173174516949629,
+          "linear_rare_log_count": 2.1890681780174703,
+          "linear_onehot": 2.1891497415665273
+        },
+        "selected_score": 2.1228465128412535,
+        "best_singles": [
+          "hist_ordinal"
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "a": "hist_ordinal",
+        "b": "linear_onehot",
+        "gains": [
+          0.10793100617339313,
+          0.06547722977147563,
+          0.015975224616898487
+        ],
+        "sign_change": false,
+        "mean_absolute_difference": 0.8112748844702296,
+        "max_absolute_difference": 25.528202388753947,
+        "identical_predictions": false
+      },
+      {
+        "a": "hist_ordinal",
+        "b": "linear_rare_log_count",
+        "gains": [
+          0.10788447847837856,
+          0.06547329185132167,
+          0.015893661067841514
+        ],
+        "sign_change": false,
+        "mean_absolute_difference": 0.811250412024135,
+        "max_absolute_difference": 25.51922939918098,
+        "identical_predictions": false
+      },
+      {
+        "a": "linear_onehot",
+        "b": "linear_rare_log_count",
+        "gains": [
+          -4.652769501456433e-05,
+          -3.9379201539624376e-06,
+          -8.156354905697327e-05
+        ],
+        "sign_change": false,
+        "mean_absolute_difference": 0.002130633688465991,
+        "max_absolute_difference": 0.008972989572967549,
+        "identical_predictions": false
+      }
+    ]
+  },
+  "evaluation": {
+    "task": "shell",
+    "metric": "rmse",
+    "metric_value": 2.112445485569582,
+    "higher_is_better": false,
+    "evaluation_scope": "independent_local_holdout",
+    "held_rows": 1045,
+    "population_sha256": "4ebfe1f0c755789b032110367f953cf234d36ed2af9bcad3ef39818b8180c5f1",
+    "targets_sha256": "43b58f09e3a558c5d2f21daf4efff492f9f522c76140c0ce187c5750dee4b242",
+    "evaluator_sha256": "82ac6adbbf47f8b00da310f1235fff9001565ae7bb60d9d0ff5726a71379cc3a",
+    "sealed": {
+      "format_version": 2,
+      "registration_sha256": "5e961614821e329b63c843eba8b0999459037112cf8b4407ab64bab2591ebbb7",
+      "selection_sha256": "1b440487ccba8665d90baa839b0d5bf01d091fe734d1c3846e2e0ab9017f9aa1",
+      "plan_sha256": "5b8e3127f4d9cb02386ac55f8189055320a4e08463df03afdc7ea2a4fa5a21e6",
+      "research_sha256": "ff0a262ca834fea732ee7b298b866851c7069bffbe1797b6a377e15fbb82c4c7",
+      "model_sha256": "34a086f8e3bf4f344bccce707e1c64b4af1badeda99c6b4e7dda9b017995a99a",
+      "predictions_sha256": "fa7c181d8637f8a4a02ff6aed692a7c381cdd2f2a07be6e627e5e5e2023df7dc",
+      "baseline": {
+        "recipe": "linear_onehot",
+        "model_sha256": "87da8e4ff01f405da1cf2b606c8c97183d440bab078a5afa74e34d994b8548fa",
+        "predictions_sha256": "1bb85ae7d9b40569c7820eb964cc2c07a2a12e26e4e77d172bbacc0b995bb1af"
+      },
+      "policy": "registered",
+      "recipes": [
+        "hist_ordinal",
+        "linear_rare_log_count",
+        "linear_onehot"
+      ],
+      "refit_rows": 3132,
+      "prediction_rows": 1045,
+      "class_order": null,
+      "fit_budget": {
+        "max_fits": 12,
+        "attempts": 12,
+        "development": {
+          "ok": 9,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.4537115820012332
+        },
+        "refit": {
+          "ok": 3,
+          "failed": 0,
+          "started": 0,
+          "seconds": 0.15813216799961083
+        }
+      },
+      "attempts_sha256": "50abea12bfd699c66dd3947cef7c75fc96bd0e91a913d7b857d5f89c167e37c2"
+    },
+    "baseline_metric_value": 2.165495428745384,
+    "gain": 0.05304994317580203,
+    "paired_95_interval": [
+      0.02376119812926657,
+      0.08573987536798813
+    ],
+    "grader_sha256": "d8d5c1e676ed3d5d0138c6423ee14c418dcb984c2861b9cf089bb0b8e84d8956"
+  },
+  "export": {
+    "registration_sha256": "5e961614821e329b63c843eba8b0999459037112cf8b4407ab64bab2591ebbb7",
+    "receipt_sha256": "7bd8eeab865a07164e3bd190ce762456610059a12fc7d275dfc7ab3159438edc",
+    "checks": {
+      "selected": "exact",
+      "baseline": "exact"
+    },
+    "rows": 1045
+  },
+  "isolation": {
+    "mode": "macos",
+    "filesystem_and_network_denials_probed": true,
+    "additional_held_denials_probed": 2
+  },
+  "workflow_result_sha256": "c5120c32aa4a0c51e5a9d68b3eb123af75b2bcfbadeb83c49e05e8a5689dae6a",
+  "selection_audit_sha256": "541540adc4f633d4c8afa4d74ca20562c6eac53db5287e2c249e092df5db3d41",
+  "entrypoint_sha256": "de53fb654cb1471cec0e3fe871385fe3bba492137863c5fc066d375b7e548e40"
+}

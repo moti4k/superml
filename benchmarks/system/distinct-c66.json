@@ -1,0 +1,30 @@
+{
+  "experiment": "C66",
+  "hypothesis": "Two similar first-fold forecasts can spend the final slots on the same error pattern. Keep the higher-scoring representative and offer remaining folds to distinct approaches.",
+  "arms": ["registered", "distinct_forecasts"],
+  "search": {"slots": 5, "finalists": 3, "folds": 3, "max_fits": 15, "minimum_gain": 0.001},
+  "decision": "Use the same five first-fold forecasts and metric ordering in both arms. Distinct skips a candidate at RMS probability distance <=0.001, or RMS error-space distance <=1% of the training fold target standard deviation for regression. Use the maximum per-output distance. Stop at three distinct finalists or exhaust the list. Keep the rest of the selection unchanged. No backfill with duplicates.",
+  "gate": "Positive lower 95% paired bound in every panel of at least two independent datasets and no negative upper bound in any panel. No-change panels remain in the denominator. This is a local comparison and no automatic default promotion. Seven-observed-day blocks for time, otherwise split groups. 1000 resamples. Report failed and negative cases.",
+  "cases": [
+    {"name":"board", "source":"board.zip", "url":"https://archive.ics.uci.edu/static/public/101/tic+tac+toe+endgame.zip", "sha256":"c615fcd01bc23ab99daa36bbc30d897d53f7d3e151257880cada888c5451a586",
+     "task":{"name":"board","target":"label","metric":"accuracy","split":"group","group":"orbit","categorical":["a","b","c","d","e","f","g","h","i"]},
+     "research":{"contest":"tic-tac-toe-endgame","traits":["categorical-input"],"description":"Classify board configurations from nine categorical cells while holding out entire symmetry groups."},
+     "split":"Group all eight rotations and reflections by the lexicographically smallest board. Use raw cells as model inputs.",
+     "menu":["linear_onehot","linear_rare","hist_ordinal","hist_frequency","extra_trees_ordinal"],"seeds":[271,811]},
+    {"name":"forest", "source":"forest.zip", "url":"https://archive.ics.uci.edu/static/public/162/forest+fires.zip", "sha256":"abd40d6142b5e30fea73ff7292f91dcdd8b64bf3b3f36e20f96c37f5d14f06fb",
+     "task":{"name":"forest","target":"area","metric":"rmsle","split":"group","group":"location","categorical":["month","day"]},
+     "research":{"contest":"forest-fires","traits":["categorical-input"],"description":"Estimate area at unseen grid cells using coordinates, calendar and weather. Compare category encoding with tree interactions."},
+     "split":"Group by exact X and Y coordinates. Keep measured weather and original coordinates. This is spatial estimation with known contemporaneous inputs.",
+     "menu":["linear_onehot","linear_rare","hist_ordinal","hist_frequency","extra_trees_ordinal"],"seeds":[271,811]},
+    {"name":"sst","source":"sst.jsonl","url":"https://huggingface.co/datasets/SetFit/sst2/resolve/00ea8ccb7a54b4e3780a3e51aa3f80361ff849c0/train.jsonl","sha256":"7a4b1cfdd65be1dc48339404db86528bb2427e1d8772860ef838b76b8c38c4a8",
+     "task":{"name":"sst","target":"label","metric":"accuracy","split":"group","group":"normalized","text":"text","features":["text"]},
+     "research":{"contest":"sst2","traits":["short-text","short-text-variation"],"description":"Classify short movie review sentiment. Compare word and character features on unseen groups of normalized sentences."},
+     "split":"Use the pinned training file only. Remove label_text. Group on casefolded sentences with punctuation and whitespace collapsed.",
+     "menu":["text_word","text_char","text_char_stable","text_word_char","text_char_word_downweighted"],"seeds":[271,811]},
+    {"name":"pm","source":"pm.zip","url":"https://archive.ics.uci.edu/static/public/381/beijing+pm2+5+data.zip","sha256":"40cdd29c24918e855133dce280ff59779bb0b5852898e05bafcf422a4cc0a175",
+     "task":{"name":"pm","target":"value","metric":"rmse","split":"time","time":"date","gap":1,"calendar":["hour","weekday","workingday","month"],"features":["hour","weekday","workingday","month"]},
+     "research":{"contest":"beijing-pm2-5-data","traits":["hourly-forecast","workingday-calendar","known-future-covariates"],"description":"Predict hourly pollution from calendar features only. Forecast the final quarter of observed dates in each year."},
+     "split":"Separate non-overlapping calendar years. Drop missing concentrations and keep only calendar inputs. One observed-day gap. The years form one temporal dataset.",
+     "menu":["linear_onehot","linear_hour_profile","linear_calendar","hist_ordinal","hist_calendar"],"seeds":[271],"years":[2012,2013,2014]}
+  ]
+}

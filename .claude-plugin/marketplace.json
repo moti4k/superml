@@ -1,14 +1,14 @@
 {
   "name": "superml",
-  "description": "ML engineering plugin for Claude Code",
+  "description": "SuperML for Claude Code",
   "owner": {
     "name": "moti4k"
   },
   "plugins": [
     {
       "name": "superml",
-      "description": "Source-grounded ML engineering workflows and competition analysis.",
-      "version": "1.0.1",
+      "description": "An ML and AI engineering harness for Codex and Claude Code. Research methods, run controlled experiments and verify model exports.",
+      "version": "1.1.0",
       "source": "./"
     }
   ]

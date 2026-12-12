@@ -1,0 +1,433 @@
+{
+  "snapshot": "2026-12-10T10:45:30.135948+00:00",
+  "ledger_sha256": "6cd128059c638561e904f15ee22fec27490eca467f06b065ff0e88c9453fe4f8",
+  "evidence_sha256": "eb1516680978937c770d6598f4cd97ab362a511affbdc27cd0e4d86a8d828594",
+  "official_ranks": 0,
+  "verified_plans": 10,
+  "cases": [
+    {
+      "case": "case-01",
+      "slug": "gemma-4-developer-agent",
+      "scope": "external_swebench_snapshot_file_localization",
+      "limitation": "C32 measures edited Python file retrieval on 50 independent public issues from seven SWE-bench Verified repositories. The original task data and hosted private issue pass rate are unavailable.",
+      "plan": "receipts/case-01.json",
+      "plan_sha256": "ec158eaa927806686acd0df0cc4bba374731c108bee46ba589a961319f5f9e32",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/gemma-localization-c32-20261210.json",
+          "population": "external issues",
+          "count": 50,
+          "metric": "file recall@8",
+          "scores": {
+            "bm25": 0.61,
+            "bm25_lsa": 0.6833333333333332,
+            "bm25_graph": 0.5733333333333334,
+            "bm25_lsa_graph": 0.6533333333333334
+          }
+        }
+      ],
+      "access": {
+        "path": "reports/gemma-access-refresh-c32-20261210.json",
+        "sha256": "88f17147fccbade64dfdca06378e7ed32265237c5cd6f6127972ef95c2ea6154",
+        "record": {
+          "slug": "gemma-4-developer-agent",
+          "file_list_accessible": true,
+          "original_access_receipt": "reports/cohort-access-refresh-20261210.json",
+          "download_probes": [
+            {
+              "file": "HARNESS_README.md",
+              "listed": true,
+              "http_status": 403
+            },
+            {
+              "file": "published/tasks.jsonl",
+              "source": "https://www.kaggle.com/competitions/gemma-4-developer-agent/overview",
+              "http_status": 404
+            }
+          ],
+          "private_grading_available": false
+        }
+      }
+    },
+    {
+      "case": "case-02",
+      "slug": "playground-series-s6e11",
+      "scope": "train_holdout",
+      "limitation": "Test predictions frozen. Equivalent final-grade population for a late score remains unverified.",
+      "plan": "receipts/case-02.json",
+      "plan_sha256": "2638100efa8e1b9d7353bf68bd084335d97c1df48855a82bbdff792d6ff31016",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/s6e11-scale-42.json",
+          "population": "held train rows",
+          "count": 174990,
+          "metric": "ROC AUC",
+          "scores": {
+            "capped": 0.9433415027473419,
+            "scaled": 0.9452261400022406
+          }
+        },
+        {
+          "source": "reports/source-lookups-c50.json",
+          "population": "held rows in source lookup test, seed 425",
+          "count": 174990,
+          "metric": "ROC AUC",
+          "scores": {
+            "raw": 0.9446860736830132,
+            "counts": 0.9453056117110284,
+            "rates": 0.9440716193621745,
+            "permuted": 0.9442121930146935
+          }
+        },
+        {
+          "source": "reports/source-lookups-c50.json",
+          "population": "held rows in source lookup test, seed 731",
+          "count": 174990,
+          "metric": "ROC AUC",
+          "scores": {
+            "raw": 0.9412328422694961,
+            "counts": 0.9419016023574527,
+            "rates": 0.9411793280968443,
+            "permuted": 0.9415262811670034
+          }
+        }
+      ],
+      "access": {
+        "path": "downloads-20261210.json",
+        "sha256": "f1d1b358630b1eab80d7b24a6f6e0b9a73de5125fc5921539f325bddc84477d6",
+        "record": {
+          "case": "case-02",
+          "status": "available",
+          "rules_message": false
+        }
+      },
+      "prediction_csv": {
+        "rows": 299984,
+        "sha256": "70fafe11b78ecf637644c5d5dda8b3032ed61212f23e4c2939cd845bb90756ff",
+        "fit_rows": 699960,
+        "target": "is_fraud"
+      }
+    },
+    {
+      "case": "case-03",
+      "slug": "a-tour-of-machine-learning-2021",
+      "scope": "external_e047_chromosome_holdout",
+      "limitation": "External Roadmap E047 chromosome-held expression-window ablation. The original competition archive returned HTTP 403.",
+      "plan": "receipts/case-03.json",
+      "plan_sha256": "5942aaad07f523d7c87eca6d31fb707a9374d105fb8768cdd991241053df9e70",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/tour-expression-c30-20261210.json",
+          "population": "external chromosomes",
+          "count": 22,
+          "metric": "macro AUC",
+          "scores": {
+            "linear_raw": 0.9060224126038382,
+            "linear_summary": 0.9060202229936768,
+            "hist_raw": 0.9139047125221637,
+            "hist_summary": 0.9159443647151909
+          }
+        }
+      ],
+      "access": {
+        "path": "reports/cohort-access-refresh-20261210.json",
+        "sha256": "6257d2ebb39041b534384ff9ef8e4539273e208d22893d8b557d3de7ea156c58",
+        "record": {
+          "slug": "a-tour-of-machine-learning-2021",
+          "listed_filenames_sample": [
+            "data_test.csv",
+            "data_train.csv",
+            "sample_submission.csv"
+          ],
+          "file_list_accessible": true,
+          "file_probe_sequence": "confirmed in a second read-only request following listing",
+          "download_probe": {
+            "filename": "data_train.csv",
+            "exit": 1,
+            "http_error": 403
+          }
+        }
+      }
+    },
+    {
+      "case": "case-04",
+      "slug": "build-with-ai-smart-automation-robotics-and-vision",
+      "scope": "synthetic_clip_component",
+      "limitation": "Sealed synthetic perception ablation and a separate external CDnet motion transfer on three videos. The competition evaluated complete projects via judging.",
+      "plan": "receipts/case-05.json",
+      "plan_sha256": "75f4559dfa24731882576c100c1aaef542a6726334b5785f7a59c4b722593da0",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/robotics-occupancy-c25-20261210.json",
+          "population": "synthetic clips",
+          "count": 492,
+          "metric": "macro F1",
+          "scores": {
+            "baseline": 0.6442386543192591,
+            "normalized": 0.895945945945946,
+            "persistence": 0.6351463509101976,
+            "shape": 0.44827320530847314,
+            "normalized_persistence": 0.8808848553601816,
+            "normalized_shape": 0.935064935064935
+          }
+        },
+        {
+          "source": "reports/cdnet-occupancy-transfer-c26-20261210.json",
+          "population": "external clips",
+          "count": 239,
+          "metric": "macro F1",
+          "scores": {
+            "baseline": 0.9277316305295175,
+            "normalized": 0.8591839740757108,
+            "normalized_shape": 0.9314105323575836
+          }
+        }
+      ],
+      "access": {
+        "path": "reports/cohort-access-refresh-20261210.json",
+        "sha256": "6257d2ebb39041b534384ff9ef8e4539273e208d22893d8b557d3de7ea156c58",
+        "record": {
+          "slug": "build-with-ai-smart-automation-robotics-and-vision",
+          "listed_filenames_sample": [
+            "NOTE.md"
+          ],
+          "file_list_accessible": true
+        }
+      }
+    },
+    {
+      "case": "case-05",
+      "slug": "gemma-4-developer-agent-paper",
+      "scope": "external_trace_replay",
+      "limitation": "C24 independently replays author calibration verdicts on 150 tasks and holds out repositories when choosing settings. Jury scores and the authors’ sealed task panel are unavailable.",
+      "plan": "receipts/case-06.json",
+      "plan_sha256": "a7984dec25ad6d640b171d7ede55e6c644c9d1d57b0c7c1253b322a8ccdea5c4",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/gemma-trace-audit-c24-20261210.json",
+          "population": "logged tasks",
+          "count": 150,
+          "metric": "working-tree pass fraction",
+          "scores": {
+            "fixed": 0.30666666666666664,
+            "repository-held choice": 0.30666666666666664
+          }
+        }
+      ],
+      "access": {
+        "path": "reports/cohort-access-refresh-20261210.json",
+        "sha256": "6257d2ebb39041b534384ff9ef8e4539273e208d22893d8b557d3de7ea156c58",
+        "record": {
+          "slug": "gemma-4-developer-agent-paper",
+          "listed_filenames_sample": [
+            "NOTE.md"
+          ],
+          "file_list_accessible": true
+        }
+      }
+    },
+    {
+      "case": "case-06",
+      "slug": "arc-prize-2026-arc-agi-2",
+      "scope": "organizer_open_replay",
+      "limitation": "Platform reports submissions disabled. The organizer-public evaluations omit the final private tasks.",
+      "plan": "receipts/case-101.json",
+      "plan_sha256": "e3a2fafb9c4d390ff00947fc84071cc1e3a9f2fd7f46d565797211e00b566128",
+      "rank": null,
+      "disabled": true,
+      "measurements": [
+        {
+          "source": "reports/arc-agi-2-c17-20261210.json",
+          "population": "confirmation queries",
+          "count": 167,
+          "metric": "pass@2",
+          "scores": {
+            "objects": 0.029940119760479042
+          }
+        },
+        {
+          "source": "reports/arc-agi-2-c18-20261210.json",
+          "population": "organizer-public queries",
+          "count": 167,
+          "metric": "pass@2",
+          "scores": {
+            "objects": 0.0,
+            "external reference": 0.12574850299401197
+          }
+        }
+      ]
+    },
+    {
+      "case": "case-07",
+      "slug": "arc-prize-2026-arc-agi-3",
+      "scope": "organizer_open_replay",
+      "limitation": "Platform reports submissions disabled. The organizer-public game panels omit the private environments.",
+      "plan": "receipts/case-102.json",
+      "plan_sha256": "bbe288447c4bff3c49d2299c207369fc8dfbd852129477d772c0f21971cbeb81",
+      "rank": null,
+      "disabled": true,
+      "measurements": [
+        {
+          "source": "reports/arc-agi-3-c13-20261210.json",
+          "population": "held public games",
+          "count": 13,
+          "metric": "local game score",
+          "scores": {
+            "novelty": 0.0,
+            "object-clicks": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "case": "case-08",
+      "slug": "playground-series-s6e10",
+      "scope": "competition_train_mirror_holdout",
+      "limitation": "Official file names and byte sizes match the pinned public mirror. Paired lightGBM comparison uses 174,909 held rows from the contest train mirror; full-train refit exports 299,844 ordered official-style test predictions. Hosted private test labels and equivalent late-score population remain unavailable.",
+      "plan": "receipts/case-07.json",
+      "plan_sha256": "dda0abc63b0b88c94500757815f07251b45aa6c92e0ac95d81eb3b37333fb4bb",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/airline-c40-20261210.json",
+          "population": "mirror train rows",
+          "count": 174909,
+          "metric": "ROC AUC",
+          "scores": {
+            "ordered (selected)": 0.9572668210913529,
+            "categorical": 0.9573441850944221
+          }
+        },
+        {
+          "source": "reports/source-lookups-c50.json",
+          "population": "held rows in source lookup test, seed 425",
+          "count": 174909,
+          "metric": "ROC AUC",
+          "scores": {
+            "raw": 0.9574706920285374,
+            "counts": 0.9576743081610696,
+            "rates": 0.9582219379881919,
+            "permuted": 0.9576706897098679
+          }
+        },
+        {
+          "source": "reports/source-lookups-c50.json",
+          "population": "held rows in source lookup test, seed 731",
+          "count": 174909,
+          "metric": "ROC AUC",
+          "scores": {
+            "raw": 0.9570545150474558,
+            "counts": 0.9574880201354583,
+            "rates": 0.9581446820519604,
+            "permuted": 0.9574417358106592
+          }
+        }
+      ],
+      "access": {
+        "path": "reports/cohort-access-refresh-20261210.json",
+        "sha256": "6257d2ebb39041b534384ff9ef8e4539273e208d22893d8b557d3de7ea156c58",
+        "record": {
+          "slug": "playground-series-s6e10",
+          "listed_filenames_sample": [
+            "sample_submission.csv",
+            "test.csv",
+            "train.csv"
+          ],
+          "file_list_accessible": true,
+          "download_probe": {
+            "filename": "train.csv",
+            "exit": 1,
+            "http_error": 403
+          }
+        }
+      },
+      "prediction_csv": {
+        "rows": 299844,
+        "sha256": "9953d89a79d170ea51233f56051ab53c56e6c4f753f0d4d2745825d521933375",
+        "fit_rows": 699635,
+        "target": "satisfaction"
+      }
+    },
+    {
+      "case": "case-09",
+      "slug": "rsna-knee-abnormality-detection",
+      "scope": "external_kneemri_single_series_acl_holdout",
+      "limitation": "C31 evaluated 909 external KneeMRI exams, one sagittal series and one ACL outcome. A direct download of the original Kaggle train.csv returned HTTP 403. The official twelve-label score and ranking are unmeasured.",
+      "plan": "receipts/case-103.json",
+      "plan_sha256": "f066ec9d792a19c2163ef834ff72ff7577db47f0ebb4490d5a9c539bf9d38dd9",
+      "rank": null,
+      "disabled": false,
+      "measurements": [
+        {
+          "source": "reports/rsna-kneemri-c31-20261210.json",
+          "population": "external exams",
+          "count": 909,
+          "metric": "single-label AUC",
+          "scores": {
+            "center_mean_41": 0.5349512173000428,
+            "center_attention_41": 0.5116935954080774,
+            "adjacent_mean_41": 0.5438266886070044,
+            "adjacent_attention_41": 0.5545226032988249,
+            "center_mean_79": 0.53366200650436,
+            "center_attention_79": 0.5602463105248837,
+            "adjacent_mean_79": 0.5374518975368947,
+            "adjacent_attention_79": 0.5456503712149678
+          }
+        }
+      ],
+      "access": {
+        "path": "reports/cohort-access-refresh-20261210.json",
+        "sha256": "6257d2ebb39041b534384ff9ef8e4539273e208d22893d8b557d3de7ea156c58",
+        "record": {
+          "slug": "rsna-knee-abnormality-detection",
+          "listed_filenames_sample": [
+            "sample_submission.csv",
+            "test.csv",
+            "test_series.csv"
+          ],
+          "file_list_accessible": true,
+          "download_probe": {
+            "filename": "train.csv",
+            "exit": 1,
+            "http_error": 403
+          }
+        }
+      }
+    },
+    {
+      "case": "case-10",
+      "slug": "kaggriculture",
+      "scope": "organizer_simulator",
+      "limitation": "Official interpreter replay holds out map seeds, both seats and a stronger local opponent panel. The C60 2-by-2 compares assignment and crop support. The hosted final match population remains unavailable.",
+      "plan": "receipts/case-104.json",
+      "plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+      "rank": null,
+      "disabled": true,
+      "measurements": [
+        {
+          "source": "reports/kaggriculture-dispatch-c60.json",
+          "population": "games per policy",
+          "count": 96,
+          "metric": "win equivalent",
+          "scores": {
+            "greedy-three": 0.5,
+            "joint-three": 0.5,
+            "greedy-five": 0.7291666666666666,
+            "joint-five (selected)": 0.7291666666666666
+          }
+        }
+      ]
+    }
+  ]
+}

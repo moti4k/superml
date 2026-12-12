@@ -1,0 +1,370 @@
+{
+  "revision": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "inventory": "ee99da04135ed68c74c33073243710bfd0fc46ac4da4b094c74f17ee001813ec",
+  "measured": [
+    {
+      "task": "spooky-author-identification",
+      "experiment": "spooky-research-c38",
+      "metric": "multi-class-log-loss",
+      "seeds": [
+        {
+          "seed": 41,
+          "selected": "nb-log-ratios",
+          "score": 0.44091,
+          "reference_tier": null,
+          "rows": 1958,
+          "forecast_sha256": "d36384c728cf39d716f3dc0880fa758f931ea5be9dea354aa1fc9f8860b0f607",
+          "fits": 4
+        },
+        {
+          "seed": 42,
+          "selected": "tfidf-logit",
+          "score": 0.40848,
+          "reference_tier": null,
+          "rows": 1958,
+          "forecast_sha256": "30059b58f2b3e2e7d0f3dd85f87d3584779cec70b0df62c1915b801fd91e8d49",
+          "fits": 4
+        },
+        {
+          "seed": 43,
+          "selected": "tfidf-logit",
+          "score": 0.40848,
+          "reference_tier": null,
+          "rows": 1958,
+          "forecast_sha256": "30059b58f2b3e2e7d0f3dd85f87d3584779cec70b0df62c1915b801fd91e8d49",
+          "fits": 4
+        }
+      ],
+      "distinct_exports": 2,
+      "mean": 0.41929,
+      "sem": 0.010810000000000005,
+      "reference_passes": 0,
+      "board": "1087afc671c8eddcca7f8dc792a4d55877213ce86ac9d1f8c7b280edd0eb2514",
+      "grader": "a95bd5969572fe4d2224dd010640f316a83ea55810bdff91b39a705db0305f59",
+      "sources": {
+        "tasks/mle-spooky-research-c38.json": "9fc66feb271fb271b11a0cdeb2eb9bfb3b0ad94b2a451ce0eae881b734aa6429",
+        "reports/mle-spooky-research-c38.json": "69eb42727081731ea3a37e1f2bd85fdeeb63e997081a6f6c2297e570971080df"
+      }
+    },
+    {
+      "task": "leaf-classification",
+      "experiment": "leaf-c39",
+      "metric": "multi-class-log-loss",
+      "seeds": [
+        {
+          "seed": 41,
+          "selected": "standard-logit",
+          "score": 0.06297,
+          "reference_tier": null,
+          "rows": 99,
+          "forecast_sha256": "a55f2202f50bf4efd957834764dcd6236e143c65e7247f971d53631dae53acd5",
+          "fits": 4
+        },
+        {
+          "seed": 42,
+          "selected": "standard-logit",
+          "score": 0.06297,
+          "reference_tier": null,
+          "rows": 99,
+          "forecast_sha256": "a55f2202f50bf4efd957834764dcd6236e143c65e7247f971d53631dae53acd5",
+          "fits": 4
+        },
+        {
+          "seed": 43,
+          "selected": "standard-logit",
+          "score": 0.06297,
+          "reference_tier": null,
+          "rows": 99,
+          "forecast_sha256": "a55f2202f50bf4efd957834764dcd6236e143c65e7247f971d53631dae53acd5",
+          "fits": 4
+        }
+      ],
+      "distinct_exports": 1,
+      "mean": 0.06297,
+      "sem": 0.0,
+      "reference_passes": 0,
+      "board": "d5f3dc57f971ea476f1e43ea68ec5f184f0ecb41f56528335d0a1add5eeb19a9",
+      "grader": "d251a4ec05f978c2b809784f87b66d613cb1073791d003e7a58f9808c53ea3ce",
+      "sources": {
+        "tasks/mle-leaf-c39.json": "57b28f141e0b9e42756b04d7207333198933d01e5657aea9c8af4ae6e3ec0ce4",
+        "reports/mle-leaf-c39.json": "d143b5116cd89dadc03437ac65f424d036b4093592970d380a282081a30c4809"
+      }
+    },
+    {
+      "task": "nomad2018-predict-transparent-conductors",
+      "experiment": "nomad-c45",
+      "metric": "mean-column-wise-rmsle",
+      "seeds": [
+        {
+          "seed": 41,
+          "selected": [
+            "combined",
+            "combined"
+          ],
+          "score": 0.05747,
+          "reference_tier": "silver",
+          "rows": 240,
+          "forecast_sha256": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+          "fits": 14
+        },
+        {
+          "seed": 42,
+          "selected": [
+            "combined",
+            "graph"
+          ],
+          "score": 0.05886,
+          "reference_tier": "silver",
+          "rows": 240,
+          "forecast_sha256": "5674f87a268ac1f879ed574922647e2d0dc1a7348253dac98b556c948eb13822",
+          "fits": 15
+        },
+        {
+          "seed": 43,
+          "selected": [
+            "combined",
+            "combined"
+          ],
+          "score": 0.05747,
+          "reference_tier": "silver",
+          "rows": 240,
+          "forecast_sha256": "cc9a186c88808981a8aa7ef4d0fc02ebb9b4382fc1325958a5106f8f99ccfeef",
+          "fits": 14
+        }
+      ],
+      "distinct_exports": 2,
+      "mean": 0.05793333333333334,
+      "sem": 0.00046333333333333415,
+      "reference_passes": 3,
+      "board": "e076672052acbaf323557cce20ab40cdde6310b66cf680c90982a29d8cb28ab5",
+      "grader": "11c1e5df47d29f5eb4ebe205990c71dd59819510ad25972bd9a506a0392ac50b",
+      "sources": {
+        "tasks/mle-nomad-c45.json": "db6a0d38d48cdecae11b57a741e7f25cbf677a4ccd4b336b7696491e70e689b7",
+        "reports/mle-nomad-c45.json": "79cc3257b626ea3d04ec4280a11dd6087796e91209c09e818e9a1656dbe8ac00"
+      }
+    },
+    {
+      "task": "detecting-insults-in-social-commentary",
+      "experiment": "insults-c48",
+      "metric": "auc-roc",
+      "seeds": [
+        {
+          "seed": 41,
+          "selected": "decoded-nb",
+          "score": 0.89858,
+          "reference_tier": "gold",
+          "rows": 2647,
+          "forecast_sha256": "0dfb4286d5d63073b0359dab919ae6f883db53394ad014e49a5aaccf0682c260",
+          "fits": 20
+        },
+        {
+          "seed": 42,
+          "selected": "raw-nb",
+          "score": 0.899,
+          "reference_tier": "gold",
+          "rows": 2647,
+          "forecast_sha256": "0c3b9c18fa2258b6a257a2f70de9dcf63ee0ae1f004d6cf65295503d10767374",
+          "fits": 20
+        },
+        {
+          "seed": 43,
+          "selected": "decoded-nb",
+          "score": 0.89858,
+          "reference_tier": "gold",
+          "rows": 2647,
+          "forecast_sha256": "0dfb4286d5d63073b0359dab919ae6f883db53394ad014e49a5aaccf0682c260",
+          "fits": 20
+        }
+      ],
+      "distinct_exports": 2,
+      "mean": 0.8987200000000001,
+      "sem": 0.000139999999999992,
+      "reference_passes": 3,
+      "board": "1a5eadf7d4ce0fa626f407131a1efa7bf8aacedbe835820d448adc599428f936",
+      "grader": "5f9ab4e1d1fd2f513f1de0182d4c1aa3075557a4872cf26919d7687bae7ce71a",
+      "sources": {
+        "tasks/mle-insults-c48.json": "6b33f51595b8ec96139bb8a5cdf817a5f7b146856d3c8b9f9ac47333bb33fc4e",
+        "reports/mle-insults-c48.json": "57724e721debba37eaf685268f90fae138f40ad1bc5118e0a2007cb17f614593"
+      }
+    },
+    {
+      "task": "aerial-cactus-identification",
+      "experiment": "cactus-c49",
+      "metric": "auc-roc",
+      "seeds": [
+        {
+          "seed": 41,
+          "selected": "compact-cnn-d4",
+          "score": 0.99884,
+          "reference_tier": null,
+          "rows": 3325,
+          "forecast_sha256": "2467a728739c698c003a911e5c189b36a0195d66e784d1c073bb1662bcbe9c0a",
+          "fits": 6
+        },
+        {
+          "seed": 42,
+          "selected": "compact-cnn-d4",
+          "score": 0.99925,
+          "reference_tier": null,
+          "rows": 3325,
+          "forecast_sha256": "f4b715b858ec2352c774f94dc98cfa225dda0fcbb989ad9e8f953c01f13595dd",
+          "fits": 6
+        },
+        {
+          "seed": 43,
+          "selected": "compact-cnn-d4",
+          "score": 0.99832,
+          "reference_tier": null,
+          "rows": 3325,
+          "forecast_sha256": "667ce1a34fedf084b51b6fb8d7b191610e5a96bab053348e35bc2984769ae1e7",
+          "fits": 6
+        }
+      ],
+      "distinct_exports": 3,
+      "mean": 0.9988033333333333,
+      "sem": 0.0002690931272089807,
+      "reference_passes": 0,
+      "board": "cdb280161eca63c9ab1f937dcfb715b710fd222afe4c65f13a763d64e4c48318",
+      "grader": "6917b9bc9f753c0b403187eccff1074e8b5405b7ff457571c67a9eb6a3dc7fa1",
+      "sources": {
+        "tasks/mle-cactus-c49.json": "0f91de3b739a2f9a0b61e7e3a881a33f36610536bed82e3ba72df306163115d1",
+        "reports/mle-cactus-c49.json": "8312b8c7ff1a1ccd194e4681f78b6e799f7b7e7fb40ca9da8bdf4d138ea2f67e"
+      }
+    },
+    {
+      "task": "random-acts-of-pizza",
+      "experiment": "pizza-c73",
+      "metric": "auc-roc",
+      "seeds": [
+        {
+          "seed": 41,
+          "selected": [
+            "word"
+          ],
+          "score": 0.69676,
+          "reference_tier": "bronze",
+          "rows": 1162,
+          "forecast_sha256": "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b",
+          "fits": 20
+        },
+        {
+          "seed": 42,
+          "selected": [
+            "word"
+          ],
+          "score": 0.69676,
+          "reference_tier": "bronze",
+          "rows": 1162,
+          "forecast_sha256": "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b",
+          "fits": 20
+        },
+        {
+          "seed": 43,
+          "selected": [
+            "word"
+          ],
+          "score": 0.69676,
+          "reference_tier": "bronze",
+          "rows": 1162,
+          "forecast_sha256": "ee76a2a8fa78c9682ef900354ec244eb850b5e899d81b3eafbafb46b2d8a9e3b",
+          "fits": 20
+        }
+      ],
+      "distinct_exports": 1,
+      "mean": 0.69676,
+      "sem": 0.0,
+      "reference_passes": 3,
+      "board": "ec6a5554c698d891e78b01a5da2a824f61956b1684b3d79b0ed8debb6abaefcf",
+      "grader": "40e6a7dab216591d6392370155c6f5b6fe058a3db0e78866ab577bb2c724085b",
+      "sources": {
+        "tasks/mle-pizza-c73.json": "41940518a5619d1f18fff2aff3f8681eca5949f1ba44eab084d0ebf2bd94f706",
+        "reports/pizza-c73/results.json": "33e120a6531ff007eb032fcdcdb2a860269302309bbca3d8908460312df809b6"
+      }
+    }
+  ],
+  "denominator": {
+    "low": 22,
+    "medium": 38,
+    "high": 15,
+    "split75": 75
+  },
+  "unmeasured": {
+    "low": [
+      "aptos2019-blindness-detection",
+      "denoising-dirty-documents",
+      "dog-breed-identification",
+      "dogs-vs-cats-redux-kernels-edition",
+      "histopathologic-cancer-detection",
+      "jigsaw-toxic-comment-classification-challenge",
+      "mlsp-2013-birds",
+      "new-york-city-taxi-fare-prediction",
+      "plant-pathology-2020-fgvc7",
+      "ranzcr-clip-catheter-line-classification",
+      "siim-isic-melanoma-classification",
+      "tabular-playground-series-dec-2021",
+      "tabular-playground-series-may-2022",
+      "text-normalization-challenge-english-language",
+      "text-normalization-challenge-russian-language",
+      "the-icml-2013-whale-challenge-right-whale-redux"
+    ],
+    "medium": [
+      "AI4Code",
+      "alaska2-image-steganalysis",
+      "billion-word-imputation",
+      "cassava-leaf-disease-classification",
+      "cdiscount-image-classification-challenge",
+      "chaii-hindi-and-tamil-question-answering",
+      "champs-scalar-coupling",
+      "facebook-recruiting-iii-keyword-extraction",
+      "freesound-audio-tagging-2019",
+      "google-quest-challenge",
+      "h-and-m-personalized-fashion-recommendations",
+      "herbarium-2020-fgvc7",
+      "herbarium-2021-fgvc8",
+      "herbarium-2022-fgvc9",
+      "hotel-id-2021-fgvc8",
+      "hubmap-kidney-segmentation",
+      "icecube-neutrinos-in-deep-ice",
+      "imet-2020-fgvc7",
+      "inaturalist-2019-fgvc6",
+      "iwildcam-2020-fgvc7",
+      "jigsaw-unintended-bias-in-toxicity-classification",
+      "kuzushiji-recognition",
+      "learning-agency-lab-automated-essay-scoring-2",
+      "lmsys-chatbot-arena",
+      "multi-modal-gesture-recognition",
+      "osic-pulmonary-fibrosis-progression",
+      "petfinder-pawpularity-score",
+      "plant-pathology-2021-fgvc8",
+      "seti-breakthrough-listen",
+      "statoil-iceberg-classifier-challenge",
+      "tensorflow-speech-recognition-challenge",
+      "tensorflow2-question-answering",
+      "tgs-salt-identification-challenge",
+      "tweet-sentiment-extraction",
+      "us-patent-phrase-to-phrase-matching",
+      "uw-madison-gi-tract-image-segmentation",
+      "ventilator-pressure-prediction",
+      "whale-categorization-playground"
+    ],
+    "high": [
+      "3d-object-detection-for-autonomous-vehicles",
+      "bms-molecular-translation",
+      "google-research-identify-contrails-reduce-global-warming",
+      "hms-harmful-brain-activity-classification",
+      "iwildcam-2019-fgvc6",
+      "nfl-player-contact-detection",
+      "predict-volcanic-eruptions-ingv-oe",
+      "rsna-2022-cervical-spine-fracture-detection",
+      "rsna-breast-cancer-detection",
+      "rsna-miccai-brain-tumor-radiogenomic-classification",
+      "siim-covid19-detection",
+      "smartphone-decimeter-2022",
+      "stanford-covid-vaccine",
+      "vesuvius-challenge-ink-detection",
+      "vinbigdata-chest-xray-abnormalities-detection"
+    ]
+  },
+  "tasks_passing_every_seed": 3,
+  "scope": "Heterogeneous pilot runs only. No suite-wide rate, external Kaggle rank or agent comparison."
+}

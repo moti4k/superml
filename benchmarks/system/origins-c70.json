@@ -1,0 +1,27 @@
+{
+  "id": "C70",
+  "hypothesis": "Recent development windows can misrank models at a different seasonal phase. Repeating the target weekday and annual phase may help. Also test a label-free choice of schedule by matching the calendar and observed lag distributions.",
+  "horizon": 28,
+  "gap": 1,
+  "train_rows": 728,
+  "offset_days": {"recent":[105,70,35],"season":[1092,728,364],"spread":[1183,819,182]},
+  "schedule_choice": "Before fitting, minimize the mean of three marginal total variation distances between the target block and the validation blocks: month, weekday and lag-35 distribution. Lag bin cut points are development-only quartiles of the final fit block. Resolve ties in schedule order.",
+  "candidates": ["linear_calendar","hist_calendar","extra_trees_ordinal"],
+  "seed": 743,
+  "minimum_gain": 0.001,
+  "max_fits": 30,
+  "arms": ["recent","season","spread","matched"],
+  "controls": ["lag35","lag364"],
+  "feature_contract": "Calendar plus 35,42,49,56,364,371 day lags, mean and standard deviation of 28 days ending at lag 35. Exact calendar lags. Any missing lag is imputed inside model fitting. Fallback for missing naive control uses the training median.",
+  "decision": "Each schedule gets 9 fits, the same search over singles and the equal triple, and three shared final refits. Keep the 28-day target block and rolling 728-observation fit length fixed. The spread control has the same mean age as season. No parameter tuning.",
+  "primary": [["season","recent"],["matched","recent"]],
+  "secondary": [["season","spread"],["matched","season"]],
+  "gate": "For each primary comparison require a strictly positive lower paired 95% bound in at least two datasets and no strictly negative upper bound anywhere. Report both tests separately without changing defaults. Treat four origins within a source as dependent evidence. Use 2000 paired resamples of complete origins, preserving all 28 days of each draw. Include ties, controls and failed cases. Report normalized skill separately by dataset.",
+  "resamples": 2000,
+  "cases":[
+    {"name":"births","description":"US daily birth counts from the SSA series","url":"https://raw.githubusercontent.com/fivethirtyeight/data/master/births/US_births_2000-2014_SSA.csv","raw_sha256":"67ed396cecc999664a737ee75f287cf3472e24c3257fcca795b672579f0ed910","csv_sha256":"f707195a448364a035fa74576db93005c82ded132b59443b8a846c1cc2926025","origins":["2011-01-01","2012-06-28","2013-08-08","2014-11-01"]},
+    {"name":"melbourne","description":"Melbourne daily minimum temperature","url":"https://raw.githubusercontent.com/jbrownlee/Datasets/master/daily-min-temperatures.csv","raw_sha256":"8b9de63ed6789492bf497625e7f9beb96a63d367b4b0a21754006f749fa5e5da","csv_sha256":"11b99b67af23e3ea0f2b5a64d1380f9bd9637aa41f0f49bd27aafe6a39bd6a4a","origins":["1988-01-01","1988-06-28","1989-08-08","1990-11-01"]},
+    {"name":"demand","description":"German daily electricity consumption","url":"https://raw.githubusercontent.com/jenfly/opsd/master/opsd_germany_daily.csv","raw_sha256":"729b025d984497827cb6b89048d7c2c6a551e7aa727bc47ea0b74a2d1e84675d","csv_sha256":"88dda8831f56bb60ae1a5e283097b9220d6880698f4291bb253146a26885f247","origins":["2014-01-01","2015-06-28","2016-08-08","2017-11-01"]},
+    {"name":"bridge","description":"Daily Fremont Bridge traffic, complete days only through 2024","url":"https://data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD","raw_sha256":"fe64e587e42d5305fbc2c9c0bce4abb88c193831cf7d62a4fce6a09e5784113c","csv_sha256":"5c5d6b2cd8540ed8124f4fadc033f83b6f20c463a5c1677b28ab47d5cdb05c04","origins":["2021-01-01","2022-06-28","2023-08-08","2024-11-01"]}
+  ]
+}

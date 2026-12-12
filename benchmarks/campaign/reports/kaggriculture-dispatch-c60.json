@@ -1,0 +1,820 @@
+{
+  "selected": "joint-five",
+  "protocol_sha256": "c1bfb474f2c0264b55153fef79db58b1b360e56b74ce0a849a9a13515f949114",
+  "source_sha256": {
+    "farm_dispatch.py": "c854cd59460e8c72ac019ceee1a856cefb9988994edb8ee4065444519df97524",
+    "farm_crew.py": "8da740ec895c1da88b0562a0e09e6007573221b04c51543861d96869e2dd793a",
+    "farm_search.py": "ce213e7b8ed11ff414e5dcb309e2c4b29d0dae11b6b7f78496c10da226141869"
+  },
+  "development_trace": {
+    "filename": "kaggriculture-dispatch-c60-development.jsonl.gz",
+    "sha256": "400ba1840e4ea8a2b02cc2f96ad7250deb52f151cebe41e46f0f72b94d300fa0",
+    "functional_sha256": "f946d94b67d32748f060de00fe22dd8f3ad9e49fa4acf6f88652576d6db4b667",
+    "matches": 192
+  },
+  "development": {
+    "greedy-three": {
+      "wins": 48,
+      "draws": 0,
+      "losses": 0,
+      "win_equivalent": 1.0,
+      "mean_bank_margin": 13715.145833333334,
+      "max_seconds": 0.00014029094018042088,
+      "median_of_match_p95_seconds": 5.3475197637453683e-05,
+      "games": 48,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "HIRE": 2784,
+        "BUY_SEED": 1740,
+        "SELL": 1399
+      },
+      "hand_operations": {
+        "WEST": 7197,
+        "NORTH": 8236,
+        "PASS": 33057,
+        "PLANT": 1269,
+        "WATER": 7054,
+        "EAST": 3524,
+        "HARVEST": 1225,
+        "SOUTH": 1731,
+        "DROP": 649,
+        "DIG": 90
+      }
+    },
+    "joint-three": {
+      "wins": 48,
+      "draws": 0,
+      "losses": 0,
+      "win_equivalent": 1.0,
+      "mean_bank_margin": 13865.0,
+      "max_seconds": 0.0001823339844122529,
+      "median_of_match_p95_seconds": 7.147926371544599e-05,
+      "games": 48,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "HIRE": 2784,
+        "BUY_SEED": 1708,
+        "SELL": 1377
+      },
+      "hand_operations": {
+        "WEST": 7381,
+        "NORTH": 8555,
+        "PASS": 33203,
+        "PLANT": 1279,
+        "WATER": 6685,
+        "EAST": 2887,
+        "HARVEST": 1293,
+        "SOUTH": 2059,
+        "DROP": 663,
+        "DIG": 27
+      }
+    },
+    "greedy-five": {
+      "wins": 48,
+      "draws": 0,
+      "losses": 0,
+      "win_equivalent": 1.0,
+      "mean_bank_margin": 16598.895833333332,
+      "max_seconds": 0.00015170802362263203,
+      "median_of_match_p95_seconds": 6.312871701084078e-05,
+      "games": 48,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "HIRE": 2784,
+        "BUY_SEED": 1098,
+        "SELL": 1069
+      },
+      "hand_operations": {
+        "WEST": 7676,
+        "NORTH": 7807,
+        "PASS": 32843,
+        "PLANT": 823,
+        "WATER": 7589,
+        "EAST": 4001,
+        "HARVEST": 1411,
+        "SOUTH": 1350,
+        "DROP": 484,
+        "DIG": 48
+      }
+    },
+    "joint-five": {
+      "wins": 48,
+      "draws": 0,
+      "losses": 0,
+      "win_equivalent": 1.0,
+      "mean_bank_margin": 16730.5,
+      "max_seconds": 0.00020358304027467966,
+      "median_of_match_p95_seconds": 8.020189707167447e-05,
+      "games": 48,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "HIRE": 2784,
+        "BUY_SEED": 1067,
+        "SELL": 1083
+      },
+      "hand_operations": {
+        "WEST": 7040,
+        "NORTH": 8439,
+        "PASS": 34552,
+        "PLANT": 812,
+        "WATER": 7241,
+        "EAST": 2397,
+        "HARVEST": 1512,
+        "SOUTH": 1552,
+        "DROP": 485,
+        "DIG": 2
+      }
+    }
+  },
+  "experiment": "C60",
+  "task": "kaggriculture",
+  "scope": "organizer_simulator",
+  "blind_plan_sha256": "fd83c9da56156a6ebeab20cc1fb44209d816469d088a39a26d0f9793a09f00ba",
+  "engine_commit": "28b6d8af3ce73926b3d0fda1410c1ddd8384ab8c",
+  "engine_file_sha256": {
+    "kaggle_environments/utils.py": "537b627b11784d424147ef57ebb0369b039bf83c9f891e81f10486b1f552334b",
+    "kaggle_environments/errors.py": "957836cef36d5a37f02f53c62081435e24cc08d67be832989e3a01ef2347c4a8",
+    "kaggle_environments/status_codes.json": "e9af07b92fd5b61f795b47f67e8bf6d502dd45f03729b8b352f8ca989858b417",
+    "kaggle_environments/schemas.json": "cc6ccbca1a8f747e90434778f12acfe4b29bbeea69aeb5af81f4017ab2ea9a1c",
+    "kaggle_environments/envs/kaggriculture/kaggriculture.py": "bc8a54879ef02c7ea64b8b333d6a976f0ea65c4949149d01f463f23bccee653e",
+    "kaggle_environments/envs/kaggriculture/kaggriculture.json": "a82c89c1a2315b93f39775d8e025471a01b738647c9772658368ee6b1b6f4867"
+  },
+  "isolation": {
+    "network_probe": true,
+    "mode": "macos",
+    "probe_wall_seconds": 0.04407362500205636,
+    "phases_wall_seconds": {
+      "development": 6.4763884160202,
+      "confirmation": 11.142103416961618
+    }
+  },
+  "zlib": "1.2.12",
+  "confirmation_trace": {
+    "filename": "kaggriculture-dispatch-c60-confirmation.jsonl.gz",
+    "sha256": "f7f8bee72fe1e9780b7564f2c5d02658c8e9d5e9933c7bed0702b8bcf1005250",
+    "functional_sha256": "4db40665b09ace67bb9deef61918c8a2facc76a1f1f6b4d613d10b17a1d8eedb",
+    "matches": 384
+  },
+  "confirmation": {
+    "greedy-three": {
+      "wins": 48,
+      "draws": 0,
+      "losses": 48,
+      "win_equivalent": 0.5,
+      "mean_bank_margin": 5645.489583333333,
+      "max_seconds": 0.0003049160586670041,
+      "median_of_match_p95_seconds": 5.371668376028538e-05,
+      "games": 96,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "BUY_SEED": 3663,
+        "HIRE": 5568,
+        "SELL": 2794
+      },
+      "hand_operations": {
+        "DIG": 177,
+        "DROP": 1282,
+        "EAST": 7308,
+        "HARVEST": 2545,
+        "NORTH": 16281,
+        "PASS": 66050,
+        "PLANT": 2610,
+        "SOUTH": 3105,
+        "WATER": 14221,
+        "WEST": 14485
+      }
+    },
+    "joint-three": {
+      "wins": 48,
+      "draws": 0,
+      "losses": 48,
+      "win_equivalent": 0.5,
+      "mean_bank_margin": 5743.635416666667,
+      "max_seconds": 0.0002500839764252305,
+      "median_of_match_p95_seconds": 7.091027800925078e-05,
+      "games": 96,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "BUY_SEED": 3588,
+        "HIRE": 5568,
+        "SELL": 2770
+      },
+      "hand_operations": {
+        "DROP": 1258,
+        "EAST": 5862,
+        "HARVEST": 2593,
+        "NORTH": 17036,
+        "PASS": 66557,
+        "PLANT": 2685,
+        "SOUTH": 3392,
+        "WATER": 13830,
+        "WEST": 14780,
+        "DIG": 71
+      }
+    },
+    "greedy-five": {
+      "wins": 70,
+      "draws": 0,
+      "losses": 26,
+      "win_equivalent": 0.7291666666666666,
+      "mean_bank_margin": 9607.677083333334,
+      "max_seconds": 0.00022966600954532623,
+      "median_of_match_p95_seconds": 6.26352266408503e-05,
+      "games": 96,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "BUY_SEED": 2109,
+        "HIRE": 5568,
+        "SELL": 2036
+      },
+      "hand_operations": {
+        "DIG": 97,
+        "DROP": 963,
+        "EAST": 8401,
+        "HARVEST": 2815,
+        "NORTH": 15983,
+        "PASS": 64830,
+        "PLANT": 1621,
+        "SOUTH": 2682,
+        "WATER": 15190,
+        "WEST": 15482
+      }
+    },
+    "joint-five": {
+      "wins": 70,
+      "draws": 0,
+      "losses": 26,
+      "win_equivalent": 0.7291666666666666,
+      "mean_bank_margin": 9665.75,
+      "max_seconds": 0.00043891603127121925,
+      "median_of_match_p95_seconds": 8.004172705113889e-05,
+      "games": 96,
+      "over_budget_calls": 0,
+      "market_orders": {
+        "BUY_SEED": 2087,
+        "HIRE": 5568,
+        "SELL": 2027
+      },
+      "hand_operations": {
+        "DROP": 841,
+        "EAST": 4514,
+        "HARVEST": 2767,
+        "NORTH": 17524,
+        "PASS": 68829,
+        "PLANT": 1609,
+        "SOUTH": 3592,
+        "WATER": 14385,
+        "WEST": 14003
+      }
+    }
+  },
+  "confirmation_by_opponent": {
+    "rival-tomato-four": {
+      "greedy-three": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 23221.083333333332,
+        "max_seconds": 0.00012516696006059647,
+        "median_of_match_p95_seconds": 5.378718487918377e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 622,
+          "HIRE": 1392,
+          "SELL": 619
+        },
+        "hand_operations": {
+          "DIG": 42,
+          "DROP": 311,
+          "EAST": 1814,
+          "HARVEST": 441,
+          "NORTH": 3898,
+          "PASS": 17231,
+          "PLANT": 456,
+          "SOUTH": 636,
+          "WATER": 3658,
+          "WEST": 3529
+        }
+      },
+      "joint-three": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 23202.291666666668,
+        "max_seconds": 0.0002500839764252305,
+        "median_of_match_p95_seconds": 7.141904789023103e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 601,
+          "HIRE": 1392,
+          "SELL": 586
+        },
+        "hand_operations": {
+          "DROP": 317,
+          "EAST": 1301,
+          "HARVEST": 434,
+          "NORTH": 4130,
+          "PASS": 17624,
+          "PLANT": 453,
+          "SOUTH": 717,
+          "WATER": 3490,
+          "WEST": 3545,
+          "DIG": 5
+        }
+      },
+      "greedy-five": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 24042.916666666668,
+        "max_seconds": 0.00013454200234264135,
+        "median_of_match_p95_seconds": 6.235642940737309e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 533,
+          "HIRE": 1392,
+          "SELL": 482
+        },
+        "hand_operations": {
+          "DIG": 24,
+          "DROP": 260,
+          "EAST": 1873,
+          "HARVEST": 583,
+          "NORTH": 3907,
+          "PASS": 16812,
+          "PLANT": 406,
+          "SOUTH": 532,
+          "WATER": 3769,
+          "WEST": 3850
+        }
+      },
+      "joint-five": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 24081.416666666668,
+        "max_seconds": 0.00019045791123062372,
+        "median_of_match_p95_seconds": 8.011474856175483e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 534,
+          "HIRE": 1392,
+          "SELL": 490
+        },
+        "hand_operations": {
+          "DROP": 256,
+          "EAST": 1044,
+          "HARVEST": 606,
+          "NORTH": 4276,
+          "PASS": 17698,
+          "PLANT": 394,
+          "SOUTH": 667,
+          "WATER": 3544,
+          "WEST": 3531
+        }
+      }
+    },
+    "rival-strawberry-four": {
+      "greedy-three": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 14961.083333333334,
+        "max_seconds": 0.0003049160586670041,
+        "median_of_match_p95_seconds": 5.309387343004346e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 625,
+          "HIRE": 1392,
+          "SELL": 617
+        },
+        "hand_operations": {
+          "DIG": 42,
+          "DROP": 312,
+          "EAST": 1809,
+          "HARVEST": 439,
+          "NORTH": 3907,
+          "PASS": 17230,
+          "PLANT": 454,
+          "SOUTH": 632,
+          "WATER": 3655,
+          "WEST": 3536
+        }
+      },
+      "joint-three": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 14950.916666666666,
+        "max_seconds": 0.00016004196368157864,
+        "median_of_match_p95_seconds": 7.066265097819269e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 602,
+          "HIRE": 1392,
+          "SELL": 590
+        },
+        "hand_operations": {
+          "DROP": 318,
+          "EAST": 1307,
+          "HARVEST": 436,
+          "NORTH": 4116,
+          "PASS": 17637,
+          "PLANT": 452,
+          "SOUTH": 712,
+          "WATER": 3489,
+          "WEST": 3543,
+          "DIG": 6
+        }
+      },
+      "greedy-five": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 15657.583333333334,
+        "max_seconds": 0.0001313749235123396,
+        "median_of_match_p95_seconds": 6.234838510863483e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 530,
+          "HIRE": 1392,
+          "SELL": 498
+        },
+        "hand_operations": {
+          "DIG": 25,
+          "DROP": 277,
+          "EAST": 1848,
+          "HARVEST": 558,
+          "NORTH": 3918,
+          "PASS": 16854,
+          "PLANT": 399,
+          "SOUTH": 554,
+          "WATER": 3753,
+          "WEST": 3830
+        }
+      },
+      "joint-five": {
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_equivalent": 1.0,
+        "mean_bank_margin": 15783.208333333334,
+        "max_seconds": 0.00020483299158513546,
+        "median_of_match_p95_seconds": 7.995415944606066e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 523,
+          "HIRE": 1392,
+          "SELL": 523
+        },
+        "hand_operations": {
+          "DROP": 279,
+          "EAST": 1056,
+          "HARVEST": 567,
+          "NORTH": 4274,
+          "PASS": 17657,
+          "PLANT": 401,
+          "SOUTH": 709,
+          "WATER": 3543,
+          "WEST": 3530
+        }
+      }
+    },
+    "rival-legacy-flex-four": {
+      "greedy-three": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 24,
+        "win_equivalent": 0.0,
+        "mean_bank_margin": -3993.5833333333335,
+        "max_seconds": 0.0001181670231744647,
+        "median_of_match_p95_seconds": 5.2683171816170216e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 1205,
+          "HIRE": 1392,
+          "SELL": 782
+        },
+        "hand_operations": {
+          "DIG": 47,
+          "DROP": 330,
+          "EAST": 1843,
+          "HARVEST": 829,
+          "NORTH": 4240,
+          "PASS": 15780,
+          "PLANT": 847,
+          "SOUTH": 901,
+          "WATER": 3458,
+          "WEST": 3741
+        }
+      },
+      "joint-three": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 24,
+        "win_equivalent": 0.0,
+        "mean_bank_margin": -3768.7083333333335,
+        "max_seconds": 0.00018458301201462746,
+        "median_of_match_p95_seconds": 7.100225775502622e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 1183,
+          "HIRE": 1392,
+          "SELL": 807
+        },
+        "hand_operations": {
+          "DIG": 33,
+          "DROP": 313,
+          "EAST": 1641,
+          "HARVEST": 861,
+          "NORTH": 4409,
+          "PASS": 15614,
+          "PLANT": 890,
+          "SOUTH": 984,
+          "WATER": 3434,
+          "WEST": 3837
+        }
+      },
+      "greedy-five": {
+        "wins": 22,
+        "draws": 0,
+        "losses": 2,
+        "win_equivalent": 0.9166666666666666,
+        "mean_bank_margin": 3009.9583333333335,
+        "max_seconds": 0.00012354191858321428,
+        "median_of_match_p95_seconds": 6.25375600066036e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 523,
+          "HIRE": 1392,
+          "SELL": 528
+        },
+        "hand_operations": {
+          "DIG": 24,
+          "DROP": 213,
+          "EAST": 2340,
+          "HARVEST": 837,
+          "NORTH": 4079,
+          "PASS": 15582,
+          "PLANT": 408,
+          "SOUTH": 798,
+          "WATER": 3834,
+          "WEST": 3901
+        }
+      },
+      "joint-five": {
+        "wins": 22,
+        "draws": 0,
+        "losses": 2,
+        "win_equivalent": 0.9166666666666666,
+        "mean_bank_margin": 3060.2916666666665,
+        "max_seconds": 0.00043891603127121925,
+        "median_of_match_p95_seconds": 8.088787435553968e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 515,
+          "HIRE": 1392,
+          "SELL": 507
+        },
+        "hand_operations": {
+          "DROP": 153,
+          "EAST": 1207,
+          "HARVEST": 797,
+          "NORTH": 4487,
+          "PASS": 16737,
+          "PLANT": 407,
+          "SOUTH": 1108,
+          "WATER": 3649,
+          "WEST": 3471
+        }
+      }
+    },
+    "rival-joint-flex-four": {
+      "greedy-three": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 24,
+        "win_equivalent": 0.0,
+        "mean_bank_margin": -11606.625,
+        "max_seconds": 0.00012508302461355925,
+        "median_of_match_p95_seconds": 5.45667193364352e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 1211,
+          "HIRE": 1392,
+          "SELL": 776
+        },
+        "hand_operations": {
+          "DIG": 46,
+          "DROP": 329,
+          "EAST": 1842,
+          "HARVEST": 836,
+          "NORTH": 4236,
+          "PASS": 15809,
+          "PLANT": 853,
+          "SOUTH": 936,
+          "WATER": 3450,
+          "WEST": 3679
+        }
+      },
+      "joint-three": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 24,
+        "win_equivalent": 0.0,
+        "mean_bank_margin": -11409.958333333334,
+        "max_seconds": 0.00017183402087539434,
+        "median_of_match_p95_seconds": 6.993307615630329e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 1202,
+          "HIRE": 1392,
+          "SELL": 787
+        },
+        "hand_operations": {
+          "DROP": 310,
+          "EAST": 1613,
+          "HARVEST": 862,
+          "NORTH": 4381,
+          "PASS": 15682,
+          "PLANT": 890,
+          "SOUTH": 979,
+          "WATER": 3417,
+          "WEST": 3855,
+          "DIG": 27
+        }
+      },
+      "greedy-five": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 24,
+        "win_equivalent": 0.0,
+        "mean_bank_margin": -4279.75,
+        "max_seconds": 0.00022966600954532623,
+        "median_of_match_p95_seconds": 6.391223869286477e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 523,
+          "HIRE": 1392,
+          "SELL": 528
+        },
+        "hand_operations": {
+          "DIG": 24,
+          "DROP": 213,
+          "EAST": 2340,
+          "HARVEST": 837,
+          "NORTH": 4079,
+          "PASS": 15582,
+          "PLANT": 408,
+          "SOUTH": 798,
+          "WATER": 3834,
+          "WEST": 3901
+        }
+      },
+      "joint-five": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 24,
+        "win_equivalent": 0.0,
+        "mean_bank_margin": -4261.916666666667,
+        "max_seconds": 0.00016704201698303223,
+        "median_of_match_p95_seconds": 7.812876719981432e-05,
+        "games": 24,
+        "over_budget_calls": 0,
+        "market_orders": {
+          "BUY_SEED": 515,
+          "HIRE": 1392,
+          "SELL": 507
+        },
+        "hand_operations": {
+          "DROP": 153,
+          "EAST": 1207,
+          "HARVEST": 797,
+          "NORTH": 4487,
+          "PASS": 16737,
+          "PLANT": 407,
+          "SOUTH": 1108,
+          "WATER": 3649,
+          "WEST": 3471
+        }
+      }
+    }
+  },
+  "preregistered_contrasts": [
+    {
+      "candidate": "joint-three",
+      "control": "greedy-three",
+      "win_equivalent_delta": 0.0,
+      "win_delta_95_interval": [
+        0.0,
+        0.0
+      ],
+      "bank_delta": 98.14583333333333,
+      "bank_delta_95_interval": [
+        18.411979166666672,
+        166.78125
+      ]
+    },
+    {
+      "candidate": "greedy-five",
+      "control": "greedy-three",
+      "win_equivalent_delta": 0.22916666666666666,
+      "win_delta_95_interval": [
+        0.1875,
+        0.25
+      ],
+      "bank_delta": 3962.1875,
+      "bank_delta_95_interval": [
+        3461.399739583333,
+        4484.0640625
+      ]
+    },
+    {
+      "candidate": "joint-five",
+      "control": "greedy-five",
+      "win_equivalent_delta": 0.0,
+      "win_delta_95_interval": [
+        0.0,
+        0.0
+      ],
+      "bank_delta": 58.072916666666664,
+      "bank_delta_95_interval": [
+        35.290625,
+        82.04192708333333
+      ]
+    },
+    {
+      "candidate": "joint-five",
+      "control": "joint-three",
+      "win_equivalent_delta": 0.22916666666666666,
+      "win_delta_95_interval": [
+        0.1875,
+        0.25
+      ],
+      "bank_delta": 3922.1145833333335,
+      "bank_delta_95_interval": [
+        3410.816666666667,
+        4467.311979166666
+      ]
+    }
+  ],
+  "selected_vs_control": {
+    "win_equivalent_delta": 0.22916666666666666,
+    "win_delta_95_interval": [
+      0.1875,
+      0.25
+    ],
+    "bank_delta": 4020.2604166666665,
+    "bank_delta_95_interval": [
+      3516.9356770833333,
+      4553.011979166667
+    ]
+  },
+  "selected_opponent_deltas": {
+    "rival-tomato-four": 0.0,
+    "rival-strawberry-four": 0.0,
+    "rival-legacy-flex-four": 0.9166666666666666,
+    "rival-joint-flex-four": 0.0
+  },
+  "promoted": true,
+  "replay": {
+    "functional_trace_sha256": {
+      "development": "f946d94b67d32748f060de00fe22dd8f3ad9e49fa4acf6f88652576d6db4b667",
+      "confirmation": "4db40665b09ace67bb9deef61918c8a2facc76a1f1f6b4d613d10b17a1d8eedb"
+    },
+    "matches": 576,
+    "network_probe": true,
+    "phases_wall_seconds": {
+      "development": 6.421316375024617,
+      "confirmation": 11.13458879198879
+    },
+    "initial_run_matched_before_import_pin": true,
+    "legacy_c20_matches_replayed": 8
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

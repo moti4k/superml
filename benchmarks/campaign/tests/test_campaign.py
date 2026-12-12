@@ -307,6 +307,33 @@ class AssessmentTests(unittest.TestCase):
 
 
 class CohortEvidenceTests(unittest.TestCase):
+    def test_cohort_rejects_mismatched_results_and_duplicate_game_trials(self):
+        directory = Path(__file__).resolve().parents[1]
+        ledger = directory / "cohort-status-20261210.json"
+        seals = directory / "cohort-submission-deadline-receipts.json"
+
+        def altered(path):
+            report = json.loads(path.read_text())
+            if path.name == filename and path.parent.name != "tasks":
+                if filename.startswith("arc-agi-3"):
+                    trials = report["confirmation_trials"]["novelty"]
+                    trials[0] = trials[1]
+                elif filename.startswith("arc-agi-2"):
+                    report["comparison"]["variant"]["correct"] += 1
+                elif filename.startswith("source-lookups"):
+                    report["cases"]["fraud-s6e11-425"]["auc"]["rates"] += .001
+                else:
+                    report[0]["metric"] = "Substituted metric"
+            return report
+
+        for filename, expected in (("arc-agi-3-c13-20261210.json", "held game"),
+                                   ("arc-agi-2-c18-20261210.json", "query counts"),
+                                   ("source-lookups-c50.json", "contrast"),
+                                   ("briefs-20261210.json", "blind freeze")):
+            with self.subTest(filename=filename), patch("ml_system.campaign.cohort_review.read", side_effect=altered):
+                with self.assertRaisesRegex(ValueError, expected):
+                    audit_cohort(ledger, seals)
+
     def test_validate_all_frozen_cases_and_reject_unsupported_ranking(self):
         directory = Path(__file__).resolve().parents[1]
         ledger = directory / "cohort-status-20261210.json"

@@ -1,5 +1,17 @@
 # Numerical evaluation
 
+[C70–C72](ORIGINS.md) tested daily forecasting on eight sources and 32 origins. Seasonal validation helped on births and hurt on bridge traffic. On the initial data, fitting an annual blend on recent windows improved three of four point estimates. On four new sources the same rule improved one, tied one and worsened two. It failed the registered transfer check.
+
+[C68](STABILITY.md) used 144 shared fits on six further datasets. A stability veto prevented one harmful replacement and rejected two improvements. Relative to the existing selection, one panel improved, one regressed and ten tied. The 36 scores and their paired comparisons can be recomputed from per-group sums.
+
+[C66 and C67](DISTINCT.md) covered four further datasets and nine panels. Removing similar first-fold forecasts changed two shortlists and zero held forecasts. Trying every equal pair improved one text score slightly, increased error on one later time window and tied seven times. Neither policy became a default.
+
+The [C65 transfer trial](BALLOT.md) covers 274 fits on three additional datasets. Balanced proposals tied the existing Guided predictions on question classification and hourly forecasting, with mixed results on ring counts. Neither positive transfer nor a default change was established.
+
+The [C61–C64 planning and transfer trials](SKILL-CHOICE.md) compare two instruction snapshots and isolate added retrieval. The initial 7.06 percentage point gain on vehicles became a tie under three further balanced option orders. On comments the gain changed sign. On hourly consumption retrieval increased error in all four arrangements of the same benchmark. Keep the current defaults.
+
+## Earlier seven-dataset benchmark
+
 SuperML completed 14 runs, covering seven data sets and two seeds. Five tasks use public mirrors of Kaggle training data. Two use original UCI archives. The benchmark draws its own held rows from available labeled data. It measures generalization under the specified split and has no Kaggle public/private leaderboard grade.
 
 The plain control uses one regularized linear model. Neutral and guided each screen up to four candidates, take three to development CV, and use the same ensemble rule. Neutral uses stable registry order. Guided reorders candidates using task and development profile flags. Both use the same held rows and seeds. FLAML uses those rows and development fold memberships with a 30-second/40-iteration search cap, LightGBM, random forests and extremely randomized trees. The CPU allowance is shared in spirit, while the budget units differ.

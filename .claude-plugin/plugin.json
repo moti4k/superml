@@ -1,7 +1,7 @@
 {
   "name": "superml",
-  "description": "Source-grounded ML engineering workflows and competition analysis.",
-  "version": "1.0.1",
+  "description": "An ML and AI engineering harness for Codex and Claude Code. Research methods, run controlled experiments and verify model exports.",
+  "version": "1.1.0",
   "author": {
     "name": "moti4k"
   },
@@ -9,12 +9,13 @@
   "repository": "https://github.com/moti4k/superml",
   "license": "Apache-2.0",
   "keywords": [
-    "ml",
+    "machine-learning",
     "ai",
-    "fine-tuning",
-    "inference",
-    "rag",
-    "agents",
-    "mcp"
+    "experiments",
+    "evaluation",
+    "forecasting",
+    "kaggle",
+    "mle-bench",
+    "rag"
   ]
 }

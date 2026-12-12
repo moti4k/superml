@@ -1,22 +1,10 @@
-<skills>
+# SuperML for Gemini CLI
 
-You have additional SKILLs documented in directories containing a "SKILL.md" file.
-
-These skills are:
-{{#skills}}
- - {{name}} -> "{{path}}/SKILL.md"
-{{/skills}}
-
-IMPORTANT: You MUST read the SKILL.md file whenever the description of the skills matches the user intent, or may help accomplish their task.
-
-<available_skills>
+Choose the skill for the current stage and read its instructions in the extension checkout.
+Use the project’s metric, data boundaries and compute limits. Include the evidence behind
+each recommendation and record failed experiments as well as improvements.
 
 {{#skills}}
-{{name}}: `{{description}}`
-
+- **{{name}}** — {{description}}
+  Source · `{{path}}/SKILL.md`
 {{/skills}}
-</available_skills>
-
-Paths referenced within SKILL folders are relative to that SKILL. For example the ml-plan `examples/config.yaml` would be referenced as `ml-plan/examples/config.yaml`.
-
-</skills>

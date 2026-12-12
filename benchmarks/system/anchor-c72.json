@@ -1,0 +1,57 @@
+{
+  "id": "C72",
+  "primary": "recent_weight-model",
+  "hypothesis": "Fitting the annual weight on three recent windows lowers pooled held RMSE relative to the same recent model. Preserve the C70 learner design and C71 weights. Compare half, annual and pooled weights as secondary controls.",
+  "gate": "At least two of four new series must have a positive lower bound and none a negative upper bound. Use 2000 paired resamples of four origins with seed 743 and the central 95% interval. No tuning. Freeze all coefficients and predictions before grading. Log ties and losses.",
+  "availability": "Wikipedia has gaps. Use four complete horizons at least three months apart, selected by availability before model fitting. The other sources use the four C70 Seattle dates.",
+  "cases": [
+    {
+      "name": "wiki",
+      "description": "Daily log page views of a Wikipedia article",
+      "url": "https://raw.githubusercontent.com/facebook/prophet/main/examples/example_wp_log_peyton_manning.csv",
+      "csv_sha256": "15402d325ff9090b1f6972fe50ec624946879c1eb219c46e924f54495d17d85f",
+      "origins": [
+        "2014-05-01",
+        "2014-09-01",
+        "2015-06-01",
+        "2015-09-01"
+      ]
+    },
+    {
+      "name": "sun",
+      "description": "Daily total sunspot number from SILSO",
+      "url": "https://www.sidc.be/SILSO/DATA/SN_d_tot_V2.0.csv",
+      "csv_sha256": "97aa580f7b7794bb4d8896972b57610172eccd7afaa2452560ddcba6cfa66b2e",
+      "origins": [
+        "2021-01-01",
+        "2022-06-28",
+        "2023-08-08",
+        "2024-11-01"
+      ]
+    },
+    {
+      "name": "river",
+      "description": "Daily mean river discharge at USGS 01646500",
+      "url": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=01646500&startDT=2000-01-01&endDT=2024-12-31&parameterCd=00060&siteStatus=all",
+      "csv_sha256": "6ce551448f1cc3b92d971a93216abb2894a8707727b6cfab39acb800baa4ad92",
+      "origins": [
+        "2021-01-01",
+        "2022-06-28",
+        "2023-08-08",
+        "2024-11-01"
+      ]
+    },
+    {
+      "name": "bitcoin",
+      "description": "Daily Bitcoin transaction count from Coin Metrics",
+      "url": "https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv",
+      "csv_sha256": "7c0c6950a98b65ceb5949dcadcce1705342fda4ed4e430335aaf431f42e3b3ab",
+      "origins": [
+        "2021-01-01",
+        "2022-06-28",
+        "2023-08-08",
+        "2024-11-01"
+      ]
+    }
+  ]
+}

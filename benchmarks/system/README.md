@@ -1,8 +1,20 @@
 # SuperML system benchmark
 
+[C76–C79](TEMPORAL.md) add panel, hourly, L1 quote and cross-market contracts. Run `python -m benchmarks.system.temporal_suite /tmp/superml-time --download` for the public inputs, chronological fits, independent comparison, inference checks and cost diagnostics. See [market scope](MARKET-REPLAY.md) for additional venue constraints.
+
+[C70–C72](ORIGINS.md) cover direct daily forecasting, calendar-aligned validation and a transfer test of an annual correction. Use the [history-only contract](forecast-example.json) with `python -m ml_system.forecast run RUN --csv daily.csv --contract forecast.json`.
+
+[C68](STABILITY.md) runs one three-model contract through ordinary selection, equal-pair search and a fold-sensitivity check. The decisions share fit artifacts and have independently graded exports. The sensitivity veto remains experimental.
+
 The executable system audits a CSV task, registers hypotheses, screens them on development data, selects a single model or fixed ensemble, and measures a frozen outer holdout. The artifacts include a prediction model, split manifests, an append-only event trace, and paired comparisons. The older [Kaggle review benchmark](../kaggle/README.md) evaluates a different capability, the accuracy of research analysis given source material.
 
+The [offline planning comparison](SKILL-CHOICE.md) isolates the effect of original instructions, current instructions and added retrieval on one model choice. It includes a neutral reference and a separate test of a retrieved idea on three text datasets.
+
+The [C65 comparison and runnable contract](BALLOT.md) link the index, balanced recommendations, three-fold selection, export and independent evaluation. Run `python -m ml_system.plan_run` with local or archived planning votes. Use `python -m ml_system.selection_audit RUN` to replay a registered CSV selection from its development forecasts alone.
+
 ## Installation and single-task runs
+
+The [C66 and C67 experiments](DISTINCT.md) measure screening diversity and ensemble choice. Use `python -m ml_system.ensemble_audit RUN` on a completed standard CSV selection to inspect all equal pairs among the top three finalists. It uses only development labels and leaves the selected export intact.
 
 Use Python 3.12 and invoke these commands from the repository root.
 
@@ -47,6 +59,16 @@ Classification metrics are accuracy, binary F1, AUC, average precision and log l
 For multi-target tabular regression, set `target` to an ordered JSON list such as `["heating_load", "cooling_load"]`. All targets must have finite labels. RMSE, log RMSE and RMSLE are calculated separately for each target, then averaged with equal weights. The trusted grade includes individual target errors. Both targets are removed from the feature matrix and the exported columns follow the declared order. The first two multi-target screening slots compare independent forests and a forest with shared splits. This preserves a target-specific control even when labels share the same inputs. See the [sealed workflow comparison](MULTI-TARGET.md).
 
 For a new project, use SuperML's [planning](../../skills/ml-plan/SKILL.md), [competition research](../../skills/ml-competition/SKILL.md) and [verification](../../skills/ml-verify/SKILL.md) workflows to review the resulting contract. Set a new outer split when earlier scores informed a change. The runner implements local model selection for tabular data, short text and tabular forecasting. Other modalities or special inference contracts need their own evaluator and model adapter.
+
+### Freeze a comparison before fitting
+
+For the sealed CSV workflow use the following `search` object inside the contract. The first entry must be the task's baseline. The list must fill all slots with distinct compatible recipe IDs. The runner still selects on development folds, checks the fit budget and records the final refits.
+
+```json
+{"search":{"policy":"registered","candidates":["text_word","text_word_char"],"slots":2,"folds":3,"finalists":2,"max_fits":8,"seed":271}}
+```
+
+This example applies to short text. Six fits cover the development folds and up to two refits fit within the limit. [Protocol and held results](SKILL-CHOICE.md)
 
 ## Historical competition index
 

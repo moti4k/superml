@@ -15,6 +15,7 @@ from .fit_budget import FitBudget, sha
 from .planner import plan
 from .recipes import base_model_features, build
 from .runner import RECIPES, predictions, select_policy, write_json
+from .screening import POLICY as DISTINCT, distinct
 from .stacking import HEAD_VARIANTS, MEAN_CONTROL, STACK_POLICY, checked_splits, fit_head
 from .task import audit, digest_indices, feature_frame, score
 
@@ -22,7 +23,7 @@ from .task import audit, digest_indices, feature_frame, score
 def implementation_sha256():
     root = Path(__file__).parent
     dependencies = (
-        "sealed.py", "sealed_search.py", "fit_budget.py", "runner.py",
+        "sealed.py", "sealed_search.py", "screening.py", "fit_budget.py", "runner.py",
         "recipes.py", "task.py", "planner.py", "stacking.py", "evidence.json", "campaign/ideas.py", "campaign/research_index.py",
     )
     return digest({name: sha(root / name) for name in dependencies})
@@ -83,9 +84,11 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
     for key, minimum in (("folds", 2), ("slots", 1), ("finalists", 1)):
         if type(options[key]) is not int or options[key] < minimum:
             raise ValueError(f"Invalid search option {key!r}")
-    if (options["policy"] not in {"guided", "diverse", "neutral", "evidence", "paired_evidence", STACK_POLICY}
+    if (options["policy"] not in {"guided", "diverse", "neutral", "evidence", "paired_evidence", "registered", DISTINCT, STACK_POLICY}
             or not options["minimum_gain"] >= 0):
         raise ValueError("Invalid search policy or blend margin")
+    if "candidates" in raw_options and options["policy"] not in {"registered", DISTINCT}:
+        raise ValueError("Explicit candidates require registered or distinct_forecasts")
     if "stack_head" in raw_options and options["policy"] != STACK_POLICY:
         raise ValueError("A stack head requires the OOF stacking policy")
 
@@ -98,7 +101,8 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
         int(base_categories.nunique().max()) if len(base_categories.columns) else 0
     )
     proposal = plan(task, x, profile, options["slots"], index, (research["contest"],),
-                    include_diverse=options["policy"] == "diverse", include_paired=options["policy"] == "paired_evidence")
+                    include_diverse=options["policy"] == "diverse",
+                    include_paired=options["policy"] in {"paired_evidence", "registered", DISTINCT})
     rationale = None
     if options["policy"] == STACK_POLICY:
         options.setdefault("stack_head", "legacy")
@@ -110,6 +114,14 @@ def create_plan(train, held, task, raw_options, splits, registration, research, 
                 or len(set(names)) != len(names) or not set(names) <= set(proposal["recipes"])):
             raise ValueError("OOF stacking needs a binary task and two or three distinct compatible members")
         checked_splits(task, train, splits)
+    elif options["policy"] == DISTINCT and "candidates" not in options:
+        names = proposal["screen"]["guided"]
+    elif options["policy"] in {"registered", DISTINCT}:
+        names = options.get("candidates")
+        if (not isinstance(names, list) or len(names) != options["slots"] or names[0] != proposal["baseline"]
+                or not all(isinstance(name, str) and name in proposal["recipes"] for name in names)
+                or len(set(names)) != len(names)):
+            raise ValueError("Registered candidates must fill the slots with distinct compatible recipes, baseline first")
     elif options["policy"] == "evidence":
         names, rationale = reserve_evidence_slot(proposal, research)
     elif options["policy"] == "paired_evidence":
@@ -207,8 +219,9 @@ def select(search, task, train, splits, plan_record):
             payload = stack_selection(search, plan_record["candidates"], run_fold, train, y, labels, inner, oof_rows,
                                       budget, seed, options["stack_head"])
         else:
-            chosen = select_policy(plan_record["candidates"], run_fold, inner, task, y, labels,
-                                   options["finalists"], options["minimum_gain"])
+            selector = distinct if options["policy"] == DISTINCT else select_policy
+            chosen = selector(plan_record["candidates"], run_fold, inner, task, y, labels,
+                              options["finalists"], options["minimum_gain"])
             payload = {"development": chosen, "frozen_holdout_recipes": chosen["selected"],
                        "baseline": plan_record["baseline"]}
     reservation = plan_record.get("evidence_slot") or {}

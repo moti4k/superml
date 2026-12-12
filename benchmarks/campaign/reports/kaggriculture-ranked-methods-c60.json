@@ -1,0 +1,54 @@
+{
+  "competition": "kaggriculture",
+  "scope": "Final ranked references from competition-hosted author reports, with independent winner presentation. The authors’ measured results refer to their own evaluation panels.",
+  "leaderboard_url": "https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+  "final_board_api_status": "Kaggle CLI requested authentication; no response rows",
+  "placements": [
+    {
+      "rank": 1,
+      "author_label": "M & M & P & Q",
+      "primary_source": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#57"
+    },
+    {
+      "rank": 2,
+      "author_label": "Victor",
+      "primary_source": "https://www.kaggle.com/competitions/kaggriculture/writeups/trading-clutch-no-b200"
+    },
+    {
+      "rank": 4,
+      "author_label": "Farmcore",
+      "primary_source": "https://www.kaggle.com/competitions/kaggriculture/writeups/farmcore-a-one-pass-transformer-trained-on-what-t"
+    },
+    {
+      "rank": 6,
+      "author_label": "Dieter, CroDoc, Eduardo Rocha de Andrade",
+      "primary_source": "https://www.kaggle.com/competitions/kaggriculture/writeups/6th-place-write-up"
+    },
+    {
+      "rank": 7,
+      "author_label": "DECEM",
+      "primary_source": "https://www.kaggle.com/competitions/kaggriculture/writeups/7th-place-my-solution-only-behavior-cloning-t"
+    }
+  ],
+  "code_anchors": [
+    {
+      "rank": 2,
+      "node": "trade",
+      "url": "https://github.com/vmerckle/kaggriculture/blob/bd74cfa32e0a364467e1601b415061375e6427a8/rules.py#L285-L309",
+      "source_sha256": "1ff0f578843952dedcf1a65fb5f4e3b30761acdda81e84e28c667d77bc2f1632"
+    },
+    {
+      "rank": 7,
+      "node": "labels",
+      "url": "https://github.com/Decem-Y/kaggriculture-bc/blob/aee439423f1d714ae4a0e24487900883ead04e3f/src/labels.py#L107-L132",
+      "source_sha256": "8b46cbbd01ac0aa34f3d14ad5ff679795176b4ef64d2b35bb362d47c994baffd"
+    },
+    {
+      "rank": 7,
+      "node": "protect",
+      "url": "https://github.com/Decem-Y/kaggriculture-bc/blob/aee439423f1d714ae4a0e24487900883ead04e3f/src/policy.py#L296-L382",
+      "source_sha256": "fad0d4b7791ba37b84c053b6b799a793911aa13dc49bddea136f9fffc2029953"
+    }
+  ],
+  "comparison": "C60 tests resource menu and worker dispatch in simulator play. Replay imitation, terminal self-play, phase handoff and trading overlays are separate hypotheses."
+}

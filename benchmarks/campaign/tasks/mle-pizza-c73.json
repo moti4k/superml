@@ -1,0 +1,92 @@
+{
+  "task": "random-acts-of-pizza",
+  "mlebench_commit": "3f3a50b15ed3a7362562dd3153bae373dde8f4d5",
+  "raw_url": "https://raw.githubusercontent.com/marycboardman/Random-Acts-of-Pizza/a1ff9de6dc49583d7ffefaeacf5ec7582eb19a66",
+  "raw_sha256": {
+    "test.json": "84f6e1b211b1cf6b80b635138962c4f888e0be7dcbc979b476e6d6609d4c983a",
+    "train.json": "5ee0abf71457c158999695f3bab8928453751f2ddd41c98a027a457cb86edbcd"
+  },
+  "prepared_md5": {
+    "private": {
+      "test.csv": "b7a9c13b5f063dcfff7102f39f8c95ca"
+    },
+    "public": {
+      "sampleSubmission.csv": "6d7556c9a2f353b5d83ab0424a1bc914",
+      "test.json": "f86bbac7e5eb9658632ac51ccef06042",
+      "train.json": "67a72ab0b01bb8fabb81f8406cc485f1"
+    }
+  },
+  "id": "C73",
+  "split": "low",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "board_sha256": "ec6a5554c698d891e78b01a5da2a824f61956b1684b3d79b0ed8debb6abaefcf",
+  "paper": "https://arxiv.org/abs/1405.3282",
+  "design": "Use only posting-time age and activity, calendar, title and edit-aware text. Omit identities, retrieval and giver fields. Group requests by normalized title and body. Compare explicit cues to metadata, word TF-IDF to cues, then add character ngrams. Auxiliary boosted-tree control on cues. Same public train data, folds, seeds and one core. Select from pooled out-of-fold AUC via the registered single versus equal triple rule. Freeze the full-data refits of all candidates and the selection for all seeds before grading. No fit on held data or tuning.",
+  "primary": "Selected vs metadata on the official held set. Positive 95% paired lower bound in each seed with the same model budget. Report other arms, controls, changes of direction, repeat seeds as sensitivity only. No promotion on one task.",
+  "budget": {
+    "max_fits_per_seed": 20,
+    "threads_per_fit": 1
+  },
+  "contract": {
+    "name": "random-acts-of-pizza",
+    "id": "request_id",
+    "target": "requester_received_pizza",
+    "metric": "auc",
+    "split": "group",
+    "group": "text_group",
+    "positive_label": 1,
+    "folds": 3,
+    "minimum_gain": 0.001,
+    "max_fits": 20,
+    "research": {
+      "contest": "random-acts-of-pizza",
+      "description": "Binary classification of a short request with numeric prior activity. Compare sparse word and character features plus explicit narrative cues. Optimize AUC under grouped validation.",
+      "traits": [
+        "short-text",
+        "short-text-variation"
+      ]
+    },
+    "numeric": [
+      "account_age_in_days",
+      "days_since_first_post_on_raop",
+      "number_of_comments",
+      "number_of_comments_in_raop",
+      "number_of_posts",
+      "number_of_posts_on_raop",
+      "number_of_subreddits",
+      "upvotes_minus_downvotes",
+      "upvotes_plus_downvotes",
+      "elapsed_days",
+      "hour_sin",
+      "hour_cos",
+      "weekday",
+      "seen_community"
+    ],
+    "extra": [
+      "title_words",
+      "body_words",
+      "links",
+      "gratitude",
+      "reciprocity",
+      "need",
+      "exclamation",
+      "question",
+      "uppercase",
+      "first_person",
+      "digits",
+      "newlines"
+    ],
+    "text": "document",
+    "candidates": [
+      "metadata",
+      "style",
+      "word",
+      "mixed",
+      "trees"
+    ]
+  }
+}

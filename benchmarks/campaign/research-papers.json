@@ -659,6 +659,21 @@
       "limitations": "The comparison matched elapsed time and had unequal optimizer counts. The strongest 24.42 dB single reader used a separate configuration. The paper does not establish a competition place or independently held test result.",
       "snapshot_url": "https://ceur-ws.org/Vol-4346/paper16.pdf",
       "source_sha256": "18b0830265a034e583fe87e41bb2ab1f913be7c9c35c5ab8c52e2c98039d08a9"
+    },
+    {
+      "id": "net2net",
+      "title": "Net2Net: Accelerating Learning via Knowledge Transfer",
+      "authors": "Chen, Goodfellow, Shlens",
+      "year": 2016,
+      "venue": "ICLR",
+      "version": "Conference paper on arXiv",
+      "url": "https://arxiv.org/abs/1511.05641",
+      "locator": "Sections 3.2 and 3.3, Figures 4 and 5",
+      "comparison": "Resize Inception using output-preserving initialization and compare against random padding and direct random initialization at the widened architecture.",
+      "reported_finding": "Figure 4 reports roughly 3 million minibatches to near-final validation accuracy for the widened initialization and approximately 5 million for a fresh model.",
+      "limitations": "The plotted continuation counts omit construction of the teacher. Identity insertion depends on architectural constraints. The experiments do not establish savings in a behavior-cloning or self-play budget.",
+      "snapshot_url": "https://arxiv.org/pdf/1511.05641",
+      "source_sha256": "f7cf5feefff9dc1ce3dca735e0ce1f0adb6b70a637d094842792a96463d5f76d"
     }
   ]
 }

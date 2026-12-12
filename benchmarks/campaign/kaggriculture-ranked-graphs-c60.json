@@ -1,0 +1,289 @@
+[
+  {
+    "case": "kaggriculture",
+    "slug": "kaggriculture",
+    "team": "M & M & P & Q",
+    "rank": 1,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+    "nodes": [
+      {
+        "id": "teacher",
+        "stage": "training",
+        "method": "heuristic-rollout-teachers",
+        "label": "Target uncovered strategies using replay analysis and a search-based teacher with per-tile dynamic programming",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#60"
+      },
+      {
+        "id": "sim",
+        "stage": "training",
+        "method": "batched-reference-simulator",
+        "label": "Use a vectorized Rust port of the official simulator to collect games",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#58"
+      },
+      {
+        "id": "entity",
+        "stage": "model",
+        "method": "entity-transformer-action-policy",
+        "label": "Encode both farms and estimate unavailable opponent inventories before decoding actions",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#58"
+      },
+      {
+        "id": "imitate",
+        "stage": "training",
+        "method": "replay-behavior-cloning",
+        "label": "Imitate selected public and heuristic replays to introduce missing strategies",
+        "requires": [
+          "teacher",
+          "entity"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#59"
+      },
+      {
+        "id": "grow",
+        "stage": "training",
+        "method": "function-preserving-network-growth",
+        "label": "Use function-preserving growth as a tool for continuing training",
+        "requires": [
+          "imitate"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#58"
+      },
+      {
+        "id": "self",
+        "stage": "training",
+        "method": "terminal-reward-self-play",
+        "label": "Resume win-loss self-play after imitation and use its failures to choose the next replay curriculum",
+        "requires": [
+          "sim",
+          "grow"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://d1eu30co0ohy4w.cloudfront.net/pfn/20261127_kaggler_open_house_pfn#59"
+      }
+    ]
+  },
+  {
+    "case": "kaggriculture",
+    "slug": "kaggriculture",
+    "team": "Victor",
+    "rank": 2,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+    "nodes": [
+      {
+        "id": "policy",
+        "stage": "model",
+        "method": "entity-transformer-action-policy",
+        "label": "Encode public tiles and units and decode market and worker commands sequentially",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/trading-clutch-no-b200"
+      },
+      {
+        "id": "imitate",
+        "stage": "training",
+        "method": "replay-behavior-cloning",
+        "label": "Fit team-conditioned replay imitation and fine-tune toward a strong teacher",
+        "requires": [
+          "policy"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/trading-clutch-no-b200"
+      },
+      {
+        "id": "ppo",
+        "stage": "training",
+        "method": "terminal-reward-self-play",
+        "label": "The published reproduction uses older checkpoints and reuses a fraction of losses in PPO",
+        "requires": [
+          "imitate"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/trading-clutch-no-b200"
+      },
+      {
+        "id": "trade",
+        "stage": "postprocessing",
+        "method": "state-aware-game-market-overlay",
+        "label": "Apply a stateful wheat order overlay with a budget and order-slot checks",
+        "requires": [
+          "ppo"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/vmerckle/kaggriculture/blob/bd74cfa32e0a364467e1601b415061375e6427a8/rules.py#L285-L309",
+        "source_sha256": "1ff0f578843952dedcf1a65fb5f4e3b30761acdda81e84e28c667d77bc2f1632",
+        "author_report": "https://www.kaggle.com/competitions/kaggriculture/writeups/trading-clutch-no-b200"
+      }
+    ]
+  },
+  {
+    "case": "kaggriculture",
+    "slug": "kaggriculture",
+    "team": "Farmcore",
+    "rank": 4,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+    "nodes": [
+      {
+        "id": "normalized",
+        "stage": "training",
+        "method": "executed-action-supervision",
+        "label": "Replay game transitions to derive action labels that the engine actually executed",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/farmcore-a-one-pass-transformer-trained-on-what-t"
+      },
+      {
+        "id": "policy",
+        "stage": "model",
+        "method": "entity-transformer-action-policy",
+        "label": "Fit a one-pass action transformer by behavior cloning",
+        "requires": [
+          "normalized"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/farmcore-a-one-pass-transformer-trained-on-what-t"
+      },
+      {
+        "id": "feeding",
+        "stage": "postprocessing",
+        "method": "resource-preserving-game-rules",
+        "label": "Attach a feeding rule to the imitated policy in the final submission",
+        "requires": [
+          "policy"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/farmcore-a-one-pass-transformer-trained-on-what-t"
+      }
+    ]
+  },
+  {
+    "case": "kaggriculture",
+    "slug": "kaggriculture",
+    "team": "Dieter, CroDoc, Eduardo Rocha de Andrade",
+    "rank": 6,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+    "nodes": [
+      {
+        "id": "ref",
+        "stage": "features",
+        "method": "reference-action-tape",
+        "label": "Use a fixed reference action tape alongside current observations and short action history",
+        "requires": [],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/6th-place-write-up"
+      },
+      {
+        "id": "clone",
+        "stage": "training",
+        "method": "replay-behavior-cloning",
+        "label": "Clone selected public policies and freeze the opening behavior",
+        "requires": [
+          "ref"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/6th-place-write-up"
+      },
+      {
+        "id": "states",
+        "stage": "training",
+        "method": "cached-rollout-prefix",
+        "label": "Cache day-12 opening terminal states and action histories for collecting late rollouts",
+        "requires": [
+          "clone"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/6th-place-write-up"
+      },
+      {
+        "id": "self",
+        "stage": "training",
+        "method": "terminal-reward-self-play",
+        "label": "Optimize the late policy against a league with final game outcome and bounded bank-margin reward",
+        "requires": [
+          "states"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/6th-place-write-up"
+      },
+      {
+        "id": "switch",
+        "stage": "inference",
+        "method": "phase-gated-policy-handoff",
+        "label": "Switch from the frozen opening to the late policy while retaining the four-turn history",
+        "requires": [
+          "clone",
+          "self"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/6th-place-write-up"
+      }
+    ]
+  },
+  {
+    "case": "kaggriculture",
+    "slug": "kaggriculture",
+    "team": "DECEM",
+    "rank": 7,
+    "role": "ranked_reference",
+    "rank_evidence": "https://www.kaggle.com/competitions/kaggriculture/leaderboard",
+    "nodes": [
+      {
+        "id": "labels",
+        "stage": "training",
+        "method": "executed-action-supervision",
+        "label": "Cap sale labels against stock after applying unit moves and derive realized animal purchases",
+        "requires": [],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/Decem-Y/kaggriculture-bc/blob/aee439423f1d714ae4a0e24487900883ead04e3f/src/labels.py#L107-L132",
+        "source_sha256": "8b46cbbd01ac0aa34f3d14ad5ff679795176b4ef64d2b35bb362d47c994baffd",
+        "author_report": "https://www.kaggle.com/competitions/kaggriculture/writeups/7th-place-my-solution-only-behavior-cloning-t"
+      },
+      {
+        "id": "recency",
+        "stage": "training",
+        "method": "replay-behavior-cloning",
+        "label": "Train on recency-weighted replays with team, version and outcome conditioning and specialize on recent versions",
+        "requires": [
+          "labels"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/7th-place-my-solution-only-behavior-cloning-t"
+      },
+      {
+        "id": "unit",
+        "stage": "model",
+        "method": "autoregressive-unit-target-decoding",
+        "label": "Condition unit commands on earlier units and on multiple possible task and tile targets",
+        "requires": [
+          "recency"
+        ],
+        "evidence_kind": "author_report",
+        "evidence": "https://www.kaggle.com/competitions/kaggriculture/writeups/7th-place-my-solution-only-behavior-cloning-t"
+      },
+      {
+        "id": "protect",
+        "stage": "postprocessing",
+        "method": "resource-preserving-game-rules",
+        "label": "Liquidate predicted shed overflow and return carried goods before terminal settlement",
+        "requires": [
+          "unit"
+        ],
+        "evidence_kind": "code",
+        "evidence": "https://github.com/Decem-Y/kaggriculture-bc/blob/aee439423f1d714ae4a0e24487900883ead04e3f/src/policy.py#L296-L382",
+        "source_sha256": "fad0d4b7791ba37b84c053b6b799a793911aa13dc49bddea136f9fffc2029953",
+        "author_report": "https://www.kaggle.com/competitions/kaggriculture/writeups/7th-place-my-solution-only-behavior-cloning-t"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "experiment": "C61",
+  "scope": "Offline planner intervention. Compare a single challenger alongside the same baseline under identical sealed fit and scoring rules. The unit is a task family, never a seed or prompt rotation.",
+  "snapshot": "ee3808b8572e175baad6650a347d3d48d9c7fc46",
+  "skills": ["ml-plan", "ml-research"],
+  "index_sha256": "681bb1406cc149cea71fa69ea0492177002ae763021601cb4c6be1c038044f7a",
+  "model": "mlx-community/Qwen3-1.7B-4bit",
+  "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+  "weights_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+  "arms": ["original", "current", "indexed", "neutral"],
+  "rule": "Mean next-letter logit over all cyclic permutations, with one appearance per position. Highest mean wins, ties by name. No tool calls or outcome feedback. Neutral is the executable default at this budget.",
+  "seeds": [271, 811],
+  "search": {"slots": 2, "folds": 3, "finalists": 2, "max_fits": 8, "minimum_gain": 0.001},
+  "primary": ["indexed", "original"],
+  "secondary": [["current", "original"], ["indexed", "current"], ["indexed", "neutral"]],
+  "gate": "Require a strictly positive lower paired 95% bound for both seeds in both previously unused families and no negative upper bound anywhere for the primary comparison. Descriptive only: overlapping splits, one language model, no claim of universal superiority.",
+  "cases": [
+    {"id":"19", "name":"vehicles", "prior_use":false, "rows":1728,
+     "url":"https://archive.ics.uci.edu/static/public/19/car+evaluation.zip", "sha256":"1559d51dcf327f4f8c71b711ceed7fd95a382fc8d8e1998667f4f23b82860403",
+     "description":"Four-class classification of configurations defined by six low-cardinality categorical features. Predict acceptability on unseen combinations. Maximize accuracy on a stratified random split.",
+     "traits":["supervised-classification","tabular-input","categorical-input"], "exclude":["car-evaluation","car-evaluation-dataset"]},
+    {"id":"380", "name":"comments", "prior_use":false, "rows":1956,
+     "url":"https://archive.ics.uci.edu/static/public/380/youtube+spam+collection.zip", "sha256":"bd6182891adb3cfc8334b82c062176dfbebc563bf0ba07e31c2645f916865a0a",
+     "description":"Binary spam detection using short text only. Comments contain punctuation, URLs and spelling variation. Maximize average precision on unseen normalized message groups.",
+     "traits":["supervised-classification","text-input","short-text","repeated-entities"], "exclude":["youtube-spam-collection","youtube-spam"]},
+    {"id":"374", "name":"energy", "prior_use":true, "rows":19735,
+     "url":"https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip", "sha256":"2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+     "description":"Hourly electricity demand forecast. Only calendar hour, weekday, month and weekday versus weekend are known for future days. Minimize RMSE on later days, using a one-day gap.",
+     "traits":["supervised-regression","tabular-input","time-order","multi-step-forecast","known-future-covariates","hourly-forecast","workingday-calendar"], "exclude":["appliances-energy-prediction","appliances","household-energy"]}
+  ]
+}

@@ -450,3 +450,112 @@ Ten new OTTO graphs cover all final top-ten placements, with 47 dependencies and
 The local author catalogue now contributes portable review data for 2,480 final team places across 538 competitions. The snapshot links 2,478 original posts to document coordinates, including 1,857 with connected document structure and 426 with an exact code graph citation. Two missing openers are represented explicitly. The existing restricted-contest filter excludes 17 links. Original writeup text is read locally to verify digests and stays outside the bundle. The embedded and external-catalogue queues match. Rebuilding and packing the index reproduced the bytes, and replay checked all 16,743 coordinates. [Source and query audit](../benchmarks/campaign/reports/portable-writeup-review-c59.json)
 
 Examined all ten final ECG Digitization positions. The index adds 52 pipeline nodes, 46 dependencies, three pinned code anchors and 24 method guides. The crossing-supervision paper adds a matched research hypothesis with both gains and region-specific deterioration. A second hypothesis isolates one-pass raster resampling under identical geometric maps. The combined backlog has 3,721 pending places, including 347 with code edges between distinct methods. [Ten diagrams and methods](../benchmarks/campaign/ECG-RANKED-GRAPHS.md) · [Coverage](../benchmarks/campaign/research-index-coverage-20261210.json)
+
+## C60 Separate resource coverage from dispatch optimization
+
+The Kaggriculture simulator confirmed 70/96 wins with five crops versus 48/96 with three under both dispatch rules. Joint assignment improved bank margins but changed no outcomes. The selected policy still lost all 24 games against the strongest held opponent. Independent replay reproduced the 192 development and 384 confirmation games. These results apply to the scripted league. The official rank remains unknown. [Protocol and traces](../benchmarks/campaign/KAGGRICULTURE-RANKED-GRAPHS.md)
+
+Five ranked graphs add 18 dependencies. Replay label correction and function-preserving growth remain open hypotheses. Rebuilding the portable database twice reproduced its raw and packed hashes. Both the portable and extended review queues agreed with the independent primary catalogue. [Index coverage](../benchmarks/campaign/research-index-coverage-20261210.json)
+
+## C61 Compare the original planner, current planner and retrieval
+
+The frozen local Qwen3 1.7B chooser made 48 rotated choices before training. Across 24 sealed runs, 190 fits took 56.1 summed fit-process seconds. Both revised arms reached 99.65% mean vehicle accuracy versus 92.59% with the original instructions. Comment AP gains were small with intervals spanning zero. The index produced identical comment forecasts to the current instructions and raised hourly RMSE by 0.884 on one reused time split. Only one new family cleared both seeds. The rule required two. Retain the default. This measures a constrained decision with fixed implementations. Full agent performance remains open. [Planning protocol and results](../benchmarks/system/SKILL-CHOICE.md)
+
+## C62 Test a retrieved text method outside the original menu
+
+The NB log-ratio card retrieved for comments prompted 18 fits with exact export replay in 17.79 summed recipe seconds. The comment target digests match C61. Against binary features the two sentiment gains were +0.02400 and +0.01185 F1, while spam effects changed sign. Only the first sentiment comparison against binary cleared its paired interval. Keep the candidate experimental. Regrading C61 and C62 from the saved predictions reproduced all 36 paired contrasts. [Text outcomes](../benchmarks/system/text-weight-c62-results.json) · [Index follow-up](../benchmarks/campaign/RESEARCH-INDEX.md#add-measured-outcomes-to-a-separate-index)
+
+The [cohort audit](../benchmarks/campaign/reports/cohort-evidence-c62.json) checks the ten blind brief and plan bindings and their measurement scopes. It records no verified official rankings.
+
+## C63 Check sensitivity to balanced menu orders
+
+The [144 additional choice records](../benchmarks/system/choice-order-c63-votes.jsonl) cover three additional balanced orders, 928,518 input tokens and 77.49 local inference seconds. Two of nine decisions kept the same winner across all four arrangements. The original instructions chose trees on vehicles in all three new arrangements. [Per-arm choices](../benchmarks/system/choice-order-c63-results.json)
+
+## C64 Measure the effect of those choices
+
+All 32 matched arms completed within 252 of 256 fits and 79.06 summed fit-process seconds. C61 prediction hashes matched for each overlapping recipe. The vehicle gain became a tie, comment gains reversed and the energy interaction remained weaker than cyclic Ridge. No task had strict indexed wins over the original across all four designs. This reuses the C61 labels and changes no defaults. [Sensitivity table and receipts](../benchmarks/system/SKILL-CHOICE.md#c63-and-c64-does-the-ordering-matter)
+
+## C65 Transfer balanced proposals to three new datasets
+
+The four policies used 274 fits in 24 isolated runs. The 144 proposal scores took 35.35 seconds in addition to 135.87 summed fit-process seconds. Balanced proposals improved question accuracy over a single cycle, tied the profile router there and on CO, and lost to the router on one ring-count panel. No family cleared the registered primary rule. The current defaults stand. Development replay reproduced all 24 selections. Two text variants produced virtually identical probabilities and the calendar tree lost on later observations despite winning all three folds. [Results and reproduction](../benchmarks/system/BALLOT.md)
+
+The separate seed-42 smoke test ran local inference through export and grading in one command, using 12 fits. A second invocation reproduced the original summary. Its result is excluded from the C65 comparison. [Example run](../benchmarks/system/ballot-example-result.json)
+
+## C66 Compare first-fold diversity on four datasets
+
+All 18 runs and 240 fits completed. The filter changed the board shortlist on both seeds. The nine pairs of held forecasts matched exactly. Keep the experimental flag off by default. [Split definitions, forecasts and cost](../benchmarks/system/DISTINCT.md)
+
+## C67 Measure equal pairs against the actual selected ensemble
+
+Reused the registered C66 development forecasts and refit two changed pairs with four additional fits. Seven ties, two additional correct SST-2 answers on one seed, and a 2.453 RMSE deterioration on the 2014 PM2.5 window. Removing the earliest validation fold reversed the latter development gain. The read-only audit now reports that sensitivity. The panels had prior exposure. [Choices and paired intervals](../benchmarks/system/subsets-c67-results.json)
+
+## C68 Transfer the fold-sensitivity test
+
+The [registered comparison](../benchmarks/system/STABILITY.md) completed 144 shared fits and 36 exports on twelve panels from six new datasets. Replaying all panels reproduced the frozen reports. Per-group losses independently reproduced the grades and paired intervals. The stability veto prevented a regression on Jena 2016, rejected gains on banknotes and Jena 2015, and missed a regression on household power. Keep it diagnostic.
+
+## C69 Verify the ten-case scorecard
+
+The [scorecard](../benchmarks/campaign/SCORECARD.md) was rebuilt from the deadline cohort and the sealed plan and measurement receipts. Two local test files passed SHA256, schema, ordered ID and probability checks over 299,984 fraud and 299,844 airline rows. The access flags refer to the December 10 snapshot. All ten official ranks remain unverified.
+
+## C70 Validate at the forecast horizon
+
+All [16 daily panels](../benchmarks/system/ORIGINS.md) completed 480 fits. All model and CSV replays matched. Repeating the run produced the same report hash. Seasonal validation improved birth forecasts and worsened bridge forecasts. Matching input distributions always chose the same seasonal schedule. Neither primary comparison met the promotion rule.
+
+## C71 Fit a seasonal forecast weight
+
+The [exploratory annual correction](../benchmarks/system/anchor-c71-results.json) reused the C70 predictions after inspection. Recent weights improved three series and worsened temperature. Combined-window weights improved only electricity and bridge traffic. The annual control alone still won on electricity. Replaying the experiment reproduced all 16 frozen choices and losses. Keep the correction opt-in pending new sources.
+
+## C72 Test annual weighting on new sources
+
+The [transfer protocol](../benchmarks/system/anchor-c72.json) ran unchanged on 16 further origins with 480 shared fits. All choices were frozen before grading. The recent weight lowered pooled RMSE on river discharge, tied on sunspots, and raised error on Wikipedia views and Bitcoin transaction counts. Three of eight changed forecasts improved. No source passed the positive lower bound requirement and one had a negative upper bound. [Receipts and losses](../benchmarks/system/transfer-c72/results.json) support keeping the optional export disabled by default.
+
+## C73 Select and refit mixed numeric and text models
+
+[Random Acts of Pizza](../benchmarks/campaign/PIZZA.md) used 60 fits across three seeds. All three group partitions selected the word representation and produced identical submission bytes. The paired AUC difference against metadata was +.03497 with interval [.00618, .06030]. The independent rank-sum check reproduced all six outputs for each seed. The official MLE-bench grader assigned Bronze. The original Kaggle contest awarded no medals.
+
+## C74 Reconcile the MLE-bench pilots
+
+The [coverage audit](../benchmarks/campaign/reports/mle-progress-c74.json) matched six task graders, six board snapshots and 18 threshold evaluations to the pinned checkout. Three tasks passed medal thresholds at all seeds. The remaining 69 unmeasured tasks stay in the inventory.
+
+## C75 Expose measured effects during research
+
+The [context lookup](../benchmarks/campaign/RESEARCH-INDEX.md#search-while-planning-a-task) joins seven comparison records to method queries. It preserves matched controls, study scope, missing capabilities and source hashes. The observed effects inform future experiments. No improvement from using the lookup itself has been established.
+
+## C76 — 2026-12-12 15:53 MSK — From a predictable midpoint to a delayed crossing
+
+**PLANNED.** The C39 spot proxy used prints. A received quote permits a stronger test. On BTCUSDT and ETHUSDT Binance futures use the first UTC day of each month Jan 2024–Apr 2025, separately per asset. One decision every 12 s after 60 s warmup. Train Jan–Apr, expand by one whole day for each May–Aug development day, lock before the final eight dates. No adaptation on held data. The Jan 2025 BTC file was checked for schema and clock quality before registration. No held forecast or PnL inspected.
+
+- On the same features and days, compare zero, return history ridge, + queue imbalance, + normalized best-quote event flow, and a shallow histogram regressor. Test if adding queue and then flow reduces future midpoint RMSE. 2 s primary, 10 s secondary. Compare by date, never count ticks as independent replications.
+- For the same tree learner contrast a current-to-future mid forecast with predicting the change between entry and exit midpoints after a 50 ms delay on both legs. Expect less overtrading. Keep a fixed entry rule using the observed spread and a 0.5 bp safety margin. Compare immediate observed quotes, 50 and 300 ms on identical intentions. Charge crossing and 2 bp per side as the main cost scenario, 0 and 5 as sensitivities. These are assumptions. Report break-even costs, missing exits, depth failures and path drawdown. No passive fills. Test 0.001 BTC / 0.01 ETH, stress at 10x. No trading account access.
+- Select forecast by development MSE and trading policy separately by development net per scheduled decision, including staying flat. Require positive complete PnL on at least 3 of 4 development dates and in aggregate at both delays. Withhold an edge claim unless both assets improve with a positive lower bound across paired held dates and no missing exits. Treat even a pass as exploratory on sparse first-of-month samples. Max 110 fits total, fixed seed, no tuning. Stop on invalid causal inputs or replay mismatch. Review the archived solutions as hypotheses only.
+
+**C76 COMPLETED.** 41,146,361 L1 updates, 100 fits, 16.68 s fit process. Exact export replay and a second run succeeded. Primary 2 s RMSE fell from 1.01233 to 0.98282 bps on BTC and 1.47502 to 1.44110 on ETH with the queue representation. Flow changed that to 0.98272 and 1.44143. Development chose flow on BTC and the delayed tree on ETH. All four policy selections stayed flat. No model exceeded the 2 bp per side plus observed spread and 0.5 bp hurdle. The delayed target did not rescue this. In a separate zero-fee sensitivity BTC 2 s flow averaged 0.451 bps after crossing at 50 ms, below a 4 bp round trip. ETH at that rule had missing exits. No evidence of executable net profit. Follow up by measuring the forecast/intent/crossing gap with fixed actions and a held-date bootstrap.
+
+## C77 — 2026-12-12 16:03 MSK — Multi-series direct versus recursive paths
+
+**PLANNED.** The daily C70–72 seasonal gains failed to generalize. Test sharing across series of the same frequency on the entire Hourly (414), Weekly (359) and Daily (4,227) partitions of M4. Use only the training files and three trailing disjoint validation horizons for selection. One final evaluation per series on the published test file. No test fine tuning. Compare against last value and the M4 seasonal lag, then the original winning submission 118 as a post-freeze reference on aligned IDs. The 5,000 series are a subset, with no competition rank claim.
+
+- Fit one normalized direct multi-output ridge per frequency, versus a single-step ridge rolled forward. Both see the same training origins. Combine equally as in the direct/recursive idea from M5. Separately test a pooled multi-resolution representation and a nonlinear randomized-tree learner. All hyperparameters fixed. Retain the seasonal and constant controls. Include a weekly-repeat candidate for daily series. Compare by unweighted mean series MASE at official m=24/1/1. Aggregate per frequency, then also give the equal-series result. Calculate paired intervals by series, acknowledging dependence.
+- Hypothesis: the pooled direct model beats seasonal naive on hourly. The pair improves over direct if recursion errors are complementary. The frequency-level minimum validation MASE among singles and fixed mixtures should improve over the seasonal control. Require positive lower bounds in at least two frequencies and no significant harm to make a transfer claim. Forecast ledgers and exact replay required. 48 fits with 4 restart slots. Treat generalization outside M4 as untested. No checkpoint pretraining.
+
+C77 pre-fit check found one constant prefix on the first Daily validation cutoff. Its MASE is undefined. Retain the forecast, omit undefined denominators from that fold for every arm equally, report counts, and require valid scales for every final test row. One shared training window grid per fold, targets standardized by the input window only and clipped at ±8 standardized units. Compare direct/recursive pair, plus an equal triple of direct, pooled and forest. A trailing weekly-repeat baseline applies only when its configured cycle differs from the MASE period.
+
+**C77 COMPLETED.** 48 fits in a 37.48 s fit subprocess. Exact bundle and CSV replay passed. The selector retained lag 24 on Hourly (1.1932), picked direct on Weekly (2.4850 versus 2.7773), and persisted on Daily (3.2784). Direct only reached 1.3278 hourly but would have lowered Daily to 3.1551. Equal direct/recursive was worse than direct in all three groups. The seasonal promotion condition cannot pass with two unchanged groups. Regrading the archived submission 118 on the same IDs gives 0.8930, 2.3559 and 3.4463 respectively. These are retrospective MASE comparisons, not official ranks. Investigate horizon-specific corrections to seasonal shapes. Keep the original result frozen.
+
+## C78 — 2026-12-12 — Hourly shape, scale and delayed validation
+
+**PLANNED.** The hourly C77 deficit suggests that level normalization alone loses relevant daily and weekly phase. Predict deviations from lag 24 using a single horizon-conditioned histogram model. Test 24-hour anchors alone versus adding 168- and 336-hour analogues, then a fixed mean. Compare with daily persistence, weekly persistence and their simple average. Fit and export the best mean validation MASE choice using three earlier 48-hour cutoffs. No post-test reweighting. Use identical input windows and anchor denominators for both learned variants. At most 8 fits plus 2 recovery attempts per group. Hourly M4 is explicitly post-inspection. For a transfer test, freeze the same method on ETTh1 and ETTh2 with seven columns each, testing the last 8 disjoint 48 h origins. No fitting on these eight horizons. Refresh only observed context. Compare daily persistence with selection on equal series/origins, group errors by time across both transformers. No universal promotion from a single family. Stop on any missing observation, gap or replay mismatch.
+
+**C78 COMPLETED.** 24 fits in a 62.53 s subprocess. Validation chose the weekly variant on M4 Hourly and ETTh1, and the local variant on ETTh2. MASE moved from 1.1932 to 0.7804, 0.9562 to 0.8496 and 1.0672 to 0.8986 respectively. A raw prior-week copy lost on all three. This is post-inspection on M4 and a short transfer test on two related transformers. It supports conditioning a forecast on multiple periods, with no evidence about trading costs.
+
+## C79 — 2026-12-12 — Receipt-aligned cross-asset forecasts and realized risk
+
+**PLANNED.** Use the 16 previously inspected BTC and ETH futures dates for training, with the last four as one chronological development window. Freeze before testing the eight first-of-month UTC dates May–Dec 2025 on the same pair. Information is joined by receipt cutoff, never by next tick. Measure (a) two-second midpoint changes on the C76 grid and (b) the next minute's realized volatility from five non-overlapping 12-second log returns on a one-minute grid. Compare a fixed histogram regressor using own features with adding the other asset on the same complete rows. Include zero return and last realized volatility, and a matched price and queue ablation for transfer. Past 1, 5 and 15 minute volatility use only that day's observations. Choose forecast by validation RMSE, never by test.
+
+A plausible mechanism is common market pressure affecting both books. Require positive lower paired 95% date-bootstrap differences on both assets per target before recommending cross-asset features. Also report two-sided costs on the exact same lower-threshold intentions at 50 ms and 300 ms, beside fee-aware actions. Unobservable exits invalidate portfolio PnL. Stay offline. Budget 24 fits plus four recovery attempts. Do not select or advertise a trading policy from this diagnostic.
+
+**C79 COMPLETED.** 24 fits in a 14.05 s fit subprocess. Adding queue features reduced two-second forecast error on all eight new dates for both assets. Other-book information improved pooled two-second RMSE by 0.00103 bps on BTC and 0.00154 on ETH. Only the latter had a positive lower bound. Neither risk comparison supported a general cross-book gain. Validation-selected risk errors improved on last-minute realized volatility on every held date. With modeled fees the policy produced no orders. BTC's 1,731 lower-hurdle actions averaged +0.500 bp at 50 ms before fees, −3.500 after fees. ETH had 17 unpriced exits. Exclude incomplete outcomes from profitability claims. [Report](../benchmarks/system/TEMPORAL.md)
+
+**C76–79 verification.** Repeating each run reused every fit. Independent checks matched exported models, forecast rows, benchmark IDs, MASE, quote-side selection, resolved counts and cashflows. The original C77 audit counted one floating-point tie as a daily win. The saved comparison now treats differences within relative 1e-12 and absolute 1e-14 as ties. No models or scores changed. The history-only interface reproduced all 5,000 C77 series, all 414 C78 Hourly paths, plus eight example market forecasts from the raw tapes.
+
+**Integration verification.** The clean four-study replay repeated 196 fitted models and reproduced the stored panels and individual errors. The search interface now separates measured trial cards from source reviews. The additional binary ledger audit matched a hand-worked two-sided example including a partial execution and an unfilled request. No real binary fills were used to validate the new code. No trading account was accessed.

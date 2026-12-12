@@ -1,0 +1,36 @@
+{
+  "name": "short-request",
+  "id": "id",
+  "target": "accepted",
+  "metric": "auc",
+  "split": "group",
+  "group": "author_group",
+  "positive_label": 1,
+  "folds": 3,
+  "seed": 42,
+  "minimum_gain": 0.001,
+  "max_fits": 20,
+  "numeric": [
+    "prior_posts",
+    "account_age"
+  ],
+  "extra": [
+    "length",
+    "links"
+  ],
+  "text": "document",
+  "candidates": [
+    "metadata",
+    "style",
+    "word",
+    "mixed",
+    "trees"
+  ],
+  "research": {
+    "contest": "short-request",
+    "description": "Classify short requests using past activity, explicit style and word or character n-grams.",
+    "traits": [
+      "short-text-variation"
+    ]
+  }
+}

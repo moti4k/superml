@@ -6,6 +6,33 @@ The canonical comparison uses at least three seeds, reports mean and SEM across 
 
 The workflow research catalog covers [MLE-STAR](https://arxiv.org/abs/2506.15692), [Gome](https://arxiv.org/abs/2603.01692v3), [MLEvolve](https://arxiv.org/abs/2606.06473v2) and [HMA](https://arxiv.org/abs/2610.13494v2). HMA reports 78.2% on 75 tasks at six hours in its preprint. Compare that protocol, models and resource accounting separately from the official main table. MLE-STAR's Lite ablation measured the same Any Medal rate for its adaptive blend and simple averaging. That is a reason to include a matched averaging control in a future ensemble test.
 
+## Measured coverage
+
+The [C74 coverage ledger](reports/mle-progress-c74.json) reconciles six task-specific pilots against the hashes of all four upstream split lists. The three seeds share the same held population within each task. The table uses the frozen selection, including the target-wise NOMAD policy. It excludes later improvements chosen with access to scores, external predictions, unrelated test populations and the Spaceship development task.
+
+| Lite task | Seed 41 | Seed 42 | Seed 43 | Distinct export hashes | MLE-bench threshold on all seeds |
+|---|---:|---:|---:|---:|---|
+| Spooky log loss ↓ | .44091 | .40848 | .40848 | 2 | None |
+| Leaf log loss ↓ | .06297 | .06297 | .06297 | 1 | None |
+| NOMAD mean RMSLE ↓ | .05747 | .05886 | .05747 | 2 | Silver |
+| Insults AUC ↑ | .89858 | .89900 | .89858 | 2 | Gold |
+| Cactus AUC ↑ | .99884 | .99925 | .99832 | 3 | None |
+| [Pizza AUC ↑](PIZZA.md) | .69676 | .69676 | .69676 | 1 | Bronze |
+
+Six of 22 Lite tasks have receipts. The remaining 16 Lite, 38 Medium and 15 High tasks are unmeasured. Three tasks crossed a medal threshold on every run. The tasks were chosen for data access and feasibility under heterogeneous CPU budgets. A suite-wide success rate and a comparison with leaderboard agents remain unmeasured.
+
+Run the first command to rebuild the ledger from the local receipts. For the second, use the [pinned checkout and environment](PIZZA.md#replay-c73) and download the six board files into a separate directory. The script verifies upstream grading source hashes, board bytes and split membership. It reruns the official threshold calculation for all 18 stored scores. Raw predictions require the individual task replays.
+
+```bash
+python -m benchmarks.campaign.mle_progress
+mkdir -p "$root/boards"
+for task in spooky-author-identification leaf-classification nomad2018-predict-transparent-conductors detecting-insults-in-social-commentary aerial-cactus-identification random-acts-of-pizza
+do
+  curl -fsSL "https://media.githubusercontent.com/media/openai/mle-bench/$rev/mlebench/competitions/$task/leaderboard.csv" -o "$root/boards/$task.csv"
+done
+python -m benchmarks.campaign.mle_progress --reference "$root/upstream" --boards "$root/boards"
+```
+
 ## Inventory
 
 ```bash

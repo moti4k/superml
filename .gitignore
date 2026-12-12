@@ -13,3 +13,6 @@ docs/
 marlink-data/
 self-refine/logs/
 !self-refine/logs/.gitkeep
+.venv/
+.ruff_cache/
+.superml-runs/

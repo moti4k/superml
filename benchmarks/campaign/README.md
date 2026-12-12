@@ -8,7 +8,9 @@ The [SuperML operating and self-improvement protocol](SUPERML-RESEARCH.md) descr
 
 The [Eedi and NFL audit](FAST-AUDIT.md) includes the anonymized plans, top-five graphs from both competitions, source anchors, final standings and controlled follow-up recipes. See the [diagram gallery](FAST-AUDIT-GRAPHS.md) and [machine-readable comparison](reports/fast-audit-20261210.json).
 
-The [deadline-cohort status](cohort-status-20261210.json) keeps all ten cases, their frozen blind plans, exact scopes of numerical evidence and status of official score access.
+The [deadline-cohort status](cohort-status-20261210.json) keeps all ten cases, their frozen blind plans, exact scopes of numerical evidence and status of official score access. The [recomputed audit](reports/cohort-evidence-c62.json) verifies all ten plans and records the artifact hashes for each case. No official rank has been verified.
+
+The [deadline scorecard](SCORECARD.md) joins the ten plans with numerical results, measurement populations and archived access checks. Run `python -m ml_system.campaign.scorecard` to validate both the table and [JSON](reports/scorecard-c69.json) against source reports. Supply `--fraud PATH --airline PATH` together to check both prediction CSVs by SHA256, header, complete ID sequence and probability range. The table uses submission deadlines. Some blind receipts keep earlier case numbers, so the join checks both the competition slug and the sealed receipt. Use `--write` to regenerate the two documents after reconciliation.
 
 ## Idea lookup by problem and data
 
@@ -56,7 +58,7 @@ Kaggle harvesting uses the locally authenticated official Python SDK. The experi
 
 The call observation index contains 1,806 source files from 1,408 competitions and 6,455 code observations. Observations were found in 1,101 files from 946 competitions. The index includes 155 records with an attributed placement. The separate method audit contains 31 ranked solution graphs from eight competitions. Twenty-two graphs link to specific code. The first catalogue pass completed 3,271 of 3,271 registered Kaggle competitions. The pass requested at most one eligible public notebook per contest. [Coverage receipt](coverage-c37-20261210.json) · [Optiver source graphs](OPTIVER-SOLUTION-GRAPHS.md)
 
-The pipeline extractor inspected 11,410 pinned source records. It found 2,166 partial graphs across 790 contests, representing 2,067 distinct source digests. The reviewed index contains 141 ranked pipelines across 39 evaluation scopes. [Dependency evidence and audited examples](CODE-FLOW-GRAPHS.md) · [Temporal, document and categorical solution audits](EVENT-TEXT-TABULAR-RANKED-GRAPHS.md) · [OTTO top-ten diagrams](OTTO-RANKED-GRAPHS.md) · [ECG top-ten diagrams](ECG-RANKED-GRAPHS.md)
+The pipeline extractor inspected 11,410 pinned source records. It found 2,166 partial graphs across 790 contests, representing 2,067 distinct source digests. The reviewed index contains 146 ranked pipelines across 40 evaluation scopes. [Dependency evidence and audited examples](CODE-FLOW-GRAPHS.md) · [Temporal, document and categorical solution audits](EVENT-TEXT-TABULAR-RANKED-GRAPHS.md) · [OTTO top-ten diagrams](OTTO-RANKED-GRAPHS.md) · [ECG top-ten diagrams](ECG-RANKED-GRAPHS.md) · [Kaggriculture diagrams](KAGGRICULTURE-RANKED-GRAPHS.md)
 
 Use the transfer command to query prior evidence based on the input contract. It excludes the destination competition and never derives effect sizes from ranks.
 
@@ -192,6 +194,8 @@ python -m ml_system.campaign.farm_search /path/to/engine-cache \
 python -m ml_system.campaign.farm_crew /path/to/engine-cache \
   benchmarks/campaign/tasks/kaggriculture-crew-c20.json runs/kaggriculture-crew
 ```
+
+[C60 dispatch comparison](KAGGRICULTURE-RANKED-GRAPHS.md#c60-controlled-dispatch-and-crop-menu) compares two crop menus and two job assignment rules through the official interpreter, with separate sealed development and confirmation receipts. Its reproduction command also verifies the ten-case cohort ledger.
 
 C20 saves the development selection before opening the confirmation panel. Compare its deterministic trace digests with the [C20 receipt](reports/kaggriculture-c20-20261210.json). Elapsed callback timings vary with the run.
 

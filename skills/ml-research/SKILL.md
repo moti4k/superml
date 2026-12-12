@@ -17,3 +17,9 @@ When the research modules are available, search the bundled evidence index with 
 Use `python -m ml_system.campaign.ideas --profile profile.json --source paper` for reviewed paper analyses. A paper and a competition writeup may point to the same experiment. Preserve the paper version, exact comparator, result locator and scope. Archive tags and static call hits are leads. Review the primary material and register a matched local test before turning them into a recipe.
 
 If coverage is sparse, search by task family, learning mechanism and deployment constraint. `python -m ml_system.campaign.literature 'public research keywords'` returns bibliographic metadata from Crossref. Read the original reports before recording findings. Record conflicting results and budget differences, and register separate local controls for the useful claims. For a solution-blind benchmark, avoid adding papers that contain a solution to the exact evaluation task.
+
+## Forecasting and execution
+
+For ordered data, run `python -m ml_system.campaign.trial_lookup 'hourly forecasting weekly residual'` or substitute the task brief. Pass the capabilities and source exclusions from the contract. Check the [temporal review](../../benchmarks/campaign/TEMPORAL-REVIEW.md) and [tested workflows](../../benchmarks/system/TEMPORAL.md). Read the matched comparator and trial scope before selecting an experiment. A period, horizon, or asset change can reverse the effect.
+
+For market tasks record event, receipt, decision, arrival and outcome availability clocks. Compare predictive error with persistence or the visible market, then compare fixed intentions after costs, delays and inventory constraints. Keep no action eligible. Report missing exits separately. Require an audited cash ledger before describing realized returns. A forecast-only result cannot establish deployable profit.

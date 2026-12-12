@@ -1,0 +1,9 @@
+{
+  "experiment": "C64",
+  "scope": "Post hoc robustness on the existing C61 panels. No new task, model or independent confirmation. No changes to the chosen recipes or the gate.",
+  "registration": "399652b262d0c49d7bba6572fad343d09c75bf9444b290cc301893df5d98c05f",
+  "design": "Fit every compatible challenger from the frozen C61 menu alongside its original baseline on both seeds. Replay all four balanced choice designs from C61 and C63. Use the same development selection and export checks. Require every original selected model to reproduce its held predictions.",
+  "expected_arms": 32,
+  "max_fits": 256,
+  "report": "For each task and instruction mode average both held seed scores per design. Report extrema and paired differences across designs. A strict win requires a positive mean difference in every design. Neither seeds nor orders count as independent datasets. Never promote on these results."
+}

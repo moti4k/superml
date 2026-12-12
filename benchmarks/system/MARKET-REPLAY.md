@@ -9,7 +9,7 @@ The market track uses the same contract, time split, fit budget, sealed predicti
 | Order-book HFT | Quote or imbalance control on the same book events | Replay from receipt-time events with gaps, depth, queue assumptions, slippage and size sensitivity |
 | Memecoin universe | Liquid-token and no-trade controls | Point-in-time listings and delistings, liquidity strata, executable size and market lifecycle |
 
-Only the first two rows have measurements in this report. DOGE is a liquid single-token stress case. It does not evaluate a point-in-time memecoin universe.
+C39 evaluated the first two rows. [C76 and C79](TEMPORAL.md) later measured L1 queue features and delayed taker scenarios. Passive fills and market impact remain unverified. DOGE is a liquid single-token stress case. It does not evaluate a point-in-time memecoin universe.
 
 ## Crypto spot
 

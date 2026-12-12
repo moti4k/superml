@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
-"""Generate AGENTS.md from AGENTS_TEMPLATE.md and SKILL.md frontmatter.
+"""Generate Gemini context from AGENTS_TEMPLATE.md and SKILL.md frontmatter.
 
 Also validates that marketplace.json is in sync with discovered skills,
 and updates the skills table in README.md.
@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = ROOT / "scripts" / "AGENTS_TEMPLATE.md"
-OUTPUT_PATH = ROOT / "agents" / "AGENTS.md"
+OUTPUT_PATH = ROOT / "integrations" / "GEMINI.md"
 MARKETPLACE_PATH = ROOT / ".claude-plugin" / "marketplace.json"
 README_PATH = ROOT / "README.md"
 

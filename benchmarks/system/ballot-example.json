@@ -1,0 +1,44 @@
+{
+  "task": {
+    "name": "shell",
+    "target": "rings",
+    "features": [
+      "category",
+      "length",
+      "diameter",
+      "height",
+      "whole",
+      "shucked",
+      "viscera",
+      "shell"
+    ],
+    "categorical": [
+      "category"
+    ],
+    "split": "iid",
+    "metric": "rmse"
+  },
+  "research": {
+    "contest": "abalone",
+    "traits": [
+      "categorical-input"
+    ],
+    "description": "Estimate a nonnegative integer count from seven continuous physical measurements and one three-level category. Minimize RMSE on random unseen rows."
+  },
+  "search": {
+    "slots": 3,
+    "finalists": 3,
+    "folds": 3,
+    "max_fits": 12,
+    "minimum_gain": 0.001
+  },
+  "protocol_sha256": "88db53483af48a84c81b195bd802a8aa9de8b10d1430b05553aa07cf9795fb49",
+  "archive_sha256": "755a6a67c5b266961a3f149ea13be2cfb6e6c727e48cee3c83bc0b4526210ee4",
+  "ballot": {
+    "index_sha256": "6a02f2c1f00840090d0cbbf8846ae1c50784d0d77ac3e48f7847277c7518ade0",
+    "weights_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+    "model": "mlx-community/Qwen3-1.7B-4bit",
+    "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+    "mode": "balanced"
+  }
+}

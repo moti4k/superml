@@ -1,0 +1,5467 @@
+{
+  "C76": {
+    "receipt": {
+      "inputs": {
+        "2024-01-01-BTCUSDT.csv.gz": "bc0c632b31ba5d6f1486e4e2ff88e508fb75ddf80137b4f0752a8af54529124d",
+        "2024-02-01-BTCUSDT.csv.gz": "f4a367aa29da77b9a222403cfc5299a850c028835fd22a6ac380691be6c4c3fa",
+        "2024-03-01-BTCUSDT.csv.gz": "c27ecf806846620603cd0ef6f9698f35cc8f5445ab8b0f00937ee12816c0274c",
+        "2024-04-01-BTCUSDT.csv.gz": "cdface04d6345d3203bb98c0f5ab6e9fedea905f63a54c413692105ad7a41088",
+        "2024-05-01-BTCUSDT.csv.gz": "1a47b06a81ddfdeefd4b6198208078ab9228305002a0302d660564399163e03c",
+        "2024-06-01-BTCUSDT.csv.gz": "fe2860ed31af7cbdd644996dd14534ec2671d6844e8860307e61855ca8f3062c",
+        "2024-07-01-BTCUSDT.csv.gz": "6f55f511d0a9a15fa0f44c24b79fd319e461c0516ea01c82582559ca16637739",
+        "2024-08-01-BTCUSDT.csv.gz": "596afb802ae0d172a73fb28f3bfd274c6f12b9baba7b9e33ea74135301537785",
+        "2024-09-01-BTCUSDT.csv.gz": "2a4ae7ac14a0fdbedd1f6af89fd7b9539b17bc52c4d2ca77417a35762fa27a3a",
+        "2024-10-01-BTCUSDT.csv.gz": "2b5c36a144eebae67b08a844794fe0443b10d649aba999a94ef981612a0d6f08",
+        "2024-11-01-BTCUSDT.csv.gz": "24e369cb3c96de3da6bf600400fbabecf9a950dbf76096ef8284e04ad96d4c47",
+        "2024-12-01-BTCUSDT.csv.gz": "0ec281ec30c2c3aa43d0d2af9c9af95ab90b24c28c55edd39d80e661c91e302d",
+        "2025-01-01-BTCUSDT.csv.gz": "dee988fc250b1f9663074bb49fb2cfb6d4408de8704c6d9616456b4304b600c5",
+        "2025-02-01-BTCUSDT.csv.gz": "215c0a25afabe5b7215c4a720342a8a4f0128b2c9dec44515381c0e5f11b5697",
+        "2025-03-01-BTCUSDT.csv.gz": "f9d98a2d514c77844abb3983b17450e81f316f59f427eb884f2db9a800b0e2df",
+        "2025-04-01-BTCUSDT.csv.gz": "723302d20d4b7f5d45a666f952b3656e0f54548e0eb123f59d293925b4e130ea",
+        "2024-01-01-ETHUSDT.csv.gz": "89b5b9f49ddccd0af8732ae474ab3ca72c318071c441579a270fdf3fcb30626b",
+        "2024-02-01-ETHUSDT.csv.gz": "fe4835975983bc9e568e974e686e8f63623179b58cd7adb10a2a350dd40f3acd",
+        "2024-03-01-ETHUSDT.csv.gz": "3fb47601c672bc270340507eb73fac7bcde8a7be24ea10d7423a5b3da8275f34",
+        "2024-04-01-ETHUSDT.csv.gz": "8122e51bf310ae9de6f1587e18014c7bedf0a2ee09ef24fcb0064d073d1773bd",
+        "2024-05-01-ETHUSDT.csv.gz": "0cf04eb93069e7a4a16c713e3a62686830b37827e0eb242d077cd213f5b4ba45",
+        "2024-06-01-ETHUSDT.csv.gz": "bff8e01bd112305d030fc38e4a151e1ce01834cfdf4031efb8bf2ff7c1240d79",
+        "2024-07-01-ETHUSDT.csv.gz": "9cfd8a0d9b90cc752a324d605bf53efb63bc5f178c45e23fc731dc0bc4f0a67b",
+        "2024-08-01-ETHUSDT.csv.gz": "26067c46dc741951df427c6e7e6316f1b57496ad798c43d1e6f058f20c107d6c",
+        "2024-09-01-ETHUSDT.csv.gz": "5eaad55f3b5cff58496094e6adfe20161981dd7bd0a7370d36dd5c29d56d5d42",
+        "2024-10-01-ETHUSDT.csv.gz": "3dbcfbb4da82a4438b397e79875283377f95802ef39db8c54b6569a4de39f310",
+        "2024-11-01-ETHUSDT.csv.gz": "b7c8c73c394b677c443cebbfbef0241b1b4ebb3975ab5175ec6ebf06deb30d6c",
+        "2024-12-01-ETHUSDT.csv.gz": "ca44a8bf82cceb94195014ec50d0005dc2b2362ce2c5c0b786f81af4cb0a1bec",
+        "2025-01-01-ETHUSDT.csv.gz": "89e860e24bbd324b218b69d1d4b9e84d37d6ca14704625db3cea6cd61fa1f268",
+        "2025-02-01-ETHUSDT.csv.gz": "3ca714c6b61d9321af030647fdfb3849a5eb9f34db893b55aceadf8b8d0cced6",
+        "2025-03-01-ETHUSDT.csv.gz": "33f4afc5466a100b6e8f11489f01b3e2076ecb9c6c87d794a447608d52f3645b",
+        "2025-04-01-ETHUSDT.csv.gz": "e1f4ebc7a28f67240ae0601e99e9f03d370d2c22902fea0d2621b9baa4924779"
+      },
+      "contract": {
+        "venue": "binance-futures",
+        "quantities": {
+          "BTCUSDT": 0.001,
+          "ETHUSDT": 0.01
+        },
+        "days": [
+          "2024-01-01",
+          "2024-02-01",
+          "2024-03-01",
+          "2024-04-01",
+          "2024-05-01",
+          "2024-06-01",
+          "2024-07-01",
+          "2024-08-01",
+          "2024-09-01",
+          "2024-10-01",
+          "2024-11-01",
+          "2024-12-01",
+          "2025-01-01",
+          "2025-02-01",
+          "2025-03-01",
+          "2025-04-01"
+        ],
+        "train_days": 4,
+        "development_days": 4,
+        "horizons_s": [
+          2,
+          10
+        ],
+        "step_s": 12,
+        "max_age_ms": 2000,
+        "delay_ms": 50,
+        "stress_ms": 300,
+        "fee_bps": 2.0,
+        "buffer_bps": 0.5,
+        "seed": 41,
+        "max_fits": 110
+      },
+      "code": {
+        "temporal_run.py": "2a2d1a4fe7e662a089e80941470074fc068d4f7f8358d65db5899870c234e6e9",
+        "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+        "fit_budget.py": "837ea821f6a1a991daa241f7fc5771c283917142a36643b76260944db0be8520",
+        "quotes.py": "a4d5ac98db78085c63550fa7a5315ba1b2abc82cc1bb8ed03bf68d81a85353e0",
+        "quote_features.py": "3c95e5ceca14e3ae9c966a4e25f721dd2a10bfe2bd9cdcef8f0eef64cc001e1c",
+        "quote_replay.py": "940683d409ef8e98052e663ff3a3f20d9148d592fcfb49d6e50e4c0cbdf88209"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0"
+      },
+      "isolation": "macos",
+      "fits": {
+        "max_fits": 110,
+        "attempts": 100,
+        "development": {
+          "ok": 80,
+          "failed": 0,
+          "started": 0,
+          "seconds": 7.646075288996144
+        },
+        "refit": {
+          "ok": 20,
+          "failed": 0,
+          "started": 0,
+          "seconds": 2.4194627919932827
+        }
+      },
+      "exports": {
+        "BTCUSDT-10.joblib": "2a679aa9a44e74403b8aaa4e18895450fe25005be2f8d361d2beaa7f94a053d5",
+        "BTCUSDT-10.parquet": "33db78ab05f97ee893405d4287af02ae45fd3304698f184fbcfe0bff9d4016a3",
+        "BTCUSDT-2.joblib": "816b4ec814f67a6d98e73efdc65c999872a07a710beabc98870b59756caf356b",
+        "BTCUSDT-2.parquet": "3cdfd3b1f7665f28794efa3cd8ee62082622e9c37e151420e085205a82067180",
+        "ETHUSDT-10.joblib": "6d07365221bd280b921ba486047f38ba2f5349eb8722a8511c306537312c9b86",
+        "ETHUSDT-10.parquet": "e9fb5b57d06878b46853a3bba15ac3d314d7b4f125c40754f82a5338ba56d8ce",
+        "ETHUSDT-2.joblib": "be476a037d8c4b68358b3e49c2aeef84404f55196eee46993dd670eafab4345c",
+        "ETHUSDT-2.parquet": "64e9d352ed121f62d2d721a7bd01de85e5ac5873e3aa8899471334df3cfe95ac"
+      },
+      "report": "0b500a0e4ed319c62a2ed0f718ec335dd6893a7ee2054097db855f9645c65333",
+      "fit_seconds": 16.680660208001427
+    },
+    "panels": {
+      "BTCUSDT-2": {
+        "decision": {
+          "forecast": "flow",
+          "policy": "cash",
+          "mse": {
+            "zero": 1.994750970973616,
+            "price": 1.9878187693333644,
+            "queue": 1.9240785412904462,
+            "flow": 1.923897531225794,
+            "tree": 1.9257864157448408,
+            "delayed": 1.9294987895612672
+          },
+          "eligible": {
+            "cash": 0.0
+          }
+        },
+        "gains": {
+          "queue-to-flow": {
+            "control": 0.9828147340486859,
+            "candidate": 0.9827180459959216,
+            "gain": 9.668805276430437e-05,
+            "interval": [
+              -0.0005352535363942812,
+              0.0006524928443314426
+            ],
+            "units": 8,
+            "wins": 4
+          },
+          "tree-to-delayed": {
+            "control": 0.9842841506670315,
+            "candidate": 0.9858006801643638,
+            "gain": -0.0015165294973323862,
+            "interval": [
+              -0.0020949246312240767,
+              -0.0007521775115523432
+            ],
+            "units": 8,
+            "wins": 2
+          },
+          "price-to-queue": {
+            "control": 1.0123280250283793,
+            "candidate": 0.9828147340486859,
+            "gain": 0.029513290979693352,
+            "interval": [
+              0.026814688913003964,
+              0.03306346717454012
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "zero-to-flow": {
+            "control": 1.0168765758341123,
+            "candidate": 0.9827180459959216,
+            "gain": 0.03415852983819068,
+            "interval": [
+              0.03155772411085578,
+              0.037403496634464295
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "zero": 1.0168765758341123,
+          "price": 1.0123280250283793,
+          "queue": 0.982814734048686,
+          "flow": 0.9827180459959216,
+          "tree": 0.9842841506670313,
+          "delayed": 0.9858006801643638
+        },
+        "rows": 57546,
+        "daily": {
+          "2024-09-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 9541.424064440416,
+              "arrival_sse": 10053.54511368466
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 9424.162603043764,
+              "arrival_sse": 9896.699844168752
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 8997.255349686733,
+              "arrival_sse": 9575.81966773415
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 9017.704723066783,
+              "arrival_sse": 9608.305491846157
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 9029.648092187537,
+              "arrival_sse": 9667.117944628531
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 9057.763344471054,
+              "arrival_sse": 9671.02872757178
+            }
+          },
+          "2024-10-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 15113.515817218595,
+              "arrival_sse": 14796.824474829958
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 14993.312569333219,
+              "arrival_sse": 14705.99159365738
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 14350.493737150333,
+              "arrival_sse": 14179.213935316657
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 14327.45605190461,
+              "arrival_sse": 14157.045935463091
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 14422.898190978858,
+              "arrival_sse": 14258.5074197187
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 14471.70376853612,
+              "arrival_sse": 14257.941985296397
+            }
+          },
+          "2024-11-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 10192.707766476346,
+              "arrival_sse": 10173.374676483852
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 10120.737398209825,
+              "arrival_sse": 10103.178040681178
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 9581.874600001753,
+              "arrival_sse": 9652.474059450096
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 9577.319330514094,
+              "arrival_sse": 9649.081108642418
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 9646.389995207337,
+              "arrival_sse": 9745.01898879047
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 9683.360961159662,
+              "arrival_sse": 9760.603807170819
+            }
+          },
+          "2024-12-01": {
+            "zero": {
+              "rows": 7193,
+              "sse": 2895.5032311248906,
+              "arrival_sse": 2875.490235454522
+            },
+            "price": {
+              "rows": 7193,
+              "sse": 2865.4851159926575,
+              "arrival_sse": 2853.8658413709436
+            },
+            "queue": {
+              "rows": 7193,
+              "sse": 2614.6019030994858,
+              "arrival_sse": 2615.599225878168
+            },
+            "flow": {
+              "rows": 7193,
+              "sse": 2606.0492778051203,
+              "arrival_sse": 2608.0040441496217
+            },
+            "tree": {
+              "rows": 7193,
+              "sse": 2599.535144209587,
+              "arrival_sse": 2601.833461018643
+            },
+            "delayed": {
+              "rows": 7193,
+              "sse": 2599.164281946536,
+              "arrival_sse": 2598.4058461586105
+            }
+          },
+          "2025-01-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 3049.581293012606,
+              "arrival_sse": 3023.171890673473
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 3008.26543137079,
+              "arrival_sse": 2985.714340248454
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 2755.839978101282,
+              "arrival_sse": 2754.682946718036
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 2756.64455488163,
+              "arrival_sse": 2755.308997028859
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 2729.4282767092814,
+              "arrival_sse": 2730.0140187120705
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 2743.287759482927,
+              "arrival_sse": 2738.0274770706983
+            }
+          },
+          "2025-02-01": {
+            "zero": {
+              "rows": 7190,
+              "sse": 2844.990503468898,
+              "arrival_sse": 2883.41948575211
+            },
+            "price": {
+              "rows": 7190,
+              "sse": 2802.5471078620208,
+              "arrival_sse": 2843.7032742699034
+            },
+            "queue": {
+              "rows": 7190,
+              "sse": 2562.163127810068,
+              "arrival_sse": 2624.934049031661
+            },
+            "flow": {
+              "rows": 7190,
+              "sse": 2552.9076325864557,
+              "arrival_sse": 2616.7779909541805
+            },
+            "tree": {
+              "rows": 7190,
+              "sse": 2528.4065558970597,
+              "arrival_sse": 2593.5546076969777
+            },
+            "delayed": {
+              "rows": 7190,
+              "sse": 2542.7856723474943,
+              "arrival_sse": 2601.670024046826
+            }
+          },
+          "2025-03-01": {
+            "zero": {
+              "rows": 7193,
+              "sse": 7451.534643992412,
+              "arrival_sse": 7455.597141386342
+            },
+            "price": {
+              "rows": 7193,
+              "sse": 7384.128608847823,
+              "arrival_sse": 7405.439986595907
+            },
+            "queue": {
+              "rows": 7193,
+              "sse": 6806.295781675566,
+              "arrival_sse": 6894.972419850493
+            },
+            "flow": {
+              "rows": 7193,
+              "sse": 6816.8666880205055,
+              "arrival_sse": 6906.011479515578
+            },
+            "tree": {
+              "rows": 7193,
+              "sse": 6852.873918618676,
+              "arrival_sse": 6949.074254380585
+            },
+            "delayed": {
+              "rows": 7193,
+              "sse": 6887.641439791204,
+              "arrival_sse": 6963.519737668826
+            }
+          },
+          "2025-04-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 8415.49172951419,
+              "arrival_sse": 8458.9659610075
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 8374.964074558662,
+              "arrival_sse": 8434.578640601228
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 7916.584147475472,
+              "arrival_sse": 8051.180464756221
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 7919.224120832829,
+              "arrival_sse": 8055.805341372248
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 7942.264461620734,
+              "arrival_sse": 8083.907458023291
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 7937.667117611622,
+              "arrival_sse": 8059.386151772618
+            }
+          }
+        },
+        "cost_audit": {
+          "zero": {
+            "50": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            },
+            "300": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            }
+          },
+          "price": {
+            "50": {
+              "signals": 78,
+              "closed": 78,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": -0.1314246534007991,
+              "resolved_net_mean_bps": -4.131441989540521,
+              "break_even": -0.06571204190211458,
+              "complete": true,
+              "quote_net": -2.286185580000025
+            },
+            "300": {
+              "signals": 78,
+              "closed": 78,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.3125941711789735,
+              "resolved_net_mean_bps": -3.687447510851053,
+              "break_even": 0.15629545691150476,
+              "complete": true,
+              "quote_net": -2.0662907200000302
+            }
+          },
+          "queue": {
+            "50": {
+              "signals": 1467,
+              "closed": 1467,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.3888411973516904,
+              "resolved_net_mean_bps": -3.611161439194856,
+              "break_even": 0.19442047052619021,
+              "complete": true,
+              "quote_net": -39.68754982000072
+            },
+            "300": {
+              "signals": 1467,
+              "closed": 1467,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.20403144438525078,
+              "resolved_net_mean_bps": -3.7959763046994857,
+              "break_even": 0.10201552456088932,
+              "complete": true,
+              "quote_net": -41.71060038000088
+            }
+          },
+          "flow": {
+            "50": {
+              "signals": 1729,
+              "closed": 1729,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.4506648262392661,
+              "resolved_net_mean_bps": -3.54933292648664,
+              "break_even": 0.2253325397156278,
+              "complete": true,
+              "quote_net": -46.41320116000064
+            },
+            "300": {
+              "signals": 1729,
+              "closed": 1729,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.24121218611665227,
+              "resolved_net_mean_bps": -3.7587854786781234,
+              "break_even": 0.1206061634683619,
+              "complete": true,
+              "quote_net": -49.04521188000065
+            }
+          },
+          "tree": {
+            "50": {
+              "signals": 2925,
+              "closed": 2925,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.43564712710658243,
+              "resolved_net_mean_bps": -3.5643431059156723,
+              "break_even": 0.21782409542406428,
+              "complete": true,
+              "quote_net": -78.5673043000012
+            },
+            "300": {
+              "signals": 2925,
+              "closed": 2925,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.2396228567778985,
+              "resolved_net_mean_bps": -3.76036120931536,
+              "break_even": 0.11981190565688206,
+              "complete": true,
+              "quote_net": -82.76846192000112
+            }
+          },
+          "delayed": {
+            "50": {
+              "signals": 1021,
+              "closed": 1021,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.38888389487909003,
+              "resolved_net_mean_bps": -3.6111090570269577,
+              "break_even": 0.19444229005142713,
+              "complete": true,
+              "quote_net": -26.79033878000032
+            },
+            "300": {
+              "signals": 1021,
+              "closed": 1021,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.1578675959627985,
+              "resolved_net_mean_bps": -3.842117088880804,
+              "break_even": 0.07893410020342168,
+              "complete": true,
+              "quote_net": -28.440977000000196
+            }
+          }
+        },
+        "main": {
+          "zero": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "price": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "queue": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "flow": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "tree": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "delayed": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          }
+        }
+      },
+      "BTCUSDT-10": {
+        "decision": {
+          "forecast": "tree",
+          "policy": "cash",
+          "mse": {
+            "zero": 10.370726403667438,
+            "price": 10.485534349854014,
+            "queue": 10.336861526694074,
+            "flow": 10.339648289019483,
+            "tree": 10.317304230939445,
+            "delayed": 10.321529575929734
+          },
+          "eligible": {
+            "cash": 0.0
+          }
+        },
+        "gains": {
+          "queue-to-flow": {
+            "control": 2.399203522292196,
+            "candidate": 2.3988635616665146,
+            "gain": 0.0003399606256815346,
+            "interval": [
+              -0.00010547993399981912,
+              0.0008696792307695602
+            ],
+            "units": 8,
+            "wins": 5
+          },
+          "tree-to-delayed": {
+            "control": 2.4027081391065073,
+            "candidate": 2.402677527556605,
+            "gain": 3.0611549902470614e-05,
+            "interval": [
+              -0.0016549332895961055,
+              0.0016248005201542348
+            ],
+            "units": 8,
+            "wins": 3
+          },
+          "price-to-queue": {
+            "control": 2.431015095528719,
+            "candidate": 2.399203522292196,
+            "gain": 0.03181157323652295,
+            "interval": [
+              0.02854663394307937,
+              0.036728583000396255
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "zero-to-tree": {
+            "control": 2.432195720932001,
+            "candidate": 2.4027081391065073,
+            "gain": 0.029487581825493603,
+            "interval": [
+              0.025093316992222815,
+              0.036333185788649074
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "zero": 2.432195720932001,
+          "price": 2.431015095528719,
+          "queue": 2.399203522292196,
+          "flow": 2.3988635616665146,
+          "tree": 2.4027081391065073,
+          "delayed": 2.402677527556605
+        },
+        "rows": 57552,
+        "daily": {
+          "2024-09-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 52197.760471706235,
+              "arrival_sse": 51640.75601184365
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 52398.29306459289,
+              "arrival_sse": 51782.20056715772
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 50994.33743463179,
+              "arrival_sse": 50588.23387997749
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 50923.67450527409,
+              "arrival_sse": 50534.41210980662
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 51119.88405895434,
+              "arrival_sse": 50721.16544585305
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 51061.61563127531,
+              "arrival_sse": 50632.865268865105
+            }
+          },
+          "2024-10-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 80303.39991475687,
+              "arrival_sse": 80459.44228137207
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 80272.74805497046,
+              "arrival_sse": 80450.96975994961
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 78964.6396764766,
+              "arrival_sse": 79311.03972574996
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 78935.80168791908,
+              "arrival_sse": 79283.65798548594
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 79304.62969163498,
+              "arrival_sse": 79641.82176798783
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 79138.07900443744,
+              "arrival_sse": 79441.33489015853
+            }
+          },
+          "2024-11-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 64672.99952509583,
+              "arrival_sse": 64788.26394671638
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 64491.70425950122,
+              "arrival_sse": 64629.70433484524
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 63288.18939632749,
+              "arrival_sse": 63568.28882905228
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 63304.98278370411,
+              "arrival_sse": 63584.38225988126
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 63509.33991528551,
+              "arrival_sse": 63801.43890699402
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 63635.20869428171,
+              "arrival_sse": 63908.73199416298
+            }
+          },
+          "2024-12-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 17945.265734476874,
+              "arrival_sse": 18019.119806120878
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 17931.710414047528,
+              "arrival_sse": 18010.25035650519
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 16940.028768919576,
+              "arrival_sse": 17057.985729915712
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 16930.894916005716,
+              "arrival_sse": 17049.744922208814
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 17044.03253129674,
+              "arrival_sse": 17167.640444750934
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 17065.577420316054,
+              "arrival_sse": 17187.223053358113
+            }
+          },
+          "2025-01-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 19218.975851456118,
+              "arrival_sse": 19191.636900865393
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 19140.364564230003,
+              "arrival_sse": 19117.135348822194
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 18394.999931378046,
+              "arrival_sse": 18405.35739042803
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 18390.229346733035,
+              "arrival_sse": 18400.563465196552
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 18422.338301614545,
+              "arrival_sse": 18423.789174853926
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 18429.15484811065,
+              "arrival_sse": 18430.524613596797
+            }
+          },
+          "2025-02-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 18375.745493373015,
+              "arrival_sse": 18485.023282071088
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 18271.443093241956,
+              "arrival_sse": 18383.21747753334
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 17227.416814344484,
+              "arrival_sse": 17393.606536598672
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 17218.70400900228,
+              "arrival_sse": 17385.599940977743
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 17191.895559899756,
+              "arrival_sse": 17352.85087448574
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 17239.44981714776,
+              "arrival_sse": 17395.15381548053
+            }
+          },
+          "2025-03-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 44256.37662162015,
+              "arrival_sse": 44354.99353486739
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 44169.81898456592,
+              "arrival_sse": 44280.091839112916
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 42951.10633002881,
+              "arrival_sse": 43178.8245488901
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 42951.572780640796,
+              "arrival_sse": 43179.53534784705
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 43042.06330659925,
+              "arrival_sse": 43261.44355031235
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 43107.949885521826,
+              "arrival_sse": 43305.976446025714
+            }
+          },
+          "2025-04-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 43482.70777370698,
+              "arrival_sse": 43515.58614661735
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 43446.706647963,
+              "arrival_sse": 43492.631441100515
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 42518.811509353574,
+              "arrival_sse": 42702.616395756064
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 42529.79366362345,
+              "arrival_sse": 42713.88280591587
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 42613.881067002476,
+              "arrival_sse": 42792.649888643944
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 42562.5632145508,
+              "arrival_sse": 42721.93337756416
+            }
+          }
+        },
+        "cost_audit": {
+          "zero": {
+            "50": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            },
+            "300": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            }
+          },
+          "price": {
+            "50": {
+              "signals": 55,
+              "closed": 55,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": -0.6213982972154843,
+              "resolved_net_mean_bps": -4.621344174289198,
+              "break_even": -0.3107033526514053,
+              "complete": true,
+              "quote_net": -1.797439980000109
+            },
+            "300": {
+              "signals": 55,
+              "closed": 55,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": -0.4361546162832969,
+              "resolved_net_mean_bps": -4.436215183637386,
+              "break_even": -0.21807400610026215,
+              "complete": true,
+              "quote_net": -1.7338727400000598
+            }
+          },
+          "queue": {
+            "50": {
+              "signals": 12040,
+              "closed": 12040,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.555179866008167,
+              "resolved_net_mean_bps": -3.4448387129872753,
+              "break_even": 0.2775886436745471,
+              "complete": true,
+              "quote_net": -327.59990906000473
+            },
+            "300": {
+              "signals": 12040,
+              "closed": 12040,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.4165334373901494,
+              "resolved_net_mean_bps": -3.583487076883865,
+              "break_even": 0.2082656505904187,
+              "complete": true,
+              "quote_net": -340.313287260005
+            }
+          },
+          "flow": {
+            "50": {
+              "signals": 11954,
+              "closed": 11954,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.5560491084740781,
+              "resolved_net_mean_bps": -3.443968309499853,
+              "break_even": 0.2780233435862013,
+              "complete": true,
+              "quote_net": -324.8442324400045
+            },
+            "300": {
+              "signals": 11954,
+              "closed": 11954,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.41531367798083707,
+              "resolved_net_mean_bps": -3.5847054716023408,
+              "break_even": 0.20765584485970015,
+              "complete": true,
+              "quote_net": -337.64419048000457
+            }
+          },
+          "tree": {
+            "50": {
+              "signals": 11343,
+              "closed": 11343,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.5405317926498877,
+              "resolved_net_mean_bps": -3.45945916753201,
+              "break_even": 0.27026650711495975,
+              "complete": true,
+              "quote_net": -311.9031619400046
+            },
+            "300": {
+              "signals": 11343,
+              "closed": 11343,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.4191806439153981,
+              "resolved_net_mean_bps": -3.5808073216373835,
+              "break_even": 0.20959095253551305,
+              "complete": true,
+              "quote_net": -322.61598204000455
+            }
+          },
+          "delayed": {
+            "50": {
+              "signals": 9600,
+              "closed": 9600,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.556098936836007,
+              "resolved_net_mean_bps": -3.443900747204043,
+              "break_even": 0.2780494903811292,
+              "complete": true,
+              "quote_net": -264.907646960004
+            },
+            "300": {
+              "signals": 9600,
+              "closed": 9600,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.43375508629106474,
+              "resolved_net_mean_bps": -3.5662431893847315,
+              "break_even": 0.21687763663737192,
+              "complete": true,
+              "quote_net": -274.1084973200038
+            }
+          }
+        },
+        "main": {
+          "zero": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "price": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "queue": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "flow": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "tree": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "delayed": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          }
+        }
+      },
+      "ETHUSDT-2": {
+        "decision": {
+          "forecast": "delayed",
+          "policy": "cash",
+          "mse": {
+            "zero": 2.344689433701972,
+            "price": 2.357294138197829,
+            "queue": 2.261892362319917,
+            "flow": 2.26234504790987,
+            "tree": 2.259000091893255,
+            "delayed": 2.2553353946749897
+          },
+          "eligible": {
+            "cash": 0.0
+          }
+        },
+        "gains": {
+          "queue-to-flow": {
+            "control": 1.4410975422635384,
+            "candidate": 1.4414281853444437,
+            "gain": -0.0003306430809053573,
+            "interval": [
+              -0.0006782644008911931,
+              4.817170778956848e-05
+            ],
+            "units": 8,
+            "wins": 2
+          },
+          "tree-to-delayed": {
+            "control": 1.4458464531035262,
+            "candidate": 1.4482737521280828,
+            "gain": -0.0024272990245566284,
+            "interval": [
+              -0.0035820528158444385,
+              -0.0015330854633612834
+            ],
+            "units": 8,
+            "wins": 0
+          },
+          "price-to-queue": {
+            "control": 1.4750243750836678,
+            "candidate": 1.4410975422635384,
+            "gain": 0.03392683282012943,
+            "interval": [
+              0.030938005370709343,
+              0.03753917553715658
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "zero-to-delayed": {
+            "control": 1.4790117057693424,
+            "candidate": 1.4482737521280828,
+            "gain": 0.03073795364125953,
+            "interval": [
+              0.0258102555725801,
+              0.03696854238833677
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "zero": 1.4790117057693424,
+          "price": 1.4750243750836678,
+          "queue": 1.4410975422635386,
+          "flow": 1.4414281853444437,
+          "tree": 1.4458464531035262,
+          "delayed": 1.4482737521280828
+        },
+        "rows": 57543,
+        "daily": {
+          "2024-09-01": {
+            "zero": {
+              "rows": 7192,
+              "sse": 15759.0624851299,
+              "arrival_sse": 15870.030673812927
+            },
+            "price": {
+              "rows": 7192,
+              "sse": 15732.631086040816,
+              "arrival_sse": 15846.514811460967
+            },
+            "queue": {
+              "rows": 7192,
+              "sse": 15072.298737613028,
+              "arrival_sse": 15337.900932324417
+            },
+            "flow": {
+              "rows": 7192,
+              "sse": 15098.307365413293,
+              "arrival_sse": 15368.195214264913
+            },
+            "tree": {
+              "rows": 7192,
+              "sse": 15054.99258369374,
+              "arrival_sse": 15355.071272308796
+            },
+            "delayed": {
+              "rows": 7192,
+              "sse": 15111.830730653455,
+              "arrival_sse": 15360.651849324971
+            }
+          },
+          "2024-10-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 28300.356482412877,
+              "arrival_sse": 28134.606069665464
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 28104.27965467085,
+              "arrival_sse": 27990.905548951672
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 27311.951131870526,
+              "arrival_sse": 27400.374249747765
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 27330.87589661544,
+              "arrival_sse": 27421.107188368587
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 27660.055658030073,
+              "arrival_sse": 27732.5855061599
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 27703.08403904012,
+              "arrival_sse": 27680.484585626436
+            }
+          },
+          "2024-11-01": {
+            "zero": {
+              "rows": 7193,
+              "sse": 14849.788280093984,
+              "arrival_sse": 15093.72174242813
+            },
+            "price": {
+              "rows": 7193,
+              "sse": 14765.630185908065,
+              "arrival_sse": 15016.40265630882
+            },
+            "queue": {
+              "rows": 7193,
+              "sse": 14003.018132361274,
+              "arrival_sse": 14417.570602911514
+            },
+            "flow": {
+              "rows": 7193,
+              "sse": 14003.153452034423,
+              "arrival_sse": 14411.817674199086
+            },
+            "tree": {
+              "rows": 7193,
+              "sse": 14057.289882993498,
+              "arrival_sse": 14492.492915638053
+            },
+            "delayed": {
+              "rows": 7193,
+              "sse": 14169.458016182376,
+              "arrival_sse": 14563.35431272238
+            }
+          },
+          "2024-12-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 9623.460979782298,
+              "arrival_sse": 9588.062063955997
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 9529.88062521735,
+              "arrival_sse": 9527.815678945273
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 8856.574917074451,
+              "arrival_sse": 8935.606243100006
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 8865.531828252671,
+              "arrival_sse": 8944.12610069853
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 8898.144964809382,
+              "arrival_sse": 8968.154312815925
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 8910.628266762806,
+              "arrival_sse": 8956.126230402411
+            }
+          },
+          "2025-01-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 5494.7408673916,
+              "arrival_sse": 5469.2833678276365
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 5458.589352906286,
+              "arrival_sse": 5442.487895302099
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 4888.118696039848,
+              "arrival_sse": 4932.1468587691
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 4885.789853758909,
+              "arrival_sse": 4928.835726091892
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 4865.20624800129,
+              "arrival_sse": 4912.034864660716
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 4886.996685527065,
+              "arrival_sse": 4916.52170633879
+            }
+          },
+          "2025-02-01": {
+            "zero": {
+              "rows": 7188,
+              "sse": 13386.044781521792,
+              "arrival_sse": 13596.099500867744
+            },
+            "price": {
+              "rows": 7188,
+              "sse": 13271.014581389092,
+              "arrival_sse": 13495.098857234081
+            },
+            "queue": {
+              "rows": 7188,
+              "sse": 12677.122850789718,
+              "arrival_sse": 13018.838173860098
+            },
+            "flow": {
+              "rows": 7188,
+              "sse": 12665.100384203448,
+              "arrival_sse": 13006.200173073343
+            },
+            "tree": {
+              "rows": 7188,
+              "sse": 12675.160425005402,
+              "arrival_sse": 13038.61542096089
+            },
+            "delayed": {
+              "rows": 7188,
+              "sse": 12752.024436374004,
+              "arrival_sse": 13079.547760783025
+            }
+          },
+          "2025-03-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 19921.5207807111,
+              "arrival_sse": 20040.345660282546
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 19849.412910086503,
+              "arrival_sse": 20008.56105960594
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 18966.112274529383,
+              "arrival_sse": 19356.074660069902
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 18970.03954025621,
+              "arrival_sse": 19366.363483395544
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 19104.9968709529,
+              "arrival_sse": 19535.770030777967
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 19135.665306479954,
+              "arrival_sse": 19488.12707325126
+            }
+          },
+          "2025-04-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 18538.935278523488,
+              "arrival_sse": 18267.014909894162
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 18484.688728516438,
+              "arrival_sse": 18249.966997054737
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 17727.926294439072,
+              "arrival_sse": 17633.51115468108
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 17739.168210205447,
+              "arrival_sse": 17652.252799627902
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 17976.18170329237,
+              "arrival_sse": 17893.350653589754
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 18026.5743974391,
+              "arrival_sse": 17902.59273078241
+            }
+          }
+        },
+        "cost_audit": {
+          "zero": {
+            "50": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            },
+            "300": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            }
+          },
+          "price": {
+            "50": {
+              "signals": 104,
+              "closed": 97,
+              "missing_exits": 4,
+              "missing_entry": 0,
+              "rejected": 3,
+              "resolved_mean_bps": 1.0499525403260965,
+              "resolved_net_mean_bps": -2.9498868503306976,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 104,
+              "closed": 100,
+              "missing_exits": 2,
+              "missing_entry": 0,
+              "rejected": 2,
+              "resolved_mean_bps": 0.43826721816066583,
+              "resolved_net_mean_bps": -3.5616292039969846,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "queue": {
+            "50": {
+              "signals": 2781,
+              "closed": 2728,
+              "missing_exits": 7,
+              "missing_entry": 0,
+              "rejected": 46,
+              "resolved_mean_bps": 0.506182210435267,
+              "resolved_net_mean_bps": -3.4938416018643843,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 2781,
+              "closed": 2746,
+              "missing_exits": 11,
+              "missing_entry": 0,
+              "rejected": 24,
+              "resolved_mean_bps": 0.27298412440826314,
+              "resolved_net_mean_bps": -3.7270509980121345,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "flow": {
+            "50": {
+              "signals": 3023,
+              "closed": 2967,
+              "missing_exits": 6,
+              "missing_entry": 0,
+              "rejected": 50,
+              "resolved_mean_bps": 0.4644339197915872,
+              "resolved_net_mean_bps": -3.5355832963236784,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 3023,
+              "closed": 2978,
+              "missing_exits": 15,
+              "missing_entry": 0,
+              "rejected": 30,
+              "resolved_mean_bps": 0.23756793738095458,
+              "resolved_net_mean_bps": -3.762457714472594,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "tree": {
+            "50": {
+              "signals": 4311,
+              "closed": 4215,
+              "missing_exits": 12,
+              "missing_entry": 0,
+              "rejected": 84,
+              "resolved_mean_bps": 0.4389750445084591,
+              "resolved_net_mean_bps": -3.5610669034907945,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 4311,
+              "closed": 4267,
+              "missing_exits": 12,
+              "missing_entry": 0,
+              "rejected": 32,
+              "resolved_mean_bps": 0.21170041357505975,
+              "resolved_net_mean_bps": -3.788354623617701,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "delayed": {
+            "50": {
+              "signals": 2005,
+              "closed": 1969,
+              "missing_exits": 8,
+              "missing_entry": 0,
+              "rejected": 28,
+              "resolved_mean_bps": 0.402868555205621,
+              "resolved_net_mean_bps": -3.5971926102317706,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 2005,
+              "closed": 1986,
+              "missing_exits": 6,
+              "missing_entry": 0,
+              "rejected": 13,
+              "resolved_mean_bps": 0.2021070776811357,
+              "resolved_net_mean_bps": -3.7979779667339164,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          }
+        },
+        "main": {
+          "zero": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "price": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "queue": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "flow": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "tree": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "delayed": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          }
+        }
+      },
+      "ETHUSDT-10": {
+        "decision": {
+          "forecast": "queue",
+          "policy": "cash",
+          "mse": {
+            "zero": 11.682020547426388,
+            "price": 11.698171523414393,
+            "queue": 11.537720862722429,
+            "flow": 11.54442681834597,
+            "tree": 11.591664901958202,
+            "delayed": 11.587353629623971
+          },
+          "eligible": {
+            "cash": 0.0
+          }
+        },
+        "gains": {
+          "queue-to-flow": {
+            "control": 3.4375295009894806,
+            "candidate": 3.4367093188616678,
+            "gain": 0.000820182127812874,
+            "interval": [
+              0.00021501412506701455,
+              0.0012953778797476613
+            ],
+            "units": 8,
+            "wins": 6
+          },
+          "tree-to-delayed": {
+            "control": 3.4508345106291904,
+            "candidate": 3.45296119125259,
+            "gain": -0.0021266806233994906,
+            "interval": [
+              -0.004159266792289074,
+              -5.914104555911608e-05
+            ],
+            "units": 8,
+            "wins": 3
+          },
+          "price-to-queue": {
+            "control": 3.4604115176252495,
+            "candidate": 3.4375295009894806,
+            "gain": 0.02288201663576883,
+            "interval": [
+              0.016637813725318473,
+              0.030617444077329914
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "zero-to-queue": {
+            "control": 3.461465277456759,
+            "candidate": 3.4375295009894806,
+            "gain": 0.02393577646727829,
+            "interval": [
+              0.017611798683852965,
+              0.031480118127851155
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "zero": 3.461465277456759,
+          "price": 3.4604115176252495,
+          "queue": 3.4375295009894806,
+          "flow": 3.4367093188616678,
+          "tree": 3.4508345106291904,
+          "delayed": 3.45296119125259
+        },
+        "rows": 57552,
+        "daily": {
+          "2024-09-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 68280.53037236456,
+              "arrival_sse": 68873.099977164
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 68237.39265852721,
+              "arrival_sse": 68848.0078186326
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 67304.55538617664,
+              "arrival_sse": 68130.94437564068
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 67294.66524364268,
+              "arrival_sse": 68119.26134950071
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 67380.87517915429,
+              "arrival_sse": 68155.85231005233
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 67339.27182696364,
+              "arrival_sse": 68059.44683152123
+            }
+          },
+          "2024-10-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 148802.37940594082,
+              "arrival_sse": 148494.08164518658
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 148606.15759350816,
+              "arrival_sse": 148326.3939385212
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 147614.1382878105,
+              "arrival_sse": 147627.8125152667
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 147516.19008568098,
+              "arrival_sse": 147537.25355514762
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 148257.80696620647,
+              "arrival_sse": 148263.62268911584
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 148560.68725701672,
+              "arrival_sse": 148483.6132277975
+            }
+          },
+          "2024-11-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 92278.37695560436,
+              "arrival_sse": 92352.06700875194
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 92291.89733077657,
+              "arrival_sse": 92379.29961944255
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 90487.57064034847,
+              "arrival_sse": 90782.89897343674
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 90404.40556381701,
+              "arrival_sse": 90695.97290096225
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 91039.21947313906,
+              "arrival_sse": 91353.94118703758
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 91071.1612180309,
+              "arrival_sse": 91343.27743435925
+            }
+          },
+          "2024-12-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 55746.798977353086,
+              "arrival_sse": 55901.06220792812
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 55677.17607065328,
+              "arrival_sse": 55828.25976400016
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 54000.50602331104,
+              "arrival_sse": 54278.227881748644
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 53993.090107559576,
+              "arrival_sse": 54266.19492795771
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 54243.61101765056,
+              "arrival_sse": 54528.36224060318
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 54330.4448417496,
+              "arrival_sse": 54589.39935218201
+            }
+          },
+          "2025-01-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 31729.96511404626,
+              "arrival_sse": 31671.234438898056
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 31687.992362098452,
+              "arrival_sse": 31631.894368573754
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 30688.73229585599,
+              "arrival_sse": 30742.454532560016
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 30695.092613524917,
+              "arrival_sse": 30750.07544324536
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 30933.99592313321,
+              "arrival_sse": 30973.89602694955
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 30925.48713883573,
+              "arrival_sse": 30954.135457351225
+            }
+          },
+          "2025-02-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 77545.0692329374,
+              "arrival_sse": 77898.65899738998
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 77523.986039107,
+              "arrival_sse": 77886.09383114727
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 76461.3140724278,
+              "arrival_sse": 76996.01212497693
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 76483.57433054308,
+              "arrival_sse": 77022.58902412531
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 76844.96408489955,
+              "arrival_sse": 77408.59905749129
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 76765.92122216172,
+              "arrival_sse": 77288.52410971311
+            }
+          },
+          "2025-03-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 115392.16548376287,
+              "arrival_sse": 115684.09183264065
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 115393.39944324284,
+              "arrival_sse": 115695.97893739899
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 114934.57305680244,
+              "arrival_sse": 115570.73104972376
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 114853.07968731236,
+              "arrival_sse": 115484.86290619388
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 116679.75792032007,
+              "arrival_sse": 117214.88640102372
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 116840.20275390576,
+              "arrival_sse": 117278.22942421358
+            }
+          },
+          "2025-04-01": {
+            "zero": {
+              "rows": 7194,
+              "sse": 99797.92238980757,
+              "arrival_sse": 99967.14645916113
+            },
+            "price": {
+              "rows": 7194,
+              "sse": 99735.42239192003,
+              "arrival_sse": 99897.0410198045
+            },
+            "queue": {
+              "rows": 7194,
+              "sse": 98578.09544386307,
+              "arrival_sse": 98935.51039450351
+            },
+            "flow": {
+              "rows": 7194,
+              "sse": 98504.90204208279,
+              "arrival_sse": 98850.95605980813
+            },
+            "tree": {
+              "rows": 7194,
+              "sse": 99963.88102971452,
+              "arrival_sse": 100235.53352922031
+            },
+            "delayed": {
+              "rows": 7194,
+              "sse": 100355.9234997763,
+              "arrival_sse": 100557.80744600167
+            }
+          }
+        },
+        "cost_audit": {
+          "zero": {
+            "50": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            },
+            "300": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            }
+          },
+          "price": {
+            "50": {
+              "signals": 7,
+              "closed": 7,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 14.401936480254063,
+              "resolved_net_mean_bps": 10.40397020599501,
+              "break_even": 7.2046313011598375,
+              "complete": true,
+              "quote_net": 0.16954064000000058
+            },
+            "300": {
+              "signals": 7,
+              "closed": 7,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 12.088055863937635,
+              "resolved_net_mean_bps": 8.090473124681068,
+              "break_even": 6.04768263842647,
+              "complete": true,
+              "quote_net": 0.13764614
+            }
+          },
+          "queue": {
+            "50": {
+              "signals": 12677,
+              "closed": 12515,
+              "missing_exits": 31,
+              "missing_entry": 0,
+              "rejected": 131,
+              "resolved_mean_bps": 0.5214280018918185,
+              "resolved_net_mean_bps": -3.478573151435724,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 12677,
+              "closed": 12592,
+              "missing_exits": 22,
+              "missing_entry": 0,
+              "rejected": 63,
+              "resolved_mean_bps": 0.3620372508488403,
+              "resolved_net_mean_bps": -3.6379628217261506,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "flow": {
+            "50": {
+              "signals": 12550,
+              "closed": 12384,
+              "missing_exits": 32,
+              "missing_entry": 0,
+              "rejected": 134,
+              "resolved_mean_bps": 0.5224437332355204,
+              "resolved_net_mean_bps": -3.477552701758976,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 12550,
+              "closed": 12466,
+              "missing_exits": 19,
+              "missing_entry": 0,
+              "rejected": 65,
+              "resolved_mean_bps": 0.3579220205596447,
+              "resolved_net_mean_bps": -3.6420721623739047,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "tree": {
+            "50": {
+              "signals": 11965,
+              "closed": 11808,
+              "missing_exits": 32,
+              "missing_entry": 0,
+              "rejected": 125,
+              "resolved_mean_bps": 0.4127228885878411,
+              "resolved_net_mean_bps": -3.5872783224077134,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 11965,
+              "closed": 11881,
+              "missing_exits": 23,
+              "missing_entry": 0,
+              "rejected": 61,
+              "resolved_mean_bps": 0.2825607674452426,
+              "resolved_net_mean_bps": -3.717439046232795,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "delayed": {
+            "50": {
+              "signals": 10780,
+              "closed": 10646,
+              "missing_exits": 25,
+              "missing_entry": 0,
+              "rejected": 109,
+              "resolved_mean_bps": 0.4167281341705695,
+              "resolved_net_mean_bps": -3.5832881526439615,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 10780,
+              "closed": 10711,
+              "missing_exits": 20,
+              "missing_entry": 0,
+              "rejected": 49,
+              "resolved_mean_bps": 0.3094230275837883,
+              "resolved_net_mean_bps": -3.6905939371110006,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          }
+        },
+        "main": {
+          "zero": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "price": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "queue": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "flow": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "tree": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "delayed": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          }
+        }
+      }
+    },
+    "quality": {
+      "2024-01-01-BTCUSDT": {
+        "updates": 1122446,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 13.914550000000046,
+        "longest_gap_ms": 2688.302
+      },
+      "2024-02-01-BTCUSDT": {
+        "updates": 1212587,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 19.7791399999999,
+        "longest_gap_ms": 2494.299
+      },
+      "2024-03-01-BTCUSDT": {
+        "updates": 1368986,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 23.459,
+        "longest_gap_ms": 3767.091
+      },
+      "2024-04-01-BTCUSDT": {
+        "updates": 1300451,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 25.8635,
+        "longest_gap_ms": 2003.645
+      },
+      "2024-05-01-BTCUSDT": {
+        "updates": 1441655,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 33.234,
+        "longest_gap_ms": 4995.216
+      },
+      "2024-06-01-BTCUSDT": {
+        "updates": 1068716,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 11.231,
+        "longest_gap_ms": 1261.63
+      },
+      "2024-07-01-BTCUSDT": {
+        "updates": 1205249,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 8.78,
+        "longest_gap_ms": 2957.792
+      },
+      "2024-08-01-BTCUSDT": {
+        "updates": 1402697,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 14.743080000000074,
+        "longest_gap_ms": 1738.874
+      },
+      "2024-09-01-BTCUSDT": {
+        "updates": 1247997,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.81,
+        "longest_gap_ms": 2912.102
+      },
+      "2024-10-01-BTCUSDT": {
+        "updates": 1345079,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.3682199999999725,
+        "longest_gap_ms": 2922.695
+      },
+      "2024-11-01-BTCUSDT": {
+        "updates": 1344038,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.930629999999888,
+        "longest_gap_ms": 3968.85
+      },
+      "2024-12-01-BTCUSDT": {
+        "updates": 1241852,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 6.265489999999991,
+        "longest_gap_ms": 5686.332
+      },
+      "2025-01-01-BTCUSDT": {
+        "updates": 1115023,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.634,
+        "longest_gap_ms": 4539.864
+      },
+      "2025-02-01-BTCUSDT": {
+        "updates": 1182651,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.623,
+        "longest_gap_ms": 5480.658
+      },
+      "2025-03-01-BTCUSDT": {
+        "updates": 1338564,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.247369999999879,
+        "longest_gap_ms": 3399.887
+      },
+      "2025-04-01-BTCUSDT": {
+        "updates": 1346406,
+        "duplicate_receipts": 2,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.58,
+        "longest_gap_ms": 2840.237
+      },
+      "2024-01-01-ETHUSDT": {
+        "updates": 1072026,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 15.17175,
+        "longest_gap_ms": 3148.759
+      },
+      "2024-02-01-ETHUSDT": {
+        "updates": 1275470,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 21.264,
+        "longest_gap_ms": 2771.255
+      },
+      "2024-03-01-ETHUSDT": {
+        "updates": 1372067,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7192,
+        "lag_ms_p99": 25.06,
+        "longest_gap_ms": 5798.436
+      },
+      "2024-04-01-ETHUSDT": {
+        "updates": 1288746,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 26.626,
+        "longest_gap_ms": 4166.672
+      },
+      "2024-05-01-ETHUSDT": {
+        "updates": 1395935,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 33.78165999999992,
+        "longest_gap_ms": 3224.349
+      },
+      "2024-06-01-ETHUSDT": {
+        "updates": 1174847,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 11.637,
+        "longest_gap_ms": 920.786
+      },
+      "2024-07-01-ETHUSDT": {
+        "updates": 1220193,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 8.967,
+        "longest_gap_ms": 2899.204
+      },
+      "2024-08-01-ETHUSDT": {
+        "updates": 1397964,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 15.883,
+        "longest_gap_ms": 2944.41
+      },
+      "2024-09-01-ETHUSDT": {
+        "updates": 1278743,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.046,
+        "longest_gap_ms": 3377.961
+      },
+      "2024-10-01-ETHUSDT": {
+        "updates": 1380853,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 6.587,
+        "longest_gap_ms": 2794.377
+      },
+      "2024-11-01-ETHUSDT": {
+        "updates": 1324286,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.889,
+        "longest_gap_ms": 3981.838
+      },
+      "2024-12-01-ETHUSDT": {
+        "updates": 1363216,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.415,
+        "longest_gap_ms": 5657.169
+      },
+      "2025-01-01-ETHUSDT": {
+        "updates": 1190604,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.91,
+        "longest_gap_ms": 5128.774
+      },
+      "2025-02-01-ETHUSDT": {
+        "updates": 1316054,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.478,
+        "longest_gap_ms": 5391.167
+      },
+      "2025-03-01-ETHUSDT": {
+        "updates": 1420644,
+        "duplicate_receipts": 2,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.057,
+        "longest_gap_ms": 4388.31
+      },
+      "2025-04-01-ETHUSDT": {
+        "updates": 1390316,
+        "duplicate_receipts": 3,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.197,
+        "longest_gap_ms": 4756.552
+      }
+    }
+  },
+  "C77": {
+    "receipt": {
+      "inputs": {
+        "Hourly-train.csv": "ea59b7783573c49077a835ab6465c7d66f1474783360f310988a9a737fbca62f",
+        "Hourly-test.csv": "71a57fccb15e534d973626ada4fb87febf789e9317715b7cc6dd3b5f90db6f42",
+        "Weekly-train.csv": "d478d3f6ed673e6ed3c2cb0fbed5425f72eedd51318ebebeb0b5ecfcefc37714",
+        "Weekly-test.csv": "3b2bc4be8e636e802260dcd843ca3c5da40536a1fbe1ecb3229a97dae4f44688",
+        "Daily-train.csv": "78e94591c60c06309f1e544fd7b2ccba28f3616b01913dd336a1d1d98483a1ec",
+        "Daily-test.csv": "633b0815626ae266d36872c4d53e95eb93ee8d43e79587fceec519eba3e6b05e"
+      },
+      "contract": {
+        "seed": 41,
+        "max_fits": 52,
+        "folds": 3,
+        "windows": 36,
+        "groups": {
+          "Hourly": {
+            "period": 24,
+            "cycle": 24,
+            "horizon": 48,
+            "lookback": 168
+          },
+          "Weekly": {
+            "period": 1,
+            "cycle": 1,
+            "horizon": 13,
+            "lookback": 26
+          },
+          "Daily": {
+            "period": 1,
+            "cycle": 7,
+            "horizon": 14,
+            "lookback": 28
+          }
+        }
+      },
+      "code": {
+        "temporal_run.py": "2a2d1a4fe7e662a089e80941470074fc068d4f7f8358d65db5899870c234e6e9",
+        "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+        "fit_budget.py": "837ea821f6a1a991daa241f7fc5771c283917142a36643b76260944db0be8520",
+        "panel.py": "25f50d838730aaad5ad7cd70d7672df03ffae66784f0bd6705ec95a9dacbf6d2",
+        "quotes.py": "a4d5ac98db78085c63550fa7a5315ba1b2abc82cc1bb8ed03bf68d81a85353e0"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0"
+      },
+      "isolation": "macos",
+      "fits": {
+        "max_fits": 52,
+        "attempts": 48,
+        "development": {
+          "ok": 36,
+          "failed": 0,
+          "started": 0,
+          "seconds": 27.309050415997262
+        },
+        "refit": {
+          "ok": 12,
+          "failed": 0,
+          "started": 0,
+          "seconds": 7.22055058299884
+        }
+      },
+      "exports": {
+        "Daily.csv": "66da6e68c9d7163e9be58a66bab4737c097f4f620ff8995d93c48bfefedd903a",
+        "Daily.joblib": "32e066d0c8e03f62c4ddd9e38fed95059d5b5f5b5664d3a0ace0c494e05344a7",
+        "Daily.npz": "922886f0d3c719821cd692964f4713229ea208c09c54154225d58db25d366062",
+        "Hourly.csv": "7b8f0159b36ea5fede247c6785be3857fafb54e973735bff44d5da1920cfb711",
+        "Hourly.joblib": "94a4a0e27c350112f4738765171b09136206d8d084040ec0bbbb68fd4b385c64",
+        "Hourly.npz": "802aa24603325042dc6cd272107865dca6589ed2841e28904e9350298abc4fce",
+        "Weekly.csv": "64df2ccf0d5297e00ab70ac526cc4843bc1f45afcf26d4f4611efd57ca538525",
+        "Weekly.joblib": "02887fc0550a9b48bcb24493c8f5c39648234c548b4c6c8ae50e88e4eb7f60c4",
+        "Weekly.npz": "f3c941da03b2dff986d243518d9fc0d911c3a959150cc21047cc220409aeade5"
+      },
+      "report": "166d86073db8d5ebc8bba4985c30e9332ed566125dd1fe310a7b2beef056b790",
+      "fit_seconds": 37.4753287909989
+    },
+    "panels": {
+      "Hourly": {
+        "series": 414,
+        "windows": 1,
+        "decision": {
+          "selected": "period",
+          "cv": {
+            "last": 11.408856206797745,
+            "period": 1.2557008153394378,
+            "direct": 1.3691514337618702,
+            "pooled": 1.293669882211929,
+            "forest": 2.027100003215005,
+            "recursive": 1.5774170210405127,
+            "pair": 1.4456471822782906,
+            "triple": 1.412420436961213
+          },
+          "origins": [
+            {
+              "back": 3,
+              "mase": {
+                "last": 11.267878518703807,
+                "period": 1.2635337606264616,
+                "direct": 1.3859019022852221,
+                "pooled": 1.3001703608359383,
+                "forest": 2.033873160598838,
+                "recursive": 1.6590803895174182,
+                "pair": 1.4976735359096505,
+                "triple": 1.4126347248125726
+              },
+              "defined": 414
+            },
+            {
+              "back": 2,
+              "mase": {
+                "last": 11.426390449677452,
+                "period": 1.275207414613178,
+                "direct": 1.3267212351685285,
+                "pooled": 1.2497105863020732,
+                "forest": 1.9970989984888565,
+                "recursive": 1.4261200381181451,
+                "pair": 1.3437652515552518,
+                "triple": 1.3636038778335895
+              },
+              "defined": 414
+            },
+            {
+              "back": 1,
+              "mase": {
+                "last": 11.532299652011979,
+                "period": 1.2283612707786735,
+                "direct": 1.3948311638318598,
+                "pooled": 1.3311286994977756,
+                "forest": 2.050327850557321,
+                "recursive": 1.6470506354859749,
+                "pair": 1.49550275936997,
+                "triple": 1.461022708237477
+              },
+              "defined": 414
+            }
+          ],
+          "series": 414
+        },
+        "mase": {
+          "last": 11.607687251623556,
+          "period": 1.193210207420037,
+          "direct": 1.3277658041227716,
+          "pooled": 1.3381304762792983,
+          "forest": 1.9671281700090093,
+          "recursive": 1.5651211664044475,
+          "pair": 1.4109548991822147,
+          "triple": 1.3893526999693195,
+          "submission118": 0.8930458323756548,
+          "selected": 1.193210207420037
+        },
+        "gains": {
+          "period-to-selected": {
+            "control": 1.193210207420037,
+            "candidate": 1.193210207420037,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "units": 414,
+            "wins": 0
+          },
+          "period-to-direct": {
+            "control": 1.193210207420037,
+            "candidate": 1.3277658041227716,
+            "gain": -0.13455559670273454,
+            "interval": [
+              -0.2406456047616737,
+              -0.03561859499946933
+            ],
+            "units": 414,
+            "wins": 239
+          },
+          "direct-to-pair": {
+            "control": 1.3277658041227716,
+            "candidate": 1.4109548991822147,
+            "gain": -0.08318909505944316,
+            "interval": [
+              -0.10870259610479291,
+              -0.059019504045409295
+            ],
+            "units": 414,
+            "wins": 194
+          },
+          "submission118-to-selected": {
+            "control": 0.8930458323756548,
+            "candidate": 1.193210207420037,
+            "gain": -0.3001643750443822,
+            "interval": [
+              -0.3619293824293916,
+              -0.23773344576992472
+            ],
+            "units": 414,
+            "wins": 121
+          }
+        }
+      },
+      "Weekly": {
+        "series": 359,
+        "windows": 1,
+        "decision": {
+          "selected": "direct",
+          "cv": {
+            "last": 2.975931763816039,
+            "period": 2.975931763816039,
+            "direct": 2.844192619801243,
+            "pooled": 2.888860288709015,
+            "forest": 2.882872669342813,
+            "recursive": 2.9516367595291335,
+            "pair": 2.8795445318794166,
+            "triple": 2.8502220536116387
+          },
+          "origins": [
+            {
+              "back": 3,
+              "mase": {
+                "last": 3.392478705788451,
+                "period": 3.392478705788451,
+                "direct": 3.2866783781196065,
+                "pooled": 3.331575273140569,
+                "forest": 3.3115339292734736,
+                "recursive": 3.3658024452595092,
+                "pair": 3.306552406013528,
+                "triple": 3.291557022650857
+              },
+              "defined": 359
+            },
+            {
+              "back": 2,
+              "mase": {
+                "last": 2.637805246830032,
+                "period": 2.637805246830032,
+                "direct": 2.548516840565054,
+                "pooled": 2.647926018384221,
+                "forest": 2.5604473192496586,
+                "recursive": 2.7641089777152272,
+                "pair": 2.6308388871690997,
+                "triple": 2.56083284288217
+              },
+              "defined": 359
+            },
+            {
+              "back": 1,
+              "mase": {
+                "last": 2.8975113388296343,
+                "period": 2.8975113388296343,
+                "direct": 2.697382640719068,
+                "pooled": 2.6870795746022553,
+                "forest": 2.7766367595053074,
+                "recursive": 2.724998855612664,
+                "pair": 2.701242302455623,
+                "triple": 2.69827629530189
+              },
+              "defined": 359
+            }
+          ],
+          "series": 359
+        },
+        "mase": {
+          "last": 2.777294993197484,
+          "period": 2.777294993197484,
+          "direct": 2.4849881251361237,
+          "pooled": 2.516653885614657,
+          "forest": 2.4805855985457805,
+          "recursive": 2.555256986895316,
+          "pair": 2.4940882127260977,
+          "triple": 2.4681524146291904,
+          "submission118": 2.3559121897878916,
+          "selected": 2.4849881251361237
+        },
+        "gains": {
+          "period-to-selected": {
+            "control": 2.777294993197484,
+            "candidate": 2.4849881251361237,
+            "gain": 0.2923068680613605,
+            "interval": [
+              0.16650202504596695,
+              0.42240725063543116
+            ],
+            "units": 359,
+            "wins": 250
+          },
+          "period-to-direct": {
+            "control": 2.777294993197484,
+            "candidate": 2.4849881251361237,
+            "gain": 0.2923068680613605,
+            "interval": [
+              0.16650202504596695,
+              0.42240725063543116
+            ],
+            "units": 359,
+            "wins": 250
+          },
+          "direct-to-pair": {
+            "control": 2.4849881251361237,
+            "candidate": 2.4940882127260977,
+            "gain": -0.009100087589974049,
+            "interval": [
+              -0.05657154361013041,
+              0.03417280525793996
+            ],
+            "units": 359,
+            "wins": 183
+          },
+          "submission118-to-selected": {
+            "control": 2.3559121897878916,
+            "candidate": 2.4849881251361237,
+            "gain": -0.12907593534823203,
+            "interval": [
+              -0.33092959819393747,
+              0.05491535357483238
+            ],
+            "units": 359,
+            "wins": 193
+          }
+        }
+      },
+      "Daily": {
+        "series": 4227,
+        "windows": 1,
+        "decision": {
+          "selected": "last",
+          "cv": {
+            "last": 11.680110481404773,
+            "period": 11.680110481404773,
+            "cycle": 12.463029058314758,
+            "direct": 11.706279867888446,
+            "pooled": 11.702206019867871,
+            "forest": 11.686212687778328,
+            "recursive": 11.704487989875574,
+            "pair": 11.697006528421461,
+            "triple": 11.693236626896391
+          },
+          "origins": [
+            {
+              "back": 3,
+              "mase": {
+                "last": 28.851443688319648,
+                "period": 28.851443688319648,
+                "cycle": 29.580541398710096,
+                "direct": 28.877980726665022,
+                "pooled": 28.877653225712884,
+                "forest": 28.861940046008886,
+                "recursive": 28.912640024730916,
+                "pair": 28.89022980378633,
+                "triple": 28.86818283859302
+              },
+              "defined": 4226
+            },
+            {
+              "back": 2,
+              "mase": {
+                "last": 2.9675004293817646,
+                "period": 2.9675004293817646,
+                "cycle": 3.767052001149341,
+                "direct": 2.9740872515807166,
+                "pooled": 2.968855323296902,
+                "forest": 2.958625976941879,
+                "recursive": 2.980763850115664,
+                "pair": 2.971608126688206,
+                "triple": 2.9616383404661195
+              },
+              "defined": 4226
+            },
+            {
+              "back": 1,
+              "mase": {
+                "last": 3.2213873265129025,
+                "period": 3.2213873265129025,
+                "cycle": 4.041493775084837,
+                "direct": 3.266771625419597,
+                "pooled": 3.260109510593826,
+                "forest": 3.238072040384214,
+                "recursive": 3.220060094780141,
+                "pair": 3.2291816547898486,
+                "triple": 3.249888701630032
+              },
+              "defined": 4226
+            }
+          ],
+          "series": 4227
+        },
+        "mase": {
+          "last": 3.2784242959709204,
+          "period": 3.2784242959709204,
+          "cycle": 4.128192711512719,
+          "direct": 3.155080979326212,
+          "pooled": 3.16023231685497,
+          "forest": 3.174326528189301,
+          "recursive": 3.206013544344798,
+          "pair": 3.173572575220912,
+          "triple": 3.1587155631389834,
+          "submission118": 3.446274174597334,
+          "selected": 3.2784242959709204
+        },
+        "gains": {
+          "period-to-selected": {
+            "control": 3.2784242959709204,
+            "candidate": 3.2784242959709204,
+            "gain": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "units": 4227,
+            "wins": 0
+          },
+          "period-to-direct": {
+            "control": 3.2784242959709204,
+            "candidate": 3.155080979326212,
+            "gain": 0.12334331664470843,
+            "interval": [
+              0.10628585899758018,
+              0.1402508315975634
+            ],
+            "units": 4227,
+            "wins": 2759
+          },
+          "direct-to-pair": {
+            "control": 3.155080979326212,
+            "candidate": 3.173572575220912,
+            "gain": -0.01849159589469984,
+            "interval": [
+              -0.025163353370511222,
+              -0.011919649069184978
+            ],
+            "units": 4227,
+            "wins": 2019
+          },
+          "submission118-to-selected": {
+            "control": 3.446274174597334,
+            "candidate": 3.2784242959709204,
+            "gain": 0.16784987862641376,
+            "interval": [
+              0.14934959658614033,
+              0.1870321155075611
+            ],
+            "units": 4227,
+            "wins": 2679
+          }
+        }
+      }
+    }
+  },
+  "C78": {
+    "receipt": {
+      "inputs": {
+        "Hourly-train.csv": "ea59b7783573c49077a835ab6465c7d66f1474783360f310988a9a737fbca62f",
+        "Hourly-test.csv": "71a57fccb15e534d973626ada4fb87febf789e9317715b7cc6dd3b5f90db6f42",
+        "ETTh1.csv": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+        "ETTh2.csv": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b"
+      },
+      "contract": {
+        "seed": 41,
+        "max_fits": 30,
+        "windows": 32,
+        "folds": 3,
+        "origins": 8
+      },
+      "code": {
+        "temporal_run.py": "2a2d1a4fe7e662a089e80941470074fc068d4f7f8358d65db5899870c234e6e9",
+        "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+        "fit_budget.py": "837ea821f6a1a991daa241f7fc5771c283917142a36643b76260944db0be8520",
+        "hourly.py": "d62f8f20a500aeda24a550e790213b12a3b5b67ac499ae37ffd95ce7ed41b72a",
+        "panel.py": "25f50d838730aaad5ad7cd70d7672df03ffae66784f0bd6705ec95a9dacbf6d2",
+        "quotes.py": "a4d5ac98db78085c63550fa7a5315ba1b2abc82cc1bb8ed03bf68d81a85353e0"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0"
+      },
+      "isolation": "macos",
+      "fits": {
+        "max_fits": 30,
+        "attempts": 24,
+        "development": {
+          "ok": 18,
+          "failed": 0,
+          "started": 0,
+          "seconds": 45.051946916002635
+        },
+        "refit": {
+          "ok": 6,
+          "failed": 0,
+          "started": 0,
+          "seconds": 14.980135248997613
+        }
+      },
+      "exports": {
+        "ETTh1.joblib": "e1e0c08ecfc32083e4527c1e52b650157de946654c750deee267d9412346042a",
+        "ETTh1.npz": "2ed352eeb3a85c8e983cb32bce89d299ee26c658d3c27b45695d0c88c6304bb5",
+        "ETTh2.joblib": "fbbbc11f83a5163112e3851560d0b1ea059f179247cbc13959020607187358f2",
+        "ETTh2.npz": "8cb745073512a9add098c417224b0598e8734b07bf5be98c43deecfd043a2d42",
+        "Hourly.joblib": "99d5653cb6e1ff4fb32c0c4626e33c40cec49cceec0f93eb1cefba034c201108",
+        "Hourly.npz": "4253bb8f097f38a6fef345fc548b5073b92b7182d67b81f9e72794b7cd5fac4d"
+      },
+      "report": "89ef92400b577ad163c6a6781fb9749a82abafd755c625c27e88485882edd07c",
+      "fit_seconds": 62.529377165999904,
+      "ett_paired": {
+        "control": 1.011676145263154,
+        "candidate": 0.8740924469464044,
+        "gain": 0.13758369831674955,
+        "interval": [
+          0.06700336190838785,
+          0.20628401370646976
+        ],
+        "units": 8,
+        "wins": 7
+      }
+    },
+    "panels": {
+      "Hourly": {
+        "series": 414,
+        "windows": 1,
+        "decision": {
+          "cv": {
+            "day": 1.2557008153394378,
+            "prior_week": 2.885171708280096,
+            "average": 1.9467351977744658,
+            "blend": 0.8155583576731137,
+            "local": 0.8900124023722626,
+            "week": 0.7847991493845065
+          },
+          "selected": "week",
+          "history": [
+            {
+              "day": 1.2635337606264616,
+              "prior_week": 2.881092880575766,
+              "average": 1.97587967444342,
+              "blend": 0.8548656922101207,
+              "local": 0.9388643870002736,
+              "week": 0.8136184280217659
+            },
+            {
+              "day": 1.275207414613178,
+              "prior_week": 2.880113610835516,
+              "average": 1.9101088984738581,
+              "blend": 0.7833305873460165,
+              "local": 0.8678550507540334,
+              "week": 0.7431019949268975
+            },
+            {
+              "day": 1.2283612707786735,
+              "prior_week": 2.8943086334290067,
+              "average": 1.9542170204061196,
+              "blend": 0.808478793463204,
+              "local": 0.8633177693624808,
+              "week": 0.7976770252048556
+            }
+          ]
+        },
+        "mase": {
+          "day": 1.193210207420037,
+          "prior_week": 2.8672227057933664,
+          "average": 1.9127766081066295,
+          "blend": 0.7926764117577813,
+          "local": 0.8554405714009246,
+          "week": 0.7803980181048368,
+          "submission118": 0.8930458323756548,
+          "selected": 0.7803980181048368
+        },
+        "gains": {
+          "day-to-selected": {
+            "control": 1.193210207420037,
+            "candidate": 0.7803980181048368,
+            "gain": 0.41281218931520025,
+            "interval": [
+              0.35975952073195305,
+              0.4658313069147499
+            ],
+            "units": 414,
+            "wins": 314
+          },
+          "local-to-week": {
+            "control": 0.8554405714009246,
+            "candidate": 0.7803980181048368,
+            "gain": 0.07504255329608778,
+            "interval": [
+              0.04253464813260836,
+              0.10651710571137323
+            ],
+            "units": 414,
+            "wins": 253
+          },
+          "average-to-selected": {
+            "control": 1.9127766081066295,
+            "candidate": 0.7803980181048368,
+            "gain": 1.1323785900017929,
+            "interval": [
+              0.9820380025691189,
+              1.2891784551927055
+            ],
+            "units": 414,
+            "wins": 344
+          },
+          "submission118-to-selected": {
+            "control": 0.8930458323756548,
+            "candidate": 0.7803980181048368,
+            "gain": 0.11264781427081805,
+            "interval": [
+              0.08236747196988028,
+              0.14303440463030045
+            ],
+            "units": 414,
+            "wins": 274
+          }
+        }
+      },
+      "ETTh1": {
+        "series": 7,
+        "windows": 8,
+        "decision": {
+          "cv": {
+            "day": 0.9422778625740985,
+            "prior_week": 1.1040916369110474,
+            "average": 0.8688229037168416,
+            "blend": 0.7417829287585476,
+            "local": 0.7609844673717894,
+            "week": 0.7250493026483801
+          },
+          "selected": "week",
+          "history": [
+            {
+              "day": 0.7960675906983317,
+              "prior_week": 0.892643093044855,
+              "average": 0.7196664606760866,
+              "blend": 0.6159315292367824,
+              "local": 0.6389631712551639,
+              "week": 0.5965307234162596
+            },
+            {
+              "day": 1.0278094504882243,
+              "prior_week": 1.5034927369726703,
+              "average": 1.0416031674684245,
+              "blend": 0.7298181075589995,
+              "local": 0.7308995044099198,
+              "week": 0.7301055146291601
+            },
+            {
+              "day": 1.0029565465357395,
+              "prior_week": 0.916139080715617,
+              "average": 0.8451990830060137,
+              "blend": 0.8795991494798606,
+              "local": 0.9130907264502842,
+              "week": 0.8485116698997208
+            }
+          ]
+        },
+        "mase": {
+          "day": 0.9561823929330936,
+          "prior_week": 1.2111815232784813,
+          "average": 0.9250990339916846,
+          "blend": 0.8533002253865533,
+          "local": 0.8608463832516493,
+          "week": 0.84957266205538,
+          "selected": 0.84957266205538
+        },
+        "gains": {
+          "day-to-selected": {
+            "control": 0.9561823929330937,
+            "candidate": 0.8495726620553801,
+            "gain": 0.10660973087771364,
+            "interval": [
+              0.07492810452599552,
+              0.1484041048364402
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "local-to-week": {
+            "control": 0.8608463832516493,
+            "candidate": 0.8495726620553801,
+            "gain": 0.011273721196269237,
+            "interval": [
+              0.001363439560208346,
+              0.020368460236636333
+            ],
+            "units": 8,
+            "wins": 7
+          },
+          "average-to-selected": {
+            "control": 0.9250990339916845,
+            "candidate": 0.8495726620553801,
+            "gain": 0.0755263719363044,
+            "interval": [
+              0.013233370061944137,
+              0.14107592364044289
+            ],
+            "units": 8,
+            "wins": 6
+          }
+        }
+      },
+      "ETTh2": {
+        "series": 7,
+        "windows": 8,
+        "decision": {
+          "cv": {
+            "day": 0.8149189341697521,
+            "prior_week": 0.8823823690785572,
+            "average": 0.7529758322731998,
+            "blend": 0.6796644957885681,
+            "local": 0.6794142278310162,
+            "week": 0.6825130925148487
+          },
+          "selected": "local",
+          "history": [
+            {
+              "day": 0.8106156866651061,
+              "prior_week": 0.9292085663955248,
+              "average": 0.7758392706102454,
+              "blend": 0.719911034749889,
+              "local": 0.7233760284288733,
+              "week": 0.719003742121121
+            },
+            {
+              "day": 0.8022579436073884,
+              "prior_week": 0.9629923680629212,
+              "average": 0.7833758351433814,
+              "blend": 0.6761752867286728,
+              "local": 0.6673125112367134,
+              "week": 0.6876391799732928
+            },
+            {
+              "day": 0.8318831722367614,
+              "prior_week": 0.7549461727772252,
+              "average": 0.6997123910659725,
+              "blend": 0.6429071658871425,
+              "local": 0.647554143827462,
+              "week": 0.640896355450132
+            }
+          ]
+        },
+        "mase": {
+          "day": 1.0671698975932142,
+          "prior_week": 1.2372211400374433,
+          "average": 0.9937009817533539,
+          "blend": 0.8950684465397699,
+          "local": 0.898612231837429,
+          "week": 0.8947466859483502,
+          "selected": 0.898612231837429
+        },
+        "gains": {
+          "day-to-selected": {
+            "control": 1.0671698975932142,
+            "candidate": 0.898612231837429,
+            "gain": 0.16855766575578524,
+            "interval": [
+              0.052487975832943734,
+              0.28996828529939234
+            ],
+            "units": 8,
+            "wins": 7
+          },
+          "local-to-week": {
+            "control": 0.898612231837429,
+            "candidate": 0.8947466859483502,
+            "gain": 0.0038655458890788363,
+            "interval": [
+              -0.01253593881140513,
+              0.021302520554116227
+            ],
+            "units": 8,
+            "wins": 4
+          },
+          "average-to-selected": {
+            "control": 0.9937009817533539,
+            "candidate": 0.898612231837429,
+            "gain": 0.09508874991592486,
+            "interval": [
+              0.0196115087121564,
+              0.1495759029924368
+            ],
+            "units": 8,
+            "wins": 7
+          }
+        }
+      }
+    }
+  },
+  "C79": {
+    "receipt": {
+      "inputs": {
+        "2024-01-01-BTCUSDT.csv.gz": "bc0c632b31ba5d6f1486e4e2ff88e508fb75ddf80137b4f0752a8af54529124d",
+        "2024-02-01-BTCUSDT.csv.gz": "f4a367aa29da77b9a222403cfc5299a850c028835fd22a6ac380691be6c4c3fa",
+        "2024-03-01-BTCUSDT.csv.gz": "c27ecf806846620603cd0ef6f9698f35cc8f5445ab8b0f00937ee12816c0274c",
+        "2024-04-01-BTCUSDT.csv.gz": "cdface04d6345d3203bb98c0f5ab6e9fedea905f63a54c413692105ad7a41088",
+        "2024-05-01-BTCUSDT.csv.gz": "1a47b06a81ddfdeefd4b6198208078ab9228305002a0302d660564399163e03c",
+        "2024-06-01-BTCUSDT.csv.gz": "fe2860ed31af7cbdd644996dd14534ec2671d6844e8860307e61855ca8f3062c",
+        "2024-07-01-BTCUSDT.csv.gz": "6f55f511d0a9a15fa0f44c24b79fd319e461c0516ea01c82582559ca16637739",
+        "2024-08-01-BTCUSDT.csv.gz": "596afb802ae0d172a73fb28f3bfd274c6f12b9baba7b9e33ea74135301537785",
+        "2024-09-01-BTCUSDT.csv.gz": "2a4ae7ac14a0fdbedd1f6af89fd7b9539b17bc52c4d2ca77417a35762fa27a3a",
+        "2024-10-01-BTCUSDT.csv.gz": "2b5c36a144eebae67b08a844794fe0443b10d649aba999a94ef981612a0d6f08",
+        "2024-11-01-BTCUSDT.csv.gz": "24e369cb3c96de3da6bf600400fbabecf9a950dbf76096ef8284e04ad96d4c47",
+        "2024-12-01-BTCUSDT.csv.gz": "0ec281ec30c2c3aa43d0d2af9c9af95ab90b24c28c55edd39d80e661c91e302d",
+        "2025-01-01-BTCUSDT.csv.gz": "dee988fc250b1f9663074bb49fb2cfb6d4408de8704c6d9616456b4304b600c5",
+        "2025-02-01-BTCUSDT.csv.gz": "215c0a25afabe5b7215c4a720342a8a4f0128b2c9dec44515381c0e5f11b5697",
+        "2025-03-01-BTCUSDT.csv.gz": "f9d98a2d514c77844abb3983b17450e81f316f59f427eb884f2db9a800b0e2df",
+        "2025-04-01-BTCUSDT.csv.gz": "723302d20d4b7f5d45a666f952b3656e0f54548e0eb123f59d293925b4e130ea",
+        "2025-05-01-BTCUSDT.csv.gz": "94552e1b43b7cf850d757c6cfb16e6f1a2325729d571e59679b85890fa6fc5fa",
+        "2025-06-01-BTCUSDT.csv.gz": "36d554d8a4abcf0d72c69d2229c0dd2155702ecdeb32c990c132b074e7f38513",
+        "2025-07-01-BTCUSDT.csv.gz": "897e3a3f0c2b52628bfaab8cb68b2eeaf7575df8a3dc421e62f2b97de1ad8287",
+        "2025-08-01-BTCUSDT.csv.gz": "8a1cd1a44520fcd433f428b57fac7d779dcc2fb74e4f0619923d1b7fa2db7f56",
+        "2025-09-01-BTCUSDT.csv.gz": "2904386a77f564a37aa2b05cad634b5a497c0ec33bc2ee9e3cedd78c6794aff6",
+        "2025-10-01-BTCUSDT.csv.gz": "b6e743898e4bf23c429e269b595a172506552acf2d90c8d06c4f1ad455db9deb",
+        "2025-11-01-BTCUSDT.csv.gz": "b8ecb7df4ca59d630a1621df265c82d67d4b20e72042ae5d25b531b22598ec32",
+        "2025-12-01-BTCUSDT.csv.gz": "b48839bcc3168de5101d9e9cb2bff1e4dfc3bafbc8e25bb6a26f8ebbb6167e3c",
+        "2024-01-01-ETHUSDT.csv.gz": "89b5b9f49ddccd0af8732ae474ab3ca72c318071c441579a270fdf3fcb30626b",
+        "2024-02-01-ETHUSDT.csv.gz": "fe4835975983bc9e568e974e686e8f63623179b58cd7adb10a2a350dd40f3acd",
+        "2024-03-01-ETHUSDT.csv.gz": "3fb47601c672bc270340507eb73fac7bcde8a7be24ea10d7423a5b3da8275f34",
+        "2024-04-01-ETHUSDT.csv.gz": "8122e51bf310ae9de6f1587e18014c7bedf0a2ee09ef24fcb0064d073d1773bd",
+        "2024-05-01-ETHUSDT.csv.gz": "0cf04eb93069e7a4a16c713e3a62686830b37827e0eb242d077cd213f5b4ba45",
+        "2024-06-01-ETHUSDT.csv.gz": "bff8e01bd112305d030fc38e4a151e1ce01834cfdf4031efb8bf2ff7c1240d79",
+        "2024-07-01-ETHUSDT.csv.gz": "9cfd8a0d9b90cc752a324d605bf53efb63bc5f178c45e23fc731dc0bc4f0a67b",
+        "2024-08-01-ETHUSDT.csv.gz": "26067c46dc741951df427c6e7e6316f1b57496ad798c43d1e6f058f20c107d6c",
+        "2024-09-01-ETHUSDT.csv.gz": "5eaad55f3b5cff58496094e6adfe20161981dd7bd0a7370d36dd5c29d56d5d42",
+        "2024-10-01-ETHUSDT.csv.gz": "3dbcfbb4da82a4438b397e79875283377f95802ef39db8c54b6569a4de39f310",
+        "2024-11-01-ETHUSDT.csv.gz": "b7c8c73c394b677c443cebbfbef0241b1b4ebb3975ab5175ec6ebf06deb30d6c",
+        "2024-12-01-ETHUSDT.csv.gz": "ca44a8bf82cceb94195014ec50d0005dc2b2362ce2c5c0b786f81af4cb0a1bec",
+        "2025-01-01-ETHUSDT.csv.gz": "89e860e24bbd324b218b69d1d4b9e84d37d6ca14704625db3cea6cd61fa1f268",
+        "2025-02-01-ETHUSDT.csv.gz": "3ca714c6b61d9321af030647fdfb3849a5eb9f34db893b55aceadf8b8d0cced6",
+        "2025-03-01-ETHUSDT.csv.gz": "33f4afc5466a100b6e8f11489f01b3e2076ecb9c6c87d794a447608d52f3645b",
+        "2025-04-01-ETHUSDT.csv.gz": "e1f4ebc7a28f67240ae0601e99e9f03d370d2c22902fea0d2621b9baa4924779",
+        "2025-05-01-ETHUSDT.csv.gz": "4d0b65bcb427414cdc73ea8fdee756692a150e0ca789b62bfbb5e3d64e26ac0e",
+        "2025-06-01-ETHUSDT.csv.gz": "9c75ea9e7e12a00da7eafc315c5d25174112cb319941c2df9ec3a9011ca7aef6",
+        "2025-07-01-ETHUSDT.csv.gz": "19fd361d8ae1165161fab04d7e99118d6480c832232e89779e58333a2440bd17",
+        "2025-08-01-ETHUSDT.csv.gz": "766b11ebcbf26bf397f82520ce507cde1983f0712f765203b3ce60133d1f9206",
+        "2025-09-01-ETHUSDT.csv.gz": "15a82d6d141b7db5e57bf846998e0b1a68a0848c8b1622a9d8967afe9a913d1e",
+        "2025-10-01-ETHUSDT.csv.gz": "6f3dd6cb48446f21649bad089ec79230e2dd5a3d9d829844d5f7ee22879ecc90",
+        "2025-11-01-ETHUSDT.csv.gz": "60fdb1d6f9686def15ffd46e61005068328d0871a587f86d7807e21461732447",
+        "2025-12-01-ETHUSDT.csv.gz": "f4895bf566b481c81df0f8c11f11804e1cc7150218c2f4b22d166512fc230942"
+      },
+      "contract": {
+        "venue": "binance-futures",
+        "quantities": {
+          "BTCUSDT": 0.001,
+          "ETHUSDT": 0.01
+        },
+        "days": [
+          "2024-01-01",
+          "2024-02-01",
+          "2024-03-01",
+          "2024-04-01",
+          "2024-05-01",
+          "2024-06-01",
+          "2024-07-01",
+          "2024-08-01",
+          "2024-09-01",
+          "2024-10-01",
+          "2024-11-01",
+          "2024-12-01",
+          "2025-01-01",
+          "2025-02-01",
+          "2025-03-01",
+          "2025-04-01",
+          "2025-05-01",
+          "2025-06-01",
+          "2025-07-01",
+          "2025-08-01",
+          "2025-09-01",
+          "2025-10-01",
+          "2025-11-01",
+          "2025-12-01"
+        ],
+        "train_days": 12,
+        "development_days": 4,
+        "horizons_s": [
+          2
+        ],
+        "step_s": 12,
+        "max_age_ms": 2000,
+        "delay_ms": 50,
+        "stress_ms": 300,
+        "fee_bps": 2.0,
+        "buffer_bps": 0.5,
+        "seed": 41,
+        "max_fits": 28
+      },
+      "code": {
+        "temporal_run.py": "2a2d1a4fe7e662a089e80941470074fc068d4f7f8358d65db5899870c234e6e9",
+        "workflow.py": "2a2124d71afbb9adf46efbbffc6e19eb02b30ee5dcd5431e1ba77cdbfadbf434",
+        "fit_budget.py": "837ea821f6a1a991daa241f7fc5771c283917142a36643b76260944db0be8520",
+        "cross_market.py": "cac281824573e49695e86a0fd933ad7598b521753fdf64c90dbc318ab363c60d",
+        "quote_features.py": "3c95e5ceca14e3ae9c966a4e25f721dd2a10bfe2bd9cdcef8f0eef64cc001e1c",
+        "quote_replay.py": "940683d409ef8e98052e663ff3a3f20d9148d592fcfb49d6e50e4c0cbdf88209",
+        "quotes.py": "a4d5ac98db78085c63550fa7a5315ba1b2abc82cc1bb8ed03bf68d81a85353e0"
+      },
+      "versions": {
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "pyarrow": "22.0.0",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0"
+      },
+      "isolation": "macos",
+      "fits": {
+        "max_fits": 28,
+        "attempts": 24,
+        "development": {
+          "ok": 12,
+          "failed": 0,
+          "started": 0,
+          "seconds": 3.775087580001127
+        },
+        "refit": {
+          "ok": 12,
+          "failed": 0,
+          "started": 0,
+          "seconds": 4.886501417004183
+        }
+      },
+      "exports": {
+        "BTCUSDT-move.joblib": "6c30db7397e1c84b9da2a77efa7104bbe8afa0d58db95fdd72dfab177635095c",
+        "BTCUSDT-move.parquet": "bb03d163503dc684025ead7c25f913b0e652fbfd37d2106fc4f304f1ba31dba0",
+        "BTCUSDT-risk.joblib": "97a797cd018368d6ae2e687f1c2f70bdb2e2e7a7e873c500c5b1c0777a1270ea",
+        "BTCUSDT-risk.parquet": "ceef9aa1d69800fa21bbe878731beaf4b6c6a67dca6d4e167d9e701e42c7a8b7",
+        "ETHUSDT-move.joblib": "9700cb2847ccbdc96982991e05353841dd7d845903d117def74f5222aa40550e",
+        "ETHUSDT-move.parquet": "34c8e7e78606e920353fc6afb38e11d31f44b88f82a74fcb1f72b9e7463e1cf1",
+        "ETHUSDT-risk.joblib": "304ca80d804fb5ab91ff0ca66470e79d8e764c921888148e36554b2a785fa343",
+        "ETHUSDT-risk.parquet": "bda39b9d2f128f26a943d895410ba95dbf45142da93890cc42686b9d9765ea0f"
+      },
+      "report": "a3eb3b5e958cbf953651eef2c2a4a9212deb3f6ea42b7b7e1b4daa4aff378e34",
+      "fit_seconds": 14.047541415999149
+    },
+    "panels": {
+      "BTCUSDT-move": {
+        "decision": {
+          "selected": "own",
+          "development": {
+            "base": {
+              "n": 28774,
+              "sse": 21761.59816998811
+            },
+            "price": {
+              "n": 28774,
+              "sse": 21362.889488646324
+            },
+            "queue": {
+              "n": 28774,
+              "sse": 20008.71247326565
+            },
+            "own": {
+              "n": 28774,
+              "sse": 19995.737832367566
+            },
+            "cross": {
+              "n": 28774,
+              "sse": 20003.953412562616
+            }
+          }
+        },
+        "gains": {
+          "base-to-own": {
+            "control": 0.905885663333241,
+            "candidate": 0.8711372895105908,
+            "gain": 0.03474837382265028,
+            "interval": [
+              0.02762074624456856,
+              0.04260428230952654
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "own-to-cross": {
+            "control": 0.8711372895105908,
+            "candidate": 0.8701073114202196,
+            "gain": 0.0010299780903711975,
+            "interval": [
+              -0.0007409140732126228,
+              0.0022732273202542954
+            ],
+            "units": 8,
+            "wins": 4
+          },
+          "price-to-queue": {
+            "control": 0.8976866353543235,
+            "candidate": 0.8714387782110601,
+            "gain": 0.026247857143263387,
+            "interval": [
+              0.020348915056147554,
+              0.03242377634509497
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "base": 0.9058856633332412,
+          "price": 0.8976866353543235,
+          "queue": 0.8714387782110601,
+          "own": 0.8711372895105908,
+          "cross": 0.8701073114202195
+        },
+        "rows": 57547,
+        "daily": {
+          "2025-05-01": {
+            "base": {
+              "n": 7194,
+              "sse": 4379.984278434813
+            },
+            "price": {
+              "n": 7194,
+              "sse": 4329.085610547187
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 4049.312526612118
+            },
+            "own": {
+              "n": 7194,
+              "sse": 4049.693188354936
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 4049.2649741898094
+            }
+          },
+          "2025-06-01": {
+            "base": {
+              "n": 7193,
+              "sse": 2398.590931689542
+            },
+            "price": {
+              "n": 7193,
+              "sse": 2318.113213856307
+            },
+            "queue": {
+              "n": 7193,
+              "sse": 2144.122174437549
+            },
+            "own": {
+              "n": 7193,
+              "sse": 2143.2733690895934
+            },
+            "cross": {
+              "n": 7193,
+              "sse": 2146.3253847380784
+            }
+          },
+          "2025-07-01": {
+            "base": {
+              "n": 7190,
+              "sse": 2383.7313578870553
+            },
+            "price": {
+              "n": 7190,
+              "sse": 2317.9474523965596
+            },
+            "queue": {
+              "n": 7190,
+              "sse": 2132.0289161443243
+            },
+            "own": {
+              "n": 7190,
+              "sse": 2133.0964124692173
+            },
+            "cross": {
+              "n": 7190,
+              "sse": 2141.665521821692
+            }
+          },
+          "2025-08-01": {
+            "base": {
+              "n": 7194,
+              "sse": 9544.440437907819
+            },
+            "price": {
+              "n": 7194,
+              "sse": 9370.556252397515
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 8745.280821658358
+            },
+            "own": {
+              "n": 7194,
+              "sse": 8745.36838025851
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 8695.338087664348
+            }
+          },
+          "2025-09-01": {
+            "base": {
+              "n": 7194,
+              "sse": 5070.7998858472665
+            },
+            "price": {
+              "n": 7194,
+              "sse": 4894.8933167474315
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 4461.196934744312
+            },
+            "own": {
+              "n": 7194,
+              "sse": 4454.699574116732
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 4457.6155188412
+            }
+          },
+          "2025-10-01": {
+            "base": {
+              "n": 7194,
+              "sse": 3718.151861743905
+            },
+            "price": {
+              "n": 7194,
+              "sse": 3648.5382418958443
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 3344.7055699242296
+            },
+            "own": {
+              "n": 7194,
+              "sse": 3348.698527250532
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 3378.679358715239
+            }
+          },
+          "2025-11-01": {
+            "base": {
+              "n": 7194,
+              "sse": 1201.542318469371
+            },
+            "price": {
+              "n": 7194,
+              "sse": 1171.5964610709157
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 1155.8259097806822
+            },
+            "own": {
+              "n": 7194,
+              "sse": 1151.991564526131
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 1121.271063762421
+            }
+          },
+          "2025-12-01": {
+            "base": {
+              "n": 7194,
+              "sse": 18527.486497647376
+            },
+            "price": {
+              "n": 7194,
+              "sse": 18323.018471358602
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 17669.037997048563
+            },
+            "own": {
+              "n": 7194,
+              "sse": 17644.456539873492
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 17577.910336484463
+            }
+          }
+        },
+        "cost_audit": {
+          "base": {
+            "50": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            },
+            "300": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            }
+          },
+          "price": {
+            "50": {
+              "signals": 184,
+              "closed": 184,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.06276206942210395,
+              "resolved_net_mean_bps": -3.937296435765958,
+              "break_even": 0.03138057572943084,
+              "complete": true,
+              "quote_net": -7.1883462200000325
+            },
+            "300": {
+              "signals": 184,
+              "closed": 184,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": -0.0908714047022661,
+              "resolved_net_mean_bps": -4.090940415141488,
+              "break_even": -0.045434918480212964,
+              "complete": true,
+              "quote_net": -7.495066320000088
+            }
+          },
+          "queue": {
+            "50": {
+              "signals": 1636,
+              "closed": 1636,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.5218652795902868,
+              "resolved_net_mean_bps": -3.478127185705048,
+              "break_even": 0.26093313130866386,
+              "complete": true,
+              "quote_net": -58.05113738000058
+            },
+            "300": {
+              "signals": 1636,
+              "closed": 1636,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.2691133908660565,
+              "resolved_net_mean_bps": -3.730870590720977,
+              "break_even": 0.13455723428136485,
+              "complete": true,
+              "quote_net": -62.1710892800007
+            }
+          },
+          "own": {
+            "50": {
+              "signals": 1731,
+              "closed": 1731,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.49967330767071333,
+              "resolved_net_mean_bps": -3.500317408852193,
+              "break_even": 0.24983723367491567,
+              "complete": true,
+              "quote_net": -62.27383772000043
+            },
+            "300": {
+              "signals": 1731,
+              "closed": 1731,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.26365234846470076,
+              "resolved_net_mean_bps": -3.7363304698944586,
+              "break_even": 0.1318267404822774,
+              "complete": true,
+              "quote_net": -66.3901939000008
+            }
+          },
+          "cross": {
+            "50": {
+              "signals": 1958,
+              "closed": 1958,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.5318849320678282,
+              "resolved_net_mean_bps": -3.4681189005417936,
+              "break_even": 0.2659422112207447,
+              "complete": true,
+              "quote_net": -69.7823702800008
+            },
+            "300": {
+              "signals": 1958,
+              "closed": 1958,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": 0.29525583095989855,
+              "resolved_net_mean_bps": -3.704745772057101,
+              "break_even": 0.14762785631745845,
+              "complete": true,
+              "quote_net": -74.44561954000079
+            }
+          }
+        },
+        "main": {
+          "base": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "price": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "queue": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "own": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "cross": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          }
+        }
+      },
+      "BTCUSDT-risk": {
+        "decision": {
+          "selected": "own",
+          "development": {
+            "base": {
+              "n": 5692,
+              "sse": 51552.99666887523
+            },
+            "own": {
+              "n": 5692,
+              "sse": 31803.277907035415
+            },
+            "cross": {
+              "n": 5692,
+              "sse": 32291.676350863505
+            }
+          }
+        },
+        "gains": {
+          "base-to-own": {
+            "control": 2.824516381079404,
+            "candidate": 2.2852014673429464,
+            "gain": 0.5393149137364577,
+            "interval": [
+              0.4320507652221118,
+              0.6613624074102176
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "own-to-cross": {
+            "control": 2.2852014673429464,
+            "candidate": 2.2867713544254102,
+            "gain": -0.001569887082463861,
+            "interval": [
+              -0.020542006680710684,
+              0.016984015767740227
+            ],
+            "units": 8,
+            "wins": 3
+          }
+        },
+        "rmse": {
+          "base": 2.824516381079404,
+          "own": 2.2852014673429464,
+          "cross": 2.2867713544254102
+        },
+        "rows": 11368,
+        "daily": {
+          "2025-05-01": {
+            "base": {
+              "n": 1423,
+              "sse": 9683.240450354728
+            },
+            "own": {
+              "n": 1423,
+              "sse": 6434.934880708528
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 6565.148816683558
+            }
+          },
+          "2025-06-01": {
+            "base": {
+              "n": 1423,
+              "sse": 8413.93168275742
+            },
+            "own": {
+              "n": 1423,
+              "sse": 5647.919183830947
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 5695.700447698529
+            }
+          },
+          "2025-07-01": {
+            "base": {
+              "n": 1407,
+              "sse": 6088.12324084003
+            },
+            "own": {
+              "n": 1407,
+              "sse": 3759.8613006709197
+            },
+            "cross": {
+              "n": 1407,
+              "sse": 3814.7270290168167
+            }
+          },
+          "2025-08-01": {
+            "base": {
+              "n": 1423,
+              "sse": 15858.686339452277
+            },
+            "own": {
+              "n": 1423,
+              "sse": 10372.241739017412
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 10355.724183367585
+            }
+          },
+          "2025-09-01": {
+            "base": {
+              "n": 1423,
+              "sse": 10061.399959124592
+            },
+            "own": {
+              "n": 1423,
+              "sse": 6756.7617861807885
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 6914.385192954116
+            }
+          },
+          "2025-10-01": {
+            "base": {
+              "n": 1423,
+              "sse": 9441.606224637579
+            },
+            "own": {
+              "n": 1423,
+              "sse": 6243.95478995387
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 6449.703648667944
+            }
+          },
+          "2025-11-01": {
+            "base": {
+              "n": 1423,
+              "sse": 4609.609156752914
+            },
+            "own": {
+              "n": 1423,
+              "sse": 3107.7069476296747
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 3031.382151472196
+            }
+          },
+          "2025-12-01": {
+            "base": {
+              "n": 1423,
+              "sse": 26536.088148536088
+            },
+            "own": {
+              "n": 1423,
+              "sse": 17041.97221647322
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 16620.17497945691
+            }
+          }
+        }
+      },
+      "ETHUSDT-move": {
+        "decision": {
+          "selected": "cross",
+          "development": {
+            "base": {
+              "n": 28774,
+              "sse": 57341.24263144254
+            },
+            "price": {
+              "n": 28774,
+              "sse": 57491.866007713375
+            },
+            "queue": {
+              "n": 28774,
+              "sse": 54870.57830256097
+            },
+            "own": {
+              "n": 28774,
+              "sse": 54958.688536577996
+            },
+            "cross": {
+              "n": 28774,
+              "sse": 54267.13158316963
+            }
+          }
+        },
+        "gains": {
+          "base-to-own": {
+            "control": 1.552174225010894,
+            "candidate": 1.5194512196159793,
+            "gain": 0.032723005394914795,
+            "interval": [
+              0.028105315631618638,
+              0.037673574044609213
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "own-to-cross": {
+            "control": 1.5194512196159793,
+            "candidate": 1.5179154180507946,
+            "gain": 0.0015358015651847357,
+            "interval": [
+              7.923322196501381e-05,
+              0.003222417846385445
+            ],
+            "units": 8,
+            "wins": 6
+          },
+          "price-to-queue": {
+            "control": 1.5492114589689707,
+            "candidate": 1.5184969421442704,
+            "gain": 0.030714516824700278,
+            "interval": [
+              0.026043261127003496,
+              0.03518868641761853
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "base-to-cross": {
+            "control": 1.552174225010894,
+            "candidate": 1.5179154180507946,
+            "gain": 0.03425880696009953,
+            "interval": [
+              0.02903879539302845,
+              0.039340745606917284
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "base": 1.552174225010894,
+          "price": 1.5492114589689707,
+          "queue": 1.5184969421442704,
+          "own": 1.5194512196159793,
+          "cross": 1.5179154180507946
+        },
+        "rows": 57548,
+        "daily": {
+          "2025-05-01": {
+            "base": {
+              "n": 7194,
+              "sse": 13479.737886530353
+            },
+            "price": {
+              "n": 7194,
+              "sse": 13553.874752303382
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 12984.719880716992
+            },
+            "own": {
+              "n": 7194,
+              "sse": 12949.664055108038
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 12948.835279452094
+            }
+          },
+          "2025-06-01": {
+            "base": {
+              "n": 7194,
+              "sse": 12425.097382560705
+            },
+            "price": {
+              "n": 7194,
+              "sse": 12279.445903708855
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 11614.097349063271
+            },
+            "own": {
+              "n": 7194,
+              "sse": 11646.44811399887
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 11653.4188746804
+            }
+          },
+          "2025-07-01": {
+            "base": {
+              "n": 7190,
+              "sse": 9314.861924859024
+            },
+            "price": {
+              "n": 7190,
+              "sse": 9334.212568009456
+            },
+            "queue": {
+              "n": 7190,
+              "sse": 8820.231983540923
+            },
+            "own": {
+              "n": 7190,
+              "sse": 8817.831302842776
+            },
+            "cross": {
+              "n": 7190,
+              "sse": 8700.74473331848
+            }
+          },
+          "2025-08-01": {
+            "base": {
+              "n": 7194,
+              "sse": 36068.230783762476
+            },
+            "price": {
+              "n": 7194,
+              "sse": 35928.870518986005
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 35011.97753907723
+            },
+            "own": {
+              "n": 7194,
+              "sse": 35055.760781968245
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 35033.49706532678
+            }
+          },
+          "2025-09-01": {
+            "base": {
+              "n": 7194,
+              "sse": 17225.489453787173
+            },
+            "price": {
+              "n": 7194,
+              "sse": 17096.454940019965
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 16247.10147400478
+            },
+            "own": {
+              "n": 7194,
+              "sse": 16241.809657596958
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 16223.542947409409
+            }
+          },
+          "2025-10-01": {
+            "base": {
+              "n": 7194,
+              "sse": 13194.10938595012
+            },
+            "price": {
+              "n": 7194,
+              "sse": 13120.704056065933
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 12601.956211652683
+            },
+            "own": {
+              "n": 7194,
+              "sse": 12598.207723319108
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 12588.087048933274
+            }
+          },
+          "2025-11-01": {
+            "base": {
+              "n": 7194,
+              "sse": 3402.625426770479
+            },
+            "price": {
+              "n": 7194,
+              "sse": 3344.64978958569
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 3181.0841832087817
+            },
+            "own": {
+              "n": 7194,
+              "sse": 3182.418416601398
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 3198.5115341009905
+            }
+          },
+          "2025-12-01": {
+            "base": {
+              "n": 7194,
+              "sse": 33537.068932689224
+            },
+            "price": {
+              "n": 7194,
+              "sse": 33460.21848080565
+            },
+            "queue": {
+              "n": 7194,
+              "sse": 32234.90675081007
+            },
+            "own": {
+              "n": 7194,
+              "sse": 32370.76959055465
+            },
+            "cross": {
+              "n": 7194,
+              "sse": 32247.82268365196
+            }
+          }
+        },
+        "cost_audit": {
+          "base": {
+            "50": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            },
+            "300": {
+              "signals": 0,
+              "closed": 0,
+              "missing_exits": 0,
+              "missing_entry": 0,
+              "rejected": 0,
+              "resolved_mean_bps": null,
+              "resolved_net_mean_bps": null,
+              "break_even": null,
+              "complete": true,
+              "quote_net": 0.0
+            }
+          },
+          "price": {
+            "50": {
+              "signals": 439,
+              "closed": 434,
+              "missing_exits": 3,
+              "missing_entry": 0,
+              "rejected": 2,
+              "resolved_mean_bps": 0.3379039477591356,
+              "resolved_net_mean_bps": -3.6621001738530095,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 439,
+              "closed": 429,
+              "missing_exits": 3,
+              "missing_entry": 0,
+              "rejected": 7,
+              "resolved_mean_bps": 0.2275128638278109,
+              "resolved_net_mean_bps": -3.7724451481354633,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "queue": {
+            "50": {
+              "signals": 3419,
+              "closed": 3350,
+              "missing_exits": 12,
+              "missing_entry": 0,
+              "rejected": 57,
+              "resolved_mean_bps": 0.5148243353635487,
+              "resolved_net_mean_bps": -3.485197063938506,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 3419,
+              "closed": 3382,
+              "missing_exits": 14,
+              "missing_entry": 0,
+              "rejected": 23,
+              "resolved_mean_bps": 0.2584583773032948,
+              "resolved_net_mean_bps": -3.7415656905927523,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "own": {
+            "50": {
+              "signals": 4038,
+              "closed": 3961,
+              "missing_exits": 17,
+              "missing_entry": 0,
+              "rejected": 60,
+              "resolved_mean_bps": 0.48528677067771697,
+              "resolved_net_mean_bps": -3.5147403401459867,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 4038,
+              "closed": 4000,
+              "missing_exits": 16,
+              "missing_entry": 0,
+              "rejected": 22,
+              "resolved_mean_bps": 0.22561286714808387,
+              "resolved_net_mean_bps": -3.774421870690681,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          },
+          "cross": {
+            "50": {
+              "signals": 3820,
+              "closed": 3745,
+              "missing_exits": 17,
+              "missing_entry": 0,
+              "rejected": 58,
+              "resolved_mean_bps": 0.517846388953569,
+              "resolved_net_mean_bps": -3.482146165529875,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            },
+            "300": {
+              "signals": 3820,
+              "closed": 3782,
+              "missing_exits": 15,
+              "missing_entry": 0,
+              "rejected": 23,
+              "resolved_mean_bps": 0.2548176156280108,
+              "resolved_net_mean_bps": -3.7451691990015505,
+              "break_even": null,
+              "complete": false,
+              "quote_net": null
+            }
+          }
+        },
+        "main": {
+          "base": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "price": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "queue": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "own": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          },
+          "cross": {
+            "rows": 57560,
+            "signals": 0,
+            "longs": 0,
+            "missing_entry": 0,
+            "insufficient_entry": 0,
+            "unpriced_exit": 0,
+            "closed": 0,
+            "complete": true,
+            "gross_bps": 0.0,
+            "fee_bps": 0.0,
+            "net_bps": 0.0,
+            "resolved_net_per_trip_bps": null,
+            "net_per_opportunity_bps": 0.0,
+            "quote_pnl": 0.0,
+            "drawdown_bps": 0.0,
+            "without_best_three_bps": null,
+            "breakeven_one_way_bps": null,
+            "resolved_attribution_bps": null
+          }
+        }
+      },
+      "ETHUSDT-risk": {
+        "decision": {
+          "selected": "cross",
+          "development": {
+            "base": {
+              "n": 5692,
+              "sse": 120262.8968367334
+            },
+            "own": {
+              "n": 5692,
+              "sse": 77747.836423279
+            },
+            "cross": {
+              "n": 5692,
+              "sse": 76863.28543775062
+            }
+          }
+        },
+        "gains": {
+          "base-to-own": {
+            "control": 4.786793057436005,
+            "candidate": 3.8621575465389513,
+            "gain": 0.9246355108970534,
+            "interval": [
+              0.7906196857298999,
+              1.058840236062558
+            ],
+            "units": 8,
+            "wins": 8
+          },
+          "own-to-cross": {
+            "control": 3.8621575465389513,
+            "candidate": 3.8577084702682325,
+            "gain": 0.004449076270718777,
+            "interval": [
+              -0.009023282694545264,
+              0.017446131731917194
+            ],
+            "units": 8,
+            "wins": 4
+          },
+          "base-to-cross": {
+            "control": 4.786793057436005,
+            "candidate": 3.8577084702682325,
+            "gain": 0.9290845871677722,
+            "interval": [
+              0.7985146039923752,
+              1.0604180158432435
+            ],
+            "units": 8,
+            "wins": 8
+          }
+        },
+        "rmse": {
+          "base": 4.786793057436005,
+          "own": 3.8621575465389517,
+          "cross": 3.8577084702682325
+        },
+        "rows": 11369,
+        "daily": {
+          "2025-05-01": {
+            "base": {
+              "n": 1423,
+              "sse": 27949.585531911594
+            },
+            "own": {
+              "n": 1423,
+              "sse": 17845.542902250185
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 17685.299414390392
+            }
+          },
+          "2025-06-01": {
+            "base": {
+              "n": 1423,
+              "sse": 22205.593119320267
+            },
+            "own": {
+              "n": 1423,
+              "sse": 14741.170770277458
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 14508.482980455055
+            }
+          },
+          "2025-07-01": {
+            "base": {
+              "n": 1408,
+              "sse": 21728.97165108411
+            },
+            "own": {
+              "n": 1408,
+              "sse": 13541.96413813279
+            },
+            "cross": {
+              "n": 1408,
+              "sse": 13236.002987702863
+            }
+          },
+          "2025-08-01": {
+            "base": {
+              "n": 1423,
+              "sse": 54798.93761399503
+            },
+            "own": {
+              "n": 1423,
+              "sse": 35032.22721493284
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 35276.95969071797
+            }
+          },
+          "2025-09-01": {
+            "base": {
+              "n": 1423,
+              "sse": 34595.288575206854
+            },
+            "own": {
+              "n": 1423,
+              "sse": 23551.434888314667
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 23597.281569169245
+            }
+          },
+          "2025-10-01": {
+            "base": {
+              "n": 1423,
+              "sse": 27914.03848505515
+            },
+            "own": {
+              "n": 1423,
+              "sse": 17296.033324202188
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 17342.344197537055
+            }
+          },
+          "2025-11-01": {
+            "base": {
+              "n": 1423,
+              "sse": 11769.254070795978
+            },
+            "own": {
+              "n": 1423,
+              "sse": 7308.118235434205
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 7533.419178043296
+            }
+          },
+          "2025-12-01": {
+            "base": {
+              "n": 1423,
+              "sse": 59540.63656339467
+            },
+            "own": {
+              "n": 1423,
+              "sse": 40266.47886099335
+            },
+            "cross": {
+              "n": 1423,
+              "sse": 40012.697542098846
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "2024-01-01-BTCUSDT": {
+        "updates": 1122446,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 13.914550000000046,
+        "longest_gap_ms": 2688.302
+      },
+      "2024-02-01-BTCUSDT": {
+        "updates": 1212587,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 19.7791399999999,
+        "longest_gap_ms": 2494.299
+      },
+      "2024-03-01-BTCUSDT": {
+        "updates": 1368986,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 23.459,
+        "longest_gap_ms": 3767.091
+      },
+      "2024-04-01-BTCUSDT": {
+        "updates": 1300451,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 25.8635,
+        "longest_gap_ms": 2003.645
+      },
+      "2024-05-01-BTCUSDT": {
+        "updates": 1441655,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 33.234,
+        "longest_gap_ms": 4995.216
+      },
+      "2024-06-01-BTCUSDT": {
+        "updates": 1068716,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 11.231,
+        "longest_gap_ms": 1261.63
+      },
+      "2024-07-01-BTCUSDT": {
+        "updates": 1205249,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 8.78,
+        "longest_gap_ms": 2957.792
+      },
+      "2024-08-01-BTCUSDT": {
+        "updates": 1402697,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 14.743080000000074,
+        "longest_gap_ms": 1738.874
+      },
+      "2024-09-01-BTCUSDT": {
+        "updates": 1247997,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.81,
+        "longest_gap_ms": 2912.102
+      },
+      "2024-10-01-BTCUSDT": {
+        "updates": 1345079,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.3682199999999725,
+        "longest_gap_ms": 2922.695
+      },
+      "2024-11-01-BTCUSDT": {
+        "updates": 1344038,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.930629999999888,
+        "longest_gap_ms": 3968.85
+      },
+      "2024-12-01-BTCUSDT": {
+        "updates": 1241852,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 6.265489999999991,
+        "longest_gap_ms": 5686.332
+      },
+      "2025-01-01-BTCUSDT": {
+        "updates": 1115023,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.634,
+        "longest_gap_ms": 4539.864
+      },
+      "2025-02-01-BTCUSDT": {
+        "updates": 1182651,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.623,
+        "longest_gap_ms": 5480.658
+      },
+      "2025-03-01-BTCUSDT": {
+        "updates": 1338564,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.247369999999879,
+        "longest_gap_ms": 3399.887
+      },
+      "2025-04-01-BTCUSDT": {
+        "updates": 1346406,
+        "duplicate_receipts": 2,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.58,
+        "longest_gap_ms": 2840.237
+      },
+      "2025-05-01-BTCUSDT": {
+        "updates": 1210066,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.996,
+        "longest_gap_ms": 4463.339
+      },
+      "2025-06-01-BTCUSDT": {
+        "updates": 1210001,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.91,
+        "longest_gap_ms": 4701.229
+      },
+      "2025-07-01-BTCUSDT": {
+        "updates": 1217038,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7190,
+        "lag_ms_p99": 4.691,
+        "longest_gap_ms": 13188.329
+      },
+      "2025-08-01-BTCUSDT": {
+        "updates": 1446201,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.391,
+        "longest_gap_ms": 968.58
+      },
+      "2025-09-01-BTCUSDT": {
+        "updates": 1322183,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.132,
+        "longest_gap_ms": 2912.427
+      },
+      "2025-10-01-BTCUSDT": {
+        "updates": 1284894,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.046,
+        "longest_gap_ms": 2973.186
+      },
+      "2025-11-01-BTCUSDT": {
+        "updates": 1012885,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.991160000000033,
+        "longest_gap_ms": 1818.263
+      },
+      "2025-12-01-BTCUSDT": {
+        "updates": 1322826,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.852,
+        "longest_gap_ms": 1363.121
+      },
+      "2024-01-01-ETHUSDT": {
+        "updates": 1072026,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 15.17175,
+        "longest_gap_ms": 3148.759
+      },
+      "2024-02-01-ETHUSDT": {
+        "updates": 1275470,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 21.264,
+        "longest_gap_ms": 2771.255
+      },
+      "2024-03-01-ETHUSDT": {
+        "updates": 1372067,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7192,
+        "lag_ms_p99": 25.06,
+        "longest_gap_ms": 5798.436
+      },
+      "2024-04-01-ETHUSDT": {
+        "updates": 1288746,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 26.626,
+        "longest_gap_ms": 4166.672
+      },
+      "2024-05-01-ETHUSDT": {
+        "updates": 1395935,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 33.78165999999992,
+        "longest_gap_ms": 3224.349
+      },
+      "2024-06-01-ETHUSDT": {
+        "updates": 1174847,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 11.637,
+        "longest_gap_ms": 920.786
+      },
+      "2024-07-01-ETHUSDT": {
+        "updates": 1220193,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 8.967,
+        "longest_gap_ms": 2899.204
+      },
+      "2024-08-01-ETHUSDT": {
+        "updates": 1397964,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 15.883,
+        "longest_gap_ms": 2944.41
+      },
+      "2024-09-01-ETHUSDT": {
+        "updates": 1278743,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.046,
+        "longest_gap_ms": 3377.961
+      },
+      "2024-10-01-ETHUSDT": {
+        "updates": 1380853,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 6.587,
+        "longest_gap_ms": 2794.377
+      },
+      "2024-11-01-ETHUSDT": {
+        "updates": 1324286,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.889,
+        "longest_gap_ms": 3981.838
+      },
+      "2024-12-01-ETHUSDT": {
+        "updates": 1363216,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.415,
+        "longest_gap_ms": 5657.169
+      },
+      "2025-01-01-ETHUSDT": {
+        "updates": 1190604,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.91,
+        "longest_gap_ms": 5128.774
+      },
+      "2025-02-01-ETHUSDT": {
+        "updates": 1316054,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.478,
+        "longest_gap_ms": 5391.167
+      },
+      "2025-03-01-ETHUSDT": {
+        "updates": 1420644,
+        "duplicate_receipts": 2,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.057,
+        "longest_gap_ms": 4388.31
+      },
+      "2025-04-01-ETHUSDT": {
+        "updates": 1390316,
+        "duplicate_receipts": 3,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.197,
+        "longest_gap_ms": 4756.552
+      },
+      "2025-05-01-ETHUSDT": {
+        "updates": 1246127,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.329,
+        "longest_gap_ms": 4484.848
+      },
+      "2025-06-01-ETHUSDT": {
+        "updates": 1302658,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 4.887,
+        "longest_gap_ms": 4699.52
+      },
+      "2025-07-01-ETHUSDT": {
+        "updates": 1299097,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.168,
+        "longest_gap_ms": 3548.852
+      },
+      "2025-08-01-ETHUSDT": {
+        "updates": 1555454,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.385,
+        "longest_gap_ms": 1050.835
+      },
+      "2025-09-01-ETHUSDT": {
+        "updates": 1431396,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 6.977,
+        "longest_gap_ms": 1294.732
+      },
+      "2025-10-01-ETHUSDT": {
+        "updates": 1321504,
+        "duplicate_receipts": 0,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 6.833969999999972,
+        "longest_gap_ms": 2061.492
+      },
+      "2025-11-01-ETHUSDT": {
+        "updates": 1039094,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 5.015,
+        "longest_gap_ms": 1671.59
+      },
+      "2025-12-01-ETHUSDT": {
+        "updates": 1453969,
+        "duplicate_receipts": 1,
+        "scheduled": 7195,
+        "eligible": 7194,
+        "lag_ms_p99": 7.626,
+        "longest_gap_ms": 1180.145
+      }
+    }
+  },
+  "reference": "676d530a3f28171433930c2e5b6e031041507f447ee91764cd2a222cc6ae58df",
+  "evaluator": "64b57927ce52a9eb57d7cddbbc897f70bbb6c12f9a20cf564250ddd43c93ab5b",
+  "errors": "24ed0ff209ffc54f52e8aa7b1e595695180d2d9db2ec5d1fbeb02906016487ec"
+}

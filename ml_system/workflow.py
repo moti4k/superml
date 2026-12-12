@@ -128,9 +128,11 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
     held_copies = sorted({Path(path).resolve() for path in held_copies})
     if held_copies and isolation == "phases":
         raise ValueError("Masking additional held files requires filesystem isolation")
-    if any(not path.is_file() or path.is_relative_to(source) or path.is_relative_to(location)
+    if any(not (path.is_file() or (isolation == "macos" and path.is_dir()))
+           or path.is_relative_to(source) or path.is_relative_to(location)
+           or location.is_relative_to(path) or source.is_relative_to(path)
            for path in held_copies):
-        raise ValueError("Additional held copies must be existing files outside the source and run")
+        raise ValueError("Additional held copies must be separate files or macOS directories outside the source and run")
     arguments = []
     for path, option in ((code_index, "--code-index"), (archive_index, "--archive-index"),
                          *((path, "--transfer-report") for path in reports)):
@@ -163,6 +165,9 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
             with (materialize(index_path, directory=location.parent) as index,
                   tempfile.TemporaryDirectory(prefix=f".{location.name}-prepare-", dir=location.parent) as temp):
                 inputs["research_index_sha256"] = snapshot_checksum(index)
+                if "ballot" in payload or "planning_receipt" in payload:
+                    from .ballot import verify
+                    verify(payload, index)
                 staging = Path(temp) / "prepared"
                 seconds["prepare"] = command(("-m", module, "prepare", staging,
                                              "--contract", contract, data_option, source))
@@ -200,6 +205,9 @@ def run(contract, csv, location, *, isolation="auto", code_index=None, archive_i
             fit_environment[IDEA_SNAPSHOT_ENV] = str(catalogue)
         if recorded != inputs:
             raise ValueError("Resume requires the original contract, data, evidence and isolation mode")
+        if "ballot" in payload or "planning_receipt" in payload:
+            from .ballot import verify
+            verify(payload, location / RESEARCH_INDEX)
         _, registration = check_prepared(location)
         if (registration["source_sha256"] != inputs["source_sha256"]
                 or registration["contract_sha256"] != inputs["contract_sha256"]):
@@ -269,7 +277,7 @@ def main():
     parser.add_argument("--archive-index", type=Path)
     parser.add_argument("--transfer-report", type=Path, action="append", default=[])
     parser.add_argument("--hide-held-copy", type=Path, action="append", default=[],
-                        help="Block and probe access to an additional file containing held labels")
+                        help="Block and probe an additional file containing held labels or a peer directory on macOS")
     args = parser.parse_args()
     adapter = read(args.contract).get("adapter", "tabular")
     sources = {"tabular": args.csv, "retrieval": args.retrieval_data, "images": args.image_data}

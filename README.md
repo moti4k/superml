@@ -1,27 +1,106 @@
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="SuperML — ML engineering for Codex and Claude Code">
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="GUIDE.md">Field guide</a> ·
+  <a href="BENCHMARKS.md">Benchmarks</a> ·
+  <a href="benchmarks/campaign/RESEARCH-INDEX.md">Research index</a> ·
+  <a href="README.ru.md">По-русски</a>
+</p>
+
 # SuperML
 
-SuperML gives coding agents workflows for researching, planning, verifying, debugging, and improving ML systems. It uses project evidence and primary sources available to the agent.
+**An ML/AI engineering harness for Codex and Claude Code.** Give your agent a task, data boundaries and a compute budget. SuperML helps it find a defensible baseline, test a hypothesis, check for leakage and show whether the exported model still works on unseen data.
 
-Try the offline idea lookup from a checkout. It uses the data capabilities you declare to explain which experiments are ready to try and which need more evidence.
+Use the **eight agent skills** with your own stack, from forecasting and computer vision to retrieval, fine-tuning and inference. For supported tasks, the **Python runner** also trains models, records fit attempts, freezes selection and checks exported predictions before scoring.
+
+> **Example request**
+> “Predict demand 28 days ahead. Promotion data arrives late. Check what we know on each forecast date, compare two approaches with a seasonal baseline, and show me the weeks where the winner loses.”
+
+## Quickstart
+
+### Add SuperML to your agent
+
+**Codex** · Link the skills to one project. Substitute the absolute path of your project. Keep the checkout in place.
 
 ```bash
-python -m ml_system.campaign.ideas \
-  --text 'Forecast store demand with promotion schedules and recent sales history' \
-  --available multi-step-forecast --available target-history \
-  --unavailable known-future-covariates --limit 3
+git clone https://github.com/moti4k/superml.git
+cd superml
+python3.12 -m superml codex --project /path/to/your-project
 ```
 
-Each suggestion links to its evidence and proposes a test. The benchmark records where those suggestions helped, tied or regressed under a fixed search budget. [Idea lookup](benchmarks/campaign/IDEA-LOOKUP.md) · [Measured search policies](benchmarks/system/RESULTS.md#c23--one-executable-idea-at-a-fixed-screening-budget)
+Open the project in Codex and start with `$superml:using-superml` or `$superml:ml-verify`. [Global install and removal](.codex/INSTALL.md)
 
-## Install
+**Claude Code** · Run these commands in the Claude Code session.
 
-- **Codex** — [install the skills](.codex/INSTALL.md).
-- **Claude Code** — run `/plugin marketplace add moti4k/superml`, then `/plugin install superml@superml`. You can also use `claude --plugin-dir /path/to/superml` from a local checkout.
-- **OpenCode** — [install from a local checkout](.opencode/INSTALL.md).
-- **Cursor** — use the [plugin manifest](.cursor-plugin/plugin.json) with a local checkout.
-- **Gemini CLI** — use the [extension manifest](gemini-extension.json) with a local checkout.
+```text
+/plugin marketplace add moti4k/superml
+/plugin install superml@superml
+/reload-plugins
+```
 
-## Skills
+Try `/superml:ml-plan` with your task description. For a local checkout, start `claude --plugin-dir /absolute/path/to/superml`. [Local setup and other editors](GUIDE.md#agent-integrations)
+
+### Try it without an agent
+
+Run from the checkout. The brief command works with Python 3.12 and the standard library. No API key, account or dataset download is required.
+
+```bash
+python3.12 -m superml brief "Forecast store demand from recent sales history" \
+  --available multi-step-forecast --available target-history \
+  --unavailable known-future-covariates --limit 1
+```
+
+| Result | Reason | What to try |
+| --- | --- | --- |
+| Ready | Historical sales are available | Compare lagged and rolling features with the same model without them. |
+| Check first | Product hierarchy is unspecified | Confirm membership before reconciling aggregate forecasts. |
+| Blocked | Future schedules are unavailable | Keep future promotion values out of the model. |
+
+Each proposal includes its control, scope and links to the original evidence. Use `--source paper` to restrict the search to research papers or `--json` to feed another tool.
+
+### Run a real experiment
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ml_system/requirements.txt
+python -m superml doctor
+python -m superml demo .superml-runs/demo
+python -m superml audit .superml-runs/demo/run
+```
+
+This CPU example uses an included scikit-learn dataset. In our run, the selected model **tied the control at 53.2042 RMSE** on 111 held rows. Both exported models reproduced their predictions exactly. Repeat the demo to verify the result without repeating its eight fits. Open `.superml-runs/demo/run/result.json` for the score, paired interval, timing and isolation mode.
+
+[Use your own CSV](GUIDE.md#your-first-dataset) · [Task contracts](GUIDE.md#choose-an-adapter) · [Isolation and trusted models](GUIDE.md#data-boundaries)
+
+## What changes with SuperML?
+
+| Evaluation | Reference | With SuperML | What was measured |
+| --- | ---: | ---: | --- |
+| [Codex](BENCHMARKS.md#agent-reviews) | 21/24 | **23/24** | Three paired solution reviews, one blind reviewer |
+| [Claude Code](BENCHMARKS.md#agent-reviews) | 282/510 | **450/510** | Historical snapshot, 34 ML and agent prompts, model judges |
+| [Linear model](BENCHMARKS.md#model-search) | 1 win | **13 wins** | Seven datasets, two seeds, same held rows |
+| [FLAML](BENCHMARKS.md#model-search) | 5 wins | 5 wins | Ten shared comparisons, different search limits |
+
+The first two rows measure response quality. The last two measure trained models. A separate [sensitivity check](benchmarks/system/SKILL-CHOICE.md) found that changing option order erased an early gain. The default search keeps a neutral recipe order.
+
+**MLE-bench v1** · Six of 75 tasks have local pilot results. Insults, NOMAD and Pizza cleared the gold, silver and bronze reference thresholds respectively on all three seeds. SuperML has **no official agent rank**. [Check all six scores, reference positions and seven other systems](BENCHMARKS.md#mle-bench).
+
+## Explore the system
+
+| Start here | What you get |
+| --- | --- |
+| [Research index](benchmarks/campaign/RESEARCH-INDEX.md) | 507 method guides, 81 testable hypotheses, 45 paper analyses and 146 reviewed ranked solutions across 40 evaluation scopes. |
+| [Competition analysis](benchmarks/campaign/README.md) | Freeze a plan before opening solutions. Inspect dependencies in [OTTO](benchmarks/campaign/OTTO-RANKED-GRAPHS.md), [Optiver](benchmarks/campaign/OPTIVER-SOLUTION-GRAPHS.md) and [ECG](benchmarks/campaign/ECG-RANKED-GRAPHS.md). |
+| [Training and export](benchmarks/system/README.md) | Grouped, temporal or IID validation, fit limits, fold-local preprocessing, model selection, ensembles and held-out grading. |
+| [Forecasts and market research](benchmarks/system/TEMPORAL.md) | Rolling origins, multi-series tests, latency and cost checks. Lower forecast error can still leave no profitable trade. |
+| [Competition files](benchmarks/campaign/PIZZA.md) | Refit on allowed rows, validate test IDs and reproduce a local submission file. |
+| [Improving the skills](benchmarks/kaggle/README.md#refine-the-competition-skill) | Compare answers on blinded cases, reject regressions and keep confirmation cases separate. |
+
+## Agent skills
 
 <!-- BEGIN_SKILLS_TABLE -->
 | Skill | Description |
@@ -36,45 +115,6 @@ Each suggestion links to its evidence and proposes a test. The benchmark records
 | [using-superml](skills/using-superml/SKILL.md) | Route ML research, planning, verification, debugging, iteration, and experiment logging to the appropriate SuperML skill. |
 <!-- END_SKILLS_TABLE -->
 
-## Run an ML experiment
+## Contribute
 
-Run the bundled offline example from a checkout with Python 3.12. It uses the regression dataset shipped with scikit-learn and produces a model, matched control and independently graded report.
-
-```bash
-python3.12 -m venv /tmp/superml-venv
-/tmp/superml-venv/bin/python -m pip install -r ml_system/requirements.txt
-/tmp/superml-venv/bin/python -m benchmarks.system.workflow_demo /tmp/superml-demo
-```
-
-For your own data, supply a [task contract](benchmarks/system/workflow-demo.json) and a CSV.
-
-```bash
-/tmp/superml-venv/bin/python -m ml_system.workflow /tmp/superml-my-run \
-  --contract task.json --csv data.csv
-```
-
-Open `result.json` in the run directory to see the held score, control, paired interval, fit budget, timing and export verification. Running the same command again checks the same artifacts and reuses finished fits. The macOS sandbox and the opt-in Linux Bubblewrap backend probe denial of source data, held targets and host network access during fit and export verification. On Linux, pass `--isolation linux`. Automatic mode on Linux uses separate processes. [Workflow and replay instructions](benchmarks/system/README.md#run-or-resume-from-one-contract)
-
-For document retrieval, the same command takes a contract that pins the corpus, queries and judgments. It screens rankers using development queries, verifies the exported rankings, then evaluates held queries with a lexical or externally supplied candidate-order control. [Retrieval contract and commands](benchmarks/system/README.md#run-a-document-retrieval-contract)
-
-The [offline ML system](benchmarks/system/README.md) takes a task contract and CSV through profiling, hypothesis screening, fold-local preprocessing, model and ensemble selection, and held-out evaluation. It saves the selected model and an auditable record of how it was chosen. The [sealed workflow](benchmarks/campaign/README.md#sealed-execution-from-one-contract) adds a fit-attempt budget, checkpoint resume and a separate grader.
-
-The [research index](benchmarks/campaign/RESEARCH-INDEX.md) connects applicability guides, ranked-solution pipelines, scientific comparisons, source locations and registered transfer experiments. SuperML records relevant guides and the index hash in `search/research.json`.
-
-The [decade-wide index](benchmarks/system/README.md#historical-competition-index) searches competition solutions by modality, stage, rank and reported outcome. See the [numerical benchmark](benchmarks/system/RESULTS.md) and [research notes](benchmarks/system/RESEARCH.md) for measured results and comparisons with other systems.
-
-The [competition campaign](benchmarks/campaign/README.md) freezes recent tasks before reviewing participant solutions, indexes notebook and repository evidence, runs staged model searches, and verifies that score and rank comparisons use compatible tests.
-
-The [market evaluation track](benchmarks/system/MARKET-REPLAY.md) uses held chronological windows. It checks crypto return forecasts, hypothetical execution and binary market calibration with venue-specific controls. The [MLE-bench experiments](benchmarks/campaign/MLE-BENCH.md) report results on verified official task splits.
-
-## Competition research
-
-Use the [idea lookup](benchmarks/campaign/IDEA-LOOKUP.md) to turn a task brief and data capabilities into experiments with explicit prerequisites and source evidence. See [six M5 solution graphs](benchmarks/campaign/M5-NOTEBOOK-AUDIT.md) and a controlled transfer test on bike demand.
-
-Ask SuperML to review a solution or ablation. The competition workflow extracts validation, data preparation, models, failed alternatives, and deployment assumptions. It turns transferable mechanisms into matched experiments with explicit decision criteria.
-
-The [competition casebook](benchmarks/kaggle/PATTERNS.md) maps author decisions to transfer checks. The [self-improvement cycle](benchmarks/kaggle/README.md#refine-the-competition-skill) tests candidate skill revisions on development cases and a separate confirmation set.
-
-The [Kaggle review benchmark](benchmarks/kaggle/README.md) runs the same model with and without SuperML instructions on author-reported solutions. It measures the quality of analysis. The [historical task results](TESTED_TASKS.md) describe the imported release.
-
-SuperML is maintained at [moti4k/superml](https://github.com/moti4k/superml) under [Apache-2.0](LICENSE). The [source snapshot record](SOURCE_SNAPSHOT.json) documents its origin.
+A useful contribution can start with one failed experiment. Include the task, the competing approaches, what was known at prediction time and the result on the same held rows. [Contribution guide](CONTRIBUTING.md) · [Experiment journal](experiments/journal.md) · [License](LICENSE) · [Source history](SOURCE_SNAPSHOT.json)

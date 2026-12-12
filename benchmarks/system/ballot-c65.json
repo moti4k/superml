@@ -1,0 +1,37 @@
+{
+  "experiment": "C65",
+  "hypothesis": "Reserve a challenger for another executable approach when balanced presentations disagree. Development predictions select among the baseline, the consensus recipe and its alternative.",
+  "arms": ["guided", "single", "balanced", "no_index"],
+  "seeds": [271, 811],
+  "search": {"slots": 3, "finalists": 3, "folds": 3, "max_fits": 12, "minimum_gain": 0.001},
+  "design": "Use the same control and two distinct challengers in each arm. Guided uses the existing profile router. Single uses the top two mean logits of the alphabetical rotation cycle. Balanced takes the most frequent cycle winner with average rank and ID tie breaks, plus the first guided challenger from a different model family when possible, otherwise the first different guided challenger. No_index repeats balanced with no retrieved content. Each finalist gets all three development folds. Selection, equal blending and refits are identical. Prompting is separate overhead.",
+  "comparisons": [["balanced", "single"], ["balanced", "guided"], ["balanced", "no_index"]],
+  "gate": "Primary gain over single must have a positive lower paired percentile 95% bound on both seeds in at least two families. Require no negative upper bound against single or guided on any panel. Retrieval is a separate contrast. Time seeds reuse one window. Development evidence only. A passing result requires additional independent validation before changing defaults.",
+  "index_sha256": "6a02f2c1f00840090d0cbbf8846ae1c50784d0d77ac3e48f7847277c7518ade0",
+  "model": "mlx-community/Qwen3-1.7B-4bit",
+  "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+  "weights_sha256": "0e86d9677e519323849eac1bc272caae88567a481ff188c431f70be543d9995f",
+  "cases": [
+    {
+      "source": "shell.zip", "url": "https://archive.ics.uci.edu/static/public/1/abalone.zip",
+      "sha256": "755a6a67c5b266961a3f149ea13be2cfb6e6c727e48cee3c83bc0b4526210ee4",
+      "task": {"name": "shell", "target": "rings", "features": ["category","length","diameter","height","whole","shucked","viscera","shell"], "categorical": ["category"], "split": "iid", "metric": "rmse"},
+      "research": {"contest": "abalone", "traits": ["categorical-input"], "description": "Estimate a nonnegative integer count from seven continuous physical measurements and one three-level category. Minimize RMSE on random unseen rows."},
+      "preparation": "Use all rows, predict ring counts without age offset. Check for exact duplicate feature vectors before using iid."
+    },
+    {
+      "source": "question.label", "url": "https://cogcomp.seas.upenn.edu/Data/QA/QC/train_5500.label",
+      "sha256": "9e4c8bdcaffb96ed61041bd64b564183d52793a8e91d84fc3a8646885f466ec3",
+      "task": {"name": "question", "target": "label", "features": ["text"], "text": "text", "group": "group", "split": "group", "metric": "accuracy"},
+      "research": {"contest": "trec", "traits": ["short-text","short-text-variation"], "description": "Predict one of six coarse semantic answer types from short English questions. Punctuation, common phrases, prefixes and question words may carry signal. Maximize accuracy on new groups of normalized questions."},
+      "preparation": "Use the training file only. Remove the entire first token including the fine-grained label. Group on casefolded text with punctuation collapsed."
+    },
+    {
+      "source": "hour.zip", "url": "https://archive.ics.uci.edu/static/public/360/air+quality.zip",
+      "sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+      "task": {"name": "hour", "target": "co", "features": ["hour","weekday","month","workingday"], "calendar": ["hour","weekday","month","workingday"], "time": "day", "split": "time", "gap": 1, "metric": "rmse"},
+      "research": {"contest": "air-quality", "traits": ["multi-step-forecast","known-future-covariates","hourly-forecast","workingday-calendar"], "description": "Forecast an hourly urban pollutant concentration on later dates from known calendar inputs only. Hour, weekday, month and working-day versus weekend are available. Minimize RMSE with a one-day gap."},
+      "preparation": "Research use. Exclude missing targets including sentinel -200, no sensor features. Working day means Monday to Friday. Resample seven-observed-day blocks."
+    }
+  ]
+}

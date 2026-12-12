@@ -2,10 +2,10 @@
 
 These scores were imported with the original snapshot and describe that configuration. Current competition review results are recorded in [the Kaggle benchmark](benchmarks/kaggle/README.md).
 
-38 ML/AI tasks evaluated head-to-head: Claude Code with SuperML vs without. Each response scored by 3 independent LLM judges across correctness, specificity, mistake prevention, actionability, and grounding (15 points max).
+The archived evaluation compares Claude Code with and without the skills on 34 ML and agent prompts and four non-ML controls. Three model judges scored each response on correctness, specificity, mistake prevention, actionability and grounding (15 points maximum). [Recomputed totals and limitations](BENCHMARKS.md#agent-reviews)
 
 <p align="center">
-  <img src="assets/results-chart.svg" alt="SuperML vs Baseline — 38 ML Tasks" width="1150">
+  <img src="assets/results-chart.svg" alt="SuperML vs Baseline — 38 prompts" width="1150">
 </p>
 
 ---
@@ -93,5 +93,5 @@ These scores were imported with the original snapshot and describe that configur
 - 3 independent LLM judges score each response (median scores used)
 - Judge positions are randomized to avoid position bias
 - Tasks that require GPU hardware are scored on config/code quality, not execution
-- Negative controls verify the plugin doesn't degrade non-ML responses
+- The four non-ML controls show two gains and two regressions
 - Full test harness: [self-refine/](self-refine/)

@@ -1,0 +1,14 @@
+{
+  "id": "C71",
+  "parent_sha256": "9db871bdb073f73d2998e2b731be459e8d95433eb71b7e83f3bd5883aaf30b75",
+  "status": "Exploratory reuse. All sixteen outer results and the strong annual control on demand were seen before this study.",
+  "hypothesis": "A seasonal naive forecast can retain signal even after fitting calendar models with seasonal lags. Pool past residual products to shrink a fixed model toward the annual forecast.",
+  "base": "recent",
+  "anchor": "lag364",
+  "history": {"recent_weight":["recent"], "pooled_weight":["recent","season"]},
+  "controls": {"model":1.0, "annual":0.0, "half":0.5},
+  "rule": "Keep the original recent member list. Minimize pooled squared error along the segment from annual to model. Clip the model coefficient to [0,1]. Use 1 for a zero denominator. No extra learner fits.",
+  "primary": [["recent_weight","model"],["pooled_weight","model"]],
+  "secondary": [["half","model"],["pooled_weight","half"],["pooled_weight","annual"]],
+  "report": "Use all four datasets with four origins each and the parent paired intervals. No eligibility for default changes. Report negative effects and coefficient ranges."
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="name detail">
+  <title id="name">SuperML</title>
+  <desc id="detail">ML engineering for Codex and Claude Code. A bundle of experimental curves converges on a verified result.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".25"><stop stop-color="#081827"/><stop offset="1" stop-color="#10263e"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="1" fill="#91b8e3" opacity=".23"/></pattern>
+    <clipPath id="frame"><rect width="1280" height="320" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="320" fill="url(#bg)"/>
+    <rect x="588" width="692" height="320" fill="url(#grid)"/>
+    <g transform="translate(40 73) scale(1.13)"><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M75 26H38a13 13 0 0 0 0 26h24a13 13 0 0 1 0 26H25" stroke="#61ecd4"/>
+    <path d="M73 26 58 41M27 78l15-15" stroke="#61ecd4"/>
+    <circle cx="25" cy="78" r="7" stroke="none" fill="#ffb57d"/>
+    <circle cx="75" cy="26" r="7" stroke="none" fill="#f3f9ff"/>
+  </g></g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="160" y="165" font-size="97" font-weight="700" fill="#f2f8ff" letter-spacing="-5">Super<tspan fill="#61ecd4">ML</tspan></text>
+      <text x="60" y="237" font-size="29" fill="#d2e3f2" letter-spacing="-.55">ML engineering for Codex and Claude Code</text>
+    </g>
+    <g transform="translate(145.5 0) scale(.889 1)">
+    <g fill="none">
+      <path d="M620 40V275M925 40V275M1226 40V275" stroke="#89aaca" stroke-width="1" stroke-dasharray="4 6" opacity=".54"/>
+      <path d="M620 187 C748 184 790 -160 925 4 S1115 548 1276 90" stroke="#43ebce" stroke-width="1.55" opacity="0.36"/>
+      <path d="M620 188.84615384615384 C748 186.07692307692307 790 -144.92307692307693 925 11 S1115 525.8461538461538 1276 90.92307692307692" stroke="#43ebce" stroke-width="1.55" opacity="0.39"/>
+      <path d="M620 190.69230769230768 C748 188.15384615384616 790 -129.84615384615384 925 18 S1115 503.6923076923077 1276 91.84615384615384" stroke="#43ebce" stroke-width="1.55" opacity="0.43"/>
+      <path d="M620 192.53846153846155 C748 190.23076923076923 790 -114.76923076923077 925 25 S1115 481.53846153846155 1276 92.76923076923077" stroke="#43ebce" stroke-width="1.55" opacity="0.46"/>
+      <path d="M620 194.3846153846154 C748 192.30769230769232 790 -99.69230769230768 925 32 S1115 459.38461538461536 1276 93.6923076923077" stroke="#43ebce" stroke-width="1.55" opacity="0.50"/>
+      <path d="M620 196.23076923076923 C748 194.3846153846154 790 -84.61538461538463 925 39 S1115 437.2307692307692 1276 94.61538461538461" stroke="#43ebce" stroke-width="1.55" opacity="0.53"/>
+      <path d="M620 198.07692307692307 C748 196.46153846153845 790 -69.53846153846153 925 46 S1115 415.0769230769231 1276 95.53846153846153" stroke="#43ebce" stroke-width="1.55" opacity="0.56"/>
+      <path d="M620 199.92307692307693 C748 198.53846153846155 790 -54.46153846153847 925 53 S1115 392.9230769230769 1276 96.46153846153847" stroke="#43ebce" stroke-width="1.55" opacity="0.60"/>
+      <path d="M620 201.76923076923077 C748 200.6153846153846 790 -39.38461538461539 925 60 S1115 370.7692307692308 1276 97.38461538461539" stroke="#43ebce" stroke-width="1.55" opacity="0.63"/>
+      <path d="M620 203.6153846153846 C748 202.69230769230768 790 -24.307692307692314 925 67 S1115 348.61538461538464 1276 98.3076923076923" stroke="#43ebce" stroke-width="1.55" opacity="0.66"/>
+      <path d="M620 205.46153846153845 C748 204.76923076923077 790 -9.230769230769234 925 74 S1115 326.46153846153845 1276 99.23076923076923" stroke="#43ebce" stroke-width="1.55" opacity="0.70"/>
+      <path d="M620 207.30769230769232 C748 206.84615384615384 790 5.846153846153843 925 81 S1115 304.3076923076923 1276 100.15384615384616" stroke="#43ebce" stroke-width="1.55" opacity="0.73"/>
+      <path d="M620 209.15384615384616 C748 208.92307692307693 790 20.92307692307692 925 88 S1115 282.15384615384613 1276 101.07692307692308" stroke="#43ebce" stroke-width="1.55" opacity="0.77"/>
+      <path d="M620 211 C748 211 790 36 925 95 S1115 260 1276 102" stroke="#fff" stroke-width="3" opacity="1"/>
+      <path d="M620 212.84615384615384 C748 213.07692307692307 790 51.07692307692308 925 102 S1115 237.84615384615384 1276 102.92307692307692" stroke="#7798ff" stroke-width="1.55" opacity="0.77"/>
+      <path d="M620 214.69230769230768 C748 215.15384615384616 790 66.15384615384616 925 109 S1115 215.69230769230768 1276 103.84615384615384" stroke="#7798ff" stroke-width="1.55" opacity="0.73"/>
+      <path d="M620 216.53846153846155 C748 217.23076923076923 790 81.23076923076923 925 116 S1115 193.53846153846155 1276 104.76923076923077" stroke="#7798ff" stroke-width="1.55" opacity="0.70"/>
+      <path d="M620 218.3846153846154 C748 219.30769230769232 790 96.30769230769232 925 123 S1115 171.3846153846154 1276 105.6923076923077" stroke="#7798ff" stroke-width="1.55" opacity="0.66"/>
+      <path d="M620 220.23076923076923 C748 221.3846153846154 790 111.38461538461539 925 130 S1115 149.23076923076923 1276 106.61538461538461" stroke="#7798ff" stroke-width="1.55" opacity="0.63"/>
+      <path d="M620 222.07692307692307 C748 223.46153846153845 790 126.46153846153847 925 137 S1115 127.07692307692307 1276 107.53846153846153" stroke="#7798ff" stroke-width="1.55" opacity="0.60"/>
+      <path d="M620 223.92307692307693 C748 225.53846153846155 790 141.53846153846155 925 144 S1115 104.92307692307693 1276 108.46153846153847" stroke="#7798ff" stroke-width="1.55" opacity="0.56"/>
+      <path d="M620 225.76923076923077 C748 227.6153846153846 790 156.61538461538464 925 151 S1115 82.76923076923077 1276 109.38461538461539" stroke="#7798ff" stroke-width="1.55" opacity="0.53"/>
+      <path d="M620 227.6153846153846 C748 229.69230769230768 790 171.69230769230768 925 158 S1115 60.61538461538461 1276 110.3076923076923" stroke="#7798ff" stroke-width="1.55" opacity="0.50"/>
+      <path d="M620 229.46153846153845 C748 231.76923076923077 790 186.76923076923077 925 165 S1115 38.46153846153845 1276 111.23076923076923" stroke="#7798ff" stroke-width="1.55" opacity="0.46"/>
+      <path d="M620 231.30769230769232 C748 233.84615384615384 790 201.84615384615384 925 172 S1115 16.30769230769232 1276 112.15384615384616" stroke="#7798ff" stroke-width="1.55" opacity="0.43"/>
+      <path d="M620 233.15384615384616 C748 235.92307692307693 790 216.92307692307693 925 179 S1115 -5.846153846153868 1276 113.07692307692308" stroke="#7798ff" stroke-width="1.55" opacity="0.39"/>
+      <path d="M620 235 C748 238 790 232 925 186 S1115 -28 1276 114" stroke="#7798ff" stroke-width="1.55" opacity="0.36"/>
+    </g>
+    <g stroke="#0e2239" stroke-width="4">
+      <circle cx="620" cy="211" r="8" fill="#ffb57d"/>
+      <circle cx="925" cy="95" r="8" fill="#fff"/>
+      <circle cx="1226" cy="145" r="8" fill="#61ecd4"/>
+    </g>
+    </g>
+  </g>
+</svg>
